@@ -11,6 +11,7 @@
 - 4 Dec is Thread 2; 7 Dec is Thread 3. Other dates are standalone posts.
 - New standalone Postiz IDs and text lengths are recorded in `x-threads.md`.
 - The posts use sourced benchmark/lab facts or evergreen prompts and methodology tips. No unpublished score was added.
+- Postiz `posts:list` readback omits URLs from its returned `content` field; therefore link attachment is **not claimed** until a published post verifies it. The scheduled copy remains a complete sentence even if the platform separates the URL.
 
 ## Operations rule
 

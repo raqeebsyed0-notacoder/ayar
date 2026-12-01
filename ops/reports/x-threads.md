@@ -147,15 +147,15 @@ The X requirement is **one Marqab post on every calendar day**. The 1 Dec root p
 
 | Date (Riyadh) | Postiz ID | State | Content chars |
 |---|---|---|---:|
-| 2 Dec | `cmx4oh1tp00tlmd070pzkm8ei` | QUEUE | 240 |
-| 3 Dec | `cmx4oh2i600tmmd07akb1v07s` | QUEUE | 228 |
+| 2 Dec | `cmx4ourp20154p9060698p7pb` | QUEUE | 240 |
+| 3 Dec | `cmx4ox2ca018ep906x4e23q5n` | QUEUE | 243 |
 | 4 Dec | `cmx4m07ya007yle07h5y4s9kg` | QUEUE · Thread 2 | 1/5 post |
-| 5 Dec | `cmx4oh34v00tnmd079x8hyecp` | QUEUE | 257 |
-| 6 Dec | `cmx4oh3pz00tomd07y4h8oxqk` | QUEUE | 265 |
+| 5 Dec | `cmx4ox3kh0162md07jqci5kms` | QUEUE | 264 |
+| 6 Dec | `cmx4oyigh019lp906d3ik9dhv` | QUEUE | 276 |
 | 7 Dec | `cmx4m08iy0084le07dq67ovoe` | QUEUE · Thread 3 | 1/6 post |
-| 8 Dec | `cmx4oh4bv00v4p906eb2hb6xg` | QUEUE | 253 |
-| 9 Dec | `cmx4oh4z900v5p906q0jhc7y2` | QUEUE | 230 |
-| 10 Dec | `cmx4oh5le00tpmd07rmdnufeq` | QUEUE | 250 |
+| 8 Dec | `cmx4oyjpq019qp906ikigmaqa` | QUEUE | 274 |
+| 9 Dec | `cmx4ox7d9018mp906aizhhsof` | QUEUE | 234 |
+| 10 Dec | `cmx4oykxy017pmd07au2bd0bu` | QUEUE | 268 |
 
-A recurring Hermes cron job `1fa7ce08639e` (“Marqab daily X posting”) runs daily at 09:00 Riyadh, checks the next seven calendar days, fills uncovered dates with evidence-grounded posts, verifies the queue, and reports status. The existing daily site-health job remains separate.
+A recurring Hermes cron job `1fa7ce08639e` (“Marqab daily X posting”) runs daily at 09:00 Riyadh, checks the next seven calendar days, fills uncovered dates with evidence-grounded posts, verifies the queue, and reports status. The existing daily site-health job remains separate. Postiz `posts:list` omits URLs from its returned `content` field, so link attachment is not claimed until a published post confirms it; the queued text itself now ends as a complete sentence.
 
