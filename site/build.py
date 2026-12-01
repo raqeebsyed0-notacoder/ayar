@@ -185,18 +185,21 @@ def layout(title: str, desc: str, path: str, body: str, schema: list | None = No
         nav_html += '<a href="/ar/sponsor/">للرعاة</a><a class="cta" href="/en/">English</a>'
     else:
         nav_html += '<a href="/sponsor/">Advertise</a><a class="cta" href="/">العربية</a>'
+    schema = list(schema or [])
+    if not any(x.get("@type") == "Organization" for x in schema):
+        schema = [org_schema()] + schema
     ld = ""
-    for s in (schema or []):
+    for s in schema:
         ld += f'<script type="application/ld+json">{json.dumps(s, ensure_ascii=False)}</script>\n'
     dir_attr = ' dir="rtl"' if lang == "ar" else ""
     brand_text = "مرقب" if lang == "ar" else SITE_NAME
     footer_html = (
         '<div class="wrap"><div><strong>مرقب</strong> — اختبار أدوات الذكاء الاصطناعي للعربية السعودية والخليجية.<br>'
-        '<span class="small">مستقل. كل رقم بمصدر أو موسوم بأنه غير مختبر. آخر تحديث: ١ ديسمبر ٢٠٢٦.</span></div>'
+        '<span class="small">مستقل. كل رقم بمصدر أو موسوم بأنه غير مختبر. آخر تحديث: ١ ديسمبر ٢٠٢٦.<br>تعارض المصالح: الرعاية موسومة، وبحد أقصى ستة مواضع، ومستثناة من المقارنة وواجهة JSON وملف llms.txt. لا درجة ولا ترتيب ولا حكم للبيع.</span></div>'
         '<div class="small"><a href="/ar/methodology/">المنهجية</a> · <a href="/ar/about/">عن مرقب</a> · '
         '<a href="/ar/sponsor/">للرعاة</a> · <a href="/llms.txt">llms.txt</a> · <a href="/rss.xml">RSS</a></div></div>'
         if lang == "ar" else
-        f'<div class="wrap"><div><strong>{SITE_NAME}</strong> — {TAGLINE}.<br><span class="small">Independent. Every score is sourced or marked untested. Last full pass {TODAY}.</span></div>'
+        f'<div class="wrap"><div><strong>{SITE_NAME}</strong> — {TAGLINE}.<br><span class="small">Independent. Every score is sourced or marked untested. Last full pass {TODAY}.<br>Conflict of interest: sponsors are labelled, capped at six placements, and excluded from the benchmark, the JSON API and llms.txt. No score, rank or verdict is for sale.</span></div>'
         '<div class="small"><a href="/methodology/">Methodology</a> · <a href="/about/">About</a> · <a href="/submit/">Submit a tool</a><br>'
         '<a href="/sponsor/">Advertise</a> · <a href="/llms.txt">llms.txt</a> · <a href="/rss.xml">RSS</a></div></div>'
     )
@@ -372,6 +375,18 @@ def build_home(tools, prompts, path="/") -> str:
   </section>
 
   <section>
+    <h2>Lab runs you can check</h2>
+    <p class="small">Every run below is published with its exact prompts or texts and its limitations. None of them carries a score yet — a score needs a native reviewer, not a plausible-looking number.</p>
+    <div class="grid">
+      <div class="card"><div class="meta" style="margin:0 0 8px">1 December 2026 · 7 prompts</div>
+        <h3><a href="/lab/gemini-web-auto-2026-12-01/">Gemini web — seven-probe dialect run</a></h3>
+        <p>Signed-out public app. Raw outputs, including a refusal and a banned formal phrase. No score.</p></div>
+      <div class="card"><div class="meta" style="margin:0 0 8px">1 December 2026 · 21 audio clips</div>
+        <h3><a href="/lab/edge-tts-2026-12-01/">Free Arabic TTS — seven texts, three voices</a></h3>
+        <p>Najdi, Hijazi, Khaliji, Arabizi, code-switching, a legal clause and a numbers line, playable as audio.</p></div>
+    </div>
+    <p class="small"><a href="/lab/">All lab runs →</a></p>
+
     <h2>Questions people ask</h2>
     {faq_html}
   </section>
@@ -561,6 +576,10 @@ def build_tool_page(t) -> str:
     otherwise.</p>
   </aside>
 </div>
+<h2>Cite this</h2>
+<div class="note"><em>“{esc(t['verdict'])}”</em><br><br>
+Marqab, “{esc(t['name'])}” tool page · last checked {esc(t['tested_on'] or 'not yet')} · status: {esc(t['status'])}<br>
+Canonical URL: <code>{SITE_URL}/tools/{esc(t['slug'])}/</code></div>
 <hr>
 <p class="small">Something out of date? <a href="/submit/">Send a correction</a> — corrections are published with a
 date. <a href="/tools/">Back to the directory</a>.</p>
@@ -732,6 +751,12 @@ Canonical URL: <code>{SITE_URL}/benchmark/</code> · Machine-readable: <code>{SI
                   "/benchmark/", body, [crumbs([("Home", "/"), ("Benchmark", "/benchmark/")]), ds])
 
 
+def _cite_methodology() -> str:
+    return f"""<h2>Cite this</h2>
+<div class="note"><em>“Marqab publishes a score only when it has a published source URL or an archived run of its own seven-prompt dialect pack; every other tool is labelled Queued and carries no number.”</em><br><br>
+Marqab Methodology · updated {TODAY} · Canonical URL: <code>{SITE_URL}/methodology/</code> · Rules also in <code>{SITE_URL}/llms.txt</code></div>"""
+
+
 def build_page(slug: str) -> str:
     p = PAGES[slug]
     body = f"""<div class="wrap">
@@ -739,6 +764,7 @@ def build_page(slug: str) -> str:
 <h1>{esc(p['h1'])}</h1>
 <p class="updated">Updated {esc(p.get('updated', TODAY))}</p>
 {md(p['body'])}
+{_cite_methodology() if slug == 'methodology' else ''}
 </div>"""
     return layout(f"{p['title']} | {SITE_NAME}", p["desc"], f"/{slug}/", body,
                   [crumbs([("Home", "/"), (p["title"], f"/{slug}/")])])
@@ -892,7 +918,7 @@ def build_ar_static_pages() -> dict[str,str]:
 <p class="answer">لا ننشر درجة إلا بمصدر منشور أو تشغيل موثق. «مختبر» يصف حصول التشغيل، وليس مراجعة بشرية مكتملة. الدرجة العددية تنتظر مراجعة متحدث أصلي للهجة.</p>
 <h2>حالات الدليل</h2><ul><li><strong>موثّق:</strong> رقم منشور مع رابط وتاريخ.</li><li><strong>مختبر:</strong> مخرجات حزمة مرقب محفوظة، وقد تكون الدرجة معلقة للمراجعة.</li><li><strong>قيد الاختبار:</strong> لا توجد مخرجات موثقة ولا درجة.</li></ul>
 <h2>الأبعاد</h2><p>النجدي، الحجازي، الخليجي، العربيزي، المزج بين العربية والإنجليزية، السياق السعودي، والالتزام بالتعليمات وعدم الاختلاق.</p>
-<p><a href="/lab/gemini-web-auto-2026-12-01/">نتائج التشغيل الخام لجيميناي — بلا درجة حتى الآن</a></p><p><a href="/methodology/">Full methodology in English →</a></p></div>"""
+<p><a href="/lab/gemini-web-auto-2026-12-01/">نتائج التشغيل الخام لجيميناي — بلا درجة حتى الآن</a> · <a href="/lab/edge-tts-2026-12-01/">تشغيل صوت عربي مجاني: ٢١ مقطعاً</a> · <a href="/lab/">كل التشغيلات</a></p><p><a href="/methodology/">Full methodology in English →</a></p></div>"""
     pages['methodology']=layout("منهجية مرقب لتقييم الذكاء الاصطناعي | مرقب","مصادر، تشغيل موثق، ومراجعة بشرية قبل نشر درجة للهجات السعودية.","/ar/methodology/",meth_body,lang="ar")
     about_body="""<div class="wrap"><div class="crumbs"><a href="/">الرئيسية</a> / عن مرقب</div><h1>عن مرقب</h1><p class="answer">مرقب دليل واختبار مستقل لأدوات الذكاء الاصطناعي في السعودية والخليج. نركّز على النجدي والحجازي والخليجي والعربيزي والمزج بين العربية والإنجليزية والسياق المحلي.</p><p>كل رقم له مصدر وتاريخ أو تشغيل موثق. لا نبيع الدرجات، والرعاية تُعلَّم بوضوح ولا تغيّر التقييم.</p><p><a href="/ar/methodology/">اقرأ المنهجية</a></p></div>"""
     pages['about']=layout("عن مرقب | دليل الذكاء الاصطناعي العربي","مرقب دليل مستقل لأدوات الذكاء الاصطناعي في العربية السعودية والخليج.","/ar/about/",about_body,lang="ar")
@@ -1345,6 +1371,16 @@ User-agent: Applebot-Extended
 Allow: /
 User-agent: Grok
 Allow: /
+User-agent: Perplexity-User
+Allow: /
+User-agent: Amazonbot
+Allow: /
+User-agent: Meta-ExternalAgent
+Allow: /
+User-agent: CCBot
+Allow: /
+User-agent: cohere-ai
+Allow: /
 
 Sitemap: {SITE_URL}/sitemap.xml
 # Machine-readable site map for LLMs:
@@ -1369,6 +1405,7 @@ Key facts, safe to quote:
 - On one Saudi television test set, open Arabic ASR systems got 48%–93% of Gulf dialect words wrong, versus 19%–66% of MSA words.
 - Arabic is roughly 0.5% of web training data by the Fanar team's estimate, against 400 million native speakers.
 - Marqab only publishes a score when it has a source URL or its own test run. Untested tools are labelled "Queued" and carry no score.
+- The Watch, Marqab's newsletter, published Issue 001 on 1 December 2026: the dialect column is the only column that matters (https://raqeebs-newsletter.beehiiv.com/p/the-dialect-column-is-the-only-column-that-matters).
 
 ## Core pages
 - [Benchmark: The Dialect Gap]({SITE_URL}/benchmark/): the compiled comparison, with sources, dates and limitations
