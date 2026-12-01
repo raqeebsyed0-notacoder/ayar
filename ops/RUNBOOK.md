@@ -126,7 +126,10 @@ Deliberately **not** doing: display ads (destroys the reading experience and the
 
 ## Known issues
 
-- `marqab-orpin.vercel.app` is a placeholder host. Canonical URLs are correct for it; when a real domain is bought, set `SITE_URL=<domain>` and republish.
-- Newsletter form posts to a Buttondown endpoint that does not exist yet — subscribe button will fail until the account is created.
-- `submit@marqab.vercel.app` is not a real mailbox yet.
-- Arabic tool pages do not exist; only `/ar/` home and `/ar/benchmark/`.
+- `marqab-orpin.vercel.app` is still the placeholder host. Canonical URLs are correct for it; when a real domain is approved, set `SITE_URL=<domain>` and republish.
+- Beehiiv signup CTA points to the hosted subscribe page and returns publicly. The path has not been tested with a real subscriber. Issue 001 is published in Marqab’s static archive; Beehiiv email delivery remains unverified because the admin login needs Google SSO and the managed browser currently receives a Cloudflare block.
+- `submit@marqab.vercel.app` is not a real mailbox yet; submissions and corrections should use the public founder contact until this is replaced.
+- Vercel CLI is currently logged out. The sponsor-rate update passes local build and QA but is not yet live; production still serves the earlier rate card until the deployment is re-run after Vercel authorization.
+- GitHub CLI authentication is unavailable. Local commit `0b0bb9c` contains the current operations/log updates, while remote `main` is still at `ae947b1`.
+- The local prospect file has 19 companies; 15 decision-makers have drafts and source links. Recipient channels and the sender address remain unverified, so no outreach was sent.
+- Three tools are currently `queued` (ElevenLabs Arabic TTS, DeepL Arabic, HUMAIN Chat). Modality/access credentials are required to run their full probes; no scores have been inferred.

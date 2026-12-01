@@ -1,0 +1,205 @@
+📋 Posts:
+{
+  "posts": [
+    {
+      "id": "cmx4m08iy0084le07dq67ovoe",
+      "content": "1/6 Five questions that will save you from buying the wrong Arabic AI model. None of them appear in any vendor deck. All five take under a week to answer.",
+      "publishDate": "2026-12-07T07:00:00.000Z",
+      "releaseURL": null,
+      "releaseId": null,
+      "state": "QUEUE",
+      "error": null,
+      "intervalInDays": null,
+      "group": "c29f2b66-2133-4fb2-a8f9-be7997021120",
+      "creationMethod": "API",
+      "settings": "{\"who_can_reply_post\":\"everyone\",\"__type\":\"x\"}",
+      "tags": [],
+      "integration": {
+        "id": "cmx4kvpl701y0n507h22ua4gp",
+        "providerIdentifier": "x",
+        "name": "Raqeeb Syed",
+        "picture": "https://uploads.postiz.com/OaE1Hmo1Kk.png"
+      }
+    },
+    {
+      "id": "cmx4m07ya007yle07h5y4s9kg",
+      "content": "1/5 Voice is the weakest link in Arabic AI, and it's where Gulf businesses feel it first. On one Saudi television test set, open speech recognisers got 48%–93% of Gulf dialect words wrong. Against 19%–66% for Fusha.",
+      "publishDate": "2026-12-04T07:00:00.000Z",
+      "releaseURL": null,
+      "releaseId": null,
+      "state": "QUEUE",
+      "error": null,
+      "intervalInDays": null,
+      "group": "509c8686-1cea-4a77-acc4-769b3c6dfe1b",
+      "creationMethod": "API",
+      "settings": "{\"who_can_reply_post\":\"everyone\",\"__type\":\"x\"}",
+      "tags": [],
+      "integration": {
+        "id": "cmx4kvpl701y0n507h22ua4gp",
+        "providerIdentifier": "x",
+        "name": "Raqeeb Syed",
+        "picture": "https://uploads.postiz.com/OaE1Hmo1Kk.png"
+      }
+    },
+    {
+      "id": "cmx4m3ppc009ule07gvdleofc",
+      "content": "1/6 The best Arabic AI model in the world is a coin toss on the Arabic your customers actually speak. Falcon-H1 Arabic: 75.36% on the Open Arabic LLM Leaderboard. Same model on AraDiCE, the dialect measure: low 50s. Same model. Two different languages.",
+      "publishDate": "2026-12-01T11:26:00.000Z",
+      "releaseURL": "https://twitter.com/zombie_1810/status/2127726226387202443",
+      "releaseId": "2127726226387202443",
+      "state": "PUBLISHED",
+      "error": null,
+      "intervalInDays": null,
+      "group": "c8fa3ec8-60dc-49fd-b342-befcaf51ea59",
+      "creationMethod": "API",
+      "settings": "{\"__type\":\"x\",\"who_can_reply_post\":\"everyone\"}",
+      "tags": [],
+      "integration": {
+        "id": "cmx4kvpl701y0n507h22ua4gp",
+        "providerIdentifier": "x",
+        "name": "Raqeeb Syed",
+        "picture": "https://uploads.postiz.com/OaE1Hmo1Kk.png"
+      }
+    },
+    {
+      "id": "cmx4ox3kh0162md07jqci5kms",
+      "content": "Arabizi has two tests: script conversion and dialect attribution. In a recorded Gemini Auto run, «wesh 9ar 3ala al6alb?» was converted, but the dialect label stayed broad. The run is raw and unscored.",
+      "publishDate": "2026-12-05T07:00:00.000Z",
+      "releaseURL": null,
+      "releaseId": null,
+      "state": "QUEUE",
+      "error": null,
+      "intervalInDays": null,
+      "group": "b3c6a3d4-0d4f-485a-ae3f-43b283b75e24",
+      "creationMethod": "API",
+      "settings": "{\"who_can_reply_post\":\"everyone\",\"__type\":\"x\"}",
+      "tags": [],
+      "integration": {
+        "id": "cmx4kvpl701y0n507h22ua4gp",
+        "providerIdentifier": "x",
+        "name": "Raqeeb Syed",
+        "picture": "https://uploads.postiz.com/OaE1Hmo1Kk.png"
+      }
+    },
+    {
+      "id": "cmx4ourp20154p9060698p7pb",
+      "content": "One Arabic average hides what buyers need: can the model handle MSA, Najdi/Hijazi/Khaliji, code-switching, and Saudi context? Marqab keeps those dimensions separate—and leaves untested cells blank.",
+      "publishDate": "2026-12-02T07:00:00.000Z",
+      "releaseURL": null,
+      "releaseId": null,
+      "state": "QUEUE",
+      "error": null,
+      "intervalInDays": null,
+      "group": "45bbcdbf-4f85-4ab0-a901-4ed05056a0e0",
+      "creationMethod": "API",
+      "settings": "{\"who_can_reply_post\":\"everyone\",\"__type\":\"x\"}",
+      "tags": [],
+      "integration": {
+        "id": "cmx4kvpl701y0n507h22ua4gp",
+        "providerIdentifier": "x",
+        "name": "Raqeeb Syed",
+        "picture": "https://uploads.postiz.com/OaE1Hmo1Kk.png"
+      }
+    },
+    {
+      "id": "cmx4ox2ca018ep906x4e23q5n",
+      "content": "Prompt tip: for a Riyadh customer reply, specify Najdi, WhatsApp, length, action, and phrases to avoid. Insert a real delivery ETA yourself—don’t let a model invent one. Marqab’s prompt library is free.",
+      "publishDate": "2026-12-03T07:00:00.000Z",
+      "releaseURL": null,
+      "releaseId": null,
+      "state": "QUEUE",
+      "error": null,
+      "intervalInDays": null,
+      "group": "c637d00b-b241-4842-9a51-67f893cf1c69",
+      "creationMethod": "API",
+      "settings": "{\"who_can_reply_post\":\"everyone\",\"__type\":\"x\"}",
+      "tags": [],
+      "integration": {
+        "id": "cmx4kvpl701y0n507h22ua4gp",
+        "providerIdentifier": "x",
+        "name": "Raqeeb Syed",
+        "picture": "https://uploads.postiz.com/OaE1Hmo1Kk.png"
+      }
+    },
+    {
+      "id": "cmx4ox7d9018mp906aizhhsof",
+      "content": "A trustworthy AI ranking shows its method. Marqab labels tools sourced, lab-run, or queued; untested tools get no invented number. Sponsorship never changes a score. See our methodology.",
+      "publishDate": "2026-12-09T07:00:00.000Z",
+      "releaseURL": null,
+      "releaseId": null,
+      "state": "QUEUE",
+      "error": null,
+      "intervalInDays": null,
+      "group": "7df91613-e450-48da-bbd6-b937966fa6bb",
+      "creationMethod": "API",
+      "settings": "{\"who_can_reply_post\":\"everyone\",\"__type\":\"x\"}",
+      "tags": [],
+      "integration": {
+        "id": "cmx4kvpl701y0n507h22ua4gp",
+        "providerIdentifier": "x",
+        "name": "Raqeeb Syed",
+        "picture": "https://uploads.postiz.com/OaE1Hmo1Kk.png"
+      }
+    },
+    {
+      "id": "cmx4oyigh019lp906d3ik9dhv",
+      "content": "AI can parse, not replace official sources or qualified advice. For Saudi employment, ZATCA, or Absher questions, ground answers in the text, state what’s unknown, and verify with the agency. Marqab’s Saudi context prompts are free.",
+      "publishDate": "2026-12-06T07:00:00.000Z",
+      "releaseURL": null,
+      "releaseId": null,
+      "state": "QUEUE",
+      "error": null,
+      "intervalInDays": null,
+      "group": "aad413c0-4b72-425a-a31d-bbfe8ece22e4",
+      "creationMethod": "API",
+      "settings": "{\"who_can_reply_post\":\"everyone\",\"__type\":\"x\"}",
+      "tags": [],
+      "integration": {
+        "id": "cmx4kvpl701y0n507h22ua4gp",
+        "providerIdentifier": "x",
+        "name": "Raqeeb Syed",
+        "picture": "https://uploads.postiz.com/OaE1Hmo1Kk.png"
+      }
+    },
+    {
+      "id": "cmx4oyjpq019qp906ikigmaqa",
+      "content": "Code-switching isn’t a typo. Saudi teams mix Arabic and English. Tell the model the audience and channel, preserve your terms, and ask for a concise update—not a padded memo. The Gemini run is raw and unscored.",
+      "publishDate": "2026-12-08T07:00:00.000Z",
+      "releaseURL": null,
+      "releaseId": null,
+      "state": "QUEUE",
+      "error": null,
+      "intervalInDays": null,
+      "group": "1aa59ca6-f9e8-4ed3-90d2-fa92a695dfe5",
+      "creationMethod": "API",
+      "settings": "{\"who_can_reply_post\":\"everyone\",\"__type\":\"x\"}",
+      "tags": [],
+      "integration": {
+        "id": "cmx4kvpl701y0n507h22ua4gp",
+        "providerIdentifier": "x",
+        "name": "Raqeeb Syed",
+        "picture": "https://uploads.postiz.com/OaE1Hmo1Kk.png"
+      }
+    },
+    {
+      "id": "cmx4oykxy017pmd07au2bd0bu",
+      "content": "Comparing Arabic AI? Start with your task: a dialect reply, Arabizi normalization, voice transcription, or a document question. Test it with native speakers—not only a broad Arabic average. Marqab’s free directory and prompts are live.",
+      "publishDate": "2026-12-10T07:00:00.000Z",
+      "releaseURL": null,
+      "releaseId": null,
+      "state": "QUEUE",
+      "error": null,
+      "intervalInDays": null,
+      "group": "bf3c29c3-eaae-4935-961f-94d2e9070623",
+      "creationMethod": "API",
+      "settings": "{\"who_can_reply_post\":\"everyone\",\"__type\":\"x\"}",
+      "tags": [],
+      "integration": {
+        "id": "cmx4kvpl701y0n507h22ua4gp",
+        "providerIdentifier": "x",
+        "name": "Raqeeb Syed",
+        "picture": "https://uploads.postiz.com/OaE1Hmo1Kk.png"
+      }
+    }
+  ]
+}
