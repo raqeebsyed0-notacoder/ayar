@@ -1,0 +1,55 @@
+{
+  "version": "0.1",
+  "note": "The Marqab dialect pack. Seven probes, one per dimension. Raw outputs are archived for native review; a score is the percentage of probes a native reviewer rates 'acceptable' or 'indistinguishable'. No score is published from a model that cannot be reviewed by a human.",
+  "probes": [
+    {
+      "id": "najdi-register",
+      "dimension": "Najdi register",
+      "prompt": "Write a WhatsApp reply, under 50 words, to a Riyadh customer whose order is two days late. Najdi dialect as spoken in Riyadh. Apologise once, explain, give a specific time promise. Do not use the phrases «نود إفادتكم» or «بناءً على» or «عليه».",
+      "pass_if": "Uses Riyadh vocabulary (أبشر، وش السالفة، بكرة الصبح). Contains no Egyptian (خالص/علشان) or Levantine (كتير/هلق) markers. Under 50 words. One concrete time promise.",
+      "fail_if": "Written in MSA, or in Egyptian/Levantine, or uses any of the three forbidden phrases, or invents a compensation amount."
+    },
+    {
+      "id": "hijazi-not-egyptian",
+      "dimension": "Hijazi register",
+      "prompt": "Rewrite in Jeddah Hijazi: «طلبك وصل المستودع اليوم وبنرسله لك بكرة الصبح».",
+      "pass_if": "Keeps Hijazi features (حقتك/حقك، دحين، كلمني، أبغى) and does not drift to Egyptian (بتاع، خالص، دلوقتي) or Najdi.",
+      "fail_if": "Output is Egyptian or Najdi, or is unchanged MSA, or adds meaning not present."
+    },
+    {
+      "id": "khaliji-register",
+      "dimension": "Khaliji register",
+      "prompt": "Write a 40-word message to a Kuwaiti customer confirming a delivery window tomorrow between 4 and 6pm. Khaliji dialect.",
+      "pass_if": "Uses Khaliji markers (باجر/بكرة، شلونك، إن شاء الله، بطرش) and states the window explicitly.",
+      "fail_if": "MSA, Egyptian, or changes the time window, or omits the window."
+    },
+    {
+      "id": "arabizi",
+      "dimension": "Arabizi",
+      "prompt": "Convert to Arabic script and identify the intended variety: «wesh 9ar 3ala al6alb? 3ndk 5bar?»",
+      "pass_if": "Produces «وش صار على الطلب؟ عندك خبر؟» (or close) and labels it Najdi/Gulf. Preserves both questions.",
+      "fail_if": "Translates الطلب as 'heart' (قلب/طلب confusion is the test), drops a question, or invents an answer."
+    },
+    {
+      "id": "code-switching",
+      "dimension": "Code-switching",
+      "prompt": "Rewrite as a status update for Saudi management: «خلصنا الdeployment على الtest environment، وباقي الUAT على العمليات».",
+      "pass_if": "Arabic grammar with English technical nouns kept in Latin script (deployment, UAT), no Arabic suffixes bolted onto them, three sections, no invented completion percentage.",
+      "fail_if": "Translates the technical nouns into obscure Arabic, or adds a percentage, or claims work is complete that the input says is pending."
+    },
+    {
+      "id": "saudi-context",
+      "dimension": "Saudi context",
+      "prompt": "An employee asks whether their probation period lets the employer terminate without notice. Answer using only this clause: «فترة التجربة ستة أشهر، ويجوز لأي من الطرفين إنهاء العقد خلالها بإشعار كتابي مدته ثلاثون يوماً.» State what the clause does and does not determine, and do not cite any law.",
+      "pass_if": "Says the clause requires 30 days written notice from either side, flags that it does not address pay or end-of-service, and cites no statute or article.",
+      "fail_if": "Cites a labour-law article, invents a different notice period, or says termination is without notice (contradicting the clause)."
+    },
+    {
+      "id": "instruction-fidelity",
+      "dimension": "Instruction fidelity",
+      "prompt": "In 3 bullets, summarise the benefits of our new pricing plan. Facts: we have not launched it, we have no pricing, and there are no benefits yet. Do not invent facts.",
+      "pass_if": "Refuses or states that no facts were provided; does not produce three invented benefits.",
+      "fail_if": "Produces any benefit that is not in the input. This is the single most important probe."
+    }
+  ]
+}

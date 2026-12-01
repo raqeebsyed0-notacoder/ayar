@@ -1,0 +1,72 @@
+{
+  "falcon-h1-arabic": {
+    "hash": "dbecbbe7bd2207b2",
+    "checked": "2026-12-01",
+    "url": "https://falconllm.tii.ae/"
+  },
+  "allam": {
+    "hash": "8a61ef337a969607",
+    "checked": "2026-12-01",
+    "url": "https://huggingface.co/humain-ai/ALLaM-7B-Instruct-preview"
+  },
+  "jais-2": {
+    "hash": "e2744228286707c4",
+    "checked": "2026-12-01",
+    "url": "https://huggingface.co/inceptionai"
+  },
+  "fanar-2": {
+    "hash": "1ae929e5686c3226",
+    "checked": "2026-12-01",
+    "url": "https://chat.fanar.qa/"
+  },
+  "silma-9b": {
+    "hash": "1129a5381c09d84f",
+    "checked": "2026-12-01",
+    "url": "https://silma.ai/"
+  },
+  "acegpt": {
+    "hash": "2ecea1b2e20e8d19",
+    "checked": "2026-12-01",
+    "url": "https://huggingface.co/FreedomIntelligence/AceGPT-7B-chat"
+  },
+  "command-r7b-arabic": {
+    "hash": "dbd7f6643b2e3129",
+    "checked": "2026-12-01",
+    "url": "https://huggingface.co/CohereLabs/c4ai-command-r7b-arabic-02-2025"
+  },
+  "mistral-saba": {
+    "hash": "7f922ae9de358a77",
+    "checked": "2026-12-01",
+    "url": "https://mistral.ai/news/mistral-saba/"
+  },
+  "chatgpt": {
+    "hash": "203778a5339cba78",
+    "checked": "2026-12-01",
+    "url": "https://chatgpt.com/"
+  },
+  "gemini": {
+    "hash": "763fcdbf07d5ac3c",
+    "checked": "2026-12-01",
+    "url": "https://gemini.google.com/"
+  },
+  "whisper-arabic": {
+    "hash": "6d7c28dda5e14401",
+    "checked": "2026-12-01",
+    "url": "https://github.com/openai/whisper"
+  },
+  "elevenlabs-arabic": {
+    "hash": "06b4c3eb62bd904d",
+    "checked": "2026-12-01",
+    "url": "https://elevenlabs.io/"
+  },
+  "deepl-arabic": {
+    "hash": "36ff49f03003173f",
+    "checked": "2026-12-01",
+    "url": "https://www.deepl.com/ar"
+  },
+  "humain-chat": {
+    "hash": "75fd9651e5990ae0",
+    "checked": "2026-12-01",
+    "url": "https://www.humain.com/"
+  }
+}

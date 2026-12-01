@@ -1,0 +1,131 @@
+# Marqab — operating runbook
+
+The business is: a dated, sourced test bench for AI in Saudi Arabic; a directory that links from it; a
+prompt library that earns the links; and a weekly letter that converts readers into sponsors.
+
+Repo: `~/marqab` · Live: https://marqab-orpin.vercel.app · Data: `data/*.json` · Build: `python3 site/build.py`
+
+**The one rule that keeps this credible: never publish a number without a source URL or a recorded run.
+`status: queued` is a feature, not a gap.**
+
+---
+
+## Daily (07:00 Riyadh) — 20 minutes
+
+```bash
+cd ~/marqab
+python3 ops/scan.py             # vendor pages alive? prices changed?
+python3 ops/verify.py           # site integrity
+```
+
+Then, agent work:
+
+1. Read `ops/reports/scan-<date>.md`.
+2. Failing links → fix `data/tools.json` URL, rebuild, deploy. If the vendor is gone, move the tool to `status: queued` with a note rather than deleting the history.
+3. `CHANGED` pages → open the page, check price / licence / access. Update the JSON, bump `tested_on`.
+4. **One search pass** for new releases: `Arabic LLM release`, `نموذج عربي جديد`, `Saudi dialect AI`, site:arxiv.org Arabic dialect 2026. Anything real → add to `queued` with a source URL.
+5. If a change is material (new model from a sovereign lab, a big price cut), draft 3 lines for the next issue.
+6. Log the day in `ops/reports/log.md`: what changed, what you skipped, why.
+
+## Weekly (Sunday 08:00) — 90 minutes
+
+```bash
+python3 ops/report.py           # deterministic numbers
+./ops/publish.sh                # build + QA + deploy + live check + commit
+```
+
+1. **Promote one tool** from `queued` → `sourced` (add evidence) or `verified` (run the pack):
+   ```bash
+   python3 ops/bench.py --models openai:gpt-5.6 --probe najdi-register
+   ```
+   Review outputs against the rubric in `data/probes.json`, score by hand, update JSON.
+2. **Publish one issue** of The Watch: add to `content/pages.py` (`ISSUE`), add a card in `build_newsletter_index`, rebuild.
+3. **Five sponsor emails** (templates below). Track in `ops/reports/sponsors.md`.
+4. **One prompt added** to `data/prompts.json` — must be a task someone actually asked about.
+5. **SEO/AEO check**: Search Console impressions, which queries surface; check whether ChatGPT/Perplexity/Claude cite the site (search the exact stat sentence and see who ranks).
+6. Send the founder the report file.
+
+## Monthly (1st) — 3 hours
+
+- Re-verify **every** licence and price in `data/tools.json` (15 entries, ~1 min each).
+- Refresh `TODAY` in `site/build.py` and the `updated` fields; bump the changelog in `content/pages.py` methodology.
+- Prune: any tool not updated in 90 days loses its `sourced` badge until re-checked.
+- Rewrite the highest-impression page that converts worst (usually a tool page).
+- Review sponsor pipeline; if < 2 live sponsors, cut a founding-rate offer to 3 named targets.
+
+## Quarterly
+
+- Methodology review. If the rubric changes, bump the version on `/benchmark/` and say what changed.
+- Publish the **Dialect Gap v0.x** update with a new dated citation line — this is the asset AI assistants quote.
+- Kill or double down: if a section has zero traffic and zero sponsor interest after 90 days, delete it.
+
+---
+
+## SEO plan (Google)
+
+| Lever | Action | Cadence |
+|---|---|---|
+| Intent pages | One page per real query: "best Arabic AI for customer service", "Absher letter AI", "Qiwa contract explainer" | weekly |
+| Title pattern | `<query> — <proof> \| Marqab` (e.g. "AI tools for Saudi dialect — tested, dated") | always |
+| Internal links | Every tool page links to 2 prompts and 1 benchmark; every prompt links to 1 tool page | always |
+| Freshness | Visible `Last checked` date on every page + sitemap `lastmod` | every publish |
+| E-E-A-T | Methodology + corrections log + named operator + no fake authors | standing |
+| Arabic | `/ar/` mirrors with `hreflang`; Arabic titles target Arabic queries | monthly |
+| Backlinks | The benchmark is the linkable asset: pitch it to Arabic NLP researchers, Saudi tech media, university labs | monthly |
+
+## AEO plan (being cited by ChatGPT, Claude, Grok, Perplexity)
+
+The mechanism is simple: assistants quote pages that state a **specific, dated, attributable fact in one sentence**.
+Everything below serves that.
+
+1. **Answer-first blocks.** Every page opens with a bullet-proof 3-sentence answer. No preamble.
+2. **Citable sentence.** `/benchmark/` carries a "Cite this" block with a single quotable sentence and canonical URL.
+3. **`llms.txt`** at the root, hand-curated: key facts, core pages, tool list, prompt list. Also `llms-full.txt` with the whole corpus in markdown.
+4. **`robots.txt` explicitly allows** GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Google-Extended, Grok. Most competitors block them.
+5. **Structured data**: Organization, WebSite+SearchAction, ItemList, SoftwareApplication per tool, FAQPage, HowTo per prompt, Dataset for the benchmark, Article per issue.
+6. **Entity consistency**: the name "Marqab", the tagline and the date must be identical everywhere — page, schema, llms.txt, RSS.
+7. **JSON API** (`/api/tools.json`, `/api/benchmark.json`) so an agent can ingest structured facts rather than scrape.
+8. **Quotable uniqueness**: the "Dialect Gap" is the only place this specific comparison (leaderboard vs dialect) exists as a dated artifact. That is what makes a model cite you instead of paraphrasing a vendor blog.
+9. **Monitor**: monthly, ask each assistant "what are the best AI tools for Saudi Arabic?" and "how good are LLMs at Gulf dialect?" — record whether Marqab appears. Log it in `ops/reports/aeo-log.md`.
+
+## Monetisation (in order of effort → revenue)
+
+1. **Sponsor slots** — see `/sponsor/`: directory, prompt footer, newsletter, context guides, benchmark sidebar. SAR 750–2,500/month. Zero infrastructure.
+2. **Featured listing** — SAR 1,500/month, labelled, excluded from benchmark. Sell to tools that are already indexed and want the top of a category.
+3. **Newsletter sponsorship** — the highest-value unit once the list passes ~800. One sponsor per issue, 120 words.
+4. **Paid tier (later)** — "Marqab Pro": full dialect-pack raw outputs, the private monthly briefing, and vendor scorecards. SAR 99/month. Only after the free tier has 20+ scored tools.
+5. **Testing-as-a-service (later)** — a company pays for its own dialect pack run on its product. SAR 4,000–15,000 per engagement. This is the highest-margin option and uses the harness already built.
+
+Deliberately **not** doing: display ads (destroys the reading experience and the trust the whole model depends on), affiliate links (creates an incentive to recommend), paid scores (kills the business).
+
+## Sponsor email template
+
+> Subject: Marqab — featured listing for <product> (Aug)
+>
+> Hello <name>,
+> Marqab is a dated test bench for AI in Saudi Arabic — we publish the dialect gap and a directory of <n> tools.
+> <one specific observation about their product>.
+> We have one featured slot in <category> per month, SAR 1,500, labelled as sponsored and excluded from the benchmark.
+> Want the one-page media kit?
+
+## Bug watching
+
+- `ops/verify.py` runs in every publish and blocks a bad deploy: broken links, missing meta, invalid JSON-LD, sitemap drift.
+- Runtime watch: check `/api/tools.json` and `/llms.txt` after each deploy (both are in the live check).
+- If Vercel reports deployment protection enabled, the site is invisible to crawlers — fix immediately, it silently kills the entire AEO strategy.
+- Keep a `known-issues` list at the bottom of this file; fix or explicitly accept within 7 days.
+
+## Escalate to the founder (do not decide alone)
+
+- Any claim about Saudi regulation, labour law, or tax.
+- Publishing a score for a named vendor that could be commercially damaging.
+- Taking money from a sponsor.
+- Buying a domain, or any spend.
+- Anything requiring an account, credential, or payment method.
+
+## Known issues
+
+- `marqab-orpin.vercel.app` is a placeholder host. Canonical URLs are correct for it; when a real domain is bought, set `SITE_URL=<domain>` and republish.
+- Newsletter form posts to a Buttondown endpoint that does not exist yet — subscribe button will fail until the account is created.
+- `submit@marqab.vercel.app` is not a real mailbox yet.
+- Arabic tool pages do not exist; only `/ar/` home and `/ar/benchmark/`.

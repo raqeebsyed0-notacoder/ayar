@@ -13,12 +13,15 @@ import shutil
 from datetime import datetime, timezone
 from pathlib import Path
 
+import os
+
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 DIST = ROOT / "dist"
 STATIC = ROOT / "site" / "static"
 
-SITE_URL = "https://marqab.vercel.app"
+# Production URL. Override with SITE_URL=... once a custom domain is attached.
+SITE_URL = os.environ.get("SITE_URL", "https://marqab-orpin.vercel.app").rstrip("/")
 SITE_NAME = "Marqab"
 TAGLINE = "Tested AI that works in real Saudi Arabic"
 TODAY = "2026-12-01"
@@ -730,6 +733,79 @@ def build_ar_home(tools) -> str:
                   "/ar/", body, [org_schema()] + schema, lang="ar")
 
 
+def build_ar_benchmark(tools) -> str:
+    rows = ""
+    for t in tools:
+        msa, dia = t["scores"]["msa"], t["scores"]["gulf_dialect"]
+        if msa is None and dia is None:
+            continue
+        msa_s = "—" if msa is None else f"{msa:g}%"
+        dia_s = "—" if dia is None else f"{dia:g}%"
+        rows += (f'<tr><td><a href="/tools/{t["slug"]}/">{esc(t["name"])}</a></td>'
+                 f'<td class="num">{msa_s}</td><td class="num">{dia_s}</td></tr>')
+    body = f"""<div class="wrap">
+<div class="crumbs"><a href="/">الرئيسية</a> / فجوة اللهجة</div>
+<h1>فجوة اللهجة في الذكاء الاصطناعي العربي</h1>
+<p class="updated">تجميع {TODAY} · الإصدار 0.1 · من مصادر منشورة فقط</p>
+<p class="answer" style="max-width:70ch">النتيجة الأساسية: أفضل نموذج عربي في المتوسط العام يسجّل ٧٥٫٣٦٪ على لوحة
+النماذج العربية المفتوحة، بينما يسجّل ما بين ٤٨ و٥٣٪ في مقياس اللهجة (AraDiCE). وأقوى مساعد محادثة عام لدينا رقم
+سعودي خاص به يسجّل ٥٢٫٦٪ في اختبار من ٣١ بنداً للهجة والثقافة السعودية، بينما يسجّل كلود أوبس ٥ ٤٢٫٧٪. لا يوجد
+نموذج يتجاوز ٦٠٪ في العربية التي يتحدثها العميل فعلاً.</p>
+
+<h2>ما قِسناه وما لم نقِسه</h2>
+<p>الإصدار 0.1 هو <strong>تجميع لأرقام منشورة</strong>، وليس تشغيلاً مختبرياً من «مرقب». نذكر ذلك صراحة لأن إخفاءه
+هو بالضبط ما تفعله مواقع تقييم الذكاء الاصطناعي. وحيث تختلف أدوات القياس، لا تكون الأرقام قابلة للمقارنة، والجدول
+يبين ذلك.</p>
+
+<table><thead><tr><th>الأداة</th><th>عام / فصحى</th><th>لهجة</th></tr></thead><tbody>{rows}</tbody></table>
+<p class="small">عمود «عام/فصحى» وعمود «لهجة» مأخوذان من أدوات قياس مختلفة: رقم فالكون من AraDiCE، ورقم شات جي بي تي
+وكلود من اختبار RLE-SA (٣١ بنداً)، ورقم جيس من ترتيب Qimma. الفرق داخل الصف ذو معنى؛ الترتيب بين الصفوف ليس كذلك.</p>
+
+<h2>الصوت أسوأ من النص</h2>
+<blockquote>في مجموعة اختبار من تلفزيون سعودي، أخطأت أنظمة التعرف على الكلام المفتوحة في ٤٨٪ إلى ٩٣٪ من كلمات
+اللهجة الخليجية، مقابل ١٩٪ إلى ٦٦٪ في الفصحى. وكل الأنظمة في لوحة التعرف العربي المفتوحة أخطأت في الخليجي أكثر من
+الفصحى.<br><span class="small">— مسح Qantara، ١٤ أكتوبر ٢٠٢٦</span></blockquote>
+<p>إذا كان منتجك يتعامل مع رسائل صوتية أو تسجيلات مركز اتصال، ففجوة اللهجة ليست مسألة جودة بل مسألة صحة. قِس نسبة
+الخطأ على تسجيلاتك أنت قبل النشر.</p>
+
+<h2>لماذا توجد الفجوة</h2>
+<ul>
+<li><strong>الازدواجية اللغوية:</strong> الفصحى المكتوبة والعامية المنطوقة تتباعدان، والبيانات التدريبية تميل بشدة إلى الفصحى.</li>
+<li><strong>شح البيانات:</strong> العربية نحو ٠٫٥٪ من الويب بحسب تقدير فريق «فنار»، مقابل ٤٠٠ مليون ناطق أصلي.</li>
+<li><strong>اختبارات مترجمة:</strong> بعض الاختبارات العربية تُرجمت آلياً من الإنجليزية، وبعضها يحمل إجابات خاطئة.</li>
+<li><strong>التوثيق البشري هو القيد الحقيقي:</strong> اختبار لهجة يقبله منظم خليجي يحتاج مدققين natives لكل منطقة. هذه مشكلة عمالة، لا مشكلة حجم نموذج.</li>
+</ul>
+
+<h2>كيف تستشهد بهذا</h2>
+<div class="note">«فجوة اللهجة» من مرقب (الإصدار 0.1، ١ ديسمبر ٢٠٢٦): النماذج العربية الرائدة تتصدر اللوحات العامة
+بينما تسجّل ٤٠–٥٥٪ في كفاءة اللهجة السعودية والخليجية، استناداً إلى فالكون H1 (٧٥٫٣٦٪ متوسط اللوحة المفتوحة،
+والخمسينات المنخفضة في AraDiCE)، وشات جي بي تي 5.6 (٥٢٫٦٪ في RLE-SA)، وكلود أوبس 5 (٤٢٫٧٪ في RLE-SA).<br><br>
+الرابط: <code>{SITE_URL}/ar/benchmark/</code> · البيانات: <code>{SITE_URL}/api/benchmark.json</code></div>
+
+<h2>الحدود</h2>
+<ul>
+<li>الإصدار 0.1 لا يحتوي أي اختبار من تشغيل «مرقب»؛ كل رقم من مصدر ثانٍ ومؤرّخ.</li>
+<li>أحجام العينات صغيرة (٣١ بنداً في RLE-SA) ولا نعرف بروتوكول التوثيق فيها بالتفصيل.</li>
+<li>تغطية اللهجات تختلف بين الاختبارات؛ «اللهجة» ليست شيئاً واحداً.</li>
+<li>لم نختبر جيميناي وديب إل وإيليفن لابز وهيومين شات بعد. مكتوب عنها «قيد الاختبار» ولا تحمل أي درجة.</li>
+</ul>
+<p class="small"><a href="/methodology/">المنهجية</a> · <a href="/">English</a></p>
+</div>"""
+    schema = {"@context": "https://schema.org", "@type": "Dataset",
+              "name": "فجوة اللهجة — مرقب", "inLanguage": "ar",
+              "url": SITE_URL + "/ar/benchmark/", "dateModified": TODAY,
+              "creator": {"@type": "Organization", "name": SITE_NAME},
+              "description": "أرقام منشورة عن أداء النماذج العربية في الفصحى مقابل لهجة الخليج، مع المصادر والتواريخ."}
+    return layout("فجوة اللهجة — تقييم اللهجات السعودية والخليجية | مرقب",
+                  "النماذج العربية تتصدر اللوحات العامة بينما تسجّل ٤٠–٥٥٪ في اللهجة السعودية والخليجية. أرقام بمصادر "
+                  "وتواريخ، مع ذكر الحدود.",
+                  "/ar/benchmark/", body,
+                  [{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+                      {"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": SITE_URL + "/ar/"},
+                      {"@type": "ListItem", "position": 2, "name": "فجوة اللهجة", "item": SITE_URL + "/ar/benchmark/"}]},
+                   schema], lang="ar")
+
+
 def build_newsletter_index() -> str:
     body = f"""<div class="wrap">
 <div class="crumbs"><a href="/">Home</a> / The Watch</div>
@@ -960,6 +1036,8 @@ def main() -> None:
 
     write("ar/index.html", build_ar_home(tools))
     routes.append("/ar/")
+    write("ar/benchmark/index.html", build_ar_benchmark(tools))
+    routes.append("/ar/benchmark/")
 
     write("newsletter/index.html", build_newsletter_index())
     routes.append("/newsletter/")
