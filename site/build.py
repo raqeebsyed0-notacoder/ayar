@@ -1809,10 +1809,11 @@ def main() -> None:
     built = {"/" + str(p.relative_to(DIST)).replace("index.html", "") for p in DIST.rglob("*.html")}
     built |= {"/" + str(p.relative_to(DIST)) for p in DIST.rglob("*.html")}
     for f in DIST.rglob("*.html"):
-        t = f.read_text(encoding="utf-8")
+        orig = f.read_text(encoding="utf-8")
+        t = orig
         # every table gets a scroll container: on a phone a 630px table inside a 360px
         # viewport was simply clipped, with no way to reach the last columns
-        if "<table" in t:
+        if "<table" in t and "table-scroll" not in t:
             t = t.replace("<table", '<div class="table-scroll"><table').replace("</table>", "</table></div>")
         def _fix(m):
             href = m.group(1)
@@ -1821,7 +1822,7 @@ def main() -> None:
             fallback = "/ar/" if 'hreflang="ar"' in m.group(0) else "/"
             return m.group(0).replace(f'href="{href}"', f'href="{fallback}"')
         t2 = re.sub(r'<a class="cta" href="([^"]+)"[^>]*>', _fix, t)
-        if t2 != t:
+        if t2 != orig:
             f.write_text(t2, encoding="utf-8")
 
     print(f"built {n} routes, {len(tools)} tools, {len(prompts)} prompts -> {DIST}")

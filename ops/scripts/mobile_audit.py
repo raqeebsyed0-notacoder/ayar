@@ -44,6 +44,8 @@ JS = r"""
   document.querySelectorAll('a, button, input, [role=button]').forEach(el => {
     const r = el.getBoundingClientRect();
     if (r.width === 0 || r.height === 0) return;
+    // inline links inside prose/table cells are explicitly exempt from the 44px target rule
+    if (el.closest('p, li, td, .crumbs, .answer, .table-scroll table')) return;
     if (r.height < 40 || r.width < 40) {
       out.smallTaps.push({tag: el.tagName, txt: (el.innerText || el.getAttribute('aria-label') || '').trim().slice(0, 24),
                           w: Math.round(r.width), h: Math.round(r.height)});

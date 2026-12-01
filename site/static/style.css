@@ -882,3 +882,12 @@ header.site .wrap{height:auto;min-height:68px}
   .btn{min-height:44px;display:inline-flex;align-items:center}
   .pulse-strip>*{padding:12px}
 }
+
+/* v9.1 — remaining mobile tap targets, measured rather than guessed */
+@media(max-width:900px){
+  .nav-search button{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+  .filter-tabs button,.filters button{min-height:44px;padding:0 14px}
+  .table-scroll table a{min-height:32px;display:inline-flex;align-items:center}
+}
+/* inline prose links are exempt from the 44px rule (WCAG target-size exception) */
+.table-scroll td a,.crumbs a,p a,li a,.answer a{min-height:0}
