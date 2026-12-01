@@ -693,3 +693,12 @@ html[dir="rtl"] .hero h1,html[dir="rtl"] .hero-title{line-height:1.35;max-width:
 /* v5.4 — unscored is a chip, not an em dash pretending to be a number */
 .chip{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;line-height:1;letter-spacing:.02em;padding:5px 8px;border-radius:999px;border:1px solid var(--line-2);color:var(--muted);background:var(--bg-soft);white-space:nowrap}
 .row-score .chip{font-family:var(--sans)}
+
+/* v5.5 — strip and callout must not leave dead space */
+.pulse-strip small{grid-column:1/-1;border-inline-start:0!important;border-top:1px solid var(--line);padding:9px 16px;flex-direction:row;align-items:center;gap:6px;color:var(--muted)}
+.pulse-strip>*{padding:16px}
+.lab-callout{padding:18px 20px;gap:18px;grid-template-columns:1.55fr .95fr}
+.lab-callout .lab-index{grid-column:1/-1;font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--muted);margin:0 0 2px}
+.lab-callout h2{font-size:1.05rem;margin:0 0 6px;line-height:1.4}
+html[dir="rtl"] .ar-masthead h1,html[dir="rtl"] .mast-copy h1{text-align:right}
+html[dir="rtl"] .mast-copy p{text-align:right}
