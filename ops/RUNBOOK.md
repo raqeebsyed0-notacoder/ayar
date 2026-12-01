@@ -229,3 +229,30 @@ viewports (asserting `innerWidth`) and reports horizontal overflow, elements cro
 tap targets under 44px, and text under 12.5px. Use it before claiming a mobile fix. It already caught:
 the benchmark table clipped with no scroll, a 60px lab-callout gutter pushing copy off-canvas at 360,
 the wordmark clipped in Arabic, a 26px logo mark that read as a hamburger, and 10.5px labels.
+
+## Cron inventory (audited 2026-12-02, scripts/cron_audit.py)
+
+16 active, 2 paused. Times are Riyadh.
+
+| Time | Job | Depends on |
+|---|---|---|
+| 04:45 | SEO + AEO pass | live curl + Playwright |
+| 05:30 | bug audit + fix | ops/scripts/bug_audit.py |
+| 06:45 | website design pass | mobile_audit.py, Playwright |
+| 07:00 | daily scan + health | ops/scan.py, ops/verify.py |
+| 08:15 | revenue operator | ops/mail.py, sponsors.csv |
+| 09:15 | LinkedIn post | linkedin_bot.py, image_prompt.py |
+| 09:30 | Apollo sponsors | Apollo connectors, mail.py |
+| 10:00 | inbox check | marqab_mail_check.sh |
+| 10:00 Mon/Wed/Fri | LinkedIn article | linkedin_bot.py |
+| 11:00 Mon/Wed/Fri | LinkedIn reach pass | linkedin_bot.py comment-search |
+| 11:30 | X post | x_bot.py |
+| 13:30 | leads + engagement | x_bot.py, data/leads.json |
+| Every 3h | Reddit + watchdog | reddit_bot.py, live_check |
+| Every 10m | Chrome guard | marqab-chrome |
+| Sun 08:00 | weekly report | ops/report.py |
+
+Paused: **X queue ramp** (Postiz had zero integrations; superseded by x_bot.py) and
+**growth: sponsors + newsletter** (duplicated the daily Apollo job and carried a stale SAR 500–750 line).
+
+Run `python3 ~/.hermes/profiles/dialectai/scripts/cron_audit.py` after touching any job.
