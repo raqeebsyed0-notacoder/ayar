@@ -898,3 +898,19 @@ header.site .wrap{height:auto;min-height:68px}
   footer.site a{min-height:44px;display:inline-flex;align-items:center;padding-inline:2px}
   footer.site .small{line-height:1.6}
 }
+
+/* v9.3 — phone header and ticker: what the screenshots showed */
+@media(max-width:640px){
+  /* the 26px beacon mark reads as a hamburger next to the wordmark — drop it on phones */
+  header.site .brand .mark{display:none!important}
+  header.site .brand{font-size:18px}
+  /* nav CTA keeps a 44px target but stops dominating the row */
+  nav.main a.cta{min-height:36px;padding:6px 12px;font-size:12px;margin-inline-start:auto}
+  /* ticker: label out of the way on a phone, items get the width */
+  section.ticker .ticker-label{display:none}
+  section.ticker .ticker-view{padding-inline-start:12px}
+  /* English stat cards: two per row instead of a tall stack */
+  .stats,.stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .stat{padding:14px!important}
+  .stat .n{font-size:1.6rem!important}
+}

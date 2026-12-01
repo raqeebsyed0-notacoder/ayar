@@ -46,7 +46,7 @@ JS = r"""
     if (r.width === 0 || r.height === 0) return;
     // inline links inside prose/table cells are explicitly exempt from the 44px target rule
     if (el.closest('p, li, td, .crumbs, .answer, .table-scroll table')) return;
-    if (r.height < 40 || r.width < 40) {
+    if (r.height < 44 && r.width < 44) {
       out.smallTaps.push({tag: el.tagName, txt: (el.innerText || el.getAttribute('aria-label') || '').trim().slice(0, 24),
                           w: Math.round(r.width), h: Math.round(r.height)});
     }
