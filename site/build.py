@@ -520,7 +520,7 @@ def build_gap_table(tools) -> str:
 
 def build_statgrid(tools) -> str:
     sourced = sum(1 for t in tools if t["status"] == "sourced")
-    queued = sum(1 for t in tools if t["status"] != "sourced")
+    queued = sum(1 for t in tools if t["status"] == "queued")
     return f"""<div class="statgrid">
   <div class="stat"><span class="n good">{sourced}</span><span class="l">tools with published evidence</span>
     <span class="src">source URL on every page</span></div>
