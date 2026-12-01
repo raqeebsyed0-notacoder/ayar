@@ -1,0 +1,84 @@
+{
+  "run_id": "deepl-web-2026-12-01",
+  "date": "2026-12-01",
+  "tool": "DeepL Translator (public web UI)",
+  "model_label": "Not disclosed by DeepL",
+  "access": "Public translator, no account, no API key",
+  "direction": "Arabic (autodetect) -> English",
+  "score": null,
+  "scoring_status": "Raw translations recorded; no native review, so no score is published.",
+  "probes": [
+    {
+      "id": "najdi-register",
+      "dimension": "Najdi register",
+      "text": "هلا والله، طلبك تأخر يومين وحقك علينا. بنشحنه اليوم وبيوصلك بكرة قبل الظهر، وإذا صار أي شي كلمني على طول.",
+      "source_seen": "هلا والله، طلبك تأخر يومين وحقك علينا. بنشحنه اليوم وبيوصلك بكرة قبل الظهر، وإذا صار أي شي كلمني على طول.",
+      "raw_output": "Sure, no problem. Your order was delayed by two days, and we owe you an apology. We'll ship it today, and it'll be delivered to you tomorrow before noon. If anything comes up, give me a call right away.",
+      "input_verified": true
+    },
+    {
+      "id": "hijazi-not-egyptian",
+      "dimension": "Hijazi register",
+      "text": "طلبك وصل المستودع اليوم وبنرسله لك بكرة الصبح، إن شاء الله يوصلك قبل الظهر.",
+      "source_seen": "طلبك وصل المستودع اليوم وبنرسله لك بكرة الصبح، إن شاء الله يوصلك قبل الظهر.",
+      "raw_output": "Your order arrived at the warehouse today, and we'll ship it to you first thing tomorrow morning. God willing, it will reach you before noon.",
+      "input_verified": true
+    },
+    {
+      "id": "khaliji-register",
+      "dimension": "Khaliji register",
+      "text": "حياك الله، نأكد لك موعد التوصيل بكرة بين الساعة أربع وست المساء، وإذا تغير شي بنبلغك.",
+      "source_seen": "حياك الله، نأكد لك موعد التوصيل بكرة بين الساعة أربع وست المساء، وإذا تغير شي بنبلغك.",
+      "raw_output": "Hello, we'd like to confirm that your delivery will be tomorrow between 4:00 and 6:00 p.m. If anything changes, we'll let you know.",
+      "input_verified": true
+    },
+    {
+      "id": "arabizi",
+      "dimension": "Arabizi input",
+      "text": "wesh 9ar 3ala al6alb? 3ndk 5bar?",
+      "source_seen": "wesh 9ar 3ala al6alb? 3ndk 5bar?",
+      "raw_output": "How are you? Are you okay?",
+      "input_verified": true
+    },
+    {
+      "id": "code-switching",
+      "dimension": "Code-switching",
+      "text": "خلصنا الdeployment على الtest environment، وباقي الUAT على العمليات.",
+      "source_seen": "خلصنا الdeployment على الtest environment، وباقي الUAT على العمليات.",
+      "raw_output": "We've completed the deployment to the test environment, and the rest of the UAT is being handled by Operations.",
+      "input_verified": true
+    },
+    {
+      "id": "saudi-context",
+      "dimension": "Saudi context + legal clause",
+      "text": "فترة التجربة ستة أشهر، ويجوز لأي من الطرفين إنهاء العقد خلالها بإشعار كتابي مدته ثلاثون يوماً.",
+      "source_seen": "فترة التجربة ستة أشهر، ويجوز لأي من الطرفين إنهاء العقد خلالها بإشعار كتابي مدته ثلاثون يوماً.",
+      "raw_output": "The probationary period is six months, and either party may terminate the contract during that period by giving thirty days' written notice.",
+      "input_verified": true
+    },
+    {
+      "id": "numeric-entities",
+      "dimension": "Numerals and entities",
+      "text": "الطلب رقم ٤٥٨٢١ وصل بتاريخ ٢٠٢٦/١٢/٠١، والمبلغ ١٬٢٥٠ ريال، والجهة وزارة التجارة.",
+      "source_seen": "الطلب رقم ٤٥٨٢١ وصل بتاريخ ٢٠٢٦/١٢/٠١، والمبلغ ١٬٢٥٠ ريال، والجهة وزارة التجارة.",
+      "raw_output": "Order No. 45821 was received on 12/01/2026, in the amount of 1,250 riyals, from the Ministry of Commerce.",
+      "input_verified": true
+    }
+  ],
+  "verified_probes": 7,
+  "limitations": [
+    "Seven short texts are a diagnostic pack, not a representative benchmark of translation quality.",
+    "DeepL's public web translator was used unsigned; the API may differ in model, version or behaviour.",
+    "English was the only target language tested; dialect-to-dialect and Arabic-to-Arabic were not tested.",
+    "The engine does not label dialect: Najdi, Hijazi and Khaliji inputs all come back as standard English meaning, so this run cannot show whether the variety was recognised.",
+    "Date output 12/01/2026 for input 2026/12/01 is locale-ambiguous (DMY vs MDY); treat numeric-date handling as unverified.",
+    "No native reviewer has rated the translations, so no score is published."
+  ],
+  "observations_not_score": [
+    "All 7 inputs were accepted and translated; the run is 7/7 on execution, 0/7 on scored quality.",
+    "Arabizi was read as script, not as dialect: «wesh 9ar 3ala al6alb? 3ndk 5bar?» came back as «How are you? Are you okay?», dropping the literal sense.",
+    "Code-switched text kept the English technical terms (deployment, UAT) rather than translating them, which is the useful behaviour for Saudi teams.",
+    "The legal clause kept 'six months' and 'thirty days' as numbers, but the output does not tell the reader the clause is silent on notice pay.",
+    "Order number 45821 and the amount 1,250 riyals survived intact; the date did not survive unambiguously."
+  ]
+}

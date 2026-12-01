@@ -201,7 +201,7 @@ def layout(title: str, desc: str, path: str, body: str, schema: list | None = No
         if lang == "ar" else
         f'<div class="wrap"><div><strong>{SITE_NAME}</strong> — {TAGLINE}.<br><span class="small">Independent. Every score is sourced or marked untested. Last full pass {TODAY}.<br>Conflict of interest: sponsors are labelled, capped at six placements, and excluded from the benchmark, the JSON API and llms.txt. No score, rank or verdict is for sale.</span></div>'
         '<div class="small"><a href="/methodology/">Methodology</a> · <a href="/about/">About</a> · <a href="/submit/">Submit a tool</a><br>'
-        '<a href="/sponsor/">Advertise</a> · <a href="/llms.txt">llms.txt</a> · <a href="/rss.xml">RSS</a></div></div>'
+        '<a href="/sponsor/">Advertise</a> · <a href="/corrections/">Corrections</a> · <a href="/llms.txt">llms.txt</a> · <a href="/rss.xml">RSS</a></div></div>'
     )
     return f"""<!doctype html>
 <html lang="{lang}"{dir_attr}>
@@ -384,6 +384,9 @@ def build_home(tools, prompts, path="/") -> str:
       <div class="card"><div class="meta" style="margin:0 0 8px">1 December 2026 · 21 audio clips</div>
         <h3><a href="/lab/edge-tts-2026-12-01/">Free Arabic TTS — seven texts, three voices</a></h3>
         <p>Najdi, Hijazi, Khaliji, Arabizi, code-switching, a legal clause and a numbers line, playable as audio.</p></div>
+      <div class="card"><div class="meta" style="margin:0 0 8px">1 December 2026 · 7 translations</div>
+        <h3><a href="/lab/deepl-web-2026-12-01/">DeepL — seven dialect texts into English</a></h3>
+        <p>Source and output side by side, including what Arabizi lost and an ambiguous date.</p></div>
     </div>
     <p class="small"><a href="/lab/">All lab runs →</a></p>
 
@@ -1320,6 +1323,46 @@ def build_tts_lab_report() -> str:
                   [crumbs([("Home", "/"), ("Lab", "/lab/"), ("Edge TTS run", "/lab/edge-tts-2026-12-01/")]), dataset])
 
 
+
+def build_deepl_lab_report() -> str:
+    run = json.loads((DATA / "lab_runs" / "deepl-web-2026-12-01.json").read_text(encoding="utf-8"))
+    rows = ""
+    for item in run["probes"]:
+        rows += f"""<section style="padding:22px 0;border-bottom:1px solid var(--line)">
+<h2 style="margin-top:0">{esc(item['dimension'])}</h2>
+<p class="small">Probe ID: <code>{esc(item['id'])}</code></p>
+<h3>Exact Arabic sent</h3>
+<pre dir="rtl" style="font-family:var(--ar)">{esc(item['text'])}</pre>
+<h3>English returned</h3>
+<pre>{esc(item['raw_output'])}</pre>
+</section>"""
+    limitations = "".join(f"<li>{esc(x)}</li>" for x in run["limitations"])
+    observations = "".join(f"<li>{esc(x)}</li>" for x in run["observations_not_score"])
+    body = f"""<div class="wrap">
+<div class="crumbs"><a href="/">Home</a> / <a href="/lab/">Lab</a> / DeepL run</div>
+<h1>DeepL on seven dialect texts — raw run</h1>
+<p class="updated">Run date: {esc(run['date'])} · Engine: {esc(run['tool'])} · {esc(run['direction'])}</p>
+<p class="answer">We sent the same seven Arabic texts — Najdi, Hijazi, Khaliji, Arabizi, code-switched, a legal clause and a line of numbers — through DeepL's public translator and published what came back, unedited. <strong>No translation-quality score is claimed.</strong></p>
+<div class="note"><strong>Why no score:</strong> rating these translations needs a native reviewer comparing meaning, register and dialect handling against the source. That review has not happened, so DeepL stays unscored — the pairs below are the evidence.</div>
+<h2>What the run shows (not a score)</h2>
+<ul>{observations}</ul>
+<h2>Text and translation</h2>
+{rows}
+<h2>Run limitations</h2>
+<ul>{limitations}</ul>
+<p class="small">Tool page: <a href="/tools/deepl-arabic/">DeepL Arabic</a> · Method: <a href="/methodology/">Methodology</a> · Reproduce in the public translator at deepl.com.</p>
+</div>"""
+    dataset = {"@context": "https://schema.org", "@type": "Dataset",
+               "name": "Marqab DeepL dialect translation run: 7 Arabic texts to English",
+               "description": "Seven Arabic dialect and context texts translated to English by DeepL's public translator on 1 December 2026; source and output pairs published, no score pending native review.",
+               "dateCreated": run["date"], "dateModified": run["date"], "inLanguage": ["ar", "en"],
+               "creator": {"@type": "Organization", "name": SITE_NAME},
+               "url": SITE_URL + "/lab/deepl-web-2026-12-01/"}
+    return layout("DeepL Arabic dialect run — 7 source/translation pairs | Marqab",
+                  "Seven Arabic dialect texts translated by DeepL's public translator, published as source/output pairs with limitations. No score pending native review.",
+                  "/lab/deepl-web-2026-12-01/", body,
+                  [crumbs([("Home", "/"), ("Lab", "/lab/"), ("DeepL run", "/lab/deepl-web-2026-12-01/")]), dataset])
+
 def build_lab_index() -> str:
     body = f"""<div class="wrap">
 <div class="crumbs"><a href="/">Home</a> / Lab</div>
@@ -1415,6 +1458,7 @@ Key facts, safe to quote:
 - [Benchmark: The Dialect Gap]({SITE_URL}/benchmark/): the compiled comparison, with sources, dates and limitations
 - [Gemini web raw lab run]({SITE_URL}/lab/gemini-web-auto-2026-12-01/): seven prompts, raw outputs, no score pending native review
 - [Free Arabic TTS raw lab run]({SITE_URL}/lab/edge-tts-2026-12-01/): seven dialect texts x three voices, 21 published audio clips, no score pending native review
+- [DeepL dialect translation run]({SITE_URL}/lab/deepl-web-2026-12-01/): seven Arabic texts to English, source/output pairs, no score pending native review
 - [Lab index]({SITE_URL}/lab/): every executed run with prompts and limitations
 - [Methodology]({SITE_URL}/methodology/): how tools are scored, the sourcing rules, the correction log
 - [Tool directory]({SITE_URL}/tools/): {len(tools)} tools, each with licence, price, access and verdict
@@ -1526,6 +1570,8 @@ def main() -> None:
     routes.append("/lab/")
     write("lab/edge-tts-2026-12-01/index.html", build_tts_lab_report())
     routes.append("/lab/edge-tts-2026-12-01/")
+    write("lab/deepl-web-2026-12-01/index.html", build_deepl_lab_report())
+    routes.append("/lab/deepl-web-2026-12-01/")
 
     for slug in PAGES:
         write(f"{slug}/index.html", build_page(slug))

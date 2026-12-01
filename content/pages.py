@@ -1,6 +1,72 @@
 """Editorial content for Marqab. Markdown subset consumed by site/build.py."""
 
 PAGES = {
+    "decide/call-centre": {
+        "title": "Which Arabic AI for a call centre",
+        "h1": "Which Arabic AI should a Jeddah call centre use?",
+        "desc": "A decision page for Gulf call centres: which Arabic model to pilot, what to measure first, and what the published numbers do and do not prove.",
+        "updated": "2026-12-01",
+        "body": """
+**Short answer:** pilot two models on your own recorded calls, not on a leaderboard. On the published evidence, no Arabic model we can cite clears 60% on Saudi dialect and culture, and speech recognition is the weakest link — so the decision is not "which model is best" but "which model fails least on our audio, and can we afford the review step".
+
+## The three numbers that decide it
+
+| What | Published figure | What it means for you |
+|---|---|---|
+| Saudi dialect & culture rubric (31 items) | GPT-5.6 52.6% · Claude Opus 5 42.7% | Four to six in ten dialect/culture questions wrong before any review |
+| Gulf dialect speech recognition | 48%–93% of Gulf words wrong on one Saudi TV test set (vs 19%–66% for MSA) | Your IVR and voice notes are the highest-risk surface |
+| General Arabic leaderboard | Falcon-H1 75.36% | A high average tells you nothing about a Jeddah caller |
+
+Sources and limitations: [the Dialect Gap benchmark](/benchmark/).
+
+## What to test in week one (no spend)
+
+1. **Pull 50 real inbound messages** — WhatsApp, chat, email. Keep them as they arrived: dialect, Arabizi, code-switching, typos.
+2. **Run two candidates** on the same 50. Score three things: did it answer the question, did it use the right variety, would an agent send it unchanged.
+3. **Pull 20 recorded calls** and measure word error rate per model. If the vendor cannot give you a dialect-specific WER, measure it yourself.
+4. **Write the escalation rule before the pilot.** Anything involving money, identity or a regulator goes to a human, every time.
+
+## What not to do
+
+- Do not buy on an average Arabic score. Ask for the dialect column; if there isn't one, the number is marketing.
+- Do not deploy voice without your own WER. The published ASR gap is large enough that a demo will not reveal it.
+- Do not let a vendor's demo script set your test set. Their script is written for their model.
+
+## What we have actually run
+
+- [Gemini web, seven-probe run](/lab/gemini-web-auto-2026-12-01/) — raw outputs, no score.
+- [DeepL, seven dialect texts](/lab/deepl-web-2026-12-01/) — source/output pairs, no score.
+- [Free Arabic TTS, 21 clips](/lab/edge-tts-2026-12-01/) — listen before you build a voice flow.
+
+None of these carries a numeric score yet. That is deliberate: a score needs a native reviewer, and we would rather show you the raw evidence than a number we cannot defend.
+"""
+    },
+    "corrections": {
+        "title": "Corrections",
+        "h1": "Corrections",
+        "desc": "Every correction Marqab has published, with the date and what changed. Nothing is edited silently.",
+        "updated": "2026-12-01",
+        "body": """
+We publish corrections here with the date and what changed. Silent edits are how review sites lose the right to be trusted.
+
+## 2026-12-01
+
+**Sponsor pricing copy.** The sponsor pages described a bundle ("SAR 3,600/month", and an older one-pager carrying SAR 3,300/month). The commercial rule is per-placement pricing at SAR 500–750/month for the first three months with no bundle and no minimum. Both pages were rewritten and redeployed. No placement had been sold at the old wording.
+
+**Benchmark sourcing dates.** The Dialect Gap table now shows the source date of each figure in its own column. The numbers did not change; their provenance became visible per row.
+
+**Lab-run labelling.** Tools we run but cannot score are now marked as lab-tested with a link to the raw run, and never given a number. The ElevenLabs entry stays Queued: we ran a free TTS engine instead and published that run separately rather than scoring a vendor we could not access.
+
+## 2026-12-01 (operational)
+
+**Production outage.** The site returned `NOT_FOUND` for part of the day after a deployment carried no build configuration and had access protection enabled. It was rebuilt and redeployed, and a watchdog now checks nine routes every three hours and reports only when something is wrong.
+
+## How to send a correction
+
+Open a correction from any tool page, or email the founder. If you are right, the page changes and the change appears here with today's date. If we cannot verify your correction, we say that on the page instead.
+"""
+    },
+
     "methodology": {
         "title": "Methodology",
         "h1": "How Marqab scores a tool",

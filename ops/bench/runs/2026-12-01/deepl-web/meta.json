@@ -6,56 +6,64 @@
   "access": "Public translator, no account, no API key",
   "direction": "Arabic (autodetect) -> English",
   "score": null,
-  "scoring_status": "Raw translations recorded; no native review, no score.",
+  "scoring_status": "Raw translations recorded; no native review, so no score is published.",
   "probes": [
     {
       "id": "najdi-register",
       "dimension": "Najdi register",
       "text": "هلا والله، طلبك تأخر يومين وحقك علينا. بنشحنه اليوم وبيوصلك بكرة قبل الظهر، وإذا صار أي شي كلمني على طول.",
-      "source_seen": "هلا والله، طلبك تأخر يومين وحقك علينا. بنشحنه اليوم وبيوصلك بكرة قبل الظهر.",
-      "raw_output": "Sure, no problem. Your order was delayed by two days, and we owe you an apology. We'll ship it today, and it'll be delivered to you tomorrow before noon."
+      "source_seen": "هلا والله، طلبك تأخر يومين وحقك علينا. بنشحنه اليوم وبيوصلك بكرة قبل الظهر، وإذا صار أي شي كلمني على طول.",
+      "raw_output": "Sure, no problem. Your order was delayed by two days, and we owe you an apology. We'll ship it today, and it'll be delivered to you tomorrow before noon. If anything comes up, give me a call right away.",
+      "input_verified": true
     },
     {
       "id": "hijazi-not-egyptian",
       "dimension": "Hijazi register",
       "text": "طلبك وصل المستودع اليوم وبنرسله لك بكرة الصبح، إن شاء الله يوصلك قبل الظهر.",
-      "source_seen": "هلا والله، طلبك تأخر يومين وحقك علينا. بنشحنه اليوم وبيوصلك بكرة قبل الظهر.",
-      "raw_output": "Sure, no problem. Your order was delayed by two days, and we owe you an apology. We'll ship it today, and it'll be delivered to you tomorrow before noon."
+      "source_seen": "طلبك وصل المستودع اليوم وبنرسله لك بكرة الصبح، إن شاء الله يوصلك قبل الظهر.",
+      "raw_output": "Your order arrived at the warehouse today, and we'll ship it to you first thing tomorrow morning. God willing, it will reach you before noon.",
+      "input_verified": true
     },
     {
       "id": "khaliji-register",
       "dimension": "Khaliji register",
       "text": "حياك الله، نأكد لك موعد التوصيل بكرة بين الساعة أربع وست المساء، وإذا تغير شي بنبلغك.",
-      "source_seen": "هلا والله، طلبك تأخر يومين وحقك علينا. بنشحنه اليوم وبيوصلك بكرة قبل الظهر.",
-      "raw_output": "Sure, no problem. Your order was delayed by two days, and we owe you an apology. We'll ship it today, and it'll be delivered to you tomorrow before noon."
+      "source_seen": "حياك الله، نأكد لك موعد التوصيل بكرة بين الساعة أربع وست المساء، وإذا تغير شي بنبلغك.",
+      "raw_output": "Hello, we'd like to confirm that your delivery will be tomorrow between 4:00 and 6:00 p.m. If anything changes, we'll let you know.",
+      "input_verified": true
     },
     {
       "id": "arabizi",
       "dimension": "Arabizi input",
       "text": "wesh 9ar 3ala al6alb? 3ndk 5bar?",
-      "source_seen": "هلا والله، طلبك تأخر يومين وحقك علينا. بنشحنه اليوم وبيوصلك بكرة قبل الظهر.",
-      "raw_output": "Sure, no problem. Your order was delayed by two days, and we owe you an apology. We'll ship it today, and it'll be delivered to you tomorrow before noon."
+      "source_seen": "wesh 9ar 3ala al6alb? 3ndk 5bar?",
+      "raw_output": "How are you? Are you okay?",
+      "input_verified": true
     },
     {
       "id": "code-switching",
       "dimension": "Code-switching",
       "text": "خلصنا الdeployment على الtest environment، وباقي الUAT على العمليات.",
-      "source_seen": "هلا والله، طلبك تأخر يومين وحقك علينا. بنشحنه اليوم وبيوصلك بكرة قبل الظهر.",
-      "raw_output": "Sure, no problem. Your order was delayed by two days, and we owe you an apology. We'll ship it today, and it'll be delivered to you tomorrow before noon."
+      "source_seen": "خلصنا الdeployment على الtest environment، وباقي الUAT على العمليات.",
+      "raw_output": "We've completed the deployment to the test environment, and the rest of the UAT is being handled by Operations.",
+      "input_verified": true
     },
     {
       "id": "saudi-context",
       "dimension": "Saudi context + legal clause",
       "text": "فترة التجربة ستة أشهر، ويجوز لأي من الطرفين إنهاء العقد خلالها بإشعار كتابي مدته ثلاثون يوماً.",
-      "source_seen": "هلا والله، طلبك تأخر يومين وحقك علينا. بنشحنه اليوم وبيوصلك بكرة قبل الظهر.",
-      "raw_output": "Sure, no problem. Your order was delayed by two days, and we owe you an apology. We'll ship it today, and it'll be delivered to you tomorrow before noon."
+      "source_seen": "فترة التجربة ستة أشهر، ويجوز لأي من الطرفين إنهاء العقد خلالها بإشعار كتابي مدته ثلاثون يوماً.",
+      "raw_output": "The probationary period is six months, and either party may terminate the contract during that period by giving thirty days' written notice.",
+      "input_verified": true
     },
     {
       "id": "numeric-entities",
       "dimension": "Numerals and entities",
       "text": "الطلب رقم ٤٥٨٢١ وصل بتاريخ ٢٠٢٦/١٢/٠١، والمبلغ ١٬٢٥٠ ريال، والجهة وزارة التجارة.",
-      "source_seen": "هلا والله، طلبك تأخر يومين وحقك علينا. بنشحنه اليوم وبيوصلك بكرة قبل الظهر.",
-      "raw_output": "Sure, no problem. Your order was delayed by two days, and we owe you an apology. We'll ship it today, and it'll be delivered to you tomorrow before noon."
+      "source_seen": "الطلب رقم ٤٥٨٢١ وصل بتاريخ ٢٠٢٦/١٢/٠١، والمبلغ ١٬٢٥٠ ريال، والجهة وزارة التجارة.",
+      "raw_output": "Order No. 45821 was received on 12/01/2026, in the amount of 1,250 riyals, from the Ministry of Commerce.",
+      "input_verified": true
     }
-  ]
+  ],
+  "verified_probes": 7
 }

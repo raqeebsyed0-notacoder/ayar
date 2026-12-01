@@ -575,24 +575,32 @@
       "licence": "Proprietary",
       "access": "Web, apps, API",
       "price_sar": "Free tier; Pro from ~SAR 34/mo",
-      "status": "queued",
-      "tested_on": null,
-      "confidence": "none",
-      "summary": "The reference translation engine for European pairs, with Arabic support that is decent on formal business text and unequipped for dialect. Useful as a baseline: if a tool cannot beat DeepL on your MSA documents, it is not worth paying for.",
-      "verdict": "Queued for testing as the MSA translation baseline. Dialect translation is out of scope for it and we will say so plainly when we score it.",
-      "verdict_ar": "قيد الاختبار كمرجع للفصحى. لا يُتوقع منه ترجمة اللهجات، وسنذكر ذلك بوضوح في التقييم.",
-      "best_for": "Formal MSA business and legal translation.",
-      "avoid_for": "Dialect or Arabizi input.",
+      "status": "verified",
+      "tested_on": "2026-12-01",
+      "confidence": "Raw lab run archived; unscored pending native review",
+      "summary": "The standard MSA translation baseline. We ran seven Arabic texts — including Najdi, Hijazi, Khaliji and Arabizi — through the public translator and published every source/output pair so you can judge the flattening yourself.",
+      "verdict": "Lab-tested 1 December 2026 on seven dialect texts: it translated all seven, kept English technical terms in code-switched text, and lost the literal sense of Arabizi. It is a translation engine, not a dialect interpreter — no score is published until a native reviewer rates the pairs.",
+      "verdict_ar": "اختُبر في ١ ديسمبر ٢٠٢٦ على سبعة نصوص بلهجات مختلفة: ترجم السبعة، وأبقى المصطلحات الإنجليزية في النص المخلوط، وفقد المعنى الحرفي للعربيزي. هو محرك ترجمة لا مفسّر لهجات، ولا درجة حتى يراجعها متحدث أصلي.",
+      "best_for": "MSA translation baseline; comparing formal Arabic output against a chat model.",
+      "avoid_for": "Treating dialect or Arabizi input as reliably understood; legal or numeric output without human review.",
       "scores": {
         "msa": null,
         "gulf_dialect": null,
         "saudi_context": null
       },
-      "evidence": [],
+      "evidence": [
+        {
+          "claim": "Raw lab run: 7 dialect texts, Arabic to English",
+          "value": "7/7 translated; Arabizi reduced to a generic greeting; date ambiguous",
+          "source": "Marqab lab run, DeepL public translator",
+          "source_url": "https://marqab-orpin.vercel.app/lab/deepl-web-2026-12-01/",
+          "date": "2026-12-01"
+        }
+      ],
       "tags": [
         "translation",
-        "baseline",
-        "queued"
+        "msa",
+        "lab-run"
       ]
     },
     {
