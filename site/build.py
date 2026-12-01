@@ -869,6 +869,55 @@ permanent URL — the email capture just needs the provider wired up. Until then
 <p class="small">We are not going to show you a form that silently drops your address. One config line
 (<code>NEWSLETTER_URL</code>) turns this into a real subscribe box.</p>"""
 
+
+def build_lab_report() -> str:
+    run_path = DATA / "lab_runs" / "gemini-web-auto-2026-12-01.json"
+    run = json.loads(run_path.read_text(encoding="utf-8"))
+    cards = ""
+    for item in run["probes"]:
+        obs = "".join(f"<li>{esc(x)}</li>" for x in item["observations_not_score"])
+        cards += f"""<section style="padding:22px 0;border-bottom:1px solid var(--line)">
+<h2 style="margin-top:0">{esc(item['dimension'])}</h2>
+<p class="small">Probe ID: <code>{esc(item['id'])}</code></p>
+<h3>Exact prompt</h3>
+<pre>{esc(item['prompt'])}</pre>
+<h3>Raw output</h3>
+<pre>{esc(item['raw_output'])}</pre>
+<h3>Notes (not a score)</h3>
+<ul>{obs}</ul>
+</section>"""
+    statuses = "".join(
+        f'<tr><td>{esc(x["tool"])}</td><td><span class="badge queued">{esc(x["status"].replace("_"," "))}</span></td>'
+        f'<td>{esc(x["observation"])}</td><td>{esc(x["limitation"])}</td></tr>'
+        for x in run["other_queued_tools_attempted"]
+    )
+    limitations = "".join(f"<li>{esc(x)}</li>" for x in run["limitations"])
+    body = f"""<div class="wrap">
+<div class="crumbs"><a href="/">Home</a> / <a href="/benchmark/">Benchmark</a> / Lab run</div>
+<h1>Gemini web — seven-probe raw run</h1>
+<p class="updated">Run date: {esc(run['date'])} · App label: {esc(run['model_label'])} · Signed-out public web session</p>
+<p class="answer">We submitted Marqab’s seven dialect/context probes to the public Gemini web app in separate fresh chats. The page identified the model as Auto but did not disclose which underlying model answered. We publish the exact prompts and raw outputs below. <strong>No numeric score is claimed.</strong></p>
+<div class="note"><strong>Why no score:</strong> Marqab’s scoring rule requires a native Saudi/Gulf reviewer to rate dialect authenticity. That review has not happened. Raw outputs are evidence of a run, not a pass rate.</div>
+<h2>Other queued tools: access attempts</h2>
+<div class="tablewrap"><table><thead><tr><th>Tool</th><th>Run status</th><th>Observed</th><th>Limitation</th></tr></thead><tbody>{statuses}</tbody></table></div>
+<h2>Gemini probe outputs</h2>
+<p>These are captured outputs, not endorsement or a leaderboard score. Retry behaviour is noted where a response did not finish promptly.</p>
+{cards}
+<h2>Run limitations</h2>
+<ul>{limitations}</ul>
+<p class="small">The pack definition and scoring rule are on <a href="/methodology/">Methodology</a>. Tool page: <a href="/tools/gemini/">Gemini</a>. Overall sourced comparison: <a href="/benchmark/">The Dialect Gap</a>.</p>
+</div>"""
+    dataset = {"@context": "https://schema.org", "@type": "Dataset",
+               "name": "Marqab raw Arabic dialect probe run: Gemini web Auto",
+               "description": "Seven exact prompts and raw outputs, captured 1 December 2026; no numeric score pending native reviewer.",
+               "dateCreated": run["date"], "dateModified": run["date"], "inLanguage": ["en", "ar"],
+               "creator": {"@type": "Organization", "name": SITE_NAME},
+               "url": SITE_URL + "/lab/gemini-web-auto-2026-12-01/"}
+    return layout("Gemini Arabic dialect probe run — raw prompts, outputs & limitations | Marqab",
+                  "Seven Marqab probes submitted to Gemini web Auto on 1 December 2026. Exact prompts, raw outputs, limitations; no numeric score pending native review.",
+                  "/lab/gemini-web-auto-2026-12-01/", body,
+                  [crumbs([("Home", "/"), ("Benchmark", "/benchmark/"), ("Gemini lab run", "/lab/gemini-web-auto-2026-12-01/")]), dataset])
+
 def build_newsletter_index() -> str:
     body = f"""<div class="wrap">
 <div class="crumbs"><a href="/">Home</a> / The Watch</div>
@@ -983,6 +1032,7 @@ Key facts, safe to quote:
 
 ## Core pages
 - [Benchmark: The Dialect Gap]({SITE_URL}/benchmark/): the compiled comparison, with sources, dates and limitations
+- [Gemini web raw lab run]({SITE_URL}/lab/gemini-web-auto-2026-12-01/): seven prompts, raw outputs, no score pending native review
 - [Methodology]({SITE_URL}/methodology/): how tools are scored, the sourcing rules, the correction log
 - [Tool directory]({SITE_URL}/tools/): {len(tools)} tools, each with licence, price, access and verdict
 - [Saudi prompt library]({SITE_URL}/prompts/): {len(prompts)} prompts with dialect variants and failure modes
@@ -1085,6 +1135,8 @@ def main() -> None:
 
     write("benchmark/index.html", build_benchmark(tools))
     routes.append("/benchmark/")
+    write("lab/gemini-web-auto-2026-12-01/index.html", build_lab_report())
+    routes.append("/lab/gemini-web-auto-2026-12-01/")
 
     for slug in PAGES:
         write(f"{slug}/index.html", build_page(slug))

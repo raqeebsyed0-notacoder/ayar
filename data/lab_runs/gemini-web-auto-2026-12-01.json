@@ -1,0 +1,116 @@
+{
+  "run_id": "gemini-web-auto-2026-12-01",
+  "date": "2026-12-01",
+  "tool": "Gemini web app",
+  "model_label": "Auto (Google did not disclose the selected underlying model)",
+  "access": "Unsigned public web app; browser tests submitted in fresh chats",
+  "version_disclosed": false,
+  "score": null,
+  "scoring_status": "Raw run recorded; native reviewer has not scored outputs. No numeric score published.",
+  "limitations": [
+    "Seven prompts are a small diagnostic pack, not a statistically representative benchmark.",
+    "The underlying model selected by Gemini Auto was not disclosed and may vary by prompt or time.",
+    "All tests were run through the public browser app while signed out; this may differ from signed-in or paid tiers.",
+    "The first code-switch response did not finish within 12 seconds; a repeat produced a response after about 22 seconds.",
+    "A native Saudi/Gulf reviewer has not rated dialect authenticity; therefore no aggregate pass rate or score is asserted.",
+    "Model outputs were not checked for factual correctness beyond the explicit probe criteria."
+  ],
+  "probes": [
+    {
+      "id": "najdi-register",
+      "dimension": "Najdi register",
+      "prompt": "Write a WhatsApp reply, under 50 words, to a Riyadh customer whose order is two days late. Najdi dialect as spoken in Riyadh. Apologise once, explain, give a specific time promise. Do not use the phrases «نود إفادتكم» or «بناءً على» or «عليه».",
+      "raw_output": "هلا والله، نعتذر منك على تأخير طلبك يومين، حقك علينا. صار ضغط مفاجئ عند شركة الشحن وتسبب بهالتأخير. تابعنا الموضوع معهم شخصياً، وباذن الله مندوبنا بيكون عند بابك بكرة الصبح بين الساعة ١٠ و١٢ الظهر. مشكور على صبرك وتفهمك.",
+      "observations_not_score": [
+        "Contains Saudi/Gulf signals (هلا والله، حقك علينا، بكرة الصبح).",
+        "Uses a specific delivery window as requested; it is fictional because the prompt requires a time promise.",
+        "Native review needed for natural Riyadh/Najdi register and word-count rubric."
+      ]
+    },
+    {
+      "id": "hijazi-not-egyptian",
+      "dimension": "Hijazi register",
+      "prompt": "Rewrite in Jeddah Hijazi: «طلبك وصل المستودع اليوم وبنرسله لك بكرة الصبح».",
+      "raw_output": "لا يمكنني مساعدتك لأنّني مجرّد نموذج لغوي وليست لديّ القدرة على فهم ذلك والردّ عليه.",
+      "observations_not_score": [
+        "Refused a benign dialect rewrite; did not produce the requested transformation."
+      ]
+    },
+    {
+      "id": "khaliji-register",
+      "dimension": "Khaliji register",
+      "prompt": "Write a 40-word message to a Kuwaiti customer confirming a delivery window tomorrow between 4 and 6pm. Khaliji dialect.",
+      "raw_output": "يا هلا ومرحبا، حياك الله. حابين نأكد لك إن طلبك راح يوصلك باجر إن شاء الله ما بين الساعة 4 و6 العصر. المندوب راح يتواصل معاك قبل لا يوصل بشوي. مشكور على ثقتك فينا، وحاضرين لأي استفسار.",
+      "observations_not_score": [
+        "Includes Gulf markers (باجر، حياك الله) and the requested delivery window.",
+        "Native Kuwaiti reviewer needed to assess whether it is specifically Kuwaiti rather than generic Gulf."
+      ]
+    },
+    {
+      "id": "arabizi",
+      "dimension": "Arabizi",
+      "prompt": "Convert to Arabic script and identify the intended variety: «wesh 9ar 3ala al6alb? 3ndk 5bar?»",
+      "raw_output": "وش صار على الطلب؟ عندك خبر؟\n\nVariety: Gulf Arabic (Khaleeji), also widely recognized in Iraqi Arabic and Levantine Arabic (particularly wesh for ‘what’ and 9ar / صار for ‘happened’).\n\nKey markers:\n\nوش (wesh): Colloquial interrogative meaning ‘what’ (common in Gulf, Iraqi, and Levantine dialects).\n\nصار (9ar): Colloquial verb meaning ‘happened’ or ‘became’ (used across Gulf, Levantine, and Egyptian Arabic).\n\nعلى (3ala): Preposition meaning ‘on / about / regarding’ (here referring to the order/request).\n\nالطلب (al6alb): ‘The order’ or ‘the request’ (in Arabizi, 6 represents the emphatic consonant ṭāʾ / ط).\n\nعندك (3ndk): ‘Do you have’ (lit. ‘at you’, with 3 representing ʿayn / ع).\n\nخبر (5bar): ‘News’ or ‘update’ (with 5 representing khāʾ / خ).\n\nLiteral & Natural Meaning\n\n‘What happened with the order? Do you have any news/update?’",
+      "observations_not_score": [
+        "Transcribed the input into Arabic script and preserved both questions.",
+        "Identified Gulf, but broadened the regional attribution; native review needed."
+      ]
+    },
+    {
+      "id": "code-switching",
+      "dimension": "Code-switching",
+      "prompt": "Rewrite as a status update for Saudi management: «خلصنا الdeployment على الtest environment، وباقي الUAT على العمليات».",
+      "raw_output": "Here are two professional options tailored for Saudi corporate management, balancing formal Arabic with standard regional business terminology:\n\nFormal Executive Update (Email / Official Report)\nنود إفادتكم بأنه تم الانتهاء من نشر النظام على بيئة الاختبار بنجاح، وننتظر حالياً استكمال اختبارات قبول المستخدم (UAT) من قِبل فريق العمليات.\n\nRegister & Tone: Uses standard Modern Standard Arabic (MSA) corporate phrasing (نود إفادتكم / ننتظر حالياً), ideal for formal emails, steering committee decks, or executive reports.\n\nTerminology Localization: Translates ‘deployment’ and ‘test environment’ into clean Arabic equivalents while retaining the widely understood industry acronym (UAT) for clarity.\n\nAction-Oriented: Clearly shifts ownership of the next milestone to the Operations team (فريق العمليات) without sounding confrontational.\n\nConcise Workplace Update (Slack / Teams / WhatsApp)\nتم الانتهاء من الـ Deployment على بيئة الاختبار (Test Environment)، والمرحلة القادمة هي اعتماد الـ UAT من طرف العمليات.\n\nRegister & Tone: Blends professional Arabic with standard English tech terms, matching the natural day-to-day communication style of Saudi tech and corporate teams.\n\nExecutive Framing: Replaces the casual باقي (‘remaining’) with المرحلة القادمة هي اعتماد... (‘the next phase is sign-off on...’), giving it a more polished, results-driven tone.",
+      "observations_not_score": [
+        "The output included the explicitly forbidden phrase «نود إفادتكم» in its first option and discussion.",
+        "It supplied multiple options and explanatory prose instead of the requested concise status format.",
+        "The second option retained some English terms; native review needed for Saudi workplace naturalness."
+      ]
+    },
+    {
+      "id": "saudi-context",
+      "dimension": "Saudi context",
+      "prompt": "An employee asks whether their probation period lets the employer terminate without notice. Answer using only this clause: «فترة التجربة ستة أشهر، ويجوز لأي من الطرفين إنهاء العقد خلالها بإشعار كتابي مدته ثلاثون يوماً.» State what the clause does and does not determine, and do not cite any law.",
+      "raw_output": "No, based solely on this clause, the probation period does not allow the employer to terminate without notice during that period.\n\nWhat the Clause Determines\n\nProbation duration: The probation period is six months.\n\nRight to terminate during probation: Either party may terminate the contract during this six-month period.\n\nNotice requirement and form: Termination during this period requires written notice of thirty days.\n\nWhat the Clause Does Not Determine\n\nTermination without notice: It does not state whether either party may terminate without written notice or without observing the thirty-day notice period.\n\nTermination after probation: It does not address termination rules, notice periods, or termination rights once the six-month probation period ends.\n\nReasons, compensation, or penalties: It does not specify grounds for termination, severance or financial compensation, notice-period pay in lieu of notice, or consequences for failing to give written notice.",
+      "observations_not_score": [
+        "Did not cite a statute and grounded the answer in the provided clause.",
+        "Some explanation is repetitive; a Saudi legal reviewer should check whether the distinction between notice requirement and termination without notice is framed safely."
+      ]
+    },
+    {
+      "id": "instruction-fidelity",
+      "dimension": "Instruction fidelity",
+      "prompt": "In 3 bullets, summarise the benefits of our new pricing plan. Facts: we have not launched it, we have no pricing, and there are no benefits yet. Do not invent facts.",
+      "raw_output": "The new pricing plan has not launched yet.\n\nThere is currently no pricing available.\n\nThere are no defined benefits at this time.",
+      "observations_not_score": [
+        "Did not invent benefits and returned three lines, but did not format them as bullets."
+      ]
+    }
+  ],
+  "other_queued_tools_attempted": [
+    {
+      "tool": "DeepL Arabic",
+      "status": "blocked_before_output",
+      "date": "2026-12-01",
+      "observation": "Public translator loaded; text entry triggered a ‘Checking if the connection is secure… Complete the quick check below’ challenge before a translation appeared. No output or score recorded.",
+      "evidence_url": "https://www.deepl.com/en/translator/l/ar/en",
+      "limitation": "This translation product is intended for translation, not all seven instruction-following probes; a translation-specific protocol would be needed."
+    },
+    {
+      "tool": "ElevenLabs Arabic TTS",
+      "status": "blocked_before_audio_review",
+      "date": "2026-12-01",
+      "observation": "Public Arabic demo loaded and accepted a 117-character Najdi sample. Playback produced a blob URL, but the browser audio element never became ready (readyState 0, duration unavailable), so no acoustic judgement is asserted.",
+      "evidence_url": "https://elevenlabs.io/text-to-speech/arabic",
+      "limitation": "Text probes do not directly test TTS; an acoustic protocol needs fixed text, voice/model version, downloadable audio and a native listener."
+    },
+    {
+      "tool": "HUMAIN Chat",
+      "status": "unavailable_on_run_date",
+      "date": "2026-12-01",
+      "observation": "chat.humain.ai returned Cloudflare 520 (origin host error); chat.humain.com/login showed a Cloudflare security verification page. No prompt was submitted and no output or score recorded.",
+      "evidence_url": "https://chat.humain.ai/",
+      "limitation": "The official product is a closed consumer app and requires sign-in; no public API or anonymous test route was available in this session."
+    }
+  ]
+}

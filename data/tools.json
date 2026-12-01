@@ -1,7 +1,7 @@
 {
   "meta": {
     "updated": "2026-12-01",
-    "note": "Every score is either Sourced (published by the vendor, a benchmark, or a peer-reviewed paper, with the URL recorded) or Untested. Marqab does not publish invented numbers. Untested means untested, not bad."
+    "note": "Every score is either Sourced (published evidence with URL/date), Lab-tested (Marqab run with raw outputs archived), or Untested. A Lab-tested status does not imply a numeric score: scores wait for native review. Untested means untested, not bad. Marqab does not invent numbers."
   },
   "tools": [
     {
@@ -459,12 +459,12 @@
       "licence": "Proprietary",
       "access": "Web, apps, API, Workspace",
       "price_sar": "Free tier; AI Pro ~SAR 75/mo",
-      "status": "queued",
-      "tested_on": null,
-      "confidence": "none",
-      "summary": "The default assistant inside Google Workspace, which is what most Saudi companies already pay for. Its Arabic is strong on MSA and its access to Search makes it the best at 'today' questions about Saudi regulations.",
-      "verdict": "Queued for testing. Unverified by Marqab: we have not yet run our Saudi dialect pack against it, so no score is shown — we do not fill the gap with an estimate.",
-      "verdict_ar": "لم نختبره بعد ضمن حزمة مارقب، لذلك لا نعرض درجة. سننشره بعد أول جولة اختبار.",
+      "status": "verified",
+      "tested_on": "2026-12-01",
+      "confidence": "low",
+      "summary": "The default assistant inside Google Workspace. Marqab ran the seven-probe pack in the signed-out web app (Auto model, 1 Dec 2026); exact prompts and raw outputs are published. No aggregate score is shown pending native review.",
+      "verdict": "Lab-tested on 1 Dec 2026 in the signed-out web app (Auto model; exact model undisclosed). The run included a refusal on a simple Hijazi rewrite and used a forbidden formal connector in the code-switching prompt. Raw prompts and outputs are published; no numeric score is shown until a native reviewer rates the dialect.",
+      "verdict_ar": "اختُبر في ١ ديسمبر ٢٠٢٦ عبر الموقع العام (وضع Auto، دون إفصاح عن النموذج المحدد). شمل الاختبار رفضاً لإعادة صياغة بسيطة بالحجازي واستخدام عبارة رسمية ممنوعة في اختبار المزج اللغوي. نُشرت الأوامر والمخرجات كاملة، ولم ننشر درجة رقمية بانتظار مراجعة متحدث أصلي.",
       "best_for": "Workspace-integrated Arabic work, current-events and regulation questions.",
       "avoid_for": "Anything needing a dated, citable dialect score — we do not have one yet.",
       "scores": {
@@ -472,11 +472,19 @@
         "gulf_dialect": null,
         "saudi_context": null
       },
-      "evidence": [],
+      "evidence": [
+        {
+          "claim": "Marqab seven-probe browser run (raw output; native rating pending)",
+          "value": "7 prompts submitted; raw outputs archived; no aggregate score",
+          "source": "Marqab lab run",
+          "source_url": "https://marqab-orpin.vercel.app/lab/gemini-web-auto-2026-12-01/",
+          "date": "2026-12-01"
+        }
+      ],
       "tags": [
         "frontier",
         "workspace",
-        "queued"
+        "lab-tested"
       ]
     },
     {
