@@ -1135,7 +1135,7 @@ def build_ar_home_v2(tools, prompts, path="/") -> str:
 <section class="ar-masthead">
   <div class="mast-copy">
     <div class="kicker"><span class="dot"></span> مرقب · رصد واختبار الذكاء الاصطناعي العربي</div>
-    <h1>الذكاء الاصطناعي الذي <em>يفهمنا</em>.<br>لا الفصحى وحدها.</h1>
+    <h1>الذكاء الاصطناعي الذي <em>يفهمنا</em>. لا الفصحى وحدها.</h1>
     <p class="mast-lede">دليل مستقل لأدوات الذكاء الاصطناعي على أرض السعودية والخليج: نجدي، حجازي، خليجي، عربيزي، وسياق الأعمال الحقيقي.</p>
     <div class="hero-actions"><a class="btn accent" href="/ar/benchmark/">اكتشف فجوة اللهجة ↗</a><a class="btn ghost" href="/ar/prompts/">جرّب أمراً عملياً</a></div>
   </div>
