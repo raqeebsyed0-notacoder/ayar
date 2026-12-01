@@ -729,3 +729,8 @@ header.site .wrap{gap:16px}
 nav.main{margin-inline-end:4px}
 .nav-search{flex:0 1 340px;margin-inline-start:auto}
 @media(max-width:900px){header.site .wrap{gap:10px}.nav-search{flex:1 1 auto;min-width:0}}
+
+/* v6.1 — one scroll direction (content flows left, enters from the right) for both
+   locales: reversing translateX in RTL pushed item #1 straight under the label. */
+html[dir="rtl"] .ticker-track{animation-name:marqab-ticker}
+.ticker-label{background:var(--card);z-index:3}
