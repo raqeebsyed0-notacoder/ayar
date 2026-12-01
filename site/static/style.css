@@ -747,3 +747,12 @@ html[dir="rtl"] .ticker-track{animation-name:marqab-ticker}
   nav.main a{flex:0 0 auto}
 }
 html,body{overflow-x:clip}
+
+/* v6.3 — desktop nav never needs a scrollbar */
+@media(min-width:901px) and (max-width:1560px){
+  nav.main{font-size:13px;gap:2px}
+  nav.main a{padding:6px 8px}
+  .nav-search{flex:0 1 250px}
+  header.site .wrap{gap:14px}
+}
+nav.main a.cta{margin-inline-start:8px}
