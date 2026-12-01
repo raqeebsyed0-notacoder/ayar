@@ -18,6 +18,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 CSV = ROOT / "ops/reports/sponsors.csv"
 OUTREACH = ROOT / "data/outreach.json"
 LEADS = ROOT / "data/leads.json"
+LINKEDIN = ROOT / "data/linkedin.json"
 
 RAMP_LIMIT = 10          # AgentMail: distinct new recipients in the first week
 FOLLOW_UP_AFTER_DAYS = 3
@@ -29,7 +30,8 @@ def load():
     rows = list(csv.DictReader(open(CSV, encoding="utf-8"))) if CSV.exists() else []
     log = json.loads(OUTREACH.read_text()) if OUTREACH.exists() else []
     leads = json.loads(LEADS.read_text()).get("leads", []) if LEADS.exists() else []
-    return rows, log, leads
+    li = json.loads(LINKEDIN.read_text()) if LINKEDIN.exists() else {}
+    return rows, log, leads, li
 
 
 def address_quality(email: str, company: str) -> str:
@@ -56,7 +58,10 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--json", action="store_true")
     a = ap.parse_args()
-    rows, log, leads = load()
+    rows, log, leads, li = load()
+    connects = li.get("connections", [])
+    dms = li.get("dms", [])
+    li_comments = li.get("comments", [])
 
     confirmed = [e for e in log if e.get("ok")]
     refused = [e for e in log if not e.get("ok")]
@@ -100,6 +105,8 @@ def main() -> int:
         "last_refusal": last_refusal,
         "followups_due": followups,
         "new_leads": len(leads),
+        "linkedin_invites": len(connects),
+        "linkedin_dms": len(dms),
     }
     if a.json:
         print(json.dumps(summary, indent=1, default=str))
@@ -115,6 +122,7 @@ def main() -> int:
     print(f"  ramp state                 {'BLOCKED (429 on the last try)' if blocked else 'open'}")
     print(f"  remaining on the ramp      {ramp_left:>4}")
     print(f"replies received             {0:>4}   (inbox checked; none yet)")
+    print(f"LinkedIn invites sent        {len(connects):>4}   ({len(dms)} DMs, {len(li_comments)} comments)")
     if guessed:
         print(f"  addresses to discard       {len(guessed):>4}   (guessed person patterns, never send)")
     print(f"sponsors signed              {0:>4}")

@@ -15,7 +15,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 CDP = "http://127.0.0.1:9333"
-LOG = Path(__file__).resolve().parents[1] / "data" / "x.json"
+LOG = Path(__file__).resolve().parents[2] / "data" / "x.json"
 MAX_PER_DAY = 6
 MIN_GAP_SECONDS = 20 * 60
 

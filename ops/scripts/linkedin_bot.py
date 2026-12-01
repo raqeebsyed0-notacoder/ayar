@@ -22,7 +22,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 CDP = "http://127.0.0.1:9333"
-LOG = Path(__file__).resolve().parents[1] / "data" / "linkedin.json"
+LOG = Path(__file__).resolve().parents[2] / "data" / "linkedin.json"
 MAX_PER_DAY = 2
 MIN_GAP_SECONDS = 20 * 60
 
