@@ -1064,14 +1064,14 @@ def build_ar_home_v2(tools, prompts, path="/") -> str:
     for t in ordered:
         st={"verified":"مختبر","sourced":"موثّق","queued":"قيد الاختبار"}.get(t["status"],"قيد الاختبار")
         dia=t["scores"]["gulf_dialect"]
-        score="—" if dia is None else f"{ar_digits(f'{dia:g}')}٪"
+        score=None if dia is None else f"{ar_digits(f'{dia:g}')}٪"
         search=esc((t["name_ar"]+" "+t["name"]+" "+t["vendor"]+" "+t["category"]).lower())
         rows+=f"""<article class="tool-row" data-status="{t['status']}" data-search="{search}">
   <div class="row-main"><span class="row-status {t['status']}">{st}</span>
     <a class="row-title" href="/ar/tools/{t['slug']}/">{esc(t['name_ar'])}</a>
     <span class="row-sub">{esc(cat_ar(t['category']))} · {esc(t['country'])}</span></div>
   <div class="row-verdict">{esc(t['verdict_ar'])}</div>
-  <div class="row-score"><span class="score-num">{score}</span><span>درجة اللهجة</span></div>
+  <div class="row-score">{('<span class="score-num">' + score + '</span><span>درجة اللهجة</span>') if score else '<span class="chip">لا درجة بعد</span>'}</div>
   <a class="row-open" aria-label="التفاصيل" href="/ar/tools/{t['slug']}/">↗</a>
 </article>"""
     dialect_count=sum(1 for t in tools if t["scores"]["gulf_dialect"] is not None)
@@ -1081,7 +1081,7 @@ def build_ar_home_v2(tools, prompts, path="/") -> str:
 <section class="ar-masthead">
   <div class="mast-copy">
     <div class="kicker"><span class="dot"></span> مرقب · رصد واختبار الذكاء الاصطناعي العربي</div>
-    <h1>الذكاء الاصطناعي الذي <em>يفهمنا</em><br><span class="nowrap">— لا الفصحى وحدها.</span></h1>
+    <h1>الذكاء الاصطناعي الذي <em>يفهمنا</em> —<br><span class="nowrap">لا الفصحى وحدها.</span></h1>
     <p class="mast-lede">دليل مستقل لأدوات الذكاء الاصطناعي على أرض السعودية والخليج: نجدي، حجازي، خليجي، عربيزي، وسياق الأعمال الحقيقي.</p>
     <div class="hero-actions"><a class="btn accent" href="/ar/benchmark/">اكتشف فجوة اللهجة ↗</a><a class="btn ghost" href="/ar/prompts/">جرّب أمراً عملياً</a></div>
   </div>
