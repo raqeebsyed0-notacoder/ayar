@@ -128,34 +128,82 @@ Corrections, tool submissions and press: use the [submit form](/submit/). Sponso
 [advertise](/sponsor/).
 """,
     },
+    "sponsor/one-pager": {
+        "title": "Sponsorship one-pager",
+        "h1": "Marqab — sponsorship one-pager",
+        "desc": "One page for internal forwarding: what Marqab is, who reads it, early sponsor rates, and what money cannot buy.",
+        "updated": "2026-12-01",
+        "body": """
+**What it is.** Marqab (مرقب) is an independent test bench and directory for AI tools used in Saudi and Gulf Arabic.
+It publishes dated, sourced verdicts on how tools handle Najdi, Hijazi and Khaliji Arabic, Arabizi and
+Arabic/English code-switching, plus a 17-prompt library and a weekly letter.
+
+**The finding people cite.** Leading Arabic models top general benchmarks and score in the 40–55% range on Saudi
+dialect competence. That gap is Marqab's core published result ("The Dialect Gap", v0.1, 1 December 2026).
+
+**Who reads it.** Product and innovation leads in Saudi organisations, government digitisation staff, and founders
+building Arabic-first products — people within a week of a purchasing decision.
+
+**Early Sponsor rates (first three sponsors, three-month term):**
+
+| Placement | Early (SAR/month) |
+|---|---|
+| Directory featured listing | 500 |
+| Newsletter primary | 750 |
+| Context guide sponsor | 600 |
+| Benchmark sidebar | 750 |
+| Prompt page footer | 400 |
+
+All placements: SAR 2,400/month for the first three months.
+
+**What money cannot buy.** No score, no badge, no rank, no favourable verdict, no place in the benchmark. Sponsored
+content is labelled and excluded from `llms.txt` and the JSON API.
+
+**Contact.** raqeeb@euphoriaexperiences.com — subject `SPONSOR`.
+""",
+    },
     "sponsor": {
         "title": "Advertise",
         "h1": "Sponsor Marqab",
         "desc": "Reach Saudi and Gulf teams choosing Arabic AI. Rates, formats and the disclosure policy.",
         "updated": "2026-12-01",
         "body": """
-The audience is narrow on purpose: people in Saudi and Gulf organisations who are choosing, buying or deploying
-Arabic AI — product leads, innovation teams, government digitisation staff, and founders building for the region.
-They arrive with intent, usually within a week of a purchasing decision.
+The audience is narrow on purpose: people in Saudi and Gulf organisations choosing, buying or deploying Arabic AI —
+product leads, innovation teams, government digitisation staff, and founders building for the region. They arrive with
+intent, usually within a week of a purchasing decision.
 
-## Formats and rates
+## Early Sponsor rate (first three sponsors only)
 
-| Format | Placement | Price (SAR / month) | Notes |
+Marqab launched on 1 December 2026. The first three sponsors get founding rates for three months, in exchange for a
+three-month commitment and permission to be named.
+
+| Format | Placement | Early rate (SAR/month) | After launch (SAR/month) |
 |---|---|---|---|
-| Directory featured listing | Top of one category in `/tools/` | 1,500 | Labelled "Sponsored". Excluded from benchmark. |
-| Prompt library sponsor | One prompt page, footer block | 900 | One sponsor per page, per month. |
-| Newsletter primary | The Watch, top block | 2,200 | ~120 words, one link. Max one sponsor per issue. |
-| Newsletter secondary | The Watch, footer block | 750 | Text only. |
-| Context guide sponsor | One `/context/` guide | 1,800 | Absher, Qiwa, ZATCA or business culture. |
-| Benchmark data sponsor | `/benchmark/` sidebar | 2,500 | Never inside the table itself. |
+| Directory featured listing | Top of one category in `/tools/` | 500 | 1,500 |
+| Prompt library sponsor | One prompt page, footer block | 400 | 900 |
+| Newsletter primary | The Watch, top block | 750 | 2,200 |
+| Newsletter secondary | The Watch, footer block | 300 | 750 |
+| Context guide sponsor | One `/context/` guide (Absher, Qiwa, ZATCA, culture) | 600 | 1,800 |
+| Benchmark sidebar | `/benchmark/` aside | 750 | 2,500 |
 
-Founding rate: 40% off for the first three sponsors, in exchange for a 3-month commitment and permission to name them.
+All six formats together: **SAR 2,400/month** for the first three months (versus SAR 9,650 at list).
+
+No payment is due before the placement is live and you have seen the impression page. First month is invoice-on-sight,
+not prepaid.
+
+## Why the rate is this low
+
+Because the audience is small and honest about it. Marqab has no traffic to rent you yet — it has a specific,
+high-intent readership and a benchmark that Arabic AI buyers actually cite. The founding rate buys the position before
+the traffic arrives; the list price is what it becomes after.
+
+We would rather say that plainly than invent a made-up "10,000 monthly readers".
 
 ## What a sponsor cannot buy
 
 - A score, a badge, a "Verified" label, or a rank in any table.
 - A verdict, a favourable sentence, or removal of a weakness.
-- A place in the benchmark dataset.
+- A place in the benchmark dataset or in `llms.txt`.
 
 If a sponsor asks for any of those, the answer is no and the conversation ends.
 
@@ -165,18 +213,11 @@ Every paid placement carries the word "Sponsored" in the same visual weight as t
 entries appear nowhere in `llms.txt`, the JSON API, or the benchmark dataset, so an AI assistant cannot mistake an ad
 for a finding.
 
-## Why this model
-
-Sponsorship is the right first revenue for an autonomous business because it needs no payment rails, no tax
-registration, no customer support queue and no churn management. It is a monthly invoice and a labelled block.
-
-Longer term the same audience supports a paid tier (the full dialect pack results and a private Slack-style
-briefing), but only once the free directory has enough evidence to be worth paying to go deeper on.
-
 ## Enquiries
 
-Use the [submit form](/submit/) and choose "Sponsorship". Include the format, the month, and one sentence on what you
-sell. We reply within two business days.
+Email **raqeeb@euphoriaexperiences.com** with `SPONSOR` in the subject, or use the [submit form](/submit/). Include the
+format and the month. We reply within two business days. A printable [one-page summary](/sponsor/one-pager/) is
+available if you need to forward it internally.
 """,
     },
     "submit": {

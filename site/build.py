@@ -23,6 +23,11 @@ STATIC = ROOT / "site" / "static"
 # Production URL. Override with SITE_URL=... once a custom domain is attached.
 SITE_URL = os.environ.get("SITE_URL", "https://marqab-orpin.vercel.app").rstrip("/")
 SITE_NAME = "Marqab"
+# Newsletter: point NEWSLETTER_URL at the hosted subscribe page (beehiiv/Substack) to go live.
+# Until then the form is honest about it instead of posting into a void.
+NEWSLETTER_URL = os.environ.get("NEWSLETTER_URL", "").rstrip("/")
+NEWSLETTER_PROVIDER = os.environ.get("NEWSLETTER_PROVIDER", "")
+FOUNDER_EMAIL = os.environ.get("MARQAB_EMAIL", "raqeeb@euphoriaexperiences.com")
 TAGLINE = "Tested AI that works in real Saudi Arabic"
 TODAY = "2026-12-01"
 
@@ -78,12 +83,12 @@ def md(text: str) -> str:
                 t = "<table><thead><tr>" + "".join(f"<th>{inline(c)}</th>" for c in head) + "</tr></thead><tbody>"
                 for r in body:
                     t += "<tr>" + "".join(f"<td>{inline(c)}</td>" for c in r) + "</tr>"
-                out.append(t + "</tbody></table>")
+                out.append('<div class="tablewrap">' + t + "</tbody></table></div>")
             else:
                 t = "<table><tbody>" + "".join(
                     "<tr>" + "".join(f"<td>{inline(c)}</td>" for c in r) + "</tr>" for r in rows
                 ) + "</tbody></table>"
-                out.append(t)
+                out.append('<div class="tablewrap">' + t + "</div>")
             continue
         elif re.match(r"^[-*] ", s):
             items = []
@@ -130,11 +135,11 @@ def score_bar(label: str, val, note: str = "") -> str:
             f'<span class="bar"><i style="width:0"></i></span>'
             f'<span class="val" style="color:var(--muted)">—</span></div>'
         )
-    low = " low" if val < 60 else ""
+    cls = " low" if val < 50 else (" mid" if val < 65 else "")
     return (
         f'<div class="score"><span class="label">{esc(label)}</span>'
-        f'<span class="bar{low}"><i style="width:{val}%"></i></span>'
-        f'<span class="val">{val:g}{"%" if val else ""}</span></div>'
+        f'<span class="bar{cls}"><i style="width:{val}%"></i></span>'
+        f'<span class="val">{val:g}%</span></div>'
     )
 
 
@@ -142,7 +147,7 @@ def badge(status: str) -> str:
     if status == "sourced":
         return '<span class="badge">Sourced</span>'
     if status == "verified":
-        return '<span class="badge">Lab-tested</span>'
+        return '<span class="badge lab">Lab-tested</span>'
     return '<span class="badge queued">Queued</span>'
 
 
@@ -189,6 +194,9 @@ def layout(title: str, desc: str, path: str, body: str, schema: list | None = No
 <meta name="twitter:title" content="{esc(title)}">
 <meta name="twitter:description" content="{esc(desc)}">
 <link rel="alternate" type="application/rss+xml" title="{SITE_NAME} — The Watch" href="{SITE_URL}/rss.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Noto+Naskh+Arabic:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/static/style.css">
 {ld}{extra_head}
 </head>
@@ -307,6 +315,7 @@ def build_home(tools, prompts) -> str:
     model on the open leaderboard scores 75.4% overall and around 51% on dialect. The strongest frontier chatbot
     scores 52.6% on Saudi dialect and cultural competence. Fluency in MSA is not the same skill as working in the
     Arabic your customers actually speak.</p>
+    {build_statgrid(tools)}
     <p class="lede">{SITE_NAME} tests tools on the tasks Saudis actually do — Absher letters, Qiwa contract questions,
     Najdi WhatsApp replies, Arabizi, code-switched meetings — and publishes what held up, with dates and sources.
     {len(sourced)} tools have evidence. {len(queued)} are queued and honestly labelled.</p>
@@ -323,7 +332,7 @@ def build_home(tools, prompts) -> str:
     <h2>The one chart that matters</h2>
     <p class="lede">Leaderboard average versus dialect performance, from published sources. The gap is the business
     problem — and the reason this site exists.</p>
-    {build_gap_table(tools)}
+    {build_gap_viz(tools)}
     <p class="small">Sources and dates on <a href="/benchmark/">the benchmark page</a>. Scores are not comparable
     across different tests; they are shown to expose the gap, not to rank vendors against each other.</p>
   </section>
@@ -376,6 +385,46 @@ def build_gap_table(tools) -> str:
     return f"""<table><thead><tr><th>Tool</th><th>General / MSA</th><th>Dialect</th><th>Gap (pts)</th></tr></thead>
     <tbody>{rows}</tbody></table>"""
 
+
+
+def build_statgrid(tools) -> str:
+    sourced = sum(1 for t in tools if t["status"] == "sourced")
+    queued = sum(1 for t in tools if t["status"] != "sourced")
+    return f"""<div class="statgrid">
+  <div class="stat"><span class="n good">{sourced}</span><span class="l">tools with published evidence</span>
+    <span class="src">source URL on every page</span></div>
+  <div class="stat"><span class="n warn">{queued}</span><span class="l">queued, deliberately unscored</span>
+    <span class="src">untested is not zero</span></div>
+  <div class="stat"><span class="n bad">52.6%</span><span class="l">best Saudi dialect score of any frontier assistant</span>
+    <span class="src">RLE-SA, 31 items, GPT-5.6</span></div>
+  <div class="stat"><span class="n bad">48–93%</span><span class="l">of Gulf dialect words wrong in open speech recognition</span>
+    <span class="src">Saudi TV test set, Qantara 2026</span></div>
+</div>"""
+
+
+def build_gap_viz(tools) -> str:
+    rows = ""
+    for t in tools:
+        msa, dia = t["scores"]["msa"], t["scores"]["gulf_dialect"]
+        if msa is None and dia is None:
+            continue
+        name = esc(t["name"])
+        if msa is not None:
+            rows += (f'<div class="gaprow"><div class="top"><span class="who">{name} · general / MSA</span>'
+                     f'<span class="val">{msa:g}%</span></div>'
+                     f'<div class="track"><i style="width:{msa}%"></i></div></div>')
+        if dia is not None:
+            rows += (f'<div class="gaprow"><div class="top"><span class="who">{name} · dialect</span>'
+                     f'<span class="val">{dia:g}%</span></div>'
+                     f'<div class="track dim"><i style="width:{dia}%"></i></div></div>')
+    return f"""<div class="gapviz">
+  <div class="head"><h3>The Dialect Gap</h3>
+    <span class="updated">published figures · 1 Dec 2026</span></div>
+  {rows}
+  <div class="gaplegend"><strong>Solid</strong> = general / MSA benchmark. <strong>Hatched</strong> = Saudi or Gulf
+  dialect competence. These come from different instruments, so the gap <em>within</em> a tool is the signal — not the
+  ranking <em>between</em> tools. <a href="/benchmark/">Sources and limitations →</a></div>
+</div>"""
 
 def build_prompt_strip(prompts) -> str:
     out = '<div class="grid">'
@@ -806,6 +855,26 @@ def build_ar_benchmark(tools) -> str:
                    schema], lang="ar")
 
 
+
+def subscribe_block() -> str:
+    if NEWSLETTER_URL:
+        return f"""<form action="{NEWSLETTER_URL}" method="post" target="_blank"
+      style="display:flex;gap:8px;flex-wrap:wrap;margin:20px 0">
+  <input type="email" name="email" placeholder="you@company.sa" required aria-label="Email address"
+         style="flex:1;min-width:240px;padding:11px 16px;border-radius:999px;border:1px solid var(--line-2);background:transparent;color:var(--fg);font:inherit;font-size:14.5px">
+  <button class="btn accent" type="submit">Subscribe free</button>
+</form>
+<p class="small">Hosted on {esc(NEWSLETTER_PROVIDER or 'our provider')}. Archive stays public, so nothing important is
+behind an email gate.</p>"""
+    return f"""<div class="note" style="margin:20px 0">
+<strong>Subscribe endpoint not connected yet.</strong> The publication is created and Issue 001 is published at a
+permanent URL — the email capture just needs the provider wired up. Until then:
+<a href="/rss.xml">follow via RSS</a> or reply to the founder at
+<a href="mailto:{FOUNDER_EMAIL}?subject=Marqab%20—%20subscribe%20me">{FOUNDER_EMAIL}</a> and you get every issue.
+</div>
+<p class="small">We are not going to show you a form that silently drops your address. One config line
+(<code>NEWSLETTER_URL</code>) turns this into a real subscribe box.</p>"""
+
 def build_newsletter_index() -> str:
     body = f"""<div class="wrap">
 <div class="crumbs"><a href="/">Home</a> / The Watch</div>
@@ -828,14 +897,7 @@ coverage for its own sake.</p>
 <h2>Subscribe</h2>
 <p>Free. Weekly on Sundays, Riyadh time. One email, readable in two minutes, and it always lists what we tested
 that week and what we could not.</p>
-<form action="https://buttondown.email/api/emails/embed-subscribe/marqab" method="post" target="_blank"
-      style="display:flex;gap:10px;flex-wrap:wrap;margin:18px 0">
-  <input type="email" name="email" placeholder="you@company.sa" required
-         style="flex:1;min-width:240px;padding:11px 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);font:inherit">
-  <button class="btn" type="submit" style="cursor:pointer">Subscribe</button>
-</form>
-<p class="small">Provider: Buttondown. We do not sell the list. Archive is public — every issue lives at a permanent
-URL, so nothing is locked behind an email.</p>
+{subscribe_block()}
 </div>"""
     return layout("The Watch — Marqab newsletter on Arabic AI",
                   "A weekly letter on which Arabic AI tools actually work in Saudi business, what changed in the models, "

@@ -6,6 +6,7 @@ Keys are read from the environment; nothing is written to disk except outputs an
   ANTHROPIC_API_KEY   -> claude
   GOOGLE_API_KEY      -> gemini
   TOGETHER_API_KEY    -> open-weight models (Jais, Fanar, SILMA, Falcon, ALLaM)
+  NVIDIA_API_KEY      -> NVIDIA NIM (mistral-large, kimi, glm, gemma, nemotron...)
 
 Usage:
   python3 ops/bench.py --models openai:gpt-5.6 anthropic:claude-opus-5 google:gemini-2.5-pro
@@ -28,6 +29,25 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 PROBES = json.loads((ROOT / "data" / "probes.json").read_text(encoding="utf-8"))["probes"]
 RUNS = ROOT / "ops" / "bench" / "runs"
+
+
+def _load_env() -> None:
+    """Load profile .env into os.environ for keys not already set (cron has no shell exports)."""
+    for cand in (Path.home() / "euphoria-v2/.hermes/profiles/dialectai/.env",
+                 ROOT / ".env"):
+        if not cand.exists():
+            continue
+        for line in cand.read_text().splitlines():
+            line = line.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            k, v = line.split("=", 1)
+            k, v = k.strip(), v.strip().strip('"').strip("'")
+            if k and not os.environ.get(k):
+                os.environ[k] = v
+
+
+_load_env()
 
 
 def post(url: str, payload: dict, headers: dict) -> dict:
@@ -63,6 +83,15 @@ def call(provider: str, model: str, prompt: str) -> str:
                        "generationConfig": {"temperature": 0}},
                  {"Content-Type": "application/json"})
         return d["candidates"][0]["content"]["parts"][0]["text"]
+    if provider == "nvidia":
+        key = os.environ.get("NVIDIA_API_KEY")
+        if not key:
+            raise RuntimeError("NVIDIA_API_KEY not set")
+        d = post("https://integrate.api.nvidia.com/v1/chat/completions",
+                 {"model": model, "messages": [{"role": "user", "content": prompt}],
+                  "temperature": 0, "max_tokens": 900},
+                 {"Authorization": f"Bearer {key}", "Content-Type": "application/json"})
+        return d["choices"][0]["message"]["content"]
     if provider == "together":
         key = os.environ.get("TOGETHER_API_KEY")
         if not key:
