@@ -140,3 +140,22 @@ The duplicate Thread 1 slot previously scheduled for 2 Dec was deleted after the
 Each thread's posts are within X's 280-character limit. The publish state and release URL were confirmed with `postiz posts:list` after the immediate post.
 
 Postiz OAuth2 is active with four integrations, including X account `@zombie_1810`. The Postiz skill is installed under `~/marqab/.agents/skills/postiz`; the installer reported two security alerts / Critical Risk and skipped Hermes Agent installation. It has not been enabled in the active Hermes profile pending review.
+
+## Daily posting cadence (verified 2026-12-01)
+
+The X requirement is **one Marqab post on every calendar day**. The 1 Dec root post is published; the daily queue now has exactly one X root post per day from 2–10 Dec at 10:00 Riyadh. Threads 2 and 3 count for 4 and 7 Dec. Postiz `posts:list` was read back and confirmed each date has one item, all on the `x` integration; 1 Dec is `PUBLISHED`, 2–10 Dec are `QUEUE`.
+
+| Date (Riyadh) | Postiz ID | State | Content chars |
+|---|---|---|---:|
+| 2 Dec | `cmx4oh1tp00tlmd070pzkm8ei` | QUEUE | 240 |
+| 3 Dec | `cmx4oh2i600tmmd07akb1v07s` | QUEUE | 228 |
+| 4 Dec | `cmx4m07ya007yle07h5y4s9kg` | QUEUE · Thread 2 | 1/5 post |
+| 5 Dec | `cmx4oh34v00tnmd079x8hyecp` | QUEUE | 257 |
+| 6 Dec | `cmx4oh3pz00tomd07y4h8oxqk` | QUEUE | 265 |
+| 7 Dec | `cmx4m08iy0084le07dq67ovoe` | QUEUE · Thread 3 | 1/6 post |
+| 8 Dec | `cmx4oh4bv00v4p906eb2hb6xg` | QUEUE | 253 |
+| 9 Dec | `cmx4oh4z900v5p906q0jhc7y2` | QUEUE | 230 |
+| 10 Dec | `cmx4oh5le00tpmd07rmdnufeq` | QUEUE | 250 |
+
+A recurring Hermes cron job `1fa7ce08639e` (“Marqab daily X posting”) runs daily at 09:00 Riyadh, checks the next seven calendar days, fills uncovered dates with evidence-grounded posts, verifies the queue, and reports status. The existing daily site-health job remains separate.
+

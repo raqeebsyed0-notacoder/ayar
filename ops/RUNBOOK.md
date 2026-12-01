@@ -26,6 +26,7 @@ Then, agent work:
 4. **One search pass** for new releases: `Arabic LLM release`, `نموذج عربي جديد`, `Saudi dialect AI`, site:arxiv.org Arabic dialect 2026. Anything real → add to `queued` with a source URL.
 5. If a change is material (new model from a sovereign lab, a big price cut), draft 3 lines for the next issue.
 6. Log the day in `ops/reports/log.md`: what changed, what you skipped, why.
+7. **X daily posting:** the Hermes job `Marqab daily X posting` runs at 09:00 Riyadh. Check `ops/reports/x-daily-log.md`; maintain one X root post per calendar day, schedule for 10:00 Riyadh where possible, and count a scheduled thread for its day. The job must verify the X integration, read back Postiz queue state/date/content, keep each post under 280 characters, and use only sourced facts or evergreen prompt/method tips. If the queue is missing a day or verification fails, fix or report it that day; do not claim a post is published until state is `PUBLISHED`.
 
 ## Weekly (Sunday 08:00) — 90 minutes
 
