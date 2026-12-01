@@ -106,3 +106,14 @@ Never solicit, ever:
 
 - Search "AI" + KSA/UAE + founder/c-suite/director/vp + marketing titles → `total_entries: 1014`, 10 previewed, 0 lead credits consumed.
 - Example returned rows: Colabz AI Studio (Co-Founder & Marketing Director), ZORY AI (Co-Founder), Sahl AI (Co-Founder), HashQ AI (Co-Founder), Capx AI (Co-Founder), AI ProPixel (Marketing Director), Shattara AI (Co-Founder), SALTZ AI (Co-Founder), Maddy AI Labs (Marketing Director), AI Policing AI (Founder).
+
+## Hard rules (added after a real failure)
+
+1. **Never guess a personal address.** `carl@mozn.sa` was attempted from a name pattern and bounced with
+   429. A role address published on the company's own site is the only acceptable fallback; a guessed
+   `firstname@` is never sent, not even as a test.
+2. **Read the price, do not remember it.** Every draft quotes the founding structure from the live
+   `/sponsor/` page: 40% off list, first three sponsors, three-month commitment, per placement.
+   A number that is not on that page does not go in an email.
+3. **One sender.** `ops/mail.py` from `betterbell398@agentmail.to` is the only path; the AgentMail
+   recipient ramp governs volume, and a 429 means stop and queue, never retry in a loop.

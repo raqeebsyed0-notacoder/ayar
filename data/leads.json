@@ -1,0 +1,13 @@
+{
+  "schema": [
+    "found_at",
+    "source",
+    "url",
+    "handle",
+    "company",
+    "what_they_built",
+    "hook",
+    "status"
+  ],
+  "leads": []
+}

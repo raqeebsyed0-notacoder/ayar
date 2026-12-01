@@ -1,9 +1,9 @@
 {
   "date": "2026-12-01",
-  "checked": 15,
-  "up": 15,
+  "checked": 16,
+  "up": 16,
   "down": 0,
-  "changed": 8,
+  "changed": 11,
   "results": [
     {
       "slug": "falcon-h1-arabic",
@@ -25,7 +25,7 @@
       "final_url": "https://huggingface.co/humain-ai/ALLaM-7B-Instruct-preview",
       "bytes": 270422,
       "ok": true,
-      "hash": "ffbef79d81dea59f",
+      "hash": "74f5bf7896f3d912",
       "changed": true,
       "first_seen": false
     },
@@ -37,7 +37,7 @@
       "final_url": "https://huggingface.co/inceptionai",
       "bytes": 78960,
       "ok": true,
-      "hash": "ac2d7fa34f28e77b",
+      "hash": "84c14d074ce2ee02",
       "changed": true,
       "first_seen": false
     },
@@ -61,7 +61,7 @@
       "final_url": "https://silma.ai/",
       "bytes": 376249,
       "ok": true,
-      "hash": "92162fe3c852cb87",
+      "hash": "a634e586f085df2a",
       "changed": true,
       "first_seen": false
     },
@@ -73,7 +73,7 @@
       "final_url": "https://huggingface.co/FreedomIntelligence/AceGPT-7B-chat",
       "bytes": 202637,
       "ok": true,
-      "hash": "090818c18cf734fc",
+      "hash": "8b9b74ce9667a55b",
       "changed": true,
       "first_seen": false
     },
@@ -85,7 +85,7 @@
       "final_url": "https://huggingface.co/CohereLabs/c4ai-command-r7b-arabic-02-2025",
       "bytes": 400000,
       "ok": true,
-      "hash": "32a54fd4aa366eab",
+      "hash": "b90bcd3139f949c9",
       "changed": true,
       "first_seen": false
     },
@@ -97,8 +97,8 @@
       "final_url": "https://mistral.ai/news/mistral-saba/",
       "bytes": 173483,
       "ok": true,
-      "hash": "7f922ae9de358a77",
-      "changed": false,
+      "hash": "f3f8e69e89784c2b",
+      "changed": true,
       "first_seen": false
     },
     {
@@ -109,7 +109,7 @@
       "final_url": "https://chatgpt.com/",
       "bytes": 400000,
       "ok": true,
-      "hash": "bd4097ceda22ba21",
+      "hash": "e24b392f0c6453b7",
       "changed": true,
       "first_seen": false
     },
@@ -130,7 +130,7 @@
       "final_url": "https://gemini.google.com/",
       "bytes": 400000,
       "ok": true,
-      "hash": "fbf5ec4b7b5be993",
+      "hash": "33c1c0442fc5251d",
       "changed": true,
       "first_seen": false
     },
@@ -140,9 +140,9 @@
       "url": "https://github.com/openai/whisper",
       "status": 200,
       "final_url": "https://github.com/openai/whisper",
-      "bytes": 282534,
+      "bytes": 282960,
       "ok": true,
-      "hash": "fa12449fe0eb26be",
+      "hash": "8f57bfb0555c5300",
       "changed": true,
       "first_seen": false
     },
@@ -154,8 +154,8 @@
       "final_url": "https://elevenlabs.io/",
       "bytes": 400000,
       "ok": true,
-      "hash": "06b4c3eb62bd904d",
-      "changed": false,
+      "hash": "e3ed10faa790a0e8",
+      "changed": true,
       "first_seen": false
     },
     {
@@ -164,10 +164,10 @@
       "url": "https://www.deepl.com/",
       "status": 200,
       "final_url": "https://www.deepl.com/ar",
-      "bytes": 344874,
+      "bytes": 345100,
       "ok": true,
-      "hash": "36ff49f03003173f",
-      "changed": false,
+      "hash": "412b97ce06f1555a",
+      "changed": true,
       "first_seen": false
     },
     {
@@ -181,6 +181,18 @@
       "hash": "75fd9651e5990ae0",
       "changed": false,
       "first_seen": false
+    },
+    {
+      "slug": "edge-tts",
+      "name": "Edge TTS (free Arabic voices)",
+      "url": "https://github.com/rany2/edge-tts",
+      "status": 200,
+      "final_url": "https://github.com/rany2/edge-tts",
+      "bytes": 242596,
+      "ok": true,
+      "hash": "ae44bdc30725c6db",
+      "changed": false,
+      "first_seen": true
     }
   ]
 }
