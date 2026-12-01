@@ -250,7 +250,7 @@ def layout(title: str, desc: str, path: str, body: str, schema: list | None = No
 </head>
 <body>
 <header class="site"><div class="wrap">
-  <a class="brand" href="/"><span class="mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M7 27V14L16 7l9 7v13M11 27v-9h10v9M5 27h22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="12" r="2" fill="var(--coral)"/></svg></span> {brand_text}</a>
+  <a class="brand" href="/"><span class="mark" aria-hidden="true"><svg viewBox="0 0 28 28"><rect x="1" y="1" width="26" height="26" rx="7" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".35"/><path d="M8.5 20.5V12M14 20.5V8.5M19.5 20.5v-5.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="14" cy="5" r="1.9" fill="var(--coral)"/></svg></span><span class="brand-word">{brand_text}</span></a>
   <nav class="main">{nav_html}</nav>
   <form class="nav-search" role="search" action="{"/ar/tools/" if lang == "ar" else "/tools/"}" method="get">
     <input type="search" name="q" placeholder="{"ابحث عن أداة أو نموذج…" if lang == "ar" else "Search tools, models, prompts…"}" aria-label="{"ابحث في الدليل" if lang == "ar" else "Search the directory"}" autocomplete="off">
