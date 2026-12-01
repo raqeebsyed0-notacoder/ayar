@@ -734,3 +734,16 @@ nav.main{margin-inline-end:4px}
    locales: reversing translateX in RTL pushed item #1 straight under the label. */
 html[dir="rtl"] .ticker-track{animation-name:marqab-ticker}
 .ticker-label{background:var(--card);z-index:3}
+
+/* v6.2 — mobile header: brand + search on row one, nav scrolls on row two.
+   Nothing may sit off-canvas and widen the page. */
+@media(max-width:900px){
+  header.site .wrap{flex-wrap:wrap;row-gap:8px;padding-block:10px}
+  header.site .brand{order:1;flex:0 0 auto}
+  .nav-search{order:2;flex:1 1 160px;min-width:0;margin-inline-start:0}
+  nav.main{order:3;flex:1 1 100%;min-width:0;overflow-x:auto;overflow-y:hidden;
+    flex-wrap:nowrap;justify-content:flex-start;scrollbar-width:none;margin-inline-end:0;padding-bottom:2px}
+  nav.main::-webkit-scrollbar{display:none}
+  nav.main a{flex:0 0 auto}
+}
+html,body{overflow-x:clip}
