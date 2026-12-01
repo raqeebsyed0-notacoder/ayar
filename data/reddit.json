@@ -1,5 +1,17 @@
 {
-  "posts": [],
+  "posts": [
+    {
+      "platform": "reddit",
+      "kind": "post",
+      "sub": "Saudi_Ai",
+      "title": "وش أفضل طريقة تقيسون بها جودة العربي في الأدوات؟ (تجربتي مع ٣ نماذج)",
+      "permalink": "https://www.reddit.com/r/Saudi_Ai/comments/1yadkqu/",
+      "author": "PlaneMiserable9632",
+      "score_at_check": 1,
+      "posted_at": "2026-12-01T20:05:00Z",
+      "visibility": "absent from /r/Saudi_Ai/new listing at 20:12Z — treated as pending filter/mod approval, not live reach"
+    }
+  ],
   "recent_drafts": [],
   "comments": [
     {
