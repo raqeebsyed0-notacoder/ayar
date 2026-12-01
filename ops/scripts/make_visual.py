@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
 """Brand visuals for Marqab posts, with two backends.
 
-  1. fal.ai  — only if FAL_KEY is present in the environment. One small call
-     (flux/schnell), never a retry storm: this is the "don't burn tokens" path.
+  1. the agent's own image tool — call `image_generate` (fal-backed, provisioned by the
+     platform, no key to manage) and then save the result here with --from-url. That is the
+     preferred path for illustrations and photos.
+  2. fal.ai direct — only if FAL_KEY happens to be in the environment.
   2. local   — PIL render of a typographic card in the Marqab palette, zero cost,
      deterministic, no network. Used whenever FAL_KEY is missing or the call fails.
 
+  python3 ops/scripts/make_visual.py --from-url https://...png --out ops/state/hero.png
   python3 ops/scripts/make_visual.py --kicker "THE DIALECT GAP" \
       --title "Nothing clears 60% on the Arabic customers actually speak" \
       --sub "Falcon-H1 leads MSA at 75.4%. On Gulf dialect it scores in the low 50s." \
@@ -14,7 +17,7 @@
 A card always carries the evidence line, never a slogan without a source.
 """
 from __future__ import annotations
-import argparse, os, textwrap
+import argparse, os, sys, textwrap
 from pathlib import Path
 
 W = H = 1200
@@ -96,13 +99,22 @@ def render_fal(prompt: str, out: Path) -> Path | None:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--kicker", default="THE DIALECT GAP")
-    ap.add_argument("--title", required=True)
+    ap.add_argument("--title", default="")
     ap.add_argument("--sub", default="")
     ap.add_argument("--source", default="marqab-orpin.vercel.app · Dialect Gap v0.1, 1 Dec 2026")
     ap.add_argument("--out", default="ops/state/card.png")
     ap.add_argument("--mode", choices=["card", "fal"], default="card")
+    ap.add_argument("--from-url", help="save an image produced elsewhere (e.g. the image_generate tool)")
     a = ap.parse_args()
     out = Path(a.out)
+    if a.from_url:
+        import urllib.request
+        out.parent.mkdir(parents=True, exist_ok=True)
+        urllib.request.urlretrieve(a.from_url, out)
+        print(f"saved {out} ({out.stat().st_size // 1024} KB)")
+        return 0
+    if not a.title:
+        sys.exit("give --title, or --from-url to save an image produced elsewhere")
     if a.mode == "fal":
         res = render_fal(a.title, out)
         if res:

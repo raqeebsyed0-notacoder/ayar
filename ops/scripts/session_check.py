@@ -22,7 +22,7 @@ SESSION_COOKIE = {
     "linkedin": ["li_at"],
     "x": ["auth_token"],
     "reddit": ["reddit_session"],
-    "beehiiv": ["session", "__Secure-next-auth.session-token"],
+    "beehiiv": ["bh_app_signed_in", "_swarm_session"],  # beehiiv sets these only when signed in
 }
 
 
