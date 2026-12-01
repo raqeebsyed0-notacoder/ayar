@@ -454,3 +454,55 @@ nav.main a{flex:0 0 auto}
   nav.main a{padding:7px 9px}
   .nav-search{flex:0 1 290px}
 }
+
+/* ══════════════════════════════════════════════════════════════════
+   v3.3 — refined interaction states. Motion is a hint, not a bounce:
+   background, border and shadow shift; nothing translates.
+   ══════════════════════════════════════════════════════════════════ */
+:root{--ease:cubic-bezier(.22,.61,.36,1);--hover-bg:color-mix(in srgb,var(--fg) 3.5%,var(--card));--ring:color-mix(in srgb,var(--coral) 60%,transparent)}
+
+/* global transition default */
+a,button,.card,.tool-row,.tk,.btn,input{transition:background-color .2s var(--ease),border-color .2s var(--ease),color .2s var(--ease),box-shadow .2s var(--ease)}
+
+/* cards: no jump, just a quiet lift */
+.card{box-shadow:0 1px 2px rgba(20,26,24,.04)}
+.card:hover{transform:none;background:var(--hover-bg);border-color:color-mix(in srgb,var(--line-2) 80%,var(--fg));box-shadow:0 6px 18px -12px rgba(20,26,24,.35)}
+.card:hover h3 a{color:var(--accent)}
+.card h3 a{border-bottom:0;transition:color .18s var(--ease)}
+.card:hover .meta{color:var(--fg-2)}
+
+/* arabic tool cards, same language */
+.tool-row:hover{transform:none;background:var(--hover-bg);border-color:color-mix(in srgb,var(--line-2) 80%,var(--fg));box-shadow:0 6px 18px -12px rgba(20,26,24,.35)}
+.tool-row:hover .row-title{color:var(--accent)}
+.tool-row:hover .row-open{color:var(--accent);transform:none}
+
+/* ticker: tint + tag emphasis, no underline, no movement */
+.tk:hover{background:var(--hover-bg)}
+.tk-open:hover{background:color-mix(in srgb,var(--coral) 7%,var(--card))}
+.tk-open:hover .tk-txt{text-decoration:none;color:var(--fg)}
+.tk-open:hover .tk-tag{background:var(--coral);color:#fff;border-color:var(--coral)}
+.tk-open:hover .tk-rate{color:var(--fg-2)}
+.tk-house:hover .tk-tag{background:var(--accent-soft)}
+
+/* nav */
+nav.main a:hover{background:var(--bg-soft);color:var(--fg)}
+nav.main a.on:hover{background:var(--accent-soft);color:var(--accent)}
+nav.main a.cta:hover{background:color-mix(in srgb,var(--fg) 88%,#000);color:var(--bg)}
+
+/* buttons */
+.btn.accent:hover{background:color-mix(in srgb,var(--accent) 86%,#000);box-shadow:0 4px 14px -8px color-mix(in srgb,var(--accent) 70%,transparent)}
+.btn.ghost:hover{background:var(--hover-bg);border-color:var(--line-2);color:var(--fg)}
+
+/* search */
+.nav-search:hover{border-color:var(--line-2)}
+.nav-search button:hover{color:var(--fg);background:var(--bg-soft)}
+
+/* text links: underline grows instead of a colour flash */
+.text-link,.answer a,p a:not(.btn):not(.row-title){border-bottom:0;background-image:linear-gradient(currentColor,currentColor);background-size:0% 1px;background-position:0 100%;background-repeat:no-repeat;transition:background-size .22s var(--ease),color .18s var(--ease)}
+.text-link:hover,.answer a:hover,p a:not(.btn):not(.row-title):hover{background-size:100% 1px;color:var(--accent)}
+
+/* focus: calm 2px ring, no double outline */
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
+
+/* reduced motion: keep colour hints, drop every transition */
+@media(prefers-reduced-motion:reduce){a,button,.card,.tool-row,.tk,.btn,input{transition:none}}
