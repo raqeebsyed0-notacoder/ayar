@@ -440,3 +440,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 .lab-callout>div:last-child{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
 .lab-callout .text-link{font-size:13px}
 @media(max-width:760px){.lab-callout{grid-template-columns:1fr}.lab-callout>div:last-child{flex-direction:row;flex-wrap:wrap}}
+
+nav.main a{flex:0 0 auto}
+.searchbox{display:flex;align-items:center;gap:9px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:10px 14px;max-width:420px;transition:border-color .15s}
+.searchbox:focus-within{border-color:var(--line-2)}
+.searchbox input{flex:1;min-width:0;border:0;background:transparent;font:inherit;font-size:14px;color:var(--fg);outline:none}
+.searchbox kbd{font:10px var(--mono);color:var(--muted);border:1px solid var(--line);border-radius:5px;padding:2px 5px}

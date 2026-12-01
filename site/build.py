@@ -570,7 +570,7 @@ def build_tools_index(tools) -> str:
     cards = ""
     cats = sorted({t["category"] for t in tools})
     for t in tools:
-        cards += f"""<article class="card tool-card" data-cat="{esc(t['category'])}">
+        cards += f"""<article class="card tool-card" data-cat="{esc(t['category'])}" data-search="{esc((t['name']+' '+t['vendor']+' '+t['category']+' '+t['name_ar']).lower())}">
   <div class="meta" style="margin:0 0 10px">{badge(t['status'])}<span>{esc(t['category'])}</span></div>
   <h3><a href="/tools/{t['slug']}/">{esc(t['name'])}</a></h3>
   <p dir="rtl" class="ar" style="font-size:16px;margin:0 0 8px;color:var(--muted)">{esc(t['name_ar'])}</p>
@@ -584,6 +584,10 @@ def build_tools_index(tools) -> str:
 <p class="answer" style="max-width:70ch">A tool enters this directory only when we can say what it is, who makes it,
 what licence it ships under, and how it behaves on Saudi dialect and context. {len(tools)} entries, each with a
 status: Sourced (published evidence), Lab-tested (our own run), or Queued (not tested yet — no score, no guess).</p>
+<div class="explore-controls" style="margin:18px 0 10px">
+<label class="searchbox"><span aria-hidden="true">⌕</span>
+<input id="tool-search" type="search" placeholder="Search tools, models, vendors…" aria-label="Search the directory" autocomplete="off">
+<kbd>⌘K</kbd></label></div>
 <div class="filters"><button class="on" data-f="all">All</button>{chips}</div>
 <div class="grid">{cards}</div>
 <h2>How to read this directory</h2>
@@ -593,14 +597,29 @@ status: Sourced (published evidence), Lab-tested (our own run), or Queued (not t
 The single most useful filter is not the category — it is the dialect column. A tool that tops a general Arabic leaderboard can still be the wrong choice for a Najdi call centre.
 ''')}
 <script>
-document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>{{
-  document.querySelectorAll('.filters button').forEach(x=>x.classList.remove('on'));
-  b.classList.add('on');
-  const f=b.dataset.f;
-  document.querySelectorAll('.tool-card').forEach(c=>{{
-    c.classList.toggle('hidden', f!=='all' && c.dataset.cat!==f);
+(function(){{
+  var q=document.getElementById('tool-search');
+  var cards=[].slice.call(document.querySelectorAll('.tool-card'));
+  var f='all';
+  function apply(){{
+    var term=(q.value||'').trim().toLowerCase();
+    cards.forEach(function(c){{
+      var ok=(f==='all'||c.dataset.cat===f)&&(!term||(c.dataset.search||'').indexOf(term)!==-1);
+      c.classList.toggle('hidden',!ok);
+    }});
+  }}
+  document.querySelectorAll('.filters button').forEach(function(b){{
+    b.addEventListener('click',function(){{
+      document.querySelectorAll('.filters button').forEach(function(x){{x.classList.remove('on');}});
+      b.classList.add('on'); f=b.dataset.f; apply();
+    }});
   }});
-}}));
+  q.addEventListener('input',apply);
+  document.addEventListener('keydown',function(e){{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){{e.preventDefault();q.focus();}}}});
+  var p=new URLSearchParams(location.search).get('q');
+  if(p){{q.value=p;}}
+  apply();
+}})();
 </script>
 </div>"""
     return layout("AI tools for Saudi dialect & Arabic — tested directory",
