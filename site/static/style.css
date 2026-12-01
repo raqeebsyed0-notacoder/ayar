@@ -809,3 +809,15 @@ html[dir="rtl"] .gap-band .gap-number{border-inline-start:1px solid rgba(255,255
 @media(max-width:800px){
   .gap-band .gap-number{border-inline-start:0!important;border-top:1px solid rgba(255,255,255,.22);padding-inline-start:0}
 }
+
+/* v8.2 — physical, direction-explicit divider. The earlier mix of border-inline-start with
+   border-right:0!important zeroed the same physical side in RTL (inline-start == right there). */
+html[dir="rtl"] .gap-band .gap-number{border-right:1px solid rgba(255,255,255,.22)!important;
+  border-left:0!important;padding-right:25px!important;padding-left:0!important}
+html[dir="ltr"] .gap-band .gap-number{border-left:1px solid rgba(255,255,255,.22)!important;
+  border-right:0!important;padding-left:25px!important;padding-right:0!important}
+@media(max-width:800px){
+  html[dir="rtl"] .gap-band .gap-number,html[dir="ltr"] .gap-band .gap-number{
+    border:0!important;border-top:1px solid rgba(255,255,255,.22)!important;
+    padding:16px 0 0!important}
+}
