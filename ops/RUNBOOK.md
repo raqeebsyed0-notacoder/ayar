@@ -189,3 +189,20 @@ Deliberately **not** doing: display ads (destroys the reading experience and the
 `section{padding:72px 0}` is the page rhythm. Any `<section>` used as a *component* (ticker, stat strip,
 lab callout, sponsor band) must set `padding:0` explicitly — otherwise it renders as a tall empty band
 around a few pixels of content. This has now bitten three components; check the computed height, not the markup.
+
+## Bot-screen browser (why logins used to vanish)
+
+Two different browsers were in play, and both discarded cookies:
+
+1. The bot screen ran **Playwright's Chromium** with `~/.hermes/bot-desktop/browser-profile` — a throwaway
+   profile the desktop runtime recreates.
+2. `~/.config/autostart/townhouse-kiosk.*` launched Chromium with **`--incognito`** — by definition nothing persists.
+3. The only real Chrome profile sat in `~/.cache/google-chrome-bot`, and `~/.cache` is subject to cleaners.
+
+Now: one persistent Chrome, `~/.local/share/marqab-chrome`, launched by `~/.local/bin/marqab-chrome`
+with `--password-store=basic` (there is no keyring on this headless display, so cookie encryption must not
+depend on one) and CDP on 9333. `scripts/marqab_chrome_guard.sh` runs every 10 minutes to restart it if it dies.
+The kiosk autostart no longer uses `--incognito` and has its own profile.
+
+Check who is signed in with `python3 ops/scripts/session_check.py` — it tests for the auth cookie itself
+(`SID`, `li_at`, `auth_token`, `reddit_session`), never a page title and never a generic "session" cookie.

@@ -14,7 +14,8 @@ Measured on 2026-12-02 from `connectors__apollo__VIEW_CREDIT_USAGE_STATS`:
 | `lead_credit` | 2 used, **173 left** of 175 |
 | Credit cycle | 2026-11-19 → **2026-12-19** |
 | Rate limit | 600 requests/day, 200/hour, 50/minute |
-| People search | **0 lead credits** (verified: 173 left before and after a 1,014-match search) |
+| People search | **0 lead credits** (verified twice: 173 left before and after a 1,014-match search; 172 unchanged across three more searches) |
+| Organization search | **1 lead credit per call** (measured 2026-12-02: 2 → 3 consumed after one call) and it returned recruiter noise |
 | Enrichment / email reveal | **costs lead credits** — this is the only thing that spends |
 
 Rules, non-negotiable:
@@ -23,6 +24,7 @@ Rules, non-negotiable:
 2. Search is free; enrichment is not. **Maximum 5 enrichments per run**, and only for companies that pass the fit test.
 3. After the run, read the stats again and record `consumed_after - consumed_before` in the run log.
 4. Never upgrade the plan, never buy credits, never start an Apollo sequence (sequences send and bill). A paid Apollo motion is a Founder decision.
+4b. Do not use organization search to discover accounts: it costs a lead credit and a keyword like `enterprise AI` returned 17,479 rows that were mostly recruitment firms. Discover accounts by domain with people search instead (Pass A below), which is free.
 5. Never invent a name, email, or title. Apollo returns obfuscated last names and no email at search time — record exactly what comes back and mark the field empty until a recorded enrichment fills it.
 
 ## Who a Marqab sponsor is
@@ -32,20 +34,39 @@ Rules, non-negotiable:
 - Fits one of the six ticker tiers in `data/sponsors.json`: directory 500, prompts 500, newsletter primary 750, newsletter secondary 500, context 600, benchmark 750 (SAR/month).
 - Never a company Marqab scores: sponsored placements are labelled and excluded from rankings.
 
-## The run (one pass)
+## The pass ladder (measured yields, 2026-12-02)
 
-1. **Search** — `connectors__apollo__PEOPLE_SEARCH`
-   - `person_titles: ["head of marketing","marketing director","head of growth","co-founder","founder"]`
-   - `person_locations: ["Saudi Arabia","United Arab Emirates"]`
-   - `person_seniorities: ["founder","c_suite","director","vp"]`
-   - `q_keywords: "AI"` (refine with `"Arabic"`, `"LLM"`, `"enterprise AI"` on later runs)
-   - `per_page: 10`, then page through only as far as you need. Write every returned record into
-     `data/apollo-prospects.json` under `runs[]` with the filters used and `total_entries`.
-2. **Qualify** — keep a company only if it sells AI into KSA/GCC and a sponsored listing would reach its buyer. Drop agencies, recruiters, and anything already in `ops/reports/sponsors.csv`.
-3. **Enrich sparingly** — `connectors__apollo__PEOPLE_ENRICHMENT` for at most 5 kept contacts, using the Apollo person id. Only a successful enrichment may fill `contact_email`.
-4. **Draft** — 60-word email per qualified contact using the template in `ops/RUNBOOK.md`. No send without a recorded sender.
-5. **Record** — append to `ops/reports/sponsors.csv` with: company, domain (from enrichment, else blank), segment, country, why_marqab_matters_to_them, hook, target_role, name, role, `source_url: https://app.apollo.io/#/people/<id>`, status `apollo-sourced`, contact_email (blank unless enriched), send_status `not sent`.
-6. **Report** — companies found, contacts qualified, credits spent this run, credits left, next action. Eight lines maximum.
+Run the passes in this order and stop when the run has 3 qualified companies. Yields below are
+real, from this account — do not re-learn them at the cost of credits.
+
+### Pass A — named accounts (free, best yield) — run every time
+- Tool: `connectors__apollo__PEOPLE_SEARCH` with `q_organization_domains`.
+- Domains: `humain.com`, `mozn.ai`, `elm.sa`, `unifonic.com`, `sirar.sa`, `sdaia.gov.sa`, plus any new
+  GCC AI vendor found on the site's tool list or in `data/tools.json`.
+- `person_titles: ["marketing","growth","communications","developer relations"]`,
+  `person_seniorities: ["founder","c_suite","director","vp"]`, `per_page: 10`.
+- Measured: **12 decision-makers** across HUMAIN (CMO, VP Growth), MOZN (CMO), Elm (VP Marketing,
+  Marketing Director), Unifonic (Director Product Marketing), SDAIA (CMO, comms directors).
+  **0 lead credits.**
+- This is the enterprise layer — the accounts that can actually buy a SAR 500–750 placement.
+
+### Pass B — GCC AI long tail (free) — only if Pass A yields fewer than 3
+- `q_keywords: "AI"`, `person_titles: ["head of marketing","marketing director","head of growth","co-founder","founder"]`,
+  `person_locations: ["Saudi Arabia","United Arab Emirates"]`, seniorities founder/c_suite/director/vp, `per_page: 10`.
+- Measured: **1,014 matches**, mostly small AI studios (Colabz AI Studio, ZORY AI, Sahl AI, HashQ AI,
+  Capx AI, Shattara AI, SALTZ AI, AI ProPixel, Maddy AI Labs, AI Policing AI). **0 lead credits.**
+- Treat these as directory-tier prospects, not benchmark sponsors.
+
+### Pass C — Arabic keyword (free, do not use alone)
+- `q_keywords: "Arabic"` with the same titles returned **1 result** (Abu Dhabi Arabic Language Centre).
+  Keyword AND title filters over-narrow; keep it only as a tie-breaker inside Pass A/B domains.
+
+### Then
+1. **Qualify** — keep a company only if it sells AI into KSA/GCC and a sponsored listing reaches its buyer. Drop agencies, recruiters, and anything already in `ops/reports/sponsors.csv`.
+2. **Enrich sparingly** — `connectors__apollo__PEOPLE_ENRICHMENT` for at most 5 kept contacts, using the Apollo person id. Only a successful enrichment may fill `contact_email`.
+3. **Draft** — 60-word email per qualified contact using the template in `ops/RUNBOOK.md`. No send without a recorded sender.
+4. **Record** — append to `ops/reports/sponsors.csv` with: company, domain (from enrichment, else blank), segment, country, why_marqab_matters_to_them, hook, target_role, name, role, `source_url: https://app.apollo.io/#/people/<id>`, status `apollo-sourced`, contact_email (blank unless enriched), send_status `not sent`.
+5. **Report** — companies found, contacts qualified, credits spent this run, credits left, next action. Eight lines maximum.
 
 ## What routes to the Founder instead of acting
 
@@ -54,6 +75,13 @@ Rules, non-negotiable:
 - Any claim about a company that Apollo does not return (revenue, headcount, plans).
 
 ## Baseline evidence (2026-12-02)
+
+- Pass A (named domains) → 12 enterprise decision-makers, 0 credits.
+- Pass B (AI keyword, GCC, marketing titles) → 1,014 matches, 10 previewed, 0 credits.
+- Pass C (Arabic keyword) → 1 match, 0 credits.
+- Organization search (`enterprise AI`, 51–1000 employees, KSA/UAE) → 17,479 rows, recruiter-heavy, **1 credit**.
+- Credit ledger across all four passes: 173 → **172 left** of 175 (one org-search call). Raw runs in `data/apollo-prospects.json`.
+
 
 - Search "AI" + KSA/UAE + founder/c-suite/director/vp + marketing titles → `total_entries: 1014`, 10 previewed, 0 lead credits consumed.
 - Example returned rows: Colabz AI Studio (Co-Founder & Marketing Director), ZORY AI (Co-Founder), Sahl AI (Co-Founder), HashQ AI (Co-Founder), Capx AI (Co-Founder), AI ProPixel (Marketing Director), Shattara AI (Co-Founder), SALTZ AI (Co-Founder), Maddy AI Labs (Marketing Director), AI Policing AI (Founder).
