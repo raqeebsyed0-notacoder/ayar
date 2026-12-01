@@ -148,3 +148,24 @@ Deliberately **not** doing: display ads (destroys the reading experience and the
 - First real outreach: HUMAIN (`connect@humain.ai`), 2026-12-01, message id `010001a233764c6d-…`. The message asks two factual questions about ALLaM dialect scoring and offers a public correction path; it carries an opt-out line.
 - Sending policy until the mailbox has reputation: **max 1 new cold email per day**, always personalised, always with an opt-out line, never a bulk template. Reply "stop" is honoured permanently. No auto-replies — the daily inbox job only reports.
 - `data/outreach.json` is the only source of truth for "sent": a send without a `message_id` there did not happen.
+
+## Sponsorship ticker (added 2026-12-01)
+
+- `data/sponsors.json` is the only file to edit. Each slot is `house` (our own content, never labelled sponsored),
+  `sponsor` (paid: needs `name`, `href`, `placement_en/ar`), or `open` (a clickable empty box).
+- `open` slots render as buttons that open a native `<dialog>` with the placement and rate filled in, a link to
+  `/sponsor/`, and a `mailto:` to the marketing mailbox. Nothing is sold by clicking; it is an inquiry.
+- The track is rendered twice for a seamless loop; the duplicate carries `aria-hidden="true"` and `tabindex="-1"`.
+  Animation pauses on `:hover` and `:focus-within`; `prefers-reduced-motion` disables the marquee and makes the
+  strip horizontally scrollable instead.
+- Cap stays six paid placements. Paid slots render with `rel="sponsored nofollow noopener"` and the word
+  "Sponsored" / "إعلان" — a ticker slot never implies a score, rank or verdict.
+- Placed full-bleed under the header on both homepages and at the top of `/sponsor/`.
+
+## v3 design layer
+
+- `site/static/style.css` keeps the v2 rules and adds a v3 layer at the end (minimal type scale, sticky header,
+  pill nav, prominent search, card grids, calmer spacing). Later blocks win; edit the v3 block, not v2.
+- The header search posts `?q=` to `/tools/` (EN) or `/ar/tools/` (AR); both tools pages prefill and filter on load.
+- `style.css` is requested with `?v=<sha1>` because `/static/*` is served `immutable` for a year — without the
+  version, browsers keep the old CSS after a redesign.
