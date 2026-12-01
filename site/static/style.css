@@ -784,3 +784,19 @@ section.ticker .tk-pause{animation:none}
 section.ticker .tk-open::after{display:none!important}
 section.ticker .tk-open:hover,section.ticker .tk-open:focus-visible{
   background:var(--coral-soft);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--coral) 35%,transparent)}
+
+/* v8 — the band components are <section> inside .explore, so `.explore section{padding:72px 0}`
+   beat their own padding and every one of them rendered flush to the rounded edge, which reads
+   as clipped text. Restore their padding at equal specificity, with logical properties. */
+.explore .gap-band{padding:28px 26px!important;margin:18px 0!important}
+.explore .prompt-band,.explore .subscribe-band{padding:24px 0!important}
+.gap-band{overflow:hidden}
+.gap-band h2{overflow-wrap:anywhere;line-height:1.35}
+.gap-band .gap-number{border-inline-end:1px solid rgba(255,255,255,.22);border-right:0;
+  padding-inline-end:25px;padding-right:0}
+html[dir="rtl"] .gap-band .gap-number{border-inline-end:1px solid rgba(255,255,255,.22)}
+@media(max-width:800px){
+  .explore .gap-band{padding:20px 18px!important}
+  .gap-band .gap-number{border-inline-end:0;border-top:1px solid rgba(255,255,255,.22);
+    padding-inline-end:0;padding-top:16px}
+}
