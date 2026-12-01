@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="t d">
+<title id="t">مرقب — دليل الذكاء الاصطناعي العربي</title>
+<desc id="d">دليل واختبارات موثقة لأدوات الذكاء الاصطناعي في اللهجات السعودية والخليجية.</desc>
+<rect width="1200" height="630" fill="#f7f5ef"/>
+<path d="M0 505h1200" stroke="#d9d7ce" stroke-width="2" stroke-dasharray="5 9"/>
+<circle cx="996" cy="270" r="196" fill="#e8ebe3"/>
+<circle cx="996" cy="270" r="158" fill="#203b34"/>
+<path d="M930 380V232l66-52 66 52v148M952 380v-78h88v78M917 380h158" fill="none" stroke="#c9e5d7" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="996" cy="224" r="13" fill="#df7956"/>
+<text x="111" y="105" fill="#176552" font-family="Inter,Arial,sans-serif" font-size="22" font-weight="600" letter-spacing="4">MARQAB · SAUDI ARABIC AI FIELD GUIDE</text>
+<text x="760" y="211" fill="#18211f" font-family="Noto Kufi Arabic,Arial,sans-serif" font-size="59" font-weight="700" direction="rtl" unicode-bidi="bidi-override">مرقب</text>
+<text x="760" y="300" fill="#18211f" font-family="Noto Kufi Arabic,Arial,sans-serif" font-size="45" font-weight="700" direction="rtl" unicode-bidi="bidi-override">الذكاء الاصطناعي الذي يفهمنا</text>
+<text x="760" y="364" fill="#69736d" font-family="Noto Kufi Arabic,Arial,sans-serif" font-size="24" direction="rtl" unicode-bidi="bidi-override">اختبارات موثقة لأدوات الذكاء الاصطناعي في لهجات السعودية والخليج</text>
+<rect x="111" y="423" width="150" height="4" rx="2" fill="#df7956"/>
+<text x="111" y="475" fill="#176552" font-family="Inter,Arial,sans-serif" font-size="18" font-weight="600">NAJDI · HIJAZI · KHALIJI · ARABIZI</text>
+<text x="760" y="564" fill="#69736d" font-family="Noto Kufi Arabic,Arial,sans-serif" font-size="18" direction="rtl" unicode-bidi="bidi-override">مستقل · كل رقم بمصدر · ما لم نختبره نقول ذلك</text>
+<text x="1090" y="564" fill="#176552" font-family="Inter,Arial,sans-serif" font-size="18" font-weight="600" text-anchor="end">marqab-orpin.vercel.app</text>
+</svg>

@@ -159,21 +159,47 @@ NAV = [
     ("/newsletter/", "The Watch"),
     ("/methodology/", "Method"),
 ]
+NAV_AR = [
+    ("/ar/tools/", "الأدوات"),
+    ("/ar/prompts/", "مكتبة الأوامر"),
+    ("/ar/benchmark/", "المعيار"),
+    ("/ar/context/", "السياق السعودي"),
+    ("/ar/newsletter/", "النشرة"),
+    ("/ar/methodology/", "المنهجية"),
+]
 
 
 def layout(title: str, desc: str, path: str, body: str, schema: list | None = None,
            lang: str = "en", extra_head: str = "") -> str:
     canonical = SITE_URL + path
-    ar_alt = f'<link rel="alternate" hreflang="ar" href="{SITE_URL}/ar/">' if lang == "en" else \
-             f'<link rel="alternate" hreflang="en" href="{SITE_URL}/">'
+    ar_home = SITE_URL + "/"
+    en_home = SITE_URL + "/en/"
+    ar_alt = f'<link rel="alternate" hreflang="ar" href="{ar_home}">' if lang == "en" else \
+             f'<link rel="alternate" hreflang="en" href="{en_home}">' 
+    nav_items = NAV_AR if lang == "ar" else NAV
     nav_html = "".join(
         f'<a href="{href}"{" class=\'on\'" if path.startswith(href) else ""}>{esc(label)}</a>'
-        for href, label in NAV
+        for href, label in nav_items
     )
+    if lang == "ar":
+        nav_html += '<a href="/ar/sponsor/">للرعاة</a><a class="cta" href="/en/">English</a>'
+    else:
+        nav_html += '<a href="/sponsor/">Advertise</a><a class="cta" href="/">العربية</a>'
     ld = ""
     for s in (schema or []):
         ld += f'<script type="application/ld+json">{json.dumps(s, ensure_ascii=False)}</script>\n'
     dir_attr = ' dir="rtl"' if lang == "ar" else ""
+    brand_text = "مرقب" if lang == "ar" else SITE_NAME
+    footer_html = (
+        '<div class="wrap"><div><strong>مرقب</strong> — اختبار أدوات الذكاء الاصطناعي للعربية السعودية والخليجية.<br>'
+        '<span class="small">مستقل. كل رقم بمصدر أو موسوم بأنه غير مختبر. آخر تحديث: ١ ديسمبر ٢٠٢٦.</span></div>'
+        '<div class="small"><a href="/ar/methodology/">المنهجية</a> · <a href="/ar/about/">عن مرقب</a> · '
+        '<a href="/ar/sponsor/">للرعاة</a> · <a href="/llms.txt">llms.txt</a> · <a href="/rss.xml">RSS</a></div></div>'
+        if lang == "ar" else
+        f'<div class="wrap"><div><strong>{SITE_NAME}</strong> — {TAGLINE}.<br><span class="small">Independent. Every score is sourced or marked untested. Last full pass {TODAY}.</span></div>'
+        '<div class="small"><a href="/methodology/">Methodology</a> · <a href="/about/">About</a> · <a href="/submit/">Submit a tool</a><br>'
+        '<a href="/sponsor/">Advertise</a> · <a href="/llms.txt">llms.txt</a> · <a href="/rss.xml">RSS</a></div></div>'
+    )
     return f"""<!doctype html>
 <html lang="{lang}"{dir_attr}>
 <head>
@@ -181,6 +207,7 @@ def layout(title: str, desc: str, path: str, body: str, schema: list | None = No
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
+<link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
 <link rel="canonical" href="{canonical}">
 {ar_alt}
 <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
@@ -189,33 +216,26 @@ def layout(title: str, desc: str, path: str, body: str, schema: list | None = No
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{canonical}">
-<meta property="og:image" content="{SITE_URL}/static/og.svg">
+<meta property="og:image" content="{SITE_URL}/static/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{esc(title)}">
 <meta name="twitter:description" content="{esc(desc)}">
 <link rel="alternate" type="application/rss+xml" title="{SITE_NAME} — The Watch" href="{SITE_URL}/rss.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Noto+Naskh+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Noto+Kufi+Arabic:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/static/style.css">
 {ld}{extra_head}
 </head>
 <body>
 <header class="site"><div class="wrap">
-  <a class="brand" href="/"><span class="mark">م</span> {SITE_NAME}</a>
-  <nav class="main">{nav_html}<a href="/sponsor/">Advertise</a>{'<a href="/ar/">العربية</a>' if lang == 'en' else '<a href="/">EN</a>'}</nav>
+  <a class="brand" href="/"><span class="mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M7 27V14L16 7l9 7v13M11 27v-9h10v9M5 27h22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="12" r="2" fill="var(--coral)"/></svg></span> {brand_text}</a>
+  <nav class="main">{nav_html}</nav>
 </div></header>
 <main>
 {body}
 </main>
-<footer class="site"><div class="wrap">
-  <div><strong>{SITE_NAME}</strong> — {TAGLINE}.<br>
-  <span class="small">Independent. Every score is sourced or marked untested. Last full pass {TODAY}.</span></div>
-  <div class="small">
-    <a href="/methodology/">Methodology</a> · <a href="/about/">About</a> · <a href="/submit/">Submit a tool</a><br>
-    <a href="/sponsor/">Advertise</a> · <a href="/llms.txt">llms.txt</a> · <a href="/rss.xml">RSS</a>
-  </div>
-</div></footer>
+<footer class="site">{footer_html}</footer>
 </body></html>"""
 
 
@@ -244,7 +264,7 @@ def crumbs(items: list) -> dict:
 
 
 # ---------------------------------------------------------------- pages
-def build_home(tools, prompts) -> str:
+def build_home(tools, prompts, path="/") -> str:
     sourced = [t for t in tools if t["status"] == "sourced"]
     queued = [t for t in tools if t["status"] != "sourced"]
     featured = sorted(sourced, key=lambda t: (t["scores"]["gulf_dialect"] or 0), reverse=True)[:3]
@@ -367,7 +387,7 @@ def build_home(tools, prompts) -> str:
         "Marqab — Tested AI for Saudi &amp; Gulf Arabic (Najdi, Hijazi, Khaliji)",
         "Independent, dated testing of AI tools on real Saudi Arabic: Najdi, Hijazi, Khaliji, Arabizi and code-switching. "
         "Benchmark, directory and prompt library. Updated 1 December 2026.",
-        "/", body, [org_schema(), website, faq_schema],
+        path, body, [org_schema(), website, faq_schema],
     )
 
 
@@ -724,7 +744,249 @@ def build_page(slug: str) -> str:
                   [crumbs([("Home", "/"), (p["title"], f"/{slug}/")])])
 
 
-def build_ar_home(tools) -> str:
+
+def badge_ar(status: str) -> str:
+    label = {"sourced": "موثّق", "verified": "مختبر", "queued": "قيد الاختبار"}.get(status, "قيد الاختبار")
+    cls = "badge lab" if status == "verified" else ("badge queued" if status == "queued" else "badge")
+    return f'<span class="{cls}">{label}</span>'
+
+
+
+def build_ar_tools_index_v2(tools) -> str:
+    rows=""
+    for t in sorted(tools,key=lambda x:(0 if x["status"]=="verified" else 1 if x["status"]=="sourced" else 2,x["name"])):
+        st={"verified":"مختبر","sourced":"موثّق","queued":"قيد الاختبار"}.get(t["status"],"قيد الاختبار")
+        dia=t["scores"]["gulf_dialect"]
+        score="—" if dia is None else f"{dia:g}%"
+        search=esc((t["name_ar"]+" "+t["name"]+" "+t["vendor"]+" "+t["category"]).lower())
+        rows+=f"""<article class="tool-row" data-status="{t['status']}" data-search="{search}">
+<div class="row-main"><span class="row-status {t['status']}">{st}</span><a class="row-title" href="/ar/tools/{t['slug']}/">{esc(t['name_ar'])}</a><span class="row-sub">{esc(t['vendor'])} · {esc(t['country'])}</span></div>
+<div class="row-verdict">{esc(t['verdict_ar'])}</div><div class="row-score"><span class="score-num">{score}</span><span>درجة اللهجة</span></div><a class="row-open" aria-label="التفاصيل" href="/ar/tools/{t['slug']}/">↗</a></article>"""
+    body=f"""<div class="wrap explore"><div class="crumbs"><a href="/">الرئيسية</a> / الأدوات</div>
+<div class="section-head"><div><span class="eyebrow">الدليل الحي · {TODAY}</span><h1>أدوات الذكاء الاصطناعي على أرض الواقع</h1></div><a class="text-link" href="/ar/benchmark/">المعيار ↗</a></div>
+<p class="answer">{len(tools)} أداة ونموذجاً مع معلومات عن الترخيص والوصول والسعر، ودرجة اللهجة إذا وُجدت. «موثّق» يعني وجود مصدر منشور؛ «مختبر» يعني تشغيل حزمة مرقب مع نشر المخرجات؛ «قيد الاختبار» يعني أنه لا توجد درجة بعد.</p>
+<p class="section-intro">لا نخلط بين الفصحى واللهجة. افتح أي نتيجة لمعرفة ما نعرفه، وما لا نعرفه بعد.</p>
+<div class="explore-controls"><label class="searchbox"><span>⌕</span><input id="tool-search" type="search" placeholder="ابحث عن أداة، شركة، أو فئة…" aria-label="ابحث في الأدوات"><kbd>⌘ K</kbd></label><div class="filter-tabs"><button class="active" data-filter="all">الكل</button><button data-filter="sourced">موثّق</button><button data-filter="verified">مختبر</button><button data-filter="queued">قيد الاختبار</button></div></div>
+<div class="tool-list">{rows}</div><p id="empty-tools" class="empty-state" hidden>ما لقينا نتيجة. جرّب اسماً أو فئة ثانية.</p>
+<h2>كيف تقرأ الدليل</h2><ul><li><strong>موثّق:</strong> رقم منشور مع مصدر وتاريخ.</li><li><strong>مختبر:</strong> شُغّلت عليه حزمة مرقب؛ وقد تبقى الدرجة فارغة حتى تراجعها عين سعودية أصلية.</li><li><strong>قيد الاختبار:</strong> لم نختبره أو تعذر الوصول إليه. لا يعني ذلك أنه ضعيف.</li></ul><p><a href="/tools/">الدليل بالإنجليزية →</a></p>
+<script>const q=document.getElementById('tool-search');const tabs=[...document.querySelectorAll('.filter-tabs button')];let selected='all';function runFilter(){{const term=(q.value||'').trim().toLowerCase();let n=0;document.querySelectorAll('.tool-row').forEach(r=>{{const ok=(selected==='all'||r.dataset.status===selected)&&(!term||r.dataset.search.includes(term));r.hidden=!ok;if(ok)n++}});document.getElementById('empty-tools').hidden=n>0}}q.addEventListener('input',runFilter);tabs.forEach(b=>b.addEventListener('click',()=>{{selected=b.dataset.filter;tabs.forEach(x=>x.classList.toggle('active',x===b));runFilter()}}));document.addEventListener('keydown',e=>{{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){{e.preventDefault();q.focus()}}}});</script></div>"""
+    schema={"@context":"https://schema.org","@type":"ItemList","name":"دليل أدوات الذكاء الاصطناعي للعربية السعودية","itemListElement":[{"@type":"ListItem","position":i+1,"name":t["name_ar"],"url":f"{SITE_URL}/ar/tools/{t['slug']}/"} for i,t in enumerate(tools)]}
+    return layout("دليل أدوات الذكاء الاصطناعي للعربية السعودية | مرقب","أدوات ونماذج الذكاء الاصطناعي للعربية السعودية والخليج: حالة الدليل، مصادر الدرجات، الترخيص والسعر.","/ar/tools/",body,[crumbs([("الرئيسية","/"),("الأدوات","/ar/tools/")]),schema],lang="ar")
+
+def build_ar_tools_index(tools) -> str:
+    cards = ""
+    for t in tools:
+        score = t["scores"]["gulf_dialect"]
+        score_text = "لم تُنشر درجة لهجة" if score is None else f"درجة اللهجة المنشورة: {score:g}%"
+        cards += f"""<article class="card">
+  <div class="meta">{badge(t['status'])} <span>{esc(t['vendor'])}</span></div>
+  <h3><a href="/ar/tools/{t['slug']}/">{esc(t['name_ar'])}</a></h3>
+  <p>{esc(t['verdict_ar'])}</p>
+  <div class="meta"><span>{esc(t['country'])}</span><span>{score_text}</span></div>
+</article>"""
+    body = f"""<div class="wrap">
+<div class="crumbs"><a href="/">الرئيسية</a> / الأدوات</div>
+<h1>دليل أدوات الذكاء الاصطناعي للعربية السعودية</h1>
+<p class="answer">{len(tools)} أداة ونموذجاً مع معلومات عن الترخيص والوصول والسعر، ودرجة اللهجة إذا وُجدت. «موثّق» يعني وجود مصدر منشور؛ «مختبر» يعني تشغيل حزمة مرقب مع نشر المخرجات؛ «قيد الاختبار» يعني أنه لا توجد درجة بعد.</p>
+<p>لا نخلط بين الفصحى واللهجة. درجات اللهجة لا تظهر إلا بمصدر منشور أو تشغيل موثق، ولا نملأ الفراغات بالتخمين.</p>
+<div class="grid">{cards}</div>
+<h2>كيف تقرأ الدليل</h2>
+<ul><li><strong>موثّق:</strong> رقم منشور مع مصدر وتاريخ.</li><li><strong>مختبر:</strong> شُغّلت عليه حزمة مرقب؛ وقد تبقى الدرجة فارغة حتى تراجعها عين سعودية أصلية.</li><li><strong>قيد الاختبار:</strong> لم نختبره أو تعذر الوصول إليه. لا يعني ذلك أنه ضعيف.</li></ul>
+<p><a href="/tools/">الدليل بالإنجليزية →</a></p>
+</div>"""
+    schema = {"@context":"https://schema.org","@type":"ItemList","name":"دليل أدوات الذكاء الاصطناعي للعربية السعودية",
+              "itemListElement":[{"@type":"ListItem","position":i+1,"name":t["name_ar"],"url":f"{SITE_URL}/ar/tools/{t['slug']}/"} for i,t in enumerate(tools)]}
+    return layout("دليل أدوات الذكاء الاصطناعي للعربية السعودية | مرقب",
+                  "أدوات ونماذج الذكاء الاصطناعي للعربية السعودية والخليج: حالة الدليل، مصادر الدرجات، الترخيص والسعر.",
+                  "/ar/tools/", body, [crumbs([("الرئيسية","/"),("الأدوات","/ar/tools/")]),schema], lang="ar")
+
+
+def build_ar_tool_page(t) -> str:
+    scores = (score_bar("الفصحى / العام",t["scores"]["msa"])
+              + score_bar("اللهجة الخليجية",t["scores"]["gulf_dialect"])
+              + score_bar("السياق السعودي",t["scores"]["saudi_context"]))
+    ev = "".join(f'<tr><td>{esc(e["claim"])}</td><td>{esc(e["value"])}</td><td><a href="{esc(e["source_url"])}">{esc(e["source"])}</a> · {esc(e["date"])}</td></tr>' for e in t["evidence"])
+    evidence = f'<div class="tablewrap"><table><thead><tr><th>الادعاء</th><th>القيمة</th><th>المصدر</th></tr></thead><tbody>{ev}</tbody></table></div>' if ev else '<p>لا يوجد مصدر منشور مسجل بعد.</p>'
+    body = f"""<div class="wrap">
+<div class="crumbs"><a href="/">الرئيسية</a> / <a href="/ar/tools/">الأدوات</a> / {esc(t['name_ar'])}</div>
+<h1>{esc(t['name_ar'])}</h1>
+<p class="updated">{esc(t['country'])} · آخر تحقق: {esc(t['tested_on'] or 'لم يُختبر')} · {badge(t['status'])}</p>
+<p class="answer">{esc(t['verdict_ar'])}</p>
+<h2>الدرجات المتاحة</h2>
+{scores}
+<p class="small">الشرطة (—) تعني أن الدرجة غير متاحة، لا أنها صفر. حالة «مختبر» لا تعني أن مراجعة اللهجة البشرية اكتملت.</p>
+<h2>معلومات عملية</h2>
+<div class="tablewrap"><table><tbody>
+<tr><th>المزوّد</th><td>{esc(t['vendor'])}</td></tr>
+<tr><th>الترخيص</th><td>{esc(t['licence'])}</td></tr>
+<tr><th>طريقة الوصول</th><td>{esc(t['access'])}</td></tr>
+<tr><th>السعر المعلن</th><td>{esc(t['price_sar'])}</td></tr>
+</tbody></table></div>
+<h2>المصادر</h2>
+{evidence}
+<p style="margin-top:20px"><a class="btn ghost" href="{esc(t['url'])}" target="_blank" rel="noopener">زيارة الموقع الرسمي ↗</a></p>
+<p class="small"><a href="/tools/{t['slug']}/">English review →</a></p>
+</div>"""
+    schema={"@context":"https://schema.org","@type":"SoftwareApplication","name":t["name_ar"],"inLanguage":"ar",
+            "url":SITE_URL+f"/ar/tools/{t['slug']}/","description":t["verdict_ar"],
+            "applicationCategory":"AIApplication","author":{"@type":"Organization","name":t["vendor"]}}
+    return layout(f"{t['name_ar']} — تقييم الأداة | مرقب",t["verdict_ar"],f"/ar/tools/{t['slug']}/",body,
+                  [crumbs([("الرئيسية","/"),("الأدوات","/ar/tools/"),(t["name_ar"],f"/ar/tools/{t['slug']}/")]),schema],lang="ar")
+
+
+def build_ar_prompts_index(prompts) -> str:
+    cards=""
+    for p in prompts:
+        cards += f"""<article class="card"><div class="meta">{esc(p['context'])}</div>
+<h3><a href="/ar/prompts/{p['slug']}/">{esc(p['title_ar'])}</a></h3>
+<p>{esc(p['title'])}</p><div class="meta">{esc(p['difficulty'])}</div></article>"""
+    body=f"""<div class="wrap"><div class="crumbs"><a href="/">الرئيسية</a> / مكتبة الأوامر</div>
+<h1>مكتبة الأوامر العملية للسعودية والخليج</h1>
+<p class="answer">{len(prompts)} قالباً لمهام حقيقية: ردود واتساب، خطابات حكومية، عقود قوى، العربيزي، الاجتماعات، الفواتير، وخدمة العملاء. النص الأصلي للأمر محفوظ كما هو ليُنسخ إلى النموذج؛ والشرح والنتائج بالعربية حيث تتوفر.</p>
+<div class="grid">{cards}</div><p class="small"><a href="/prompts/">مكتبة الأوامر بالإنجليزية →</a></p></div>"""
+    return layout("مكتبة أوامر الذكاء الاصطناعي للسعودية | مرقب","قوالب أوامر للنجدي والحجازي والخليجي والعربيزي وسياق الأعمال السعودي.","/ar/prompts/",body,
+                  [crumbs([("الرئيسية","/"),("مكتبة الأوامر","/ar/prompts/")])],lang="ar")
+
+
+def build_ar_prompt_page(p) -> str:
+    variants="".join(f'<h3>{esc(k)}</h3><div class="ar" style="background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 20px">{esc(v)}</div>' for k,v in p["variants"].items())
+    body=f"""<div class="wrap"><div class="crumbs"><a href="/">الرئيسية</a> / <a href="/ar/prompts/">مكتبة الأوامر</a></div>
+<h1>{esc(p['title_ar'])}</h1><p class="updated">{esc(p['context'])} · {esc(p['difficulty'])} · {TODAY}</p>
+<p class="answer">انسخ نص الأمر الأصلي باللغة الإنجليزية كما هو، ثم راجع النتيجة باللهجة المناسبة قبل استخدامها.</p>
+<h2>الأمر الأصلي</h2><button class="copybtn" onclick="navigator.clipboard.writeText(document.getElementById('p').innerText);this.innerText='تم النسخ'">نسخ</button>
+<pre id="p" dir="ltr">{esc(p['prompt'])}</pre>
+<h2>أمثلة باللهجات</h2>{variants}
+<h2>تنبيه قبل الاستخدام</h2><p>الأمر يساعد على الصياغة ولا يثبت صحة الأنظمة أو الأرقام. راجع الوقائع الحساسة من مصدر رسمي.</p>
+<p class="small"><a href="/prompts/{p['slug']}/">English details →</a></p></div>"""
+    return layout(f"{p['title_ar']} | مرقب",p["why"],f"/ar/prompts/{p['slug']}/",body,
+                  [crumbs([("الرئيسية","/"),("مكتبة الأوامر","/ar/prompts/"),(p["title_ar"],f"/ar/prompts/{p['slug']}/")])],lang="ar")
+
+
+def build_ar_static_pages() -> dict[str,str]:
+    pages={}
+    context_body="""<div class="wrap"><div class="crumbs"><a href="/">الرئيسية</a> / السياق السعودي</div>
+<h1>السياق السعودي: أكثر من ترجمة الكلمات</h1>
+<p class="answer">اللهجة نصف التحدي؛ والنصف الآخر هو فهم الإجراءات والمنصات والثقافة المحلية. استخدم الذكاء الاصطناعي للصياغة والتلخيص، لا لاتخاذ قرار نظامي أو مالي.</p>
+<div class="grid">
+<article class="card"><h3><a href="/ar/context/absher/">أبشر والمراسلات الحكومية</a></h3><p>اكتب المسودة، لكن لا تشارك رمز تحقق أو رقم هوية، وتحقق من الإجراء في المصدر الرسمي.</p></article>
+<article class="card"><h3><a href="/ar/context/qiwa/">قوى وأسئلة العمل</a></h3><p>اطلب شرح النص الذي تقدمه فقط؛ لا تسمح للنموذج باختراع مادة أو مهلة أو غرامة.</p></article>
+<article class="card"><h3><a href="/ar/context/zatca/">الفوترة الإلكترونية وزاتكا</a></h3><p>يمكن للذكاء الاصطناعي تحسين وصف البند، لا إنشاء نسبة الضريبة أو الإجمالي أو رمز الفاتورة.</p></article>
+<article class="card"><h3><a href="/ar/context/business-culture/">ثقافة الأعمال السعودية</a></h3><p>درجة الرسمية واللقب والتمهيد تحمل معنى العلاقة؛ طابقها مع الموقف ولا تبالغ في الألقاب.</p></article>
+</div><p class="small"><a href="/context/">English context guides →</a></p></div>"""
+    pages['context']=layout("السياق السعودي للذكاء الاصطناعي | مرقب","أبشر، قوى، زاتكا وثقافة الأعمال: ما يصلح للذكاء الاصطناعي وما يجب التحقق منه.","/ar/context/",context_body,lang="ar")
+    entries={
+    'absher':("أبشر والمراسلات الحكومية","استخدم الذكاء الاصطناعي لصياغة الخطاب وترتيب المستندات، لا لتسجيل الدخول أو الإرسال أو تحديد الأهلية. لا تشارك رقم الهوية أو كلمة المرور أو رمز التحقق. تحقق من الإجراء والرسوم والمهلة في أبشر أو الجهة الحكومية الرسمية قبل التصرف."),
+    'qiwa':("قوى وأسئلة العمل","ألصق نص البند الحالي واطلب شرح ما يقوله النص فقط. لا تطلب من النموذج تقرير قابلية التنفيذ القانوني، ولا تقبل مادة نظامية أو مهلة أو غرامة لم ترد في النص. راجع النسخة المسجلة في قوى واستعن بمختص في النزاع أو القرار."),
+    'zatca':("الفوترة الإلكترونية وزاتكا","يمكن استخدام النموذج لتحسين وصف السلعة أو الخدمة بالعربية والإنجليزية. لا تستخدمه لإنشاء نسبة الضريبة أو التصنيف أو الإجمالي أو UUID أو رمز QR؛ هذه القيم تأتي من نظام الفوترة المعتمد. افحص تطابق الوصفين والكمية والوحدة يدوياً."),
+    'business-culture':("ثقافة الأعمال السعودية","في المراسلات السعودية، مستوى الرسمية واللقب والتمهيد تحدد النبرة. لقب واحد صحيح أفضل من تكديس الألقاب. اجعل الرفض مهذباً مع سبب وبديل، ولا تدع النموذج يختلق اقتباساً دينياً أو مرجعاً قبلياً. اللهجة مناسبة في المحادثة الداخلية، والفصحى للمخاطبات الرسمية."),
+    }
+    for slug,(title,txt) in entries.items():
+        body=f'''<div class="wrap"><div class="crumbs"><a href="/">الرئيسية</a> / <a href="/ar/context/">السياق السعودي</a> / {esc(title)}</div><h1>{esc(title)}</h1><p class="updated">تحديث {TODAY}</p><p class="answer">{esc(txt)}</p><div class="note"><strong>القاعدة:</strong> دع النموذج يصوغ ما قررته أنت؛ لا تدعه يقرر بدلاً منك.</div><p><a href="/ar/prompts/">مكتبة الأوامر العملية ↗</a></p></div>'''
+        pages['context/'+slug]=layout(f"{title} | مرقب",txt,f"/ar/context/{slug}/",body,lang="ar")
+    sub_body=f"""<div class="wrap"><div class="crumbs"><a href="/">الرئيسية</a> / النشرة</div><h1>النشرة: نشرة مرقب</h1>
+<p class="answer">رسالة قصيرة عن أدوات الذكاء الاصطناعي التي تعمل فعلاً بالعربية السعودية: ما تغيّر، وما اختبرناه، وما بقي بلا دليل.</p>
+<p><a class="btn accent" href="{NEWSLETTER_URL}" target="_blank" rel="noopener">اشترك مجاناً على Beehiiv ↗</a></p>
+<p class="small">صفحة الاشتراك مستضافة لدى Beehiiv. الأرشيف العام للموقع هنا، و<a href="/newsletter/issue-001/">العدد الأول</a> متاح للقراءة.</p></div>"""
+    pages['newsletter']=layout("نشرة مرقب — الذكاء الاصطناعي بالعربية السعودية","اشترك في نشرة قصيرة عن أدوات الذكاء الاصطناعي واللهجات السعودية.","/ar/newsletter/",sub_body,lang="ar")
+    meth_body=f"""<div class="wrap"><div class="crumbs"><a href="/">الرئيسية</a> / المنهجية</div><h1>كيف نقيّم الأدوات</h1>
+<p class="answer">لا ننشر درجة إلا بمصدر منشور أو تشغيل موثق. «مختبر» يصف حصول التشغيل، وليس مراجعة بشرية مكتملة. الدرجة العددية تنتظر مراجعة متحدث أصلي للهجة.</p>
+<h2>حالات الدليل</h2><ul><li><strong>موثّق:</strong> رقم منشور مع رابط وتاريخ.</li><li><strong>مختبر:</strong> مخرجات حزمة مرقب محفوظة، وقد تكون الدرجة معلقة للمراجعة.</li><li><strong>قيد الاختبار:</strong> لا توجد مخرجات موثقة ولا درجة.</li></ul>
+<h2>الأبعاد</h2><p>النجدي، الحجازي، الخليجي، العربيزي، المزج بين العربية والإنجليزية، السياق السعودي، والالتزام بالتعليمات وعدم الاختلاق.</p>
+<p><a href="/lab/gemini-web-auto-2026-12-01/">نتائج التشغيل الخام لجيميناي — بلا درجة حتى الآن</a></p><p><a href="/methodology/">Full methodology in English →</a></p></div>"""
+    pages['methodology']=layout("منهجية مرقب لتقييم الذكاء الاصطناعي | مرقب","مصادر، تشغيل موثق، ومراجعة بشرية قبل نشر درجة للهجات السعودية.","/ar/methodology/",meth_body,lang="ar")
+    about_body="""<div class="wrap"><div class="crumbs"><a href="/">الرئيسية</a> / عن مرقب</div><h1>عن مرقب</h1><p class="answer">مرقب دليل واختبار مستقل لأدوات الذكاء الاصطناعي في السعودية والخليج. نركّز على النجدي والحجازي والخليجي والعربيزي والمزج بين العربية والإنجليزية والسياق المحلي.</p><p>كل رقم له مصدر وتاريخ أو تشغيل موثق. لا نبيع الدرجات، والرعاية تُعلَّم بوضوح ولا تغيّر التقييم.</p><p><a href="/ar/methodology/">اقرأ المنهجية</a></p></div>"""
+    pages['about']=layout("عن مرقب | دليل الذكاء الاصطناعي العربي","مرقب دليل مستقل لأدوات الذكاء الاصطناعي في العربية السعودية والخليج.","/ar/about/",about_body,lang="ar")
+    sponsor_body=f"""<div class="wrap"><div class="crumbs"><a href="/">الرئيسية</a> / الرعاية</div><h1>رعاية مرقب — الأسعار التأسيسية</h1>
+<p class="answer">ثلاثة رعاة أوائل، لمدة ثلاثة أشهر. لا تشتري الرعاية درجة أو ترتيباً أو رأياً إيجابياً؛ وتظهر بوضوح بوسم «إعلان».</p>
+<div class="tablewrap"><table><thead><tr><th>الموضع</th><th>ريال/شهر لأول ٣ رعاة</th></tr></thead><tbody>
+<tr><td>ظهور مميز في دليل الأدوات</td><td>٥٠٠</td></tr><tr><td>راعي النشرة — الموضع الرئيسي</td><td>٧٥٠</td></tr><tr><td>راعي دليل سياقي</td><td>٦٠٠</td></tr><tr><td>مساحة جانبية في المعيار</td><td>٧٥٠</td></tr><tr><td>تذييل صفحة أمر</td><td>٤٠٠</td></tr><tr><td>النشرة — موضع ثانوي</td><td>٣٠٠</td></tr></tbody></table></div>
+<p><strong>جميع المواضع الستة: ٣٬٣٠٠ ريال شهرياً</strong> لأول ثلاثة أشهر (الحساب الكامل ظاهر في الجدول).</p>
+<p>للتواصل: <a href="mailto:raqeeb@euphoriaexperiences.com?subject=SPONSOR">راسلنا عن الرعاية</a>. <a href="/sponsor/one-pager/">الملخص بالإنجليزية</a>.</p></div>"""
+    pages['sponsor']=layout("رعاية مرقب — الأسعار التأسيسية","أسعار الرعاية التأسيسية لنشرة ودليل مرقب، مع فصل الإعلان عن التقييم.","/ar/sponsor/",sponsor_body,lang="ar")
+    return pages
+
+
+def ar_digits(value) -> str:
+    return str(value).translate(str.maketrans("0123456789", "٠١٢٣٤٥٦٧٨٩"))
+
+
+def build_ar_home_v2(tools, prompts, path="/") -> str:
+    def cat_ar(s):
+        return {"Open-weight Arabic LLM":"نموذج عربي مفتوح","Sovereign Arabic LLM":"نموذج سيادي","Frontier chat assistant":"مساعد محادثة","Speech recognition":"تعرّف على الكلام","Text to speech":"تحويل النص إلى كلام","Translation":"ترجمة","Arabic RAG model":"بحث واسترجاع عربي","Regional API model":"نموذج إقليمي عبر API","Saudi consumer assistant":"مساعد سعودي"}.get(s,s)
+    rows=""
+    ordered=sorted(tools,key=lambda t:(0 if t["status"]=="verified" else 1 if t["status"]=="sourced" else 2,t["name"]))
+    for t in ordered:
+        st={"verified":"مختبر","sourced":"موثّق","queued":"قيد الاختبار"}.get(t["status"],"قيد الاختبار")
+        dia=t["scores"]["gulf_dialect"]
+        score="—" if dia is None else f"{ar_digits(f'{dia:g}')}٪"
+        search=esc((t["name_ar"]+" "+t["name"]+" "+t["vendor"]+" "+t["category"]).lower())
+        rows+=f"""<article class="tool-row" data-status="{t['status']}" data-search="{search}">
+  <div class="row-main"><span class="row-status {t['status']}">{st}</span>
+    <a class="row-title" href="/ar/tools/{t['slug']}/">{esc(t['name_ar'])}</a>
+    <span class="row-sub">{esc(cat_ar(t['category']))} · {esc(t['country'])}</span></div>
+  <div class="row-verdict">{esc(t['verdict_ar'])}</div>
+  <div class="row-score"><span class="score-num">{score}</span><span>درجة اللهجة</span></div>
+  <a class="row-open" aria-label="التفاصيل" href="/ar/tools/{t['slug']}/">↗</a>
+</article>"""
+    dialect_count=sum(1 for t in tools if t["scores"]["gulf_dialect"] is not None)
+    lab_count=sum(1 for t in tools if t["status"]=="verified")
+    body=f"""<div class="wrap explore">
+<section class="ar-masthead">
+  <div class="mast-copy">
+    <div class="kicker"><span class="dot"></span> مرقب · رصد واختبار الذكاء الاصطناعي العربي</div>
+    <h1>الذكاء الاصطناعي الذي <em>يفهمنا</em> — لا الفصحى وحدها.</h1>
+    <p class="mast-lede">دليل مستقل لأدوات الذكاء الاصطناعي على أرض السعودية والخليج: نجدي، حجازي، خليجي، عربيزي، وسياق الأعمال الحقيقي.</p>
+    <div class="hero-actions"><a class="btn accent" href="/ar/benchmark/">اكتشف فجوة اللهجة ↗</a><a class="btn ghost" href="/ar/prompts/">جرّب أمراً عملياً</a></div>
+  </div>
+  <div class="tower-card" aria-hidden="true"><div class="tower-sky">{ar_digits(TODAY.split('-')[2])} / {ar_digits(TODAY.split('-')[1])}</div><svg viewBox="0 0 180 180" role="img"><path d="M42 148V78L90 42l48 36v70" fill="none" stroke="currentColor" stroke-width="5"/><path d="M58 148v-42h64v42M70 92h40M90 73v17" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="90" cy="62" r="7" fill="var(--accent)"/><path d="M30 148h120" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg><span>نراقب. نختبر. نوثّق.</span></div>
+</section>
+
+<section class="pulse-strip" aria-label="ملخص الدليل">
+  <div><strong>{ar_digits(len(tools))}</strong><span>أداة في الدليل</span></div>
+  <div><strong>{ar_digits(dialect_count)}</strong><span>أدوات لها رقم لهجة منشور</span></div>
+  <div><strong>{ar_digits(lab_count)}</strong><span>تشغيل مختبري موثّق</span></div>
+  <div><strong>{ar_digits(len(prompts))}</strong><span>أمراً عملياً مجانياً</span></div>
+  <small>آخر تحديث · {ar_digits(1)} ديسمبر ٢٠٢٦</small>
+</section>
+
+<section class="lab-callout">
+  <div class="lab-index">٠١ / تشغيل مرقب</div>
+  <div><span class="row-status verified">مخرجات خام</span><h2>جيميناي: ماذا حدث عندما طلبنا منه النجدي؟</h2>
+  <p>رفض إعادة صياغة جملة حجازية بسيطة، ثم استخدم عبارة «نود إفادتكم» رغم منعها في اختبار المزج اللغوي. نشرنا الأوامر والمخرجات كاملة؛ الدرجة تنتظر مراجعة متحدث أصلي.</p></div>
+  <a class="text-link" href="/lab/gemini-web-auto-2026-12-01/">شاهد التشغيل كاملاً ↗</a>
+</section>
+
+<section class="explore-section">
+  <div class="section-head"><div><span class="eyebrow">الدليل الحي · {TODAY}</span><h2>الأدوات على أرض الواقع</h2></div><a class="text-link" href="/ar/tools/">كل الأدوات ↗</a></div>
+  <p class="section-intro">لا ترتيب مدفوعاً ولا درجة تخمينية. افتح أي أداة لترى المصادر، وحدود الدليل، وما نعرفه فعلاً.</p>
+  <div class="explore-controls"><label class="searchbox"><span>⌕</span><input id="tool-search" type="search" placeholder="ابحث عن أداة، شركة، أو فئة…" aria-label="ابحث في الأدوات"><kbd>⌘ K</kbd></label>
+    <div class="filter-tabs"><button class="active" data-filter="all">الكل</button><button data-filter="sourced">موثّق</button><button data-filter="verified">مختبر</button><button data-filter="queued">قيد الاختبار</button></div></div>
+  <div class="tool-list">{rows}</div>
+  <p id="empty-tools" class="empty-state" hidden>ما لقينا نتيجة. جرّب اسماً أو فئة ثانية.</p>
+</section>
+
+<section class="gap-band"><div class="gap-copy"><span class="eyebrow">النتيجة التي صنعت مرقب</span><h2>الفجوة ليست في العربية. في اللهجة.</h2><p>أفضل متوسط عام لا يعني أفضل محادثة مع عميلك. اقرأ المصدر والتاريخ قبل قرار الشراء.</p><a class="text-link" href="/ar/benchmark/">اقرأ المعيار والمصادر ↗</a></div>
+<div class="gap-number"><strong>٧٥٫٣٦٪</strong><span>فالكون H1 · متوسط عام</span><i></i><strong class="gap-low">٥١٪</strong><span>تقريباً · مقياس اللهجة المنشور</span></div></section>
+
+<section class="prompt-band"><div><span class="eyebrow">من المكتبة</span><h2>أوامر تنفع في شغلنا اليومي</h2><p>واتساب، أبشر، قوى، العربيزي، واجتماعات عربي/إنجليزي — مع اللهجة والمطبّات مكتوبة بوضوح.</p></div><a class="btn ghost" href="/ar/prompts/">تصفّح مكتبة الأوامر ↗</a></section>
+
+<section class="subscribe-band"><div><span class="eyebrow">نشرة مرقب</span><h2>خلاصة أسبوعية، بلا ضجيج.</h2><p>ما تغيّر في النماذج، وما اختبرناه، وما لم نستطع التحقق منه.</p></div><a class="btn accent" href="{NEWSLETTER_URL}" target="_blank" rel="noopener">اشترك مجاناً على Beehiiv ↗</a></section>
+
+<script>
+const q=document.getElementById('tool-search');
+const tabs=[...document.querySelectorAll('.filter-tabs button')];
+let selected='all';
+function filterTools(){{const term=(q.value||'').trim().toLowerCase();let shown=0;document.querySelectorAll('.tool-row').forEach(row=>{{const okStatus=selected==='all'||row.dataset.status===selected;const okText=!term||row.dataset.search.includes(term);row.hidden=!(okStatus&&okText);if(!row.hidden)shown++}});document.getElementById('empty-tools').hidden=shown>0}}
+q.addEventListener('input',filterTools);tabs.forEach(b=>b.addEventListener('click',()=>{{selected=b.dataset.filter;tabs.forEach(x=>x.classList.toggle('active',x===b));filterTools()}}));
+document.addEventListener('keydown',e=>{{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){{e.preventDefault();q.focus()}}}});
+</script>
+</div>"""
+    schema=[org_schema(),{"@context":"https://schema.org","@type":"WebPage","name":"مرقب — دليل الذكاء الاصطناعي العربي","inLanguage":"ar","url":SITE_URL+path}]
+    return layout("مرقب — دليل الذكاء الاصطناعي للعربية السعودية والخليجية",
+                  "دليل مستقل واختبارات موثقة لأدوات الذكاء الاصطناعي على اللهجات السعودية والخليجية، مع مكتبة أوامر مجانية.",
+                  path,body,schema,lang="ar")
+
+def build_ar_home(tools, path="/") -> str:
     rows = ""
     for t in tools:
         msa, dia = t["scores"]["msa"], t["scores"]["gulf_dialect"]
@@ -732,7 +994,7 @@ def build_ar_home(tools) -> str:
             continue
         msa_s = "—" if msa is None else f"{msa:g}%"
         dia_s = "—" if dia is None else f"{dia:g}%"
-        rows += (f'<tr><td><a href="/tools/{t["slug"]}/">{esc(t["name"])}</a></td>'
+        rows += (f'<tr><td><a href="/ar/tools/{t["slug"]}/">{esc(t["name_ar"])}</a></td>'
                  f'<td class="num">{msa_s}</td><td class="num">{dia_s}</td></tr>')
     body = f"""<div class="wrap">
 <div class="hero">
@@ -746,8 +1008,8 @@ def build_ar_home(tools) -> str:
   الاختبار» ولا نخمّنه.</p>
   <div class="hero-actions">
     <a class="btn" href="/ar/benchmark/">لوحة الفجوة اللغوية</a>
-    <a class="btn ghost" href="/prompts/">مكتبة الأوامر</a>
-    <a class="btn ghost" href="/">English</a>
+    <a class="btn ghost" href="/ar/prompts/">مكتبة الأوامر</a>
+    <a class="btn ghost" href="/en/">English</a>
   </div>
 </div>
 
@@ -771,15 +1033,15 @@ def build_ar_home(tools) -> str:
   <h2>كيف نقيّم</h2>
   <p>لا نبيع درجات. كل رقم في الموقع إما من مصدر منشور برابط وتاريخ، أو من تشغيل خاص بنا لحزمة اختبار اللهجة،
   أو مكتوب عنه «قيد الاختبار». الاشتراكات المدفوعة تُعلَّم بوضوح ولا تدخل لوحة التقييم.</p>
-  <p><a href="/methodology/">المنهجية الكاملة</a></p>
+  <p><a href="/ar/methodology/">المنهجية الكاملة</a></p>
 </section>
 </div>"""
     schema = [{"@context": "https://schema.org", "@type": "WebPage", "name": "مرقب — اختبار أدوات الذكاء الاصطناعي للعربية السعودية",
-               "inLanguage": "ar", "url": SITE_URL + "/ar/", "isPartOf": {"@type": "WebSite", "name": SITE_NAME, "url": SITE_URL}}]
+               "inLanguage": "ar", "url": SITE_URL + path, "isPartOf": {"@type": "WebSite", "name": SITE_NAME, "url": SITE_URL}}]
     return layout("مرقب — اختبار أدوات الذكاء الاصطناعي للعربية السعودية والخليجية",
                   "اختبار مستقل ومؤرّخ لأدوات الذكاء الاصطناعي على اللهجات السعودية (نجدي، حجازي، خليجي) والعربيزي "
                   "والسياق السعودي. كل رقم بمصدر، وما لم يُختبر مكتوب عنه قيد الاختبار.",
-                  "/ar/", body, [org_schema()] + schema, lang="ar")
+                  path, body, [org_schema()] + schema, lang="ar")
 
 
 def build_ar_benchmark(tools) -> str:
@@ -790,7 +1052,7 @@ def build_ar_benchmark(tools) -> str:
             continue
         msa_s = "—" if msa is None else f"{msa:g}%"
         dia_s = "—" if dia is None else f"{dia:g}%"
-        rows += (f'<tr><td><a href="/tools/{t["slug"]}/">{esc(t["name"])}</a></td>'
+        rows += (f'<tr><td><a href="/ar/tools/{t["slug"]}/">{esc(t["name_ar"])}</a></td>'
                  f'<td class="num">{msa_s}</td><td class="num">{dia_s}</td></tr>')
     body = f"""<div class="wrap">
 <div class="crumbs"><a href="/">الرئيسية</a> / فجوة اللهجة</div>
@@ -1119,7 +1381,9 @@ def main() -> None:
     DIST.mkdir(parents=True)
 
     routes = ["/"]
-    write("index.html", build_home(tools, prompts))
+    write("index.html", build_ar_home_v2(tools, prompts, "/"))
+    write("en/index.html", build_home(tools, prompts, "/en/"))
+    routes.append("/en/")
 
     write("tools/index.html", build_tools_index(tools))
     routes.append("/tools/")
@@ -1142,10 +1406,23 @@ def main() -> None:
         write(f"{slug}/index.html", build_page(slug))
         routes.append(f"/{slug}/")
 
-    write("ar/index.html", build_ar_home(tools))
+    write("ar/index.html", build_ar_home_v2(tools, prompts, "/"))
     routes.append("/ar/")
     write("ar/benchmark/index.html", build_ar_benchmark(tools))
     routes.append("/ar/benchmark/")
+    write("ar/tools/index.html", build_ar_tools_index_v2(tools))
+    routes.append("/ar/tools/")
+    for t in tools:
+        write(f"ar/tools/{t['slug']}/index.html", build_ar_tool_page(t))
+        routes.append(f"/ar/tools/{t['slug']}/")
+    write("ar/prompts/index.html", build_ar_prompts_index(prompts))
+    routes.append("/ar/prompts/")
+    for p in prompts:
+        write(f"ar/prompts/{p['slug']}/index.html", build_ar_prompt_page(p))
+        routes.append(f"/ar/prompts/{p['slug']}/")
+    for slug, page_html in build_ar_static_pages().items():
+        write(f"ar/{slug}/index.html", page_html)
+        routes.append(f"/ar/{slug}/")
 
     write("newsletter/index.html", build_newsletter_index())
     routes.append("/newsletter/")
@@ -1167,7 +1444,9 @@ def main() -> None:
             for t in tools if any(t["scores"][k] is not None for k in t["scores"])],
     }, ensure_ascii=False, indent=2))
     write("static/style.css", (STATIC / "style.css").read_text(encoding="utf-8"))
-    write("static/og.svg", og_svg())
+    write("static/og.svg", (STATIC / "og.svg").read_text(encoding="utf-8"))
+    write("static/favicon.svg", (STATIC / "favicon.svg").read_text(encoding="utf-8"))
+    shutil.copyfile(STATIC / "og.png", DIST / "static" / "og.png")
     write("404.html", layout("Not found | Marqab", "Page not found.", "/404.html",
                              '<div class="wrap" style="padding:80px 0"><h1>404</h1>'
                              '<p class="lede">That page is not here. Try the '
