@@ -210,18 +210,19 @@ dialect competence. That gap is Marqab's core published result ("The Dialect Gap
 **Who reads it.** Product and innovation leads in Saudi organisations, government digitisation staff, and founders
 building Arabic-first products — people within a week of a purchasing decision.
 
-**Early Sponsor rates (first three sponsors, three-month term):**
+**Founding rates — first three sponsors only, 40% off list, three-month commitment:**
 
-| Placement | Early (SAR/month) |
-|---|---|
-| Directory featured listing | 500 |
-| Prompt page footer | 500 |
-| Newsletter primary | 750 |
-| Newsletter secondary | 500 |
-| Context guide sponsor | 600 |
-| Benchmark sidebar | 750 |
+| Placement | List (SAR/month) | Founding (SAR/month) |
+|---|---|---|
+| Directory featured listing | 1,500 | 900 |
+| Prompt page footer | 900 | 540 |
+| Newsletter primary | 2,200 | 1,320 |
+| Newsletter secondary | 750 | 450 |
+| Context guide sponsor | 1,800 | 1,080 |
+| Benchmark sidebar | 2,500 | 1,500 |
 
-Each placement is separately priced at **SAR 500–750/month** for the first three months; no bundle purchase is required.
+Founding rate is **40% off list** for the first three sponsors on a three-month commitment. Each placement is bought
+separately — no bundle, no minimum — and the list price applies from the fourth sponsor.
 
 **What money cannot buy.** No score, no badge, no rank, no favourable verdict, no place in the benchmark. Sponsored
 content is labelled and excluded from `llms.txt` and the JSON API.
@@ -241,19 +242,20 @@ intent, usually within a week of a purchasing decision.
 
 ## Early Sponsor rate (first three sponsors only)
 
-Marqab launched on 1 Dec 2026. The first three sponsors get founding rates for three months, in exchange for a
+Marqab launched on 1 Dec 2026. The first three sponsors get 40% off list for three months, in exchange for a
 three-month commitment and permission to be named.
 
-| Format | Placement | Early rate (SAR/month) | After launch (SAR/month) |
+| Format | Placement | Founding (SAR/month) | List (SAR/month) |
 |---|---|---|---|
-| Directory featured listing | Top of one category in `/tools/` | 500 | 1,500 |
-| Prompt library sponsor | One prompt page, footer block | 500 | 900 |
-| Newsletter primary | The Watch, top block | 750 | 2,200 |
-| Newsletter secondary | The Watch, footer block | 500 | 750 |
-| Context guide sponsor | One `/context/` guide (Absher, Qiwa, ZATCA, culture) | 600 | 1,800 |
-| Benchmark sidebar | `/benchmark/` aside | 750 | 2,500 |
+| Directory featured listing | Top of one category in `/tools/` | 900 | 1,500 |
+| Prompt library sponsor | One prompt page, footer block | 540 | 900 |
+| Newsletter primary | The Watch, top block | 1,320 | 2,200 |
+| Newsletter secondary | The Watch, footer block | 450 | 750 |
+| Context guide sponsor | One `/context/` guide (Absher, Qiwa, ZATCA, culture) | 1,080 | 1,800 |
+| Benchmark sidebar | `/benchmark/` aside | 1,500 | 2,500 |
 
-Each placement is bought separately at **SAR 500–750/month** for the first three months. There is no bundle to buy and no minimum number of placements.
+Founding rate is **40% off list** for the first three sponsors, on a three-month commitment and permission to be named.
+Each placement is bought separately: no bundle, no minimum. The list price applies from the fourth sponsor.
 
 No payment is due before the placement is live and you have seen the impression page. First month is invoice-on-sight,
 not prepaid.

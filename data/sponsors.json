@@ -24,35 +24,35 @@
       "kind": "open",
       "placement_en": "Directory featured listing",
       "placement_ar": "ظهور مميز في الدليل",
-      "rate": 500
+      "rate": 900
     },
     {
       "id": "open-prompts",
       "kind": "open",
       "placement_en": "Prompt library sponsor",
       "placement_ar": "رعاية مكتبة الأوامر",
-      "rate": 500
+      "rate": 540
     },
     {
       "id": "open-newsletter",
       "kind": "open",
       "placement_en": "Newsletter primary (The Watch)",
       "placement_ar": "النشرة — الموضع الأول",
-      "rate": 750
+      "rate": 1320
     },
     {
       "id": "open-context",
       "kind": "open",
       "placement_en": "Context guide sponsor",
       "placement_ar": "رعاية دليل السياق",
-      "rate": 600
+      "rate": 1080
     },
     {
       "id": "open-benchmark",
       "kind": "open",
       "placement_en": "Benchmark sidebar",
       "placement_ar": "جانب صفحة المقارنة",
-      "rate": 750
+      "rate": 1500
     }
   ]
 }

@@ -24,5 +24,252 @@
     "thread_id": "7b735195-cf5d-4bb2-bc86-51eefff9feeb",
     "sent_at": "2026-12-01T21:15:20Z",
     "ok": true
+  },
+  {
+    "from": "betterbell398@agentmail.to",
+    "to": [
+      "contact.us@arabic.ai"
+    ],
+    "subject": "Arabic.AI (Tarjama): one question about Arabic dialect",
+    "chars": 837,
+    "status": 200,
+    "message_id": "<010001a233b98ac9-ce6ce462-2cad-4cb7-a180-0d85a7f71c10-000000@email.amazonses.com>",
+    "thread_id": "76ea1cf6-9a89-4a3d-b701-94eaed128a41",
+    "sent_at": "2026-12-01T22:28:47Z",
+    "ok": true
+  },
+  {
+    "from": "betterbell398@agentmail.to",
+    "to": [
+      "support@fanar.qa"
+    ],
+    "subject": "Fanar: one question about Arabic dialect",
+    "chars": 775,
+    "status": 200,
+    "message_id": "<010001a233b99a72-2e289936-7516-49b8-83ed-e9e1dd2bcc3d-000000@email.amazonses.com>",
+    "thread_id": "93022165-e0d6-40de-9e0a-819491fda0d3",
+    "sent_at": "2026-12-01T22:28:51Z",
+    "ok": true
+  },
+  {
+    "from": "betterbell398@agentmail.to",
+    "to": [
+      "info@thedar.ai"
+    ],
+    "subject": "TheDar.AI: one question about Arabic dialect",
+    "chars": 821,
+    "status": 200,
+    "message_id": "<010001a233b9a91f-9db60603-262d-4ec1-b678-e42beaa51c87-000000@email.amazonses.com>",
+    "thread_id": "0c06e1cc-f927-4d5e-9853-c69224ea4779",
+    "sent_at": "2026-12-01T22:28:55Z",
+    "ok": true
+  },
+  {
+    "from": "betterbell398@agentmail.to",
+    "to": [
+      "deep@deep.sa"
+    ],
+    "subject": "Deep.SA: one question about Arabic dialect",
+    "chars": 833,
+    "status": 200,
+    "message_id": "<010001a233b9b8c1-fb43b841-2e89-42a2-b09b-f781831d3a4e-000000@email.amazonses.com>",
+    "thread_id": "c7bd169a-15bd-4ae3-a165-ded223f6ebbb",
+    "sent_at": "2026-12-01T22:28:59Z",
+    "ok": true
+  },
+  {
+    "from": "betterbell398@agentmail.to",
+    "to": [
+      "info@newera.ai"
+    ],
+    "subject": "Newera.ai: one question about Arabic dialect",
+    "chars": 796,
+    "status": 200,
+    "message_id": "<010001a233b9c8ee-88cd0c80-631a-4666-8fb9-b4973f7a5785-000000@email.amazonses.com>",
+    "thread_id": "a59f9a9e-488f-4267-b1e0-6e36baa24786",
+    "sent_at": "2026-12-01T22:29:03Z",
+    "ok": true
+  },
+  {
+    "from": "betterbell398@agentmail.to",
+    "to": [
+      "hello@orbii.ai"
+    ],
+    "subject": "Orbii: one question about Arabic dialect",
+    "chars": 756,
+    "status": 429,
+    "message_id": null,
+    "thread_id": null,
+    "sent_at": "2026-12-01T22:29:07Z",
+    "ok": false
+  },
+  {
+    "from": "betterbell398@agentmail.to",
+    "to": [
+      "info@saal.ai"
+    ],
+    "subject": "SAAL: one question about Arabic dialect",
+    "chars": 800,
+    "status": 429,
+    "message_id": null,
+    "thread_id": null,
+    "sent_at": "2026-12-01T22:29:11Z",
+    "ok": false
+  },
+  {
+    "from": "betterbell398@agentmail.to",
+    "to": [
+      "customer.support@lucidya.com"
+    ],
+    "subject": "Lucidya: one question about Arabic dialect",
+    "chars": 802,
+    "status": 429,
+    "message_id": null,
+    "thread_id": null,
+    "sent_at": "2026-12-01T22:29:14Z",
+    "ok": false
+  },
+  {
+    "from": "betterbell398@agentmail.to",
+    "to": [
+      "contact@ai71.ai"
+    ],
+    "subject": "AI71: one question about Arabic dialect",
+    "chars": 819,
+    "status": 429,
+    "message_id": null,
+    "thread_id": null,
+    "sent_at": "2026-12-01T22:29:18Z",
+    "ok": false
+  },
+  {
+    "from": "betterbell398@agentmail.to",
+    "to": [
+      "hello@silma.ai"
+    ],
+    "subject": "SILMA: one question about Arabic dialect",
+    "chars": 787,
+    "status": 429,
+    "message_id": null,
+    "thread_id": null,
+    "sent_at": "2026-12-01T22:29:22Z",
+    "ok": false
+  },
+  {
+    "from": "betterbell398@agentmail.to",
+    "to": [
+      "contact@rekaz.io"
+    ],
+    "subject": "Rekaz: one question about Arabic dialect",
+    "chars": 797,
+    "status": 429,
+    "message_id": null,
+    "thread_id": null,
+    "sent_at": "2026-12-01T22:29:25Z",
+    "ok": false
+  },
+  {
+    "from": "betterbell398@agentmail.to",
+    "to": [
+      "main@aila.sa"
+    ],
+    "subject": "AILA: one question about Arabic dialect",
+    "chars": 793,
+    "status": 429,
+    "message_id": null,
+    "thread_id": null,
+    "sent_at": "2026-12-01T22:29:29Z",
+    "ok": false
+  },
+  {
+    "from": "betterbell398@agentmail.to",
+    "to": [
+      "hello@orbii.ai"
+    ],
+    "subject": "test",
+    "chars": 5,
+    "status": 429,
+    "message_id": null,
+    "thread_id": null,
+    "sent_at": "2026-12-01T22:29:39Z",
+    "ok": false
+  },
+  {
+    "from": "betterbell398@agentmail.to",
+    "to": [
+      "hello@orbii.ai"
+    ],
+    "subject": "probe",
+    "chars": 5,
+    "status": 429,
+    "message_id": null,
+    "thread_id": null,
+    "sent_at": "2026-12-01T22:29:43Z",
+    "ok": false
+  },
+  {
+    "from": "betterbell398@agentmail.to",
+    "to": [
+      "hello@orbii.ai"
+    ],
+    "subject": "probe",
+    "chars": 5,
+    "status": 429,
+    "message_id": null,
+    "thread_id": null,
+    "sent_at": "2026-12-01T22:29:48Z",
+    "ok": false
+  },
+  {
+    "from": "betterbell398@agentmail.to",
+    "to": [
+      "hello@orbii.ai"
+    ],
+    "subject": "Orbii: one question about Arabic dialect",
+    "chars": 787,
+    "status": 429,
+    "message_id": null,
+    "thread_id": null,
+    "sent_at": "2026-12-01T22:29:54Z",
+    "ok": false
+  },
+  {
+    "from": "betterbell398@agentmail.to",
+    "to": [
+      "info@saal.ai"
+    ],
+    "subject": "SAAL: one question about Arabic dialect",
+    "chars": 800,
+    "status": 429,
+    "message_id": null,
+    "thread_id": null,
+    "sent_at": "2026-12-01T22:29:59Z",
+    "ok": false
+  },
+  {
+    "from": "betterbell398@agentmail.to",
+    "to": [
+      "customer.support@lucidya.com"
+    ],
+    "subject": "Lucidya: one question about Arabic dialect",
+    "chars": 802,
+    "status": 429,
+    "message_id": null,
+    "thread_id": null,
+    "sent_at": "2026-12-01T22:30:04Z",
+    "ok": false
+  },
+  {
+    "from": "betterbell398@agentmail.to",
+    "to": [
+      "contact@ai71.ai"
+    ],
+    "subject": "AI71: one question about Arabic dialect",
+    "chars": 797,
+    "status": 429,
+    "message_id": null,
+    "thread_id": null,
+    "sent_at": "2026-12-01T22:30:09Z",
+    "ok": false
   }
 ]
