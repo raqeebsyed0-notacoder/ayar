@@ -1375,6 +1375,9 @@ def build_lab_index() -> str:
   <article class="card"><div class="meta" style="margin:0 0 8px">1 December 2026 · 21 audio clips</div>
     <h3><a href="/lab/edge-tts-2026-12-01/">Free Arabic TTS — seven texts, three voices</a></h3>
     <p>Najdi, Hijazi, Khaliji, Arabizi, code-switching, a legal clause and a numeric line as audio you can play.</p></article>
+  <article class="card"><div class="meta" style="margin:0 0 8px">1 December 2026 · 7 translations</div>
+    <h3><a href="/lab/deepl-web-2026-12-01/">DeepL — seven dialect texts into English</a></h3>
+    <p>Source and output side by side, including what Arabizi lost and an ambiguous date.</p></article>
 </div>
 <p class="small">Method and scoring rule: <a href="/methodology/">Methodology</a>.</p>
 </div>"""
