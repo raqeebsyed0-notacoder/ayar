@@ -1810,6 +1810,10 @@ def main() -> None:
     built |= {"/" + str(p.relative_to(DIST)) for p in DIST.rglob("*.html")}
     for f in DIST.rglob("*.html"):
         t = f.read_text(encoding="utf-8")
+        # every table gets a scroll container: on a phone a 630px table inside a 360px
+        # viewport was simply clipped, with no way to reach the last columns
+        if "<table" in t:
+            t = t.replace("<table", '<div class="table-scroll"><table').replace("</table>", "</table></div>")
         def _fix(m):
             href = m.group(1)
             if href in built or (DIST / href.lstrip("/")).exists() or (DIST / href.lstrip("/") / "index.html").exists():
