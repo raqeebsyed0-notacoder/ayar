@@ -271,5 +271,18 @@
     "thread_id": null,
     "sent_at": "2026-12-01T22:30:09Z",
     "ok": false
+  },
+  {
+    "from": "betterbell398@agentmail.to",
+    "to": [
+      "carl@mozn.sa"
+    ],
+    "subject": "Marqab: founding sponsor slot for Mozn",
+    "chars": 490,
+    "status": 429,
+    "message_id": null,
+    "thread_id": null,
+    "sent_at": "2026-12-01T22:45:39Z",
+    "ok": false
   }
 ]

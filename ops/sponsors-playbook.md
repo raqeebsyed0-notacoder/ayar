@@ -68,6 +68,27 @@ real, from this account — do not re-learn them at the cost of credits.
 4. **Record** — append to `ops/reports/sponsors.csv` with: company, domain (from enrichment, else blank), segment, country, why_marqab_matters_to_them, hook, target_role, name, role, `source_url: https://app.apollo.io/#/people/<id>`, status `apollo-sourced`, contact_email (blank unless enriched), send_status `not sent`.
 5. **Report** — companies found, contacts qualified, credits spent this run, credits left, next action. Eight lines maximum.
 
+## Enrichment yield and the never-solicit list (measured 2026-12-02)
+
+Five enrichments cost 5 lead credits (172 → 167) and returned:
+
+| Contact | Company | Email | Apollo status |
+|---|---|---|---|
+| Carl Robertson, CMO | MOZN | carl@mozn.sa | verified |
+| Kareem Yassin, Director Product Marketing | Unifonic | kyassin@unifonic.com | verified |
+| Salman Albarrak, VP Marketing | Elm | salbarrak@elm.sa | extrapolated (0.67, catchall) — confirm before sending |
+| Abeer Qadi, CMO | HUMAIN | — | unavailable; LinkedIn only |
+| Abdullah Almansour, CMO | SDAIA | — | unavailable |
+
+So expect roughly **2 verified emails per 5 enrichments**. Enrich only contacts you will actually draft to,
+and never re-enrich a person already recorded in `data/apollo-prospects.json`.
+
+Never solicit, ever:
+
+- **SDAIA** — government authority, regulator-adjacent. Marked `do-not-solicit` in `ops/reports/sponsors.csv`.
+- Any ministry, government body, or state-owned entity that regulates or supervises Marqab's readers.
+- Any company Marqab already scores — a sponsor never touches its own ranking.
+
 ## What routes to the Founder instead of acting
 
 - Buying credits, upgrading Apollo, or turning on any Apollo sequence.

@@ -206,3 +206,4 @@ The kiosk autostart no longer uses `--incognito` and has its own profile.
 
 Check who is signed in with `python3 ops/scripts/session_check.py` — it tests for the auth cookie itself
 (`SID`, `li_at`, `auth_token`, `reddit_session`), never a page title and never a generic "session" cookie.
+- **AgentMail org ramp (measured 2026-12-02 01:45 +03):** the three inboxes (`betterbell398` Marqab, `gloriouscell6` mdd, `shystrategy475` Leadjin) share one organization, so they share one new-recipient ramp. The ramp restarted 2026-11-25T12:53:40Z and caps the org at 10 distinct recipients in the first week; the Marqab cold send returned `429 rate_limit_exceeded` on `2026-12-02T22:45Z`. Expect the cap to lift at 2026-12-02T12:53:40Z and never burn a run retrying inside the window — one attempt per day, logged in `data/outreach.json`.
