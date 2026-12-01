@@ -446,3 +446,11 @@ nav.main a{flex:0 0 auto}
 .searchbox:focus-within{border-color:var(--line-2)}
 .searchbox input{flex:1;min-width:0;border:0;background:transparent;font:inherit;font-size:14px;color:var(--fg);outline:none}
 .searchbox kbd{font:10px var(--mono);color:var(--muted);border:1px solid var(--line);border-radius:5px;padding:2px 5px}
+
+/* v3.2 — nav fit: never clip the last link */
+@media(min-width:901px){
+  header.site .wrap{gap:14px}
+  nav.main{overflow:visible;flex:0 1 auto;min-width:0;font-size:13.5px}
+  nav.main a{padding:7px 9px}
+  .nav-search{flex:0 1 290px}
+}
