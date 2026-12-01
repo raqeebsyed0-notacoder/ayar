@@ -297,5 +297,19 @@
     "thread_id": null,
     "sent_at": "2026-12-01T23:31:54Z",
     "ok": false
+  },
+  {
+    "from": "raqeeb@euphoriaexperiences.com",
+    "to": [
+      "raqeeb@euphoriaexperiences.com"
+    ],
+    "subject": "Marqab mail is live from raqeeb@euphoriaexperiences.com",
+    "chars": 135,
+    "status": 200,
+    "provider": "proton",
+    "message_id": null,
+    "thread_id": null,
+    "sent_at": "2026-12-01T23:38:17Z",
+    "ok": true
   }
 ]

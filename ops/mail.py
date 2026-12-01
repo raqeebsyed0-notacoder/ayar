@@ -10,7 +10,16 @@ Every send is appended to data/outreach.json with its message id, so a claim tha
   python3 ops/mail.py send --to a@b.com --subject "..." --body-file path [--dry-run]
   python3 ops/mail.py log
 """
-import argparse, json, os, sys, time, urllib.error, urllib.request
+import argparse, email, email.utils, imaplib, json, mimetypes, os, smtplib, ssl, sys, time, tomllib, urllib.error, urllib.request
+from email.message import EmailMessage
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import footer  # Marqab footer, shared by both providers
+
+PROTON_HOST, PROTON_PORT = "127.0.0.1", 1025
+PROTON_IMAP = 1143
+HIMALAYA = Path.home() / ".config/himalaya/config.toml"
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ENV = os.path.join(BASE, ".env")
@@ -45,6 +54,59 @@ def call(method, path, payload=None):
     except urllib.error.HTTPError as e:
         return e.code, {"error": e.read().decode()[:400]}
 
+
+def proton_credentials() -> tuple[str, str]:
+    """Read the Bridge login from himalaya's config. Never printed, never logged."""
+    d = tomllib.load(open(HIMALAYA, "rb"))
+    acct = d["accounts"]["default"]
+    login = acct["backend"]["login"]
+    pw = acct["backend"]["auth"]["raw"]
+    return login, pw
+
+
+def send_proton(to: list[str], subject: str, body: str) -> tuple[bool, dict]:
+    """Send through Proton Bridge on loopback, with the Marqab footer in text and HTML."""
+    login, pw = proton_credentials()
+    msg = EmailMessage()
+    msg["From"] = f"{footer.FROM_NAME} <{login}>"
+    msg["To"] = ", ".join(to)
+    msg["Subject"] = subject
+    msg["Message-ID"] = email.utils.make_msgid(domain="euphoriaexperiences.com")
+    msg.set_content(footer.append(body))
+    msg.add_alternative(footer.html_body(body), subtype="html")
+    try:
+        with smtplib.SMTP(PROTON_HOST, PROTON_PORT, timeout=30) as s:
+            s.ehlo()
+            s.login(login, pw)
+            s.send_message(msg)
+        return True, {"provider": "proton", "from": login, "message_id": msg["Message-ID"]}
+    except Exception as e:
+        return False, {"provider": "proton", "error": str(e)[:200]}
+
+
+
+def proton_inbox(limit: int) -> None:
+    """List the newest messages in the founder mailbox over Bridge IMAP."""
+    login, pw = proton_credentials()
+    m = imaplib.IMAP4("127.0.0.1", PROTON_IMAP)
+    try:
+        m.login(login, pw)
+        m.select("INBOX")
+        typ, data = m.search(None, "ALL")
+        ids = data[0].split()[-limit:]
+        print(f"status 200 · {len(ids)} messages · proton {login}")
+        for i in reversed(ids):
+            typ, msg_data = m.fetch(i, "(RFC822.HEADER)")
+            head = email.message_from_bytes(msg_data[0][1])
+            subj = (head.get("Subject") or "").replace("\n", " ")[:70]
+            print(f"- {head.get('Date','')[:31]} | {head.get('From','')[:38]} | {subj}")
+    finally:
+        try:
+            m.logout()
+        except Exception:
+            pass
+
+
 def append_log(entry):
     os.makedirs(os.path.dirname(LOG), exist_ok=True)
     data = []
@@ -59,6 +121,7 @@ def append_log(entry):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("cmd", choices=["whoami", "inbox", "send", "log"])
+    ap.add_argument("--provider", choices=["agentmail", "proton"], default="agentmail")
     ap.add_argument("--to", action="append")
     ap.add_argument("--subject", default="")
     ap.add_argument("--body-file")
@@ -76,6 +139,9 @@ def main():
         return
 
     if a.cmd == "inbox":
+        if a.provider == "proton":
+            proton_inbox(a.limit)
+            return
         st, d = call("GET", f"/inboxes/{FROM}/messages?limit={a.limit}")
         msgs = d.get("messages", [])
         print(f"status {st} · {len(msgs)} messages")
@@ -90,11 +156,23 @@ def main():
         if a.dry_run:
             print("DRY RUN →", ", ".join(a.to), "|", a.subject, "|", len(body), "chars")
             return
+        if a.provider == "proton":
+            ok, meta = send_proton(a.to, a.subject, body)
+            entry = {"from": meta.get("from", "proton"), "to": a.to, "subject": a.subject,
+                     "chars": len(body), "status": 200 if ok else 0, "provider": "proton",
+                     "message_id": meta.get("message_id"), "thread_id": None,
+                     "sent_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "ok": ok}
+            append_log(entry)
+            if not ok:
+                print("SEND FAILED (proton):", meta.get("error")); sys.exit(1)
+            print("SENT via proton", entry["message_id"], "->", ", ".join(a.to))
+            return
         st, d = call("POST", f"/inboxes/{FROM}/messages/send",
-                     {"to": a.to, "subject": a.subject, "text": body})
+                     {"to": a.to, "subject": a.subject, "text": footer.append(body)})
         ok = st in (200, 201)
         entry = {"from": FROM, "to": a.to, "subject": a.subject, "chars": len(body),
-                 "status": st, "message_id": d.get("message_id"), "thread_id": d.get("thread_id"),
+                 "status": st, "provider": "agentmail",
+                 "message_id": d.get("message_id"), "thread_id": d.get("thread_id"),
                  "sent_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "ok": ok}
         append_log(entry)
         if not ok:
