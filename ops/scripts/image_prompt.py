@@ -22,8 +22,8 @@ SCENES = {
         "fine film grain, muted contrast",
     ),
     "desk": (
-        "A scuffed wooden desk with an open laptop, a paper cup of Arabic coffee, a folded Absher "
-        "form and a pair of reading glasses",
+        "A scuffed wooden desk with an open laptop, a paper cup of Arabic coffee, a folded form "
+        "with blank and out-of-focus print, and a pair of reading glasses",
         "soft north window light from the left, one warm desk lamp filling the shadow side",
         "50mm lens at f/2.8, slightly above desk height, shallow focus on the form, "
         "matte paper texture, no screen glare",
@@ -87,10 +87,11 @@ def concepts(topic: str) -> str:
 
 PALETTE = ("palette limited to paper cream, deep palm green and one coral accent; "
            "flat editorial illustration with subtle grain, no gradients, no glow")
-NEGATIVES = ("no text, no lettering, no logos, no watermarks, no faces, no hands with five visible "
-             "fingers close up, no stock-photo smiles, no neon, no HDR")
-COMPOSITION = ("generous empty space on the leading third for a headline, subject off-centre, "
-               "horizontal rule calm and level")
+NEGATIVES = ("no legible text anywhere, no printed paragraphs, no fake lettering on documents, "
+             "no invented logos or seals, no watermarks, no faces, no hands in close-up, "
+             "no stock-photo smiles, no neon, no HDR")
+COMPOSITION = ("one third of the frame deliberately empty and low-detail for a headline, "
+               "subject off-centre, horizon level")
 
 
 def build(scene: str, topic: str, concept: int | None = None) -> str:

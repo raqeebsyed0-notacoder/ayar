@@ -60,3 +60,14 @@ python3 ops/scripts/image_prompt.py --scene watchtower --concept 2 --topic "..."
 
 Generate with the platform image tool, save with `make_visual.py --from-url`, then vision-check the result
 against this document before it goes on a post.
+
+## Where each kind of image belongs
+
+| Use | Image | Why |
+|---|---|---|
+| Feed post with the text in the caption | Photographic scene (watchtower, desk, majlis, phone) | reads as something observed, not designed |
+| Card with a headline set on the image | Typographic card from `make_visual.py` | models still print pseudo-text on documents, so never trust generated paper to be blank |
+| Cover for an article | Scene with the horizon low and one third empty | the headline needs a quiet band |
+
+Two hard-won prompt rules: say "blank and out-of-focus print" about any document, and add
+"one third of the frame deliberately empty and low-detail" — otherwise the model fills every corner.
