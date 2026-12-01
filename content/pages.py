@@ -15,7 +15,7 @@ PAGES = {
 |---|---|---|
 | Saudi dialect & culture rubric (31 items) | GPT-5.6 52.6% · Claude Opus 5 42.7% | Four to six in ten dialect/culture questions wrong before any review |
 | Gulf dialect speech recognition | 48%–93% of Gulf words wrong on one Saudi TV test set (vs 19%–66% for MSA) | Your IVR and voice notes are the highest-risk surface |
-| General Arabic leaderboard | Falcon-H1 75.36% | A high average tells you nothing about a Jeddah caller |
+| General Arabic leaderboard | Falcon-H1 75.4% | A high average tells you nothing about a Jeddah caller |
 
 Sources and limitations: [the Dialect Gap benchmark](/benchmark/).
 
@@ -205,7 +205,7 @@ It publishes dated, sourced verdicts on how tools handle Najdi, Hijazi and Khali
 Arabic/English code-switching, plus a 17-prompt library and a weekly letter.
 
 **The finding people cite.** Leading Arabic models top general benchmarks and score in the 40–55% range on Saudi
-dialect competence. That gap is Marqab's core published result ("The Dialect Gap", v0.1, 1 December 2026).
+dialect competence. That gap is Marqab's core published result ("The Dialect Gap", v0.1, 1 Dec 2026).
 
 **Who reads it.** Product and innovation leads in Saudi organisations, government digitisation staff, and founders
 building Arabic-first products — people within a week of a purchasing decision.
@@ -241,7 +241,7 @@ intent, usually within a week of a purchasing decision.
 
 ## Early Sponsor rate (first three sponsors only)
 
-Marqab launched on 1 December 2026. The first three sponsors get founding rates for three months, in exchange for a
+Marqab launched on 1 Dec 2026. The first three sponsors get founding rates for three months, in exchange for a
 three-month commitment and permission to be named.
 
 | Format | Placement | Early rate (SAR/month) | After launch (SAR/month) |
@@ -537,7 +537,7 @@ Welcome to the first issue. It is short on purpose.
 
 ## The number
 
-Falcon-H1 Arabic leads the Open Arabic LLM Leaderboard at **75.36%** for the 34B model. On the AraDiCE dialect
+Falcon-H1 Arabic leads the Open Arabic LLM Leaderboard at **75.4%** for the 34B model. On the AraDiCE dialect
 measure, the same model sits in the **low fifties**.
 
 Read that again as a buyer. The best Arabic model in the world, measured properly, is close to a coin toss on the
