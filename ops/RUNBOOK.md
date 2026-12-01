@@ -207,3 +207,17 @@ The kiosk autostart no longer uses `--incognito` and has its own profile.
 Check who is signed in with `python3 ops/scripts/session_check.py` — it tests for the auth cookie itself
 (`SID`, `li_at`, `auth_token`, `reddit_session`), never a page title and never a generic "session" cookie.
 - **AgentMail org ramp (measured 2026-12-02 01:45 +03):** the three inboxes (`betterbell398` Marqab, `gloriouscell6` mdd, `shystrategy475` Leadjin) share one organization, so they share one new-recipient ramp. The ramp restarted 2026-11-25T12:53:40Z and caps the org at 10 distinct recipients in the first week; the Marqab cold send returned `429 rate_limit_exceeded` on `2026-12-02T22:45Z`. Expect the cap to lift at 2026-12-02T12:53:40Z and never burn a run retrying inside the window — one attempt per day, logged in `data/outreach.json`.
+
+## Daily website pass (cron c9a8ba6ea610, 06:45 Riyadh)
+
+One real defect per day, chosen from measurements, not taste: clipping/overflow, contrast below 4.5:1,
+a component inheriting the 72px section rhythm, a wrong link, a missing aria label. It measures at
+390/768/1440 in both locales (asserting innerWidth), fixes one thing, runs build + verify + audit,
+reverts on any failure, and reports the before/after measurement. Prices, scores and the founding rate
+are out of scope for that job.
+
+## Images
+
+Prompt grammar borrowed from the God of Prompt library (subject, action, setting, light, lens/finish,
+palette, composition, explicit negatives) and encoded in `ops/scripts/image_prompt.py` with six Marqab
+scenes. The platform image tool generates from that prompt; `make_visual.py --from-url` saves it.
