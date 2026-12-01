@@ -183,3 +183,9 @@ Deliberately **not** doing: display ads (destroys the reading experience and the
   translation falls back to the locale home at build time, never to a 404.
 - `<html lang dir>` is emitted on every page (`en`/`ltr`, `ar`/`rtl`).
 - Run `python3 ops/audit_consistency.py` before every deploy; it exits 1 on any FAIL.
+
+## Component sections must reset padding
+
+`section{padding:72px 0}` is the page rhythm. Any `<section>` used as a *component* (ticker, stat strip,
+lab callout, sponsor band) must set `padding:0` explicitly — otherwise it renders as a tall empty band
+around a few pixels of content. This has now bitten three components; check the computed height, not the markup.

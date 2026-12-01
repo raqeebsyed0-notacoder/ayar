@@ -1,0 +1,149 @@
+{
+  "note": "Apollo sponsor-prospect runs for Marqab. Written by ops/sponsors-playbook.md. Searches are credit-free; enrichment spends lead_credit. Never invent a contact.",
+  "updated": "2026-12-02",
+  "account": {
+    "connector": "apollo",
+    "label": "apollo_urde-whift",
+    "status": "active"
+  },
+  "runs": [
+    {
+      "run_id": "apollo-2026-12-02-baseline",
+      "at": "2026-12-02T01:35:02",
+      "filters": {
+        "q_keywords": "AI",
+        "person_titles": [
+          "head of marketing",
+          "marketing director",
+          "head of growth",
+          "co-founder"
+        ],
+        "person_locations": [
+          "Saudi Arabia",
+          "United Arab Emirates"
+        ],
+        "person_seniorities": [
+          "founder",
+          "c_suite",
+          "director",
+          "vp"
+        ],
+        "per_page": 10,
+        "page": 1
+      },
+      "total_entries": 1014,
+      "credits": {
+        "lead_credit_left_before": 173,
+        "lead_credit_left_after": 173,
+        "lead_credit_spent": 0,
+        "cycle_end": "2026-12-19T00:00:01-08:00",
+        "rate": {
+          "daily_left": 597,
+          "hourly_left": 197
+        }
+      },
+      "records": [
+        {
+          "id": "687f4142834380000154c1ae",
+          "first_name": "Ahmed",
+          "last_name": "Mo***n",
+          "title": "Co-Founder & Marketing Director",
+          "organization": "Colabz AI Studio",
+          "has_email": true,
+          "has_direct_phone": "Yes",
+          "source_url": "https://app.apollo.io/#/people/687f4142834380000154c1ae"
+        },
+        {
+          "id": "65e849cb3368340007c58d8f",
+          "first_name": "Ansh",
+          "last_name": "D",
+          "title": "Marketing Director",
+          "organization": "AI ProPixel",
+          "has_email": false,
+          "has_direct_phone": "Maybe",
+          "source_url": "https://app.apollo.io/#/people/65e849cb3368340007c58d8f"
+        },
+        {
+          "id": "6735ab38ffd1010001a1e221",
+          "first_name": "Digital",
+          "last_name": "Hi***e",
+          "title": "Marketing Director",
+          "organization": "Maddy AI Labs",
+          "has_email": false,
+          "has_direct_phone": "Maybe",
+          "source_url": "https://app.apollo.io/#/people/6735ab38ffd1010001a1e221"
+        },
+        {
+          "id": "60d05e281ca155000100f74b",
+          "first_name": "Kanwal",
+          "last_name": "Sh***d",
+          "title": "Founder",
+          "organization": "AI Policing AI",
+          "has_email": true,
+          "has_direct_phone": "Yes",
+          "source_url": "https://app.apollo.io/#/people/60d05e281ca155000100f74b"
+        },
+        {
+          "id": "6603eac34e490b000684b78b",
+          "first_name": "Hayat",
+          "last_name": "Al***y",
+          "title": "Co-Founder",
+          "organization": "ZORY AI",
+          "has_email": true,
+          "has_direct_phone": "Yes",
+          "source_url": "https://app.apollo.io/#/people/6603eac34e490b000684b78b"
+        },
+        {
+          "id": "672064daf44c4a00016339c9",
+          "first_name": "Bruno",
+          "last_name": "Ca***a",
+          "title": "Co-Founder",
+          "organization": "SALTZ AI",
+          "has_email": true,
+          "has_direct_phone": "Yes",
+          "source_url": "https://app.apollo.io/#/people/672064daf44c4a00016339c9"
+        },
+        {
+          "id": "67e1203f514e8600016abfbb",
+          "first_name": "Azzam",
+          "last_name": "Sa***i",
+          "title": "Co-Founder",
+          "organization": "Shattara AI",
+          "has_email": true,
+          "has_direct_phone": "Yes",
+          "source_url": "https://app.apollo.io/#/people/67e1203f514e8600016abfbb"
+        },
+        {
+          "id": "54a613df74686938ac1468c0",
+          "first_name": "Sanjay",
+          "last_name": "Ge***e",
+          "title": "Co-Founder",
+          "organization": "HashQ AI",
+          "has_email": true,
+          "has_direct_phone": "Yes",
+          "source_url": "https://app.apollo.io/#/people/54a613df74686938ac1468c0"
+        },
+        {
+          "id": "66ecf29090b0ea00013b3fbc",
+          "first_name": "Umair",
+          "last_name": "Kh***n",
+          "title": "Co-Founder",
+          "organization": "Sahl AI",
+          "has_email": true,
+          "has_direct_phone": "Yes",
+          "source_url": "https://app.apollo.io/#/people/66ecf29090b0ea00013b3fbc"
+        },
+        {
+          "id": "66b3b54417c55d0001d36733",
+          "first_name": "Hitesh",
+          "last_name": "Bh***j",
+          "title": "Co-Founder",
+          "organization": "Capx AI",
+          "has_email": true,
+          "has_direct_phone": "Yes",
+          "source_url": "https://app.apollo.io/#/people/66b3b54417c55d0001d36733"
+        }
+      ]
+    }
+  ]
+}
