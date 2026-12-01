@@ -17,7 +17,12 @@ fi
 cp vercel.json dist/
 echo "== deploy =="
 cd dist
-vercel --prod --yes --name marqab 2>&1 | grep -E 'Production URL|readyState' || true
+if ! deploy_output=$(vercel --prod --yes --name marqab 2>&1); then
+  printf '%s\n' "$deploy_output"
+  echo "DEPLOY FAILED; refusing to continue to live checks." >&2
+  exit 1
+fi
+printf '%s\n' "$deploy_output" | grep -E 'Production URL|readyState|deployed to production' || printf '%s\n' "$deploy_output"
 cd ..
 
 echo "== live check =="

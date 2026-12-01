@@ -1,0 +1,7 @@
+# Marqab Reddit draft schedule — NOT INSTALLED. No Reddit account/API credentials exist,
+# so nothing posts. These cron lines are a proposal only; installing them would create
+# drafts (local state), not live Reddit posts.
+daily = ["0 8 * * *", "0 13 * * *"]
+weekday = ["0 9 * * 1", "0 9 * * 2", "0 9 * * 3", "0 9 * * 4", "0 9 * * 5"]
+weekend = ["0 10 * * 6", "0 10 * * 7"]
+default_topic = "tools"

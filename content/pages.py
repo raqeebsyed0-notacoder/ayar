@@ -155,7 +155,7 @@ building Arabic-first products — people within a week of a purchasing decision
 | Context guide sponsor | 600 |
 | Benchmark sidebar | 750 |
 
-All six placements: **SAR 3,600/month** for the first three months.
+Each placement is separately priced at **SAR 500–750/month** for the first three months; no bundle purchase is required.
 
 **What money cannot buy.** No score, no badge, no rank, no favourable verdict, no place in the benchmark. Sponsored
 content is labelled and excluded from `llms.txt` and the JSON API.
@@ -187,7 +187,7 @@ three-month commitment and permission to be named.
 | Context guide sponsor | One `/context/` guide (Absher, Qiwa, ZATCA, culture) | 600 | 1,800 |
 | Benchmark sidebar | `/benchmark/` aside | 750 | 2,500 |
 
-All six formats together: **SAR 3,600/month** for the first three months (versus SAR 9,650 at list).
+Each placement is bought separately at **SAR 500–750/month** for the first three months. There is no bundle to buy and no minimum number of placements.
 
 No payment is due before the placement is live and you have seen the impression page. First month is invoice-on-sight,
 not prepaid.
