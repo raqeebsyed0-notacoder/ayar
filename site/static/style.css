@@ -767,3 +767,15 @@ section.ticker .ticker-label{height:42px;display:flex;align-items:center}
 section.ticker .ticker-view{height:42px;display:flex;align-items:center}
 section.ticker .ticker-track{align-items:center;height:42px}
 section.ticker .tk{height:42px;display:inline-flex;align-items:center}
+
+/* v7.1 — sponsor slot hover: one clean full-height state, never a strip at the bottom */
+section.ticker .tk-open{position:relative;border-radius:0;transition:background-color .18s var(--ease),color .18s var(--ease)}
+section.ticker .tk-open::after{content:"";position:absolute;inset-inline:0;bottom:0;height:2px;background:var(--coral);transform:scaleX(0);transform-origin:var(--edge,left);transition:transform .22s var(--ease)}
+html[dir="rtl"] section.ticker .tk-open{--edge:right}
+section.ticker .tk-open:hover,section.ticker .tk-open:focus-visible{background:var(--coral-soft)}
+section.ticker .tk-open:hover::after,section.ticker .tk-open:focus-visible::after{transform:scaleX(1)}
+section.ticker .tk-open:hover .tk-tag{background:var(--coral);border-color:var(--coral);color:#fff}
+section.ticker .tk-open:hover .tk-txt{color:var(--fg)}
+section.ticker .tk-open:hover .tk-rate{color:var(--fg-2)}
+section.ticker .tk-house:hover,section.ticker .tk-paid:hover{background:var(--bg-soft)}
+section.ticker .tk-pause{animation:none}
