@@ -37,6 +37,31 @@
   ],
   "redirects": [
     {
+      "source": "/saudi-context/",
+      "destination": "/context/",
+      "permanent": true
+    },
+    {
+      "source": "/method/",
+      "destination": "/methodology/",
+      "permanent": true
+    },
+    {
+      "source": "/advertise/",
+      "destination": "/sponsor/",
+      "permanent": true
+    },
+    {
+      "source": "/sponsors/",
+      "destination": "/sponsor/",
+      "permanent": true
+    },
+    {
+      "source": "/feed/",
+      "destination": "/rss.xml",
+      "permanent": true
+    },
+    {
       "source": "/saudi-context",
       "destination": "/context/",
       "permanent": true
