@@ -12,5 +12,13 @@
       "query": "Arabic AI",
       "results": 2
     }
+  ],
+  "connections": [
+    {
+      "at": "2026-12-01T23:35:47+00:00",
+      "person": "https://www.linkedin.com/in/dr-abdullah-alshalan/",
+      "note": "",
+      "with_note": false
+    }
   ]
 }

@@ -284,5 +284,18 @@
     "thread_id": null,
     "sent_at": "2026-12-01T22:45:39Z",
     "ok": false
+  },
+  {
+    "from": "betterbell398@agentmail.to",
+    "to": [
+      "hello@orbii.ai"
+    ],
+    "subject": "Orbii: one question about Arabic dialect",
+    "chars": 787,
+    "status": 429,
+    "message_id": null,
+    "thread_id": null,
+    "sent_at": "2026-12-01T23:31:54Z",
+    "ok": false
   }
 ]

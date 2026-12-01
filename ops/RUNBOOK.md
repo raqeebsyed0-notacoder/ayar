@@ -256,3 +256,30 @@ Paused: **X queue ramp** (Postiz had zero integrations; superseded by x_bot.py) 
 **growth: sponsors + newsletter** (duplicated the daily Apollo job and carried a stale SAR 500–750 line).
 
 Run `python3 ~/.hermes/profiles/dialectai/scripts/cron_audit.py` after touching any job.
+
+## Sponsor pipeline — the one command that answers "where is the money"
+
+```bash
+python3 ops/pipeline.py          # funnel, ramp state, follow-ups due, next actions
+python3 ops/pipeline.py --json   # same, machine-readable
+```
+
+It reads `sponsors.csv`, `data/outreach.json` and `data/leads.json` and reports the provider's truth:
+if the most recent external send was refused, the ramp is **BLOCKED** no matter what 10-minus-used says.
+It never recommends a guessed address (`carl@mozn.sa` was attempted once and bounced; addresses whose
+local part looks like a person are excluded from suggestions).
+
+## When email is blocked
+
+AgentMail's new-account ramp is per organisation, so a second inbox does not help. The second channel is
+LinkedIn, from the founder's own account:
+
+```bash
+python3 ops/scripts/linkedin_bot.py find-people --company "Mozn" --limit 3
+python3 ops/scripts/linkedin_bot.py connect --person URL --note "..."
+python3 ops/scripts/linkedin_bot.py dm --person URL --text "..."   # only if connected
+```
+
+`connect` scrolls the button into view before clicking (a profile's Connect sits far below the fold and a
+coordinate click at the pre-scroll position hits nothing). LinkedIn offers a note on some profiles only;
+when it does not, the request goes bare and the pitch waits until acceptance. Cap: three requests a day.

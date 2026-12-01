@@ -189,7 +189,7 @@ def cmd_search(query: str, limit: int = 10) -> int:
            + urllib.parse.quote(query) + "&datePosted=%22past-week%22&sortBy=%22date_posted%22")
     page.goto(url, wait_until="domcontentloaded")
     time.sleep(6)
-    rows = page.evaluate(r"""(n) => {
+    rows = page.evaluate(r"""([n, company]) => {
       const seen = new Set(), out = [];
       const links = [...document.querySelectorAll('a[href*="/feed/update/"], a[href*="urn:li:activity"]')];
       for (const a of links) {
@@ -204,7 +204,7 @@ def cmd_search(query: str, limit: int = 10) -> int:
         out.push({url: href, text: text.slice(0, 260)});
       }
       return {count: links.length, items: out};
-    }""", limit)
+    }""", [limit, company])
     d = load()
     d.setdefault("searches", []).append({"at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
                                          "query": query, "results": len(rows)})
@@ -215,6 +215,154 @@ def cmd_search(query: str, limit: int = 10) -> int:
     browser.close(); pw.stop()
     return 0
 
+
+
+
+def cmd_connect(person_url: str, note: str, dry: bool) -> int:
+    """Send a connection request with a note when LinkedIn offers one, otherwise without.
+
+    The Connect button sits far below the fold on a profile, so it must be scrolled to before
+    it can be clicked — a coordinate click at the pre-scroll position hits nothing.
+    """
+    if len(note) > 300:
+        print(f"FAIL — note is {len(note)} chars, limit is 300")
+        return 3
+    pw, browser, page = connect()
+    page.goto(person_url, wait_until="domcontentloaded")
+    time.sleep(5)
+    clicked = page.evaluate(r"""() => {
+      const cands = [...document.querySelectorAll('button, a')].filter(el => {
+        if (el.offsetParent === null) return false;
+        const t = (el.innerText || '').trim().toLowerCase();
+        const a = (el.getAttribute('aria-label') || '').toLowerCase();
+        return t === 'connect' || /invite .* to connect/.test(a);
+      });
+      if (!cands.length) return 'none';
+      const el = cands[0];
+      el.scrollIntoView({block: 'center'});
+      el.click();
+      return 'clicked';
+    }""")
+    if clicked == 'none':
+        print("FAIL — no visible Connect control (already connected, or following only)")
+        browser.close(); pw.stop(); return 4
+    time.sleep(2.5)
+
+    def visible_buttons():
+        return page.evaluate(r"""() => [...document.querySelectorAll('button')]
+            .filter(b => b.offsetParent !== null && (b.innerText || '').trim())
+            .map(b => (b.innerText || '').trim())""")
+
+    labels = visible_buttons()
+    has_note = any(l.lower() == "add a note" for l in labels)
+    if has_note:
+        page.get_by_role("button", name="Add a note", exact=True).first.click()
+        time.sleep(1.5)
+        ed = page.query_selector('textarea, div[contenteditable="true"]')
+        if not ed:
+            print("FAIL — note field did not open")
+            browser.close(); pw.stop(); return 5
+        ed.click(); time.sleep(0.3)
+        page.keyboard.type(note, delay=12)
+        if dry:
+            print("DRY RUN — note typed in the invitation box, not sent:\n" + note)
+            page.keyboard.press("Escape"); time.sleep(1)
+            browser.close(); pw.stop(); return 0
+        page.get_by_role("button", name="Send invitation", exact=False).first.click()
+        time.sleep(3)
+        d = load(); d.setdefault("connections", []).append(
+            {"at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+             "person": person_url, "note": note, "with_note": True})
+        save(d)
+        print("SENT — invitation with note")
+        browser.close(); pw.stop(); return 0
+
+    send_plain = [l for l in labels if l.lower() == "send without a note"]
+    if send_plain:
+        if dry:
+            print("DRY RUN — LinkedIn offers no note field here; would send a bare invitation")
+            page.keyboard.press("Escape"); time.sleep(1)
+            browser.close(); pw.stop(); return 0
+        page.get_by_role("button", name="Send without a note", exact=True).first.click()
+        time.sleep(3)
+        d = load(); d.setdefault("connections", []).append(
+            {"at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+             "person": person_url, "note": "", "with_note": False})
+        save(d)
+        print("SENT — invitation without a note (LinkedIn offered no note field)")
+        browser.close(); pw.stop(); return 0
+
+    print(f"FAIL — unexpected dialog buttons: {labels[:8]}")
+    browser.close(); pw.stop(); return 6
+
+
+def cmd_find_people(company: str, limit: int = 5) -> int:
+    """Find named decision-makers at a company (profile links, title)."""
+    import urllib.parse
+    pw, browser, page = connect()
+    q = urllib.parse.quote(company)
+    page.goto(f"https://www.linkedin.com/search/results/people/?keywords={q}", wait_until="domcontentloaded")
+    time.sleep(6)
+    rows = page.evaluate(r"""([n, company]) => {
+      const seen = new Set(), out = [];
+      document.querySelectorAll('a[href*="/in/"]').forEach(a => {
+        if (out.length >= n) return;
+        const href = a.href.split('?')[0];
+        if (seen.has(href) || href.includes('/in/me')) return;
+        seen.add(href);
+        let box = a;
+        for (let i = 0; i < 5 && box.parentElement; i++) box = box.parentElement;
+        const t = (box.innerText || '').replace(/\s+/g, ' ').trim();
+        if (t.length < 10) return;
+        if (!t.toLowerCase().includes(company.toLowerCase())) return;
+        out.push({url: href, text: t.slice(0, 160)});
+      });
+      return out;
+    }""", [limit, company])
+    print(json.dumps(rows, ensure_ascii=False, indent=1))
+    browser.close(); pw.stop()
+    return 0
+
+
+def cmd_dm(person_url: str, text: str, dry: bool) -> int:
+    """Send a LinkedIn message to one profile. Refuses if LinkedIn gates it behind InMail."""
+    pw, browser, page = connect()
+    page.goto(person_url, wait_until="domcontentloaded")
+    time.sleep(5)
+    clicked = page.evaluate(r"""() => {
+      const btns = [...document.querySelectorAll('button, a')].filter(b =>
+        /^message$/i.test((b.innerText || '').trim()) || /message/i.test(b.getAttribute('aria-label') || ''));
+      if (!btns.length) return 'no-button';
+      btns[0].click();
+      return 'clicked';
+    }""")
+    if clicked == 'no-button':
+        print("FAIL — no Message control on this profile (needs InMail or a connection)")
+        browser.close(); pw.stop(); return 4
+    time.sleep(2.5)
+    gated = page.evaluate(r"""() => /inmail|premium|upgrade/i.test(document.body.innerText.slice(0, 4000))""")
+    editor = page.query_selector('div[contenteditable="true"]')
+    if not editor or gated:
+        print("FAIL — message composer unavailable (InMail/premium gate)")
+        browser.close(); pw.stop(); return 5
+    editor.click(); time.sleep(0.4)
+    page.keyboard.type(text, delay=14)
+    if dry:
+        print("DRY RUN — typed into the LinkedIn message box, not sent:\n" + text)
+        page.keyboard.press("Escape"); time.sleep(1)
+        browser.close(); pw.stop(); return 0
+    page.keyboard.press("Enter")
+    time.sleep(4)
+    landed = page.evaluate("(t) => document.body.innerText.includes(t)", text[:30])
+    if landed:
+        d = load(); d.setdefault("dms", []).append(
+            {"at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "person": person_url, "text": text})
+        save(d)
+        print("SENT — message visible in the thread")
+    else:
+        print("UNVERIFIED — message text not found after send")
+    browser.close(); pw.stop()
+    return 0 if landed else 6
 
 def cmd_comment_search(query: str, index: int, text: str, dry: bool) -> int:
     """Comment on the Nth post of a LinkedIn search, without needing its permalink.
@@ -318,13 +466,16 @@ def cmd_comment(url: str, text: str) -> int:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["status", "post", "comment", "check", "search", "comment-search"])
+    ap.add_argument("cmd", choices=["status", "post", "comment", "check", "search", "comment-search", "find-people", "dm", "connect"])
     ap.add_argument("--text"); ap.add_argument("--text-file")
     ap.add_argument("--image"); ap.add_argument("--url")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--query")
     ap.add_argument("--limit", type=int, default=10)
     ap.add_argument("--index", type=int, default=0)
+    ap.add_argument("--company")
+    ap.add_argument("--person")
+    ap.add_argument("--note")
     a = ap.parse_args()
     if a.cmd == "status":
         return cmd_status()
@@ -338,6 +489,18 @@ def main() -> int:
         if not text.strip():
             sys.exit("post needs --text or --text-file")
         return cmd_post(text.strip(), a.image, a.dry_run)
+    if a.cmd == "connect":
+        if not (a.person and a.note):
+            sys.exit("connect needs --person and --note")
+        return cmd_connect(a.person, a.note, a.dry_run)
+    if a.cmd == "find-people":
+        if not a.company:
+            sys.exit("find-people needs --company")
+        return cmd_find_people(a.company, a.limit)
+    if a.cmd == "dm":
+        if not (a.person and text.strip()):
+            sys.exit("dm needs --person and --text")
+        return cmd_dm(a.person, text.strip(), a.dry_run)
     if a.cmd == "comment-search":
         if not (a.query and text.strip()):
             sys.exit("comment-search needs --query and --text")
