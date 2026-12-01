@@ -924,3 +924,19 @@ header.site .wrap{height:auto;min-height:68px}
   section.ticker .tk{max-width:82vw}
   section.ticker .tk-txt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}
 }
+
+/* v9.5 — Arabic phone: the wordmark was clipped and the headline left an orphan word */
+@media(max-width:640px){
+  header.site .wrap{flex-wrap:wrap;gap:8px;padding-inline:12px}
+  header.site .brand{flex:0 0 auto;margin-inline-end:4px}
+  header.site .brand-word{white-space:nowrap;overflow:visible}
+  .nav-search{flex:1 1 110px!important;min-width:0!important;margin-inline-start:0!important}
+  .nav-search input{min-width:0;font-size:13.5px}
+  html[dir="rtl"] .ar-masthead h1{font-size:1.5rem;line-height:1.45;max-width:none}
+  h1{text-wrap:balance}
+  section.ticker .tk{max-width:88vw}
+  section.ticker .ticker-view{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 14px,#000 calc(100% - 34px),transparent 100%);
+    mask-image:linear-gradient(to right,transparent 0,#000 14px,#000 calc(100% - 34px),transparent 100%)}
+  html[dir="rtl"] section.ticker .ticker-view{-webkit-mask-image:linear-gradient(to left,transparent 0,#000 14px,#000 calc(100% - 34px),transparent 100%);
+    mask-image:linear-gradient(to left,transparent 0,#000 14px,#000 calc(100% - 34px),transparent 100%)}
+}
