@@ -149,12 +149,13 @@ building Arabic-first products — people within a week of a purchasing decision
 | Placement | Early (SAR/month) |
 |---|---|
 | Directory featured listing | 500 |
+| Prompt page footer | 500 |
 | Newsletter primary | 750 |
+| Newsletter secondary | 500 |
 | Context guide sponsor | 600 |
 | Benchmark sidebar | 750 |
-| Prompt page footer | 400 |
 
-All six placements: **SAR 3,300/month** for the first three months.
+All six placements: **SAR 3,600/month** for the first three months.
 
 **What money cannot buy.** No score, no badge, no rank, no favourable verdict, no place in the benchmark. Sponsored
 content is labelled and excluded from `llms.txt` and the JSON API.
@@ -180,13 +181,13 @@ three-month commitment and permission to be named.
 | Format | Placement | Early rate (SAR/month) | After launch (SAR/month) |
 |---|---|---|---|
 | Directory featured listing | Top of one category in `/tools/` | 500 | 1,500 |
-| Prompt library sponsor | One prompt page, footer block | 400 | 900 |
+| Prompt library sponsor | One prompt page, footer block | 500 | 900 |
 | Newsletter primary | The Watch, top block | 750 | 2,200 |
-| Newsletter secondary | The Watch, footer block | 300 | 750 |
+| Newsletter secondary | The Watch, footer block | 500 | 750 |
 | Context guide sponsor | One `/context/` guide (Absher, Qiwa, ZATCA, culture) | 600 | 1,800 |
 | Benchmark sidebar | `/benchmark/` aside | 750 | 2,500 |
 
-All six formats together: **SAR 3,300/month** for the first three months (versus SAR 9,650 at list).
+All six formats together: **SAR 3,600/month** for the first three months (versus SAR 9,650 at list).
 
 No payment is due before the placement is live and you have seen the impression page. First month is invoice-on-sight,
 not prepaid.

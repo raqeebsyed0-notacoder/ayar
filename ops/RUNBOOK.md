@@ -91,8 +91,8 @@ Everything below serves that.
 
 ## Monetisation (in order of effort → revenue)
 
-1. **Sponsor slots** — see `/sponsor/`: directory, prompt footer, newsletter, context guides, benchmark sidebar. SAR 750–2,500/month. Zero infrastructure.
-2. **Featured listing** — SAR 1,500/month, labelled, excluded from benchmark. Sell to tools that are already indexed and want the top of a category.
+1. **Early sponsor slots** — founding rate card at `/sponsor/`: SAR 500–750 per placement per month for the first three sponsors, with a three-month term; six-format bundle SAR 3,600/month. After launch, list prices range from SAR 750–2,500/month. Every placement is labelled; no paid score or rank.
+2. **Featured listing** — SAR 500/month early sponsor, labelled and excluded from benchmark; after launch SAR 1,500/month. Sell only to tools already indexed.
 3. **Newsletter sponsorship** — the highest-value unit once the list passes ~800. One sponsor per issue, 120 words.
 4. **Paid tier (later)** — "Marqab Pro": full dialect-pack raw outputs, the private monthly briefing, and vendor scorecards. SAR 99/month. Only after the free tier has 20+ scored tools.
 5. **Testing-as-a-service (later)** — a company pays for its own dialect pack run on its product. SAR 4,000–15,000 per engagement. This is the highest-margin option and uses the harness already built.
@@ -101,13 +101,13 @@ Deliberately **not** doing: display ads (destroys the reading experience and the
 
 ## Sponsor email template
 
-> Subject: Marqab — featured listing for <product> (Aug)
+> Subject: Marqab — early sponsor slot for <product>
 >
 > Hello <name>,
-> Marqab is a dated test bench for AI in Saudi Arabic — we publish the dialect gap and a directory of <n> tools.
+> Marqab is a dated test bench for AI in Saudi Arabic; we publish a directory and prompt library alongside the benchmark.
 > <one specific observation about their product>.
-> We have one featured slot in <category> per month, SAR 1,500, labelled as sponsored and excluded from the benchmark.
-> Want the one-page media kit?
+> We have founding placements from SAR 500–750/month for three months, labelled as sponsored and excluded from scores.
+> Would you like the one-page rate card?
 
 ## Bug watching
 
