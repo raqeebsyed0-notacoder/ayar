@@ -600,3 +600,7 @@ footer.site{border-top:1px solid var(--line);margin-top:var(--s6);padding:var(--
 nav.main a.cta{flex:0 0 auto;white-space:nowrap;padding:8px 13px;font-size:12.5px;line-height:1;display:inline-flex;align-items:center;min-height:30px}
 html[dir="rtl"] nav.main a.cta{font-size:13px}
 @media(max-width:900px){nav.main a.cta{font-size:12px;padding:7px 11px}}
+
+/* v4.2 — RTL search affordance: icon leads */
+html[dir="rtl"] .nav-search{flex-direction:row-reverse;padding:0 8px 0 14px}
+html[dir="rtl"] .nav-search input{text-align:right}
