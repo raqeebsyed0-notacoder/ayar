@@ -979,7 +979,9 @@ def build_ar_home_v2(tools, prompts, path="/") -> str:
   <div class="lab-index">٠١ / تشغيل مرقب</div>
   <div><span class="row-status verified">مخرجات خام</span><h2>جيميناي: ماذا حدث عندما طلبنا منه النجدي؟</h2>
   <p>رفض إعادة صياغة جملة حجازية بسيطة، ثم استخدم عبارة «نود إفادتكم» رغم منعها في اختبار المزج اللغوي. نشرنا الأوامر والمخرجات كاملة؛ الدرجة تنتظر مراجعة متحدث أصلي.</p></div>
-  <a class="text-link" href="/lab/gemini-web-auto-2026-12-01/">شاهد التشغيل كاملاً ↗</a>
+  <div><a class="text-link" href="/lab/gemini-web-auto-2026-12-01/">شاهد التشغيل كاملاً ↗</a><br>
+  <a class="text-link" href="/lab/edge-tts-2026-12-01/">تشغيل صوت عربي مجاني · ٢١ مقطعاً ↗</a><br>
+  <a class="text-link" href="/lab/">كل التشغيلات ↗</a></div>
 </section>
 
 <section class="explore-section">
@@ -1007,7 +1009,7 @@ q.addEventListener('input',filterTools);tabs.forEach(b=>b.addEventListener('clic
 document.addEventListener('keydown',e=>{{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){{e.preventDefault();q.focus()}}}});
 </script>
 </div>"""
-    schema=[org_schema(),{"@context":"https://schema.org","@type":"WebPage","name":"مرقب — دليل الذكاء الاصطناعي العربي","inLanguage":"ar","url":SITE_URL+path}]
+    schema=[org_schema(),{"@context":"https://schema.org","@type":"WebSite","name":"مرقب","url":SITE_URL,"inLanguage":"ar"},{"@context":"https://schema.org","@type":"WebPage","name":"مرقب — دليل الذكاء الاصطناعي العربي","inLanguage":"ar","url":SITE_URL+path}]
     return layout("مرقب — دليل الذكاء الاصطناعي للعربية السعودية والخليجية",
                   "دليل مستقل واختبارات موثقة لأدوات الذكاء الاصطناعي على اللهجات السعودية والخليجية، مع مكتبة أوامر مجانية.",
                   path,body,schema,lang="ar")
