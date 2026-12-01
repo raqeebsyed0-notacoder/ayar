@@ -604,3 +604,8 @@ html[dir="rtl"] nav.main a.cta{font-size:13px}
 /* v4.2 — RTL search affordance: icon leads */
 html[dir="rtl"] .nav-search{flex-direction:row-reverse;padding:0 8px 0 14px}
 html[dir="rtl"] .nav-search input{text-align:right}
+
+/* v4.3 — Arabic home sections get the same breathing room as the rest */
+.explore section{padding:var(--s6) 0}
+.explore .explore-section{padding-top:var(--s5)}
+@media(min-width:900px){.explore section{padding:var(--s7) 0}}
