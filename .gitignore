@@ -5,3 +5,5 @@ __pycache__/
 # transient state
 ops/state/
 .vercel
+
+.env

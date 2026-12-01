@@ -140,3 +140,11 @@ Deliberately **not** doing: display ads (destroys the reading experience and the
 - Reddit constraints in force: r/SaudiForSaudis bans ads/commercial content (Arabic-only posts), r/arabic bans links and self-promo, r/saudiarabia auto-removes low-karma posts. The account is 0 days old with ~1 karma, so no standalone posts and no Marqab links until age ≥ 7 days and karma ≥ 25. Logged-out verification is blocked by Reddit's bot wall, so public visibility is marked unverified on each entry.
 - The local prospect file has 19 companies; 15 decision-makers have drafts and source links. Recipient channels and the sender address remain unverified, so no outreach was sent.
 - Three tools are currently `queued` (ElevenLabs Arabic TTS, DeepL Arabic, HUMAIN Chat). Modality/access credentials are required to run their full probes; no scores have been inferred.
+
+## Marketing mailbox (verified 2026-12-01)
+
+- Address: `betterbell398@agentmail.to` (AgentMail, org 752c0e44-…). Key lives in `marqab/.env` as `AGENTMAIL_MARKETING_API_KEY` (gitignored, 0600). Never commit it, never print it.
+- Proof of both directions: a scripted send to the address returned `message_id 010001a233761288-…` and the same message appeared in `ops/mail.py inbox`. The CLI is `python3 ops/mail.py whoami|inbox|send|log`; every send is appended to `data/outreach.json`.
+- First real outreach: HUMAIN (`connect@humain.ai`), 2026-12-01, message id `010001a233764c6d-…`. The message asks two factual questions about ALLaM dialect scoring and offers a public correction path; it carries an opt-out line.
+- Sending policy until the mailbox has reputation: **max 1 new cold email per day**, always personalised, always with an opt-out line, never a bulk template. Reply "stop" is honoured permanently. No auto-replies — the daily inbox job only reports.
+- `data/outreach.json` is the only source of truth for "sent": a send without a `message_id` there did not happen.

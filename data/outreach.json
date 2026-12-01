@@ -1,0 +1,28 @@
+[
+  {
+    "from": "betterbell398@agentmail.to",
+    "to": [
+      "betterbell398@agentmail.to"
+    ],
+    "subject": "Scripted send from ops/mail.py",
+    "chars": 86,
+    "status": 200,
+    "message_id": "<010001a233761288-133d3154-0887-4364-b394-b874efea2abc-000000@email.amazonses.com>",
+    "thread_id": "12190ad2-664e-4bad-8860-bfc388f5457c",
+    "sent_at": "2026-12-01T21:15:06Z",
+    "ok": true
+  },
+  {
+    "from": "betterbell398@agentmail.to",
+    "to": [
+      "connect@humain.ai"
+    ],
+    "subject": "ALLaM: one question about dialect scoring",
+    "chars": 938,
+    "status": 200,
+    "message_id": "<010001a233764c6d-ac7ceacc-0d89-4c1d-a780-b799aa2e20de-000000@email.amazonses.com>",
+    "thread_id": "7b735195-cf5d-4bb2-bc86-51eefff9feeb",
+    "sent_at": "2026-12-01T21:15:20Z",
+    "ok": true
+  }
+]
