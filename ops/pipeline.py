@@ -64,8 +64,14 @@ def main() -> int:
     li_comments = li.get("comments", [])
 
     confirmed = [e for e in log if e.get("ok")]
+    # the AgentMail ramp only governs AgentMail; Proton sends are a different pipe
+    def via_agentmail(e):
+        return (e.get("provider") or "agentmail") == "agentmail"
+    am_ok = [e for e in confirmed if via_agentmail(e)]
+    am_fail = [e for e in log if not e.get("ok") and via_agentmail(e)]
+    proton_sends = [e for e in confirmed if e.get("provider") == "proton"]
     refused = [e for e in log if not e.get("ok")]
-    external = [e for e in confirmed if not str(e["to"]).endswith("agentmail.to")]
+    external = [e for e in am_ok if not str(e["to"]).endswith("agentmail.to")]
     recips = {e["to"][0] if isinstance(e["to"], list) else e["to"] for e in external}
 
     with_addr = [r for r in rows if "@" in (r.get("contact_email") or "")]
@@ -87,7 +93,7 @@ def main() -> int:
     # the provider is the authority: if the most recent external attempt was refused after the
     # last success, the ramp is closed no matter what the arithmetic suggests
     last_ok = max((e["sent_at"] for e in external), default="")
-    last_fail = max((e["sent_at"] for e in refused
+    last_fail = max((e["sent_at"] for e in am_fail
                      if not str(e["to"]).endswith("agentmail.to")), default="")
     blocked = bool(last_fail and last_fail > last_ok)
     ramp_left = 0 if blocked else max(0, RAMP_LIMIT - ramp_used)
@@ -105,6 +111,7 @@ def main() -> int:
         "last_refusal": last_refusal,
         "followups_due": followups,
         "new_leads": len(leads),
+        "proton_sends": len(proton_sends),
         "linkedin_invites": len(connects),
         "linkedin_dms": len(dms),
     }
@@ -122,6 +129,7 @@ def main() -> int:
     print(f"  ramp state                 {'BLOCKED (429 on the last try)' if blocked else 'open'}")
     print(f"  remaining on the ramp      {ramp_left:>4}")
     print(f"replies received             {0:>4}   (inbox checked; none yet)")
+    print(f"sent via proton              {len(proton_sends):>4}   (no ramp; founder address)")
     print(f"LinkedIn invites sent        {len(connects):>4}   ({len(dms)} DMs, {len(li_comments)} comments)")
     if guessed:
         print(f"  addresses to discard       {len(guessed):>4}   (guessed person patterns, never send)")

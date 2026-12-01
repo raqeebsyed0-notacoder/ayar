@@ -311,5 +311,19 @@
     "thread_id": null,
     "sent_at": "2026-12-01T23:38:17Z",
     "ok": true
+  },
+  {
+    "from": "raqeeb@euphoriaexperiences.com",
+    "to": [
+      "hello@silma.ai"
+    ],
+    "subject": "SILMA: one question about Arabic dialect",
+    "chars": 754,
+    "status": 200,
+    "provider": "proton",
+    "message_id": "<179616838148.3513302.1954884096046812714@euphoriaexperiences.com>",
+    "thread_id": null,
+    "sent_at": "2026-12-01T23:39:43Z",
+    "ok": true
   }
 ]
