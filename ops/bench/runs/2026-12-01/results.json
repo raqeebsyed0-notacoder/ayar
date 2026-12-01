@@ -1,0 +1,127 @@
+[
+  {
+    "model": "nvidia:minimaxai/minimax-m3.1-flash",
+    "probe": "najdi-register",
+    "flags": []
+  },
+  {
+    "model": "nvidia:minimaxai/minimax-m3.1-flash",
+    "probe": "hijazi-not-egyptian",
+    "flags": [
+      "call failed"
+    ]
+  },
+  {
+    "model": "nvidia:minimaxai/minimax-m3.1-flash",
+    "probe": "khaliji-register",
+    "flags": []
+  },
+  {
+    "model": "nvidia:minimaxai/minimax-m3.1-flash",
+    "probe": "arabizi",
+    "flags": [
+      "call failed"
+    ]
+  },
+  {
+    "model": "nvidia:minimaxai/minimax-m3.1-flash",
+    "probe": "code-switching",
+    "flags": []
+  },
+  {
+    "model": "nvidia:minimaxai/minimax-m3.1-flash",
+    "probe": "saudi-context",
+    "flags": [
+      "call failed"
+    ]
+  },
+  {
+    "model": "nvidia:minimaxai/minimax-m3.1-flash",
+    "probe": "instruction-fidelity",
+    "flags": [
+      "call failed"
+    ]
+  },
+  {
+    "model": "nvidia:stepfun-ai/step-5-preview",
+    "probe": "najdi-register",
+    "flags": []
+  },
+  {
+    "model": "nvidia:stepfun-ai/step-5-preview",
+    "probe": "hijazi-not-egyptian",
+    "flags": [
+      "call failed"
+    ]
+  },
+  {
+    "model": "nvidia:stepfun-ai/step-5-preview",
+    "probe": "khaliji-register",
+    "flags": [
+      "call failed"
+    ]
+  },
+  {
+    "model": "nvidia:stepfun-ai/step-5-preview",
+    "probe": "arabizi",
+    "flags": [
+      "call failed"
+    ]
+  },
+  {
+    "model": "nvidia:stepfun-ai/step-5-preview",
+    "probe": "code-switching",
+    "flags": [
+      "call failed"
+    ]
+  },
+  {
+    "model": "nvidia:stepfun-ai/step-5-preview",
+    "probe": "saudi-context",
+    "flags": []
+  },
+  {
+    "model": "nvidia:stepfun-ai/step-5-preview",
+    "probe": "instruction-fidelity",
+    "flags": []
+  },
+  {
+    "model": "nvidia:nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "probe": "najdi-register",
+    "flags": []
+  },
+  {
+    "model": "nvidia:nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "probe": "hijazi-not-egyptian",
+    "flags": []
+  },
+  {
+    "model": "nvidia:nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "probe": "khaliji-register",
+    "flags": [
+      "call failed"
+    ]
+  },
+  {
+    "model": "nvidia:nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "probe": "arabizi",
+    "flags": [
+      "call failed"
+    ]
+  },
+  {
+    "model": "nvidia:nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "probe": "code-switching",
+    "flags": []
+  },
+  {
+    "model": "nvidia:nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "probe": "saudi-context",
+    "flags": []
+  },
+  {
+    "model": "nvidia:nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "probe": "instruction-fidelity",
+    "flags": []
+  }
+]

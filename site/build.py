@@ -23,10 +23,10 @@ STATIC = ROOT / "site" / "static"
 # Production URL. Override with SITE_URL=... once a custom domain is attached.
 SITE_URL = os.environ.get("SITE_URL", "https://marqab-orpin.vercel.app").rstrip("/")
 SITE_NAME = "Marqab"
-# Newsletter: point NEWSLETTER_URL at the hosted subscribe page (beehiiv/Substack) to go live.
-# Until then the form is honest about it instead of posting into a void.
-NEWSLETTER_URL = os.environ.get("NEWSLETTER_URL", "").rstrip("/")
-NEWSLETTER_PROVIDER = os.environ.get("NEWSLETTER_PROVIDER", "")
+# Newsletter: Beehiiv hosted subscribe page is the free public signup route.
+# Override these with deployment env vars if the publication changes.
+NEWSLETTER_URL = os.environ.get("NEWSLETTER_URL", "https://raqeebs-newsletter.beehiiv.com/subscribe").rstrip("/")
+NEWSLETTER_PROVIDER = os.environ.get("NEWSLETTER_PROVIDER", "beehiiv")
 FOUNDER_EMAIL = os.environ.get("MARQAB_EMAIL", "raqeeb@euphoriaexperiences.com")
 TAGLINE = "Tested AI that works in real Saudi Arabic"
 TODAY = "2026-12-01"
@@ -858,14 +858,8 @@ def build_ar_benchmark(tools) -> str:
 
 def subscribe_block() -> str:
     if NEWSLETTER_URL:
-        return f"""<form action="{NEWSLETTER_URL}" method="post" target="_blank"
-      style="display:flex;gap:8px;flex-wrap:wrap;margin:20px 0">
-  <input type="email" name="email" placeholder="you@company.sa" required aria-label="Email address"
-         style="flex:1;min-width:240px;padding:11px 16px;border-radius:999px;border:1px solid var(--line-2);background:transparent;color:var(--fg);font:inherit;font-size:14.5px">
-  <button class="btn accent" type="submit">Subscribe free</button>
-</form>
-<p class="small">Hosted on {esc(NEWSLETTER_PROVIDER or 'our provider')}. Archive stays public, so nothing important is
-behind an email gate.</p>"""
+        return f"""<p style="margin:20px 0 8px"><a class="btn accent" href="{NEWSLETTER_URL}" target="_blank" rel="noopener">Subscribe free on Beehiiv →</a></p>
+<p class="small">Hosted by Beehiiv. The public archive stays here; nothing important is locked behind an email gate.</p>"""
     return f"""<div class="note" style="margin:20px 0">
 <strong>Subscribe endpoint not connected yet.</strong> The publication is created and Issue 001 is published at a
 permanent URL — the email capture just needs the provider wired up. Until then:

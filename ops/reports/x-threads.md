@@ -125,17 +125,18 @@ We publish the questions, the method and the numbers: marqab-orpin.vercel.app
 
 ---
 
-## Posting status (2026-12-01)
+## Posting status (verified 2026-12-01)
 
-**Not posted.** Verified blockers, not assumptions:
+**Thread 1 is live now** on X: [view post](https://twitter.com/zombie_1810/status/2127726226387202443). Postiz state: `PUBLISHED`, release ID `2127726226387202443`.
 
-- No X/Twitter connector is connected (`manage_connections status`: absent from the roster).
-- `xurl` CLI is not installed on this machine.
-- The self-hosted Postiz instance that provides scheduling is running but its backend is dead: PM2 reports the
-  `backend` process "online" while nginx gets `connect() failed (111: Connection refused)` on `127.0.0.1:3000`.
+The duplicate Thread 1 slot previously scheduled for 2 Dec was deleted after the immediate post succeeded. Threads 2 and 3 remain queued:
 
-To go live, one of: connect X in Hermes connectors · install and auth `xurl` · repair the Postiz container
-(`docker exec postiz pm2 restart backend` then reconnect the X integration).
+| Thread | Scheduled (Riyadh) | Postiz ID | State |
+|---|---|---|---|
+| The headline finding | Published 1 Dec, 14:26 | `cmx4m3ppc009ule07gvdleofc` | PUBLISHED |
+| Voice is where it breaks | 4 Dec 2026, 10:00 | `cmx4m07ya007yle07h5y4s9kg` | QUEUE |
+| How to buy Arabic AI | 7 Dec 2026, 10:00 | `cmx4m08iy0084le07dq67ovoe` | QUEUE |
 
-Thread 1 is the strongest opener — it is the only one where the first post states a complete, surprising, verifiable
-fact on its own.
+Each thread's posts are within X's 280-character limit. The publish state and release URL were confirmed with `postiz posts:list` after the immediate post.
+
+Postiz OAuth2 is active with four integrations, including X account `@zombie_1810`. The Postiz skill is installed under `~/marqab/.agents/skills/postiz`; the installer reported two security alerts / Critical Risk and skipped Hermes Agent installation. It has not been enabled in the active Hermes profile pending review.
