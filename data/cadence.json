@@ -1,0 +1,6 @@
+{
+  "start": "2026-12-01",
+  "note": "Limit rises by one every other day from `start`, then holds at cap. Change `start` only when re-basing the ramp; the formula is deterministic so every run agrees.",
+  "reddit": {"base": 3, "step_days": 2, "cap": 6},
+  "x": {"base": 1, "step_days": 2, "cap": 4}
+}

@@ -1,44 +1,480 @@
 {
-  "subs": ["SaudiForSaudis", "saudiarabia"],
-  "max_comments_per_day": 1,
   "min_hours_old": 1,
-  "max_hours_old": 40,
+  "max_hours_old": 48,
+  "subs": [
+    {
+      "name": "SaudiForSaudis",
+      "lang": "ar",
+      "ai_topic": false
+    },
+    {
+      "name": "saudiarabia",
+      "lang": "ar",
+      "ai_topic": false
+    },
+    {
+      "name": "arabs",
+      "lang": "ar",
+      "ai_topic": false
+    },
+    {
+      "name": "Riyadh",
+      "lang": "ar",
+      "ai_topic": false
+    },
+    {
+      "name": "Jeddah",
+      "lang": "ar",
+      "ai_topic": false
+    },
+    {
+      "name": "Kuwait",
+      "lang": "ar",
+      "ai_topic": false
+    },
+    {
+      "name": "learn_arabic",
+      "lang": "en",
+      "ai_topic": false
+    },
+    {
+      "name": "UAE",
+      "lang": "en",
+      "ai_topic": false
+    },
+    {
+      "name": "LanguageTechnology",
+      "lang": "en",
+      "ai_topic": false
+    },
+    {
+      "name": "LocalLLaMA",
+      "lang": "en",
+      "ai_topic": false
+    },
+    {
+      "name": "artificial",
+      "lang": "en",
+      "ai_topic": false
+    },
+    {
+      "name": "ChatGPT",
+      "lang": "en",
+      "ai_topic": false
+    },
+    {
+      "name": "Saudi_Ai",
+      "lang": "ar",
+      "ai_topic": true
+    },
+    {
+      "name": "SaudiIT",
+      "lang": "ar",
+      "ai_topic": false
+    },
+    {
+      "name": "SaudiBizHub",
+      "lang": "ar",
+      "ai_topic": false
+    },
+    {
+      "name": "SaudiProfessionals",
+      "lang": "ar",
+      "ai_topic": false
+    },
+    {
+      "name": "NahdatAI_Arabia",
+      "lang": "ar",
+      "ai_topic": true
+    },
+    {
+      "name": "Madinah",
+      "lang": "ar",
+      "ai_topic": false
+    },
+    {
+      "name": "Arabic_NLP",
+      "lang": "en",
+      "ai_topic": true
+    },
+    {
+      "name": "Khobar",
+      "lang": "en",
+      "ai_topic": false
+    },
+    {
+      "name": "doha",
+      "lang": "en",
+      "ai_topic": false
+    },
+    {
+      "name": "qatar",
+      "lang": "en",
+      "ai_topic": false
+    },
+    {
+      "name": "dubai",
+      "lang": "en",
+      "ai_topic": false
+    },
+    {
+      "name": "RiyadhTechCommunity",
+      "lang": "en",
+      "ai_topic": true
+    }
+  ],
   "entries": [
     {
       "id": "dialect-gap",
-      "match_any": ["لهجة", "لهجات", "فصحى"],
-      "match_context": ["ذكاء", "ai", "نموذج", "chatgpt", "شات"],
+      "lang": "ar",
+      "match_any": [
+        "لهجة",
+        "لهجات",
+        "فصحى"
+      ],
+      "match_context": [
+        "ذكاء",
+        "ai",
+        "نموذج",
+        "chatgpt",
+        "شات"
+      ],
       "text": "على طاري اللهجة، هذي نقطة يغفل عنها كثير: النماذج تتقن الفصحى أكثر بكثير من لهجاتنا. نفس الطلب اكتبه بالفصحى وبعدها بلهجتنا وبتشوف الفرق — في اللهجة تزيد الأخطاء وتقل الدقة، وأحيانًا تخلط بين لهجات الخليج. عشان كذا أي أداة تستخدمها في شغل حساس، اختبرها بلهجتك أول."
     },
     {
       "id": "prompt-language",
-      "match_any": ["برومبت", "prompt", "أوامر"],
-      "match_context": ["عربي", "ذكاء", "نموذج"],
+      "lang": "ar",
+      "match_any": [
+        "برومبت",
+        "prompt",
+        "أوامر"
+      ],
+      "match_context": [
+        "عربي",
+        "ذكاء",
+        "نموذج"
+      ],
       "text": "نصيحة عملية: اكتب الطلب بالعربي بالطريقة اللي تتكلم بها، وحدد المطلوب بدقة (الطول، الجمهور، اللهجة). النماذج تفهم اللهجة، لكن إذا كان الطلب مبهم بتعبيه افتراضات من الفصحى. وإذا الناتج جاء فصيح زيادة عن اللزوم، اطلب منه صراحة: «بلهجتي، وبنفس أسلوبي»."
     },
     {
       "id": "verify-ai-answers",
-      "match_any": ["معلومة", "معلومات", "مصدر", "غلط"],
-      "match_context": ["ذكاء", "ai", "نموذج", "chatgpt"],
+      "lang": "ar",
+      "match_any": [
+        "معلومة",
+        "معلومات",
+        "مصدر",
+        "غلط"
+      ],
+      "match_context": [
+        "ذكاء",
+        "ai",
+        "نموذج",
+        "chatgpt"
+      ],
       "text": "قاعدة تستاهل: لا تأخذ معلومة من نموذج بدون مصدر، خصوصًا الأنظمة واللوائح والتواريخ. أسرع طريقة: اطلب منه يذكر المصدر ثم افتحه، وإذا ما لقيت المصدر اعتبر الجواب مسودة مو حقيقة. النموذج ما «يكذب» بقدر ما يكمل الفراغ بثقة."
     },
     {
       "id": "arabic-tools",
-      "match_any": ["أداة", "أدوات", "برنامج", "تطبيق"],
-      "match_context": ["عربي", "ذكاء", "ai"],
+      "lang": "ar",
+      "match_any": [
+        "أداة",
+        "أدوات",
+        "برنامج",
+        "تطبيق"
+      ],
+      "match_context": [
+        "عربي",
+        "ذكاء",
+        "ai"
+      ],
       "text": "عند اختيار أداة عربية، جرّب ثلاث أشياء قبل ما تدفع: (١) اكتب لها نص بلهجتك مو بالفصحى، (٢) جرّب أرقام ومصطلحات محلية (جهات حكومية، منصات)، (٣) شوف هل تعطيك مصدر أو بس كلام مرتب. الأدوات تتفاوت كثير في هذي النقاط، والفرق ما يبين من الإعلان."
     },
     {
       "id": "jobs-ai",
-      "match_any": ["وظائف", "وظيفة", "بطالة", "تخصص"],
-      "match_context": ["ذكاء", "ai", "أتمتة"],
+      "lang": "ar",
+      "match_any": [
+        "وظائف",
+        "وظيفة",
+        "بطالة",
+        "تخصص",
+        "شغل"
+      ],
+      "match_context": [
+        "ذكاء",
+        "ai",
+        "أتمتة"
+      ],
       "text": "اللي أشوفه إن الخطر مو إن الأداة تاخذ وظيفتك، إنها تاخذ المهام المتكررة قبل غيرها. اللي يفرق فعليًا: معرفة حدود الأداة، ومراجعة ناتجها، وصياغة الطلب صح. هذي مهارات تنكتب في السيرة أكثر من اسم الأداة نفسها."
     },
     {
       "id": "saudi-context",
-      "match_any": ["سياق", "محلي", "سعودي"],
-      "match_context": ["ذكاء", "نموذج", "ai"],
+      "lang": "ar",
+      "match_any": [
+        "سياق",
+        "محلي",
+        "سعودي"
+      ],
+      "match_context": [
+        "ذكاء",
+        "نموذج",
+        "ai"
+      ],
       "text": "نقطة مهمة عن السياق: كثير نماذج ممتازة بالإنجليزي تنكسر على تفاصيل محلية (جهة، منصة، إجراء). اختبر الأداة بسؤال محلي بحت قبل ما تعتمد عليها في شغل، لأن الفرق يظهر في التفاصيل مو في الكلام العام."
+    },
+    {
+      "id": "study-arabic",
+      "lang": "ar",
+      "match_any": [
+        "تعلم",
+        "أتعلم",
+        "مصادر"
+      ],
+      "match_context": [
+        "عربي",
+        "لغة"
+      ],
+      "text": "إذا هدفك تفهم اللهجة مو بس الفصحى، أنصح تبدأ من نصوص حقيقية قصيرة (تغريدات، تعليقات، مقاطع محادثة) وتفرّق بين المستويات: فصحى، لهجة، ومزيج. الذكاء الاصطناعي مفيد هنا بس بشرط تصرّح له بالمستوى: «اشرح لي باللهجة وبعدها بالفصحى». بدون تحديد المستوى بيخلط بين لهجات مختلفة."
+    },
+    {
+      "id": "dialect-eval-en",
+      "lang": "en",
+      "match_any": [
+        "arabic",
+        "dialect",
+        "gulf",
+        "msa",
+        "fusha"
+      ],
+      "match_context": [
+        "model",
+        "benchmark",
+        "llm",
+        "eval",
+        "ai",
+        "score",
+        "chatgpt"
+      ],
+      "text": "The part most Arabic benchmarks miss is diglossia. A model can sit near the top of an MSA leaderboard and still stumble on Najdi, Hijazi or Khaliji — the registers people actually speak. If you evaluate an Arabic model, test it twice: the same prompt in MSA and in the local dialect, then score both. The gap is usually the number that matters for Gulf deployment, and it does not show up in a single averaged score."
+    },
+    {
+      "id": "arabizi-en",
+      "lang": "en",
+      "match_any": [
+        "arabizi",
+        "code-switch",
+        "code switching",
+        "arabic"
+      ],
+      "match_context": [
+        "model",
+        "llm",
+        "text",
+        "nlp",
+        "token"
+      ],
+      "text": "Arabizi (3arabizi / franco-Arabic) breaks two things at once: script normalization and dialect attribution. Models often transliterate it fine but then guess Egyptian because that is over-represented in training data. Worth testing both separately — conversion accuracy and dialect identification — instead of treating Arabizi as one task."
+    },
+    {
+      "id": "voice-en",
+      "lang": "en",
+      "match_any": [
+        "voice",
+        "speech",
+        "tts",
+        "asr",
+        "stt",
+        "audio"
+      ],
+      "match_context": [
+        "arabic",
+        "arab",
+        "dialect",
+        "gulf"
+      ],
+      "text": "Voice is where Arabic AI gaps are most visible: Arabic text models have improved much faster than Gulf-dialect speech recognition and TTS. Test with real call-centre audio, numbers read aloud, and mixed Arabic/English sentences — clean studio MSA recordings flatter every vendor. If you are buying for a Gulf contact centre, insist on a dialect-specific WER number rather than a general Arabic score."
+    },
+    {
+      "id": "eval-method-en",
+      "lang": "en",
+      "match_any": [
+        "benchmark",
+        "leaderboard",
+        "evaluation",
+        "eval"
+      ],
+      "match_context": [
+        "arabic",
+        "model",
+        "llm",
+        "ai"
+      ],
+      "text": "A benchmark is only as useful as its disclosure. Minimum bar: sample size, prompt set, model version, date, and who scored it. Without those, a ranking is marketing. We publish raw runs and mark unscored tools as queued rather than inferring a number — that is the only way a ranking stays checkable six months later."
+    },
+    {
+      "id": "prompt-en",
+      "lang": "en",
+      "match_any": [
+        "prompt",
+        "prompting"
+      ],
+      "match_context": [
+        "arabic",
+        "model",
+        "llm",
+        "gulf"
+      ],
+      "text": "For Arabic prompts, specify three things or the model silently defaults to MSA: (1) variety — Najdi, Hijazi, Khaliji, (2) audience and channel — WhatsApp reply, call-centre script, formal email, (3) length. Then ask it to keep your phrasing. Most \"the Arabic sounds wrong\" complaints are under-specified prompts, not weak models."
+    },
+    {
+      "id": "biz-ai-ar",
+      "lang": "ar",
+      "match_any": [
+        "مشروع",
+        "مشاريع",
+        "متجر",
+        "تسويق",
+        "تجارة",
+        "بيزنس",
+        "عمل حر"
+      ],
+      "match_context": [
+        "ذكاء",
+        "ai",
+        "أداة",
+        "تقنية",
+        "أتمتة"
+      ],
+      "text": "نصيحة للمشاريع الصغيرة: لا تشتر أداة ذكاء اصطناعي قبل ما تجربها على شغلك الحقيقي. خذ ٢٠ رسالة عميل فعلية، وجرب الأداة عليها: هل تفهم اللهجة؟ هل تلتزم بالسياسة؟ هل تحتاج مراجعة كل رد؟ الأداة اللي توفر وقتك فعليًا هي اللي تستاهل الاشتراك، مو اللي شكلها حلو في العرض التجريبي."
+    },
+    {
+      "id": "cv-ai-ar",
+      "lang": "ar",
+      "match_any": [
+        "سيرة",
+        "مقابلة",
+        "cv",
+        "توظيف",
+        "وظيفة"
+      ],
+      "match_context": [
+        "ذكاء",
+        "ai",
+        "نصيحة",
+        "مساعدة"
+      ],
+      "text": "إذا بتستخدم الذكاء الاصطناعي في السيرة أو المقابلة، خله يساعدك تصيغ مو يكتب عنك. أفضل استخدام: اطلب منه يراجع الوصف الوظيفي ويطلع لك الكلمات المفتاحية، وبعدها اكتب إنجازاتك أنت بأرقام. الناتج المباشر من النموذج يبان عام ومتشابه، والمراجع يلاحظ."
+    },
+    {
+      "id": "biz-ai-en",
+      "lang": "en",
+      "match_any": [
+        "business",
+        "startup",
+        "marketing",
+        "freelance",
+        "smb",
+        "client"
+      ],
+      "match_context": [
+        "ai",
+        "tool",
+        "automation",
+        "chatbot"
+      ],
+      "text": "Before paying for any AI tool in a Gulf business, test it on 20 real customer messages from your own inbox. Three things to check: does it handle the local dialect, does it respect your policy constraints, and how much of each answer still needs a human edit. Tools that demo well often collapse on the third."
+    },
+    {
+      "id": "gulf-deploy-en",
+      "lang": "en",
+      "match_any": [
+        "saudi",
+        "gulf",
+        "uae",
+        "qatar",
+        "dubai",
+        "riyadh"
+      ],
+      "match_context": [
+        "ai",
+        "model",
+        "arabic",
+        "deploy",
+        "llm"
+      ],
+      "text": "Deploying Arabic AI in the Gulf, the model choice matters less than the evaluation set. Build a small set of real messages from your own customers — dialect, Arabizi, code-switching — and score candidates on that. Public Arabic leaderboards are dominated by MSA, so they rank models that will not necessarily work on your inbound queue."
+    },
+    {
+      "id": "nlp-ar-en",
+      "lang": "en",
+      "match_any": [
+        "arabic",
+        "dialect",
+        "nlp",
+        "corpus"
+      ],
+      "match_context": [
+        "dataset",
+        "corpus",
+        "model",
+        "token",
+        "bench",
+        "eval"
+      ],
+      "text": "A note for Arabic NLP work: report dialect separately from MSA. A single Arabic score hides the thing that decides deployment — how the model behaves on Najdi, Hijazi, Khaliji, and Arabizi. Also publish the prompt set and scoring rubric; without them a dialect number cannot be reproduced or compared six months later."
+    },
+    {
+      "id": "tts-ar",
+      "lang": "ar",
+      "match_any": [
+        "tts",
+        "صوت",
+        "نطق",
+        "speech"
+      ],
+      "match_context": [
+        "مودل",
+        "نموذج",
+        "model",
+        "أفضل"
+      ],
+      "text": "على سؤال TTS: الفرق الحقيقي بين المودلات يظهر في اللهجة والأرقام، مو في جودة الصوت العام. جرّب نفس الجملة على كل مودل بثلاث حالات: جملة نجدي، جملة فيها أرقام ومصطلحات محلية، وجملة مخلوطة عربي/إنجليزي. غالبًا بتلقى مودل ممتاز بالفصحى وينكسر فورًا في اللهجة. وأهم من الاسم: شوف رخصة الاستخدام ومدة التوليد."
+    },
+    {
+      "id": "model-reco-ar",
+      "lang": "ar",
+      "match_any": [
+        "أفضل",
+        "توصية",
+        "تنصحون",
+        "مودل",
+        "نموذج",
+        "model"
+      ],
+      "match_context": [
+        "ai",
+        "ذكاء",
+        "عربي",
+        "استفسار"
+      ],
+      "text": "قاعدة تختصر عليك التجربة: ما فيه «أفضل مودل» بشكل عام — فيه أفضل مودل لمهمتك. حدد ثلاث أشياء أول: نوع المهمة (رد، تلخيص، كود)، اللغة واللهجة، وهل تحتاج مصدر أو تكامل API. بعدها جرّب ٣ خيارات على ١٠ أمثلة من شغلك الحقيقي، واللي ينجح فيها هو اختيارك، مو اللي متصدر في لوحة."
+    },
+    {
+      "id": "build-tool-ar",
+      "lang": "ar",
+      "match_any": [
+        "أداة",
+        "بناء",
+        "مشروع",
+        "أبني",
+        "فكرة"
+      ],
+      "match_context": [
+        "ذكاء",
+        "ai",
+        "تقنية",
+        "api"
+      ],
+      "text": "إذا بتتحقق من فكرة أداة AI قبل ما تبنيها: خذ ١٠ مستخدمين محتملين وسوّلهم عن آخر مرة احتاجوا فيها هالشي ووش سوّوا بدونه. إذا الجواب «سويتها يدويًا» متكرر، الفكرة قابلة للبناء. وإذا كان «ما احتجتها» فالأداة تحل مشكلة ما موجودة. أسرع من أي دراسة سوق."
     }
   ]
 }

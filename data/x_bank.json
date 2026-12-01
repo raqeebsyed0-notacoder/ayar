@@ -1,0 +1,132 @@
+{
+  "note": "Spare X posts for the cadence ramp. Every claim here also appears on marqab-orpin.vercel.app; no number that is not published there.",
+  "integration": "cmx4kvpl701y0n507h22ua4gp",
+  "slots_riyadh": [
+    "10:00",
+    "13:00",
+    "16:00",
+    "19:00"
+  ],
+  "posts": [
+    {
+      "id": "dialect-column",
+      "text": "Ask for the dialect column, not the average. If a vendor shows an Arabic benchmark, ask which varieties were in it and what the dialect breakdown was. An average is a marketing number until it is decomposed. https://marqab-orpin.vercel.app/benchmark/"
+    },
+    {
+      "id": "sample-honesty",
+      "text": "A seven-prompt pack is a diagnostic, not a verdict. We publish raw runs and leave unscored tools as queued rather than inventing a number. Small sample, stated plainly, beats a confident score with no method."
+    },
+    {
+      "id": "three-questions",
+      "text": "Three questions before you buy an Arabic AI tool: which dialect was it tested on, who scored the outputs, and can you see the prompt set? If any answer is \"not public\", you are buying a demo, not evidence."
+    },
+    {
+      "id": "arabizi-two-tasks",
+      "text": "Arabizi is two tasks, not one: converting the script, and telling which dialect it is. Models often transliterate fine, then guess Egyptian. Test both separately or the score hides the failure."
+    },
+    {
+      "id": "voice-dialect",
+      "text": "Voice is where the Arabic gap is loudest. Arabic text models improved much faster than Gulf-dialect speech recognition. If you are buying for a contact centre, ask for dialect-specific WER — a general Arabic number will flatter every vendor."
+    },
+    {
+      "id": "prompt-three",
+      "text": "Most \"the Arabic sounds wrong\" complaints are under-specified prompts. State the variety (Najdi, Hijazi, Khaliji), the channel (WhatsApp, call script, email), and the length. Then ask it to keep your phrasing. The model defaults to MSA silently."
+    },
+    {
+      "id": "verify-official",
+      "text": "AI can parse, not replace official sources. For Saudi employment, ZATCA, Absher and Qiwa, treat the model's answer as a draft and open the actual portal. We say the same on every tool page."
+    },
+    {
+      "id": "no-score-for-sale",
+      "text": "No score, badge, rank or verdict is for sale on Marqab. Sponsored placements are labelled, and they are excluded from the benchmark and from llms.txt. A ranking that can be bought is not a ranking."
+    },
+    {
+      "id": "queued-means-nothing",
+      "text": "\"Queued\" means we have not tested it, so it gets no number. That is the whole rule. Three tools sit there now because their probes need credentials we do not have yet."
+    },
+    {
+      "id": "hijazi-drift",
+      "text": "A common failure we see in Arabic outputs: ask for Hijazi, get Egyptian. Over-representation in training data shows up as dialect drift, and it is invisible if you only test MSA."
+    },
+    {
+      "id": "agent-review",
+      "text": "Agentic workflows still need a review step. The useful pattern in Gulf teams: the model drafts, a named human approves against policy, then it sends. Skip the middle step and you have automated your worst reply."
+    },
+    {
+      "id": "diglossia",
+      "text": "Arabic diglossia is the whole problem in one line: Fusha is what gets written, Najdi and Hijazi and Khaliji are what gets spoken. Benchmarks measure the first. Call centres employ the second."
+    },
+    {
+      "id": "newsletter-cta",
+      "text": "The Watch is Marqab's short newsletter: one number, one method note, one thing to change this week. No hype, no listicles. https://raqeebs-newsletter.beehiiv.com/subscribe"
+    },
+    {
+      "id": "prompt-library",
+      "text": "17 practical prompts for Arabic-first AI — dialect-aware, Saudi context, ready to reuse: WhatsApp replies, call-centre scripts, CV review, Arabizi cleanup. https://marqab-orpin.vercel.app/prompts/"
+    },
+    {
+      "id": "gold-standard",
+      "text": "The test that actually predicts performance: the same prompt in MSA and in the dialect your customers use, scored separately. One averaged Arabic number hides exactly the gap you are buying into."
+    },
+    {
+      "id": "date-and-source",
+      "text": "Every score on Marqab carries a date and a source URL or a raw run. If we cannot show where a number came from, it does not get published — it goes in the queue instead."
+    },
+    {
+      "id": "no-paid-rank",
+      "text": "Sponsored placements on Marqab are labelled, capped at six, and excluded from the benchmark, the JSON API and llms.txt. Money buys a position on a page, never a verdict."
+    },
+    {
+      "id": "what-we-dont-do",
+      "text": "What Marqab does not do: invented scores, paid rankings, vendor-written verdicts. 15 tools indexed, three queued with no number because their probes are not run yet."
+    },
+    {
+      "id": "ar-dialect-test",
+      "text": "قبل ما تشترك في أي أداة عربية: اكتب لها نص بلهجتك مو بالفصحى، وجرّب أرقام ومصطلحات محلية، وشوف هل تعطيك مصدر. الفرق بين الأدوات يبين في هالنقاط، مو في العرض التجريبي."
+    },
+    {
+      "id": "ar-average",
+      "text": "لما تشوف «أفضل نموذج عربي»، اسأل: أي لهجة اختبروه عليها؟ المتوسط يخفي الفرق اللي يهمك. نفس النموذج ممكن يتصدر بالفصحى وينكسر على رسالة واتساب نجدي."
+    },
+    {
+      "id": "ar-prompt",
+      "text": "أغلب مشاكل «العربي طلع غلط» سببها الطلب مبهم: حدد اللهجة، والجمهور، والقناة (واتساب، إيميل، سكربت)، والطول. بدون هالتفاصيل النموذج يختار الفصحى نيابة عنك."
+    },
+    {
+      "id": "ar-verify",
+      "text": "لا تعتمد على نموذج في معلومة رسمية بدون مصدر. اطلب منه يذكر المصدر، افتحه، وإذا ما لقيته اعتبر الجواب مسودة. هذا ينطبق على كل شي: أنظمة، رسوم، مواعيد."
+    },
+    {
+      "id": "ar-tools-list",
+      "text": "15 أداة عربية مفهرسة في مرقب: كل نتيجة لها مصدر وتاريخ، والأدوات اللي ما اختبرناها مكتوب عليها «قيد الانتظار» بدون أي رقم. https://marqab-orpin.vercel.app/tools/"
+    },
+    {
+      "id": "ar-newsletter",
+      "text": "المرصد: نشرة قصيرة من مرقب — رقم واحد، ملاحظة منهجية، وشي واحد تغيّره هذا الأسبوع. بدون حشو. https://raqeebs-newsletter.beehiiv.com/subscribe"
+    },
+    {
+      "id": "en-eval-set",
+      "text": "If you build one thing for Arabic AI this quarter, build a 50-message eval set from your own inbox: dialect, Arabizi, mixed script. Then test every candidate model on it. Vendor benchmarks will not tell you which one survives your queue."
+    },
+    {
+      "id": "en-cost-of-error",
+      "text": "The useful question is not which Arabic model scores highest. It is which error costs you most: a wrong reply to a customer, a missed clause, or a mispronounced name. Test for that failure, not for the average."
+    },
+    {
+      "id": "en-agent-guardrails",
+      "text": "Guardrails for an Arabic customer agent: no answer without a source row, a hard stop on regulated topics, and a human on anything involving money. The model is the easy part; the policy layer is the product."
+    },
+    {
+      "id": "en-data",
+      "text": "Arabic is roughly 0.5% of web training data against 400 million native speakers. That ratio, not parameter count, is why dialect quality lags. It is also why a small, well-built dialect eval set tells you more than a leaderboard."
+    },
+    {
+      "id": "en-honest-bench",
+      "text": "A benchmark without a date is a rumour. Models change under the same name every few months. Publish the version, the date and the raw outputs, or the ranking expires without anyone noticing."
+    },
+    {
+      "id": "en-what-to-ask",
+      "text": "What to ask an Arabic AI vendor: which dialects, how many items, who scored them, and can I see three failing outputs? The last one tells you more about the product than any demo."
+    }
+  ]
+}

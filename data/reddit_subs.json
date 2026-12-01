@@ -1,0 +1,259 @@
+{
+ "arabs": {
+  "subs": 113677,
+  "over18": false,
+  "rules": [
+   "Respectable Environment بيئة محترمة",
+   "Sectarianism, Supremacism and Fundementalism الطائفية والتعصب والتعالي العرقي والثقافي",
+   "Genocide Denial إنكار الإبادة الجماعية",
+   "Zionism and Antisemitism الصهيونية ومعادة السامية",
+   "Content Quality and Relevance to the Arabs Subreddit جودة المحتوى وملائمته للمنتدى العربي",
+   "Language Policy سياسة اللغة",
+   "Misinformation and Sourcing المعلومات المضللة والمصادر",
+   "News Headlines and Editorializing العناوين والأخبار",
+   "Promotion, Research, and Brigading الدعاية والتحريض",
+   "External Links and Accessibility الروابط الخارجية\n",
+   "Memes and AI-Generated Content الميمات ومحتوى الذكاء الاصطناعي",
+   "Arabic Day أيام اللغة العربية"
+  ]
+ },
+ "learn_arabic": {
+  "subs": 148254,
+  "over18": false,
+  "rules": [
+   "Focus on Arabic",
+   "Be Respectful",
+   "Don't Give Wrong Information",
+   "Don't Ask for a Translation",
+   "Don't Seek a Language Partner",
+   "Don't Seek Help Picking a Dialect",
+   "Don't Promote Yourself"
+  ]
+ },
+ "gulf": {
+  "subs": 189,
+  "over18": false,
+  "rules": []
+ },
+ "Kuwait": {
+  "subs": 100000,
+  "over18": false,
+  "rules": [
+   "Posts should be focused on Kuwait",
+   "Racist or negative language",
+   "Post Titles / Low Effort Posts / Misinformation",
+   "Ads / Adoption / Solicitation",
+   "Official News Sources",
+   "Similar and frequent posts",
+   "Personals and stories ",
+   "Surveys, questionnaires, forms &amp; giveaways must get MOD approval.",
+   "Crisis &amp; Sensitive Information Policy"
+  ]
+ },
+ "UAE": {
+  "subs": 340699,
+  "over18": false,
+  "rules": [
+   "No spam.",
+   "No advertising, sales, or corporate accounts.",
+   "No personally identifiable information, including personal telephone numbers and email addresses.",
+   "No trolling, disruption, or harassment.",
+   "No NSFW content.",
+   "No propaganda.",
+   "Do not editorialise headlines of news articles.",
+   "News articles must be from credible sources. No content aggregators. Please provide suitable sources",
+   "No external links to personal blog/vlog postings.",
+   "No headlines in all capitals.",
+   "Submissions from accounts &lt; 4 days old will be removed.",
+   "No racism, sexism, ageism, transphobia, homophobia, or other bigotry.",
+   "Submissions should be in English. Posts and comments in other languages will be removed. ",
+   "No requests for jobs, money, or charity.",
+   "No personal attacks or threats."
+  ]
+ },
+ "Qatar": {
+  "subs": 144241,
+  "over18": false,
+  "rules": [
+   "Be Respectful",
+   "Stay On Topic (Qatar-Related Only)",
+   "No Editorialized Content, modified headlines or excessive promotion",
+   "Inciting hatred or violence, or promoting illegal activities is strictly forbidden",
+   "No Spamming or Low-Effort Content",
+   "Avoid Repetitive / Frequently Asked Content",
+   "Incorrect or Missing Post Flair",
+   "Misinformation, Rumors, or Unverified Claims",
+   "No “Looking for Friends” or Social Requests",
+   "Do not post links without moderator approval",
+   "No Buying, Selling, or Advertising",
+   "Jobs, Careers &amp; Recruitment",
+   "Cars &amp; Automotive related posts are not allowed ",
+   "[temporary] Emergency Safety Rule: No Sensitive Locations or Panic Content"
+  ]
+ },
+ "Oman": {
+  "subs": 70293,
+  "over18": false,
+  "rules": [
+   "Reddit Content Policy",
+   "Posts and Comments Should Be Related to Oman",
+   "Be Respectful and Civil",
+   "Constructive Criticism with Citations",
+   "No Spam, Advertising, or Self-Promotion",
+   "Original Content for Images",
+   "Humor and Memes",
+   "No Brigading, Targeted Harassment, or Attacks",
+   "No Frequent Reposts",
+   "Quality of Posts and Comments",
+   "Official or Semi-Official News Sources",
+   "Surveys and Giveaways",
+   "No Personal Information",
+   "Job Posting, Classifieds, Pet Adoption and Business Promotion",
+   "Moderator Interactions"
+  ]
+ },
+ "Bahrain": {
+  "subs": 81275,
+  "over18": false,
+  "rules": [
+   "Be Respectful Towards Others",
+   "Be Civil",
+   "Be Fair and Tolerant With an Open Mind",
+   "No Posting of Other User's Information",
+   "Post all trivial questions to weekly pinned thread",
+   "Please follow Local Security Measures",
+   "Please refrain from spam posts."
+  ]
+ },
+ "Jeddah": {
+  "subs": 45751,
+  "over18": false,
+  "rules": [
+   "Helpfulness",
+   "Respect",
+   "Open-mindness",
+   "Related to Jeddah City",
+   "Abide by Reddiquette",
+   "Spam",
+   "Self-Promotion or Advertisment",
+   "Low-Effort",
+   "Misinformation",
+   "Language Use"
+  ]
+ },
+ "Riyadh": {
+  "subs": 74503,
+  "over18": false,
+  "rules": [
+   "Civil Discourse",
+   "Personal Information",
+   "Unacceptable material"
+  ]
+ },
+ "LocalLLaMA": {
+  "subs": 889456,
+  "over18": false,
+  "rules": [
+   "Please search before asking",
+   "Off-Topic Posts",
+   "Low Effort Posts",
+   "Limit Self-Promotion",
+   "Follow Reddit's Content Policy"
+  ]
+ },
+ "LanguageTechnology": {
+  "subs": 67350,
+  "over18": false,
+  "rules": [
+   "Be Nice: No offensive behavior, insults, or attacks",
+   "Make your post/question clear;  if you want to share an idea/project, please provide substance",
+   "Self-Promotion- Your first post cannot be your project &amp; &lt;10% of posts should be advertisements ",
+   "Relevancy",
+   "No Hardware or Cloud Deployment Questions for LLMs",
+   "AI Generated Spam",
+   "ChatGPT conversations are not research. Also, no recursion, sentience, and alignment discussions.",
+   "Conference Posts go in the Megathread"
+  ]
+ },
+ "artificial": {
+  "subs": 1367392,
+  "over18": false,
+  "rules": [
+   "Be civil and follow Reddiquette (read full)",
+   "Self-advertisement (read full)",
+   "No spam or off-topic posts",
+   "No selling",
+   "Low-effort / low-quality content",
+   "NSFW content",
+   "Not an AI art gallery",
+   "Not your anti-AI soapbox",
+   "No false/misleading content",
+   "No tool requests / reading material requests",
+   "Automod"
+  ]
+ },
+ "ChatGPT": {
+  "subs": 11769182,
+  "over18": false,
+  "rules": [
+   "Malicious Communication",
+   "No Trashposts",
+   "Self Advertising",
+   "Political Discussion",
+   "No NSFW Content",
+   "AI Art"
+  ]
+ },
+ "translator": {
+  "subs": 310797,
+  "over18": false,
+  "rules": [
+   "[#G1] Properly Format Requests' Titles",
+   "[#G2] No Misuse of Bot Commands",
+   "[#G3] No Double-posts / Duplicates",
+   "[#G4] Be Civil and Helpful with Community Members",
+   "[#G5] No Content That Breaks Site-wide Rules",
+   "[#R1] No Language Learning Homework Help",
+   "[#R2] No Unreasonable or Non-Volunteer Requests",
+   "[#R3] No Spam / Advertising for Services / Self-Promotion",
+   "[#R4] No Non-Translation Requests",
+   "[#R5] No Unethically Sourced Information",
+   "[#T1] No Joke / Fake / Machine Translations"
+  ]
+ },
+ "saudiarabia": {
+  "subs": 216010,
+  "over18": false,
+  "rules": [
+   "Be civil",
+   "Content must be related to Saudi Arabia",
+   "Blogspam is not allowed",
+   "Keep low-effort content to a minimum",
+   "No editorialized or misleading titles",
+   "Use the search function before posting",
+   "No vague or uninformative posts",
+   "No twitter posts of any kind ",
+   "Your post will be automatically removed if you don't have enough karma points ",
+   "No Private information",
+   "No marriage posts about looking for a spouse",
+   "No asking for Karma"
+  ]
+ },
+ "SaudiForSaudis": {
+  "subs": 165490,
+  "over18": false,
+  "rules": [
+   "احترام الدين والوطن",
+   "اللغة العربية فقط",
+   "الالتزام بأدب الحوار",
+   "التحريض والتشهير ممنوع",
+   "جودة المحتوى",
+   "تجنّب إثارة الفتنة",
+   "الإعلانات ممنوعة",
+   "منع خطاب الكراهية",
+   "مواضيع الزواج ممنوعة ",
+   "يمنع نشر تغريدات تويتر كمنشورات",
+   "المنشوارت المتعلقة بمجتمعات أخرى ممنوعة"
+  ]
+ }
+}
