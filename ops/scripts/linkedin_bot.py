@@ -249,9 +249,36 @@ def cmd_connect(person_url: str, note: str, dry: bool) -> int:
     time.sleep(2.5)
 
     def visible_buttons():
-        return page.evaluate(r"""() => [...document.querySelectorAll('button')]
+        # only buttons inside a live dialog/modal, never the page chrome
+        return page.evaluate(r"""() => {
+          const scope = document.querySelector('.artdeco-modal, div[role=dialog]:not([aria-hidden=true])') || null;
+          if (!scope) return [];
+          return [...scope.querySelectorAll('button')]
             .filter(b => b.offsetParent !== null && (b.innerText || '').trim())
-            .map(b => (b.innerText || '').trim())""")
+            .map(b => (b.innerText || '').trim());
+        }""")
+
+    def pending():
+        return page.evaluate(r"""() => /pending/i.test((document.body.innerText || '').slice(0, 3000))""")
+
+    labels = []
+    for _ in range(4):
+        labels = visible_buttons()
+        if labels or pending():
+            break
+        page.evaluate(r"""() => {const b=[...document.querySelectorAll('button,a')].filter(el=>{
+          if (el.offsetParent === null) return false;
+          const t=(el.innerText||'').trim().toLowerCase(); const a=(el.getAttribute('aria-label')||'').toLowerCase();
+          return t==='connect' || /invite .* to connect/.test(a);}); if(b.length){b[0].scrollIntoView({block:'center'}); b[0].click();}}""")
+        time.sleep(2.5)
+
+    if not labels and pending():
+        d = load(); d.setdefault("connections", []).append(
+            {"at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+             "person": person_url, "note": "", "with_note": False, "path": "no-dialog"})
+        save(d)
+        print("SENT — invitation recorded as Pending (LinkedIn sent it without opening a dialog)")
+        browser.close(); pw.stop(); return 0
 
     labels = visible_buttons()
     has_note = any(l.lower() == "add a note" for l in labels)

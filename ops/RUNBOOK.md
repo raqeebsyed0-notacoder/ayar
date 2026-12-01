@@ -283,3 +283,11 @@ python3 ops/scripts/linkedin_bot.py dm --person URL --text "..."   # only if con
 `connect` scrolls the button into view before clicking (a profile's Connect sits far below the fold and a
 coordinate click at the pre-scroll position hits nothing). LinkedIn offers a note on some profiles only;
 when it does not, the request goes bare and the pitch waits until acceptance. Cap: three requests a day.
+
+## LinkedIn connect: three outcomes, not two
+
+After clicking Connect, LinkedIn does one of three things: shows a modal with **Add a note**, shows a modal
+with only **Send without a note**, or sends the invitation silently and flips the profile to **Pending**.
+Treating the third case as an error produced a false failure on a request that had actually gone out.
+The script now polls for a modal inside `.artdeco-modal` / `div[role=dialog]` only — never the page chrome,
+which is what "unexpected dialog buttons: Skip to search…" meant — and accepts `Pending` as sent.
