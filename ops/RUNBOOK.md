@@ -221,3 +221,11 @@ are out of scope for that job.
 Prompt grammar borrowed from the God of Prompt library (subject, action, setting, light, lens/finish,
 palette, composition, explicit negatives) and encoded in `ops/scripts/image_prompt.py` with six Marqab
 scenes. The platform image tool generates from that prompt; `make_visual.py --from-url` saves it.
+
+## Mobile passes
+
+`python3 ops/scripts/mobile_audit.py` loads eight pages at 360/390/414 in both locales with Playwright
+viewports (asserting `innerWidth`) and reports horizontal overflow, elements crossing the viewport edge,
+tap targets under 44px, and text under 12.5px. Use it before claiming a mobile fix. It already caught:
+the benchmark table clipped with no scroll, a 60px lab-callout gutter pushing copy off-canvas at 360,
+the wordmark clipped in Arabic, a 26px logo mark that read as a hamburger, and 10.5px labels.
