@@ -174,8 +174,18 @@ def layout(title: str, desc: str, path: str, body: str, schema: list | None = No
     canonical = SITE_URL + path
     ar_home = SITE_URL + "/"
     en_home = SITE_URL + "/en/"
-    ar_alt = f'<link rel="alternate" hreflang="ar" href="{ar_home}">' if lang == "en" else \
-             f'<link rel="alternate" hreflang="en" href="{en_home}">' 
+    # Only emit hreflang where a real counterpart exists; a wrong alternate is worse than none.
+    ar_capable = ("/about/", "/benchmark/", "/context/", "/methodology/", "/newsletter/",
+                  "/prompts/", "/sponsor/", "/tools/")
+    if lang == "en":
+        if path in ("/", "/en/"):
+            ar_alt = f'<link rel="alternate" hreflang="ar" href="{ar_home}">'
+        elif path.startswith(ar_capable):
+            ar_alt = f'<link rel="alternate" hreflang="ar" href="{SITE_URL}/ar{path}">'
+        else:
+            ar_alt = ""
+    else:
+        ar_alt = f'<link rel="alternate" hreflang="en" href="{en_home}">'
     nav_items = NAV_AR if lang == "ar" else NAV
     nav_html = "".join(
         f'<a href="{href}"{" class=\'on\'" if path.startswith(href) else ""}>{esc(label)}</a>'
@@ -269,7 +279,8 @@ def crumbs(items: list) -> dict:
 # ---------------------------------------------------------------- pages
 def build_home(tools, prompts, path="/") -> str:
     sourced = [t for t in tools if t["status"] == "sourced"]
-    queued = [t for t in tools if t["status"] != "sourced"]
+    verified = [t for t in tools if t["status"] == "verified"]
+    queued = [t for t in tools if t["status"] == "queued"]
     featured = sorted(sourced, key=lambda t: (t["scores"]["gulf_dialect"] or 0), reverse=True)[:3]
 
     cards = ""
@@ -341,7 +352,7 @@ def build_home(tools, prompts, path="/") -> str:
     {build_statgrid(tools)}
     <p class="lede">{SITE_NAME} tests tools on the tasks Saudis actually do — Absher letters, Qiwa contract questions,
     Najdi WhatsApp replies, Arabizi, code-switched meetings — and publishes what held up, with dates and sources.
-    {len(sourced)} tools have evidence. {len(queued)} are queued and honestly labelled.</p>
+    {len(sourced)} tools are sourced. {len(verified)} are lab-tested by us. {len(queued)} are queued with no score.</p>
     <div class="hero-actions">
       <a class="btn" href="/benchmark/">See the benchmark</a>
       <a class="btn ghost" href="/prompts/">Browse {len(prompts)} prompts</a>
@@ -960,7 +971,7 @@ def build_ar_home_v2(tools, prompts, path="/") -> str:
   <a class="row-open" aria-label="التفاصيل" href="/ar/tools/{t['slug']}/">↗</a>
 </article>"""
     dialect_count=sum(1 for t in tools if t["scores"]["gulf_dialect"] is not None)
-    lab_count=sum(1 for t in tools if t["status"]=="verified")
+    lab_count=len(list((DATA/"lab_runs").glob("*.json")))
     body=f"""<div class="wrap explore">
 <section class="ar-masthead">
   <div class="mast-copy">
@@ -1497,7 +1508,10 @@ def build_llms_full(tools, prompts) -> str:
     for p in prompts:
         parts.append(f"\n## Prompt: {p['title']}\nContext: {p['context']}. Difficulty: {p['difficulty']}.\n"
                      f"Why: {p['why']}\n\n```\n{p['prompt']}\n```\nPitfalls: {p['pitfalls']}\n")
+    skip = {"corrections", "submit", "sponsor", "sponsor/one-pager"}
     for slug, p in PAGES.items():
+        if slug in skip:
+            continue
         parts.append(f"\n## {p['title']}\n\n{re.sub(r'[#*`]', '', p['body'])}\n")
     return "".join(parts)
 
