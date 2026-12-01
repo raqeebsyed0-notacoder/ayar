@@ -891,3 +891,10 @@ header.site .wrap{height:auto;min-height:68px}
 }
 /* inline prose links are exempt from the 44px rule (WCAG target-size exception) */
 .table-scroll td a,.crumbs a,p a,li a,.answer a{min-height:0}
+
+/* v9.2 — card links and footer links get a real finger target on phones */
+@media(max-width:900px){
+  .card a,.card h3 a,.prompt-card a{min-height:44px;display:inline-flex;align-items:center}
+  footer.site a{min-height:44px;display:inline-flex;align-items:center;padding-inline:2px}
+  footer.site .small{line-height:1.6}
+}
