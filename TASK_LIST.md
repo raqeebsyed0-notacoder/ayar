@@ -26,7 +26,7 @@
 
 ## ⏳ Pending (5/17)
 
-12. **Beehiiv Issue 001 email send** — Requires Google SSO past Cloudflare. Static page published; admin login blocked; need browser vault Google sign-in flow.
+12. **Beehiiv Issue 001 send** — DONE 2026-12-01: published to Email + Web, delivered to 1 subscriber. Hosted: https://raqeebs-newsletter.beehiiv.com/p/the-dialect-column-is-the-only-column-that-matters . Beehiiv MCP connected (258 tools, OAuth). Shared on X: https://twitter.com/zombie_1810/status/2127868793468694775
 
 13. **Run 7-probe dialect pack on 3 queued tools** — ElevenLabs Arabic TTS, DeepL Arabic, HUMAIN Chat. Need API credentials for each; no scores inferred without evidence.
 

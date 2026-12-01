@@ -1121,7 +1121,9 @@ def build_ar_benchmark(tools) -> str:
 def subscribe_block() -> str:
     if NEWSLETTER_URL:
         return f"""<p style="margin:20px 0 8px"><a class="btn accent" href="{NEWSLETTER_URL}" target="_blank" rel="noopener">Subscribe free on Beehiiv →</a></p>
-<p class="small">Hosted by Beehiiv. The public archive stays here; nothing important is locked behind an email gate.</p>"""
+<p class="small">Hosted by Beehiiv. The public archive stays here; nothing important is locked behind an email gate.</p>
+<p class="small">Issue 001 was sent to subscribers and published on Beehiiv on 1 December 2026:
+<a href="https://raqeebs-newsletter.beehiiv.com/p/the-dialect-column-is-the-only-column-that-matters" target="_blank" rel="noopener">read the hosted edition ↗</a></p>"""
     return f"""<div class="note" style="margin:20px 0">
 <strong>Subscribe endpoint not connected yet.</strong> The publication is created and Issue 001 is published at a
 permanent URL — the email capture just needs the provider wired up. Until then:

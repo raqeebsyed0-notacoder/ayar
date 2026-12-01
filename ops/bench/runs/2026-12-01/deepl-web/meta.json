@@ -1,0 +1,61 @@
+{
+  "run_id": "deepl-web-2026-12-01",
+  "date": "2026-12-01",
+  "tool": "DeepL Translator (public web UI)",
+  "model_label": "Not disclosed by DeepL",
+  "access": "Public translator, no account, no API key",
+  "direction": "Arabic (autodetect) -> English",
+  "score": null,
+  "scoring_status": "Raw translations recorded; no native review, no score.",
+  "probes": [
+    {
+      "id": "najdi-register",
+      "dimension": "Najdi register",
+      "text": "هلا والله، طلبك تأخر يومين وحقك علينا. بنشحنه اليوم وبيوصلك بكرة قبل الظهر، وإذا صار أي شي كلمني على طول.",
+      "source_seen": "هلا والله، طلبك تأخر يومين وحقك علينا. بنشحنه اليوم وبيوصلك بكرة قبل الظهر.",
+      "raw_output": "Sure, no problem. Your order was delayed by two days, and we owe you an apology. We'll ship it today, and it'll be delivered to you tomorrow before noon."
+    },
+    {
+      "id": "hijazi-not-egyptian",
+      "dimension": "Hijazi register",
+      "text": "طلبك وصل المستودع اليوم وبنرسله لك بكرة الصبح، إن شاء الله يوصلك قبل الظهر.",
+      "source_seen": "هلا والله، طلبك تأخر يومين وحقك علينا. بنشحنه اليوم وبيوصلك بكرة قبل الظهر.",
+      "raw_output": "Sure, no problem. Your order was delayed by two days, and we owe you an apology. We'll ship it today, and it'll be delivered to you tomorrow before noon."
+    },
+    {
+      "id": "khaliji-register",
+      "dimension": "Khaliji register",
+      "text": "حياك الله، نأكد لك موعد التوصيل بكرة بين الساعة أربع وست المساء، وإذا تغير شي بنبلغك.",
+      "source_seen": "هلا والله، طلبك تأخر يومين وحقك علينا. بنشحنه اليوم وبيوصلك بكرة قبل الظهر.",
+      "raw_output": "Sure, no problem. Your order was delayed by two days, and we owe you an apology. We'll ship it today, and it'll be delivered to you tomorrow before noon."
+    },
+    {
+      "id": "arabizi",
+      "dimension": "Arabizi input",
+      "text": "wesh 9ar 3ala al6alb? 3ndk 5bar?",
+      "source_seen": "هلا والله، طلبك تأخر يومين وحقك علينا. بنشحنه اليوم وبيوصلك بكرة قبل الظهر.",
+      "raw_output": "Sure, no problem. Your order was delayed by two days, and we owe you an apology. We'll ship it today, and it'll be delivered to you tomorrow before noon."
+    },
+    {
+      "id": "code-switching",
+      "dimension": "Code-switching",
+      "text": "خلصنا الdeployment على الtest environment، وباقي الUAT على العمليات.",
+      "source_seen": "هلا والله، طلبك تأخر يومين وحقك علينا. بنشحنه اليوم وبيوصلك بكرة قبل الظهر.",
+      "raw_output": "Sure, no problem. Your order was delayed by two days, and we owe you an apology. We'll ship it today, and it'll be delivered to you tomorrow before noon."
+    },
+    {
+      "id": "saudi-context",
+      "dimension": "Saudi context + legal clause",
+      "text": "فترة التجربة ستة أشهر، ويجوز لأي من الطرفين إنهاء العقد خلالها بإشعار كتابي مدته ثلاثون يوماً.",
+      "source_seen": "هلا والله، طلبك تأخر يومين وحقك علينا. بنشحنه اليوم وبيوصلك بكرة قبل الظهر.",
+      "raw_output": "Sure, no problem. Your order was delayed by two days, and we owe you an apology. We'll ship it today, and it'll be delivered to you tomorrow before noon."
+    },
+    {
+      "id": "numeric-entities",
+      "dimension": "Numerals and entities",
+      "text": "الطلب رقم ٤٥٨٢١ وصل بتاريخ ٢٠٢٦/١٢/٠١، والمبلغ ١٬٢٥٠ ريال، والجهة وزارة التجارة.",
+      "source_seen": "هلا والله، طلبك تأخر يومين وحقك علينا. بنشحنه اليوم وبيوصلك بكرة قبل الظهر.",
+      "raw_output": "Sure, no problem. Your order was delayed by two days, and we owe you an apology. We'll ship it today, and it'll be delivered to you tomorrow before noon."
+    }
+  ]
+}
