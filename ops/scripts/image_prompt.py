@@ -52,6 +52,39 @@ SCENES = {
     ),
 }
 
+
+# Five concepts, in the God of Prompt shape (title, visual elements, headline) — pick one, then
+# expand it into a production prompt. One accent per image; the headline is set later, never baked in.
+CONCEPTS = {
+    1: ("The gap", "watchtower",
+        "tower on a ridge with the town far behind it: the distance is the message",
+        "Nothing clears 60% on the Arabic customers actually speak"),
+    2: ("The paperwork", "desk",
+        "Absher form, coffee cup, glasses, laptop pushed aside: the work is Arabic before it is AI",
+        "The model reads MSA. The customer writes Najdi"),
+    3: ("The thread", "phone",
+        "phone at chest height, WhatsApp thread unreadable, thumb mid-scroll",
+        "One reply in the wrong register loses the customer"),
+    4: ("The long road", "horizon",
+        "empty road to a flat horizon and a single power line",
+        "The leaderboard ends here. The market does not"),
+    5: ("After hours", "city",
+        "Riyadh rooftop at dusk, one minaret, one crane, lights just on",
+        "Tested on the Arabic your customers actually type"),
+}
+
+
+def concepts(topic: str) -> str:
+    lines = [f"# Image concepts for: {topic}"]
+    for i, (title, scene, comp, head) in CONCEPTS.items():
+        lines.append(f"{i}. {title}  (scene: {scene})")
+        lines.append(f"   Visual: {comp}")
+        lines.append(f"   Headline to set over it: {head}")
+    lines.append("")
+    lines.append("Expand one: --scene <scene> --concept <n> --topic \"...\"")
+    return "\n".join(lines)
+
+
 PALETTE = ("palette limited to paper cream, deep palm green and one coral accent; "
            "flat editorial illustration with subtle grain, no gradients, no glow")
 NEGATIVES = ("no text, no lettering, no logos, no watermarks, no faces, no hands with five visible "
@@ -60,8 +93,11 @@ COMPOSITION = ("generous empty space on the leading third for a headline, subjec
                "horizontal rule calm and level")
 
 
-def build(scene: str, topic: str) -> str:
+def build(scene: str, topic: str, concept: int | None = None) -> str:
     subject, light, lens = SCENES[scene]
+    if concept and concept in CONCEPTS:
+        _, _, comp, _ = CONCEPTS[concept]
+        topic = f"{topic}. Concept: {comp}"
     return (f"{subject}. Context: {topic}. "
             f"Light: {light}. Camera: {lens}. "
             f"Style: {PALETTE}. Composition: {COMPOSITION}. Constraints: {NEGATIVES}.")
@@ -73,10 +109,15 @@ def main() -> int:
     ap.add_argument("--topic", default="Arabic AI in Saudi business")
     ap.add_argument("--seed", type=int, default=None)
     ap.add_argument("--print", dest="show", action="store_true")
+    ap.add_argument("--concepts", action="store_true", help="list five concepts instead of a prompt")
+    ap.add_argument("--concept", type=int, choices=sorted(CONCEPTS))
     a = ap.parse_args()
     if a.seed is not None:
         random.seed(a.seed)
-    print(build(a.scene, a.topic))
+    if a.concepts:
+        print(concepts(a.topic))
+        return 0
+    print(build(a.scene, a.topic, a.concept))
     return 0
 
 
