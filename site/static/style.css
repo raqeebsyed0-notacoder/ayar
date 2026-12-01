@@ -702,3 +702,7 @@ html[dir="rtl"] .hero h1,html[dir="rtl"] .hero-title{line-height:1.35;max-width:
 .lab-callout h2{font-size:1.05rem;margin:0 0 6px;line-height:1.4}
 html[dir="rtl"] .ar-masthead h1,html[dir="rtl"] .mast-copy h1{text-align:right}
 html[dir="rtl"] .mast-copy p{text-align:right}
+
+/* v5.6 — .explore section padding was inflating the strip and callout */
+.explore .pulse-strip{padding:0!important;margin:0 0 var(--s5)!important;align-content:start}
+.explore .lab-callout{padding:18px 20px!important;margin:0 0 var(--s5)!important;align-content:start}
