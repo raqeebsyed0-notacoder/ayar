@@ -634,6 +634,53 @@
         "queued",
         "closed"
       ]
+    },
+    {
+      "slug": "edge-tts",
+      "name": "Edge TTS (free Arabic voices)",
+      "name_ar": "إيدج تي تي إس (أصوات عربية مجانية)",
+      "vendor": "Microsoft (free public endpoint, edge-tts client)",
+      "country": "USA",
+      "category": "Text to speech",
+      "url": "https://github.com/rany2/edge-tts",
+      "licence": "Free client; the endpoint's terms govern commercial use",
+      "access": "Free endpoint, no API key",
+      "price_sar": "Free",
+      "status": "verified",
+      "tested_on": "2026-12-01",
+      "confidence": "Raw run archived; unscored pending native review",
+      "summary": "Free Arabic neural voices, including ar-SA (Hamed, Zariyah) and Gulf neighbours (ar-KW, ar-OM, ar-BH). We ran seven dialect texts through it and published all 21 clips, so you can hear the accent before you build a call flow on it.",
+      "verdict": "Useful as a free baseline for Arabic voice prototyping: it accepts dialect text and Arabizi without refusing, and costs nothing to test. It is not a substitute for a licensed voice model where a specific Saudi accent is the product, and no authenticity score is claimed until a native reviewer rates the clips.",
+      "verdict_ar": "خط أساس مجاني لصوت عربي: يقبل نص اللهجة والعربيزي بدون رفض، وتكلفته صفر للاختبار. ليس بديلاً عن نموذج صوت مرخّص عندما تكون اللهجة السعودية نفسها هي المنتج، ولا درجة أصالة حتى يراجعها متحدث أصلي.",
+      "best_for": "Free prototyping of Arabic voice prompts and IVR scripts; testing how a voice reads dialect and mixed script.",
+      "avoid_for": "Brand voice where a specific Saudi regional accent matters; production use without checking the endpoint's terms.",
+      "scores": {
+        "msa": null,
+        "gulf_dialect": null,
+        "saudi_context": null
+      },
+      "evidence": [
+        {
+          "claim": "Raw dialect run: 7 texts x 3 voices",
+          "value": "21/21 clips generated, durations 4.9-15.1 s",
+          "source": "Marqab lab run, free Edge TTS endpoint",
+          "source_url": "https://marqab-orpin.vercel.app/lab/edge-tts-2026-12-01/",
+          "date": "2026-12-01"
+        },
+        {
+          "claim": "Saudi voices available",
+          "value": "ar-SA-HamedNeural, ar-SA-ZariyahNeural (plus ar-KW/OM/BH)",
+          "source": "edge-tts voice list, 7.3.1",
+          "source_url": "https://github.com/rany2/edge-tts",
+          "date": "2026-12-01"
+        }
+      ],
+      "tags": [
+        "tts",
+        "voice",
+        "free",
+        "lab-run"
+      ]
     }
   ]
 }

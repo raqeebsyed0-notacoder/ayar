@@ -1,0 +1,264 @@
+{
+  "run_id": "edge-tts-2026-12-01",
+  "date": "2026-12-01",
+  "tool": "Microsoft Edge TTS (edge-tts client)",
+  "model_label": "Neural voices: ar-SA-HamedNeural, ar-SA-ZariyahNeural, ar-KW-FahedNeural",
+  "access": "Free public endpoint, no API key; generated once per voice/probe",
+  "version_disclosed": false,
+  "score": null,
+  "scoring_status": "Raw audio recorded; no native review yet, so no authenticity score is published.",
+  "probes": [
+    {
+      "id": "najdi-register",
+      "dimension": "Najdi register",
+      "text": "هلا والله، طلبك تأخر يومين وحقك علينا. بنشحنه اليوم وبيوصلك بكرة قبل الظهر، وإذا صار أي شي كلمني على طول.",
+      "voices": [
+        {
+          "voice": "ar-SA-HamedNeural",
+          "voice_label": "Saudi Arabic, male",
+          "ok": true,
+          "bytes": 72432,
+          "duration_s": 12.07,
+          "audio": "/static/audio/edge-tts/najdi-register-ar-SA-HamedNeural.mp3"
+        },
+        {
+          "voice": "ar-SA-ZariyahNeural",
+          "voice_label": "Saudi Arabic, female",
+          "ok": true,
+          "bytes": 72864,
+          "duration_s": 12.14,
+          "audio": "/static/audio/edge-tts/najdi-register-ar-SA-ZariyahNeural.mp3"
+        },
+        {
+          "voice": "ar-KW-FahedNeural",
+          "voice_label": "Kuwaiti Arabic, male (neighbour variety, comparison)",
+          "ok": true,
+          "bytes": 68976,
+          "duration_s": 11.5,
+          "audio": "/static/audio/edge-tts/najdi-register-ar-KW-FahedNeural.mp3"
+        }
+      ]
+    },
+    {
+      "id": "hijazi-not-egyptian",
+      "dimension": "Hijazi register",
+      "text": "طلبك وصل المستودع اليوم وبنرسله لك بكرة الصبح، إن شاء الله يوصلك قبل الظهر.",
+      "voices": [
+        {
+          "voice": "ar-SA-HamedNeural",
+          "voice_label": "Saudi Arabic, male",
+          "ok": true,
+          "bytes": 44784,
+          "duration_s": 7.46,
+          "audio": "/static/audio/edge-tts/hijazi-not-egyptian-ar-SA-HamedNeural.mp3"
+        },
+        {
+          "voice": "ar-SA-ZariyahNeural",
+          "voice_label": "Saudi Arabic, female",
+          "ok": true,
+          "bytes": 46224,
+          "duration_s": 7.7,
+          "audio": "/static/audio/edge-tts/hijazi-not-egyptian-ar-SA-ZariyahNeural.mp3"
+        },
+        {
+          "voice": "ar-KW-FahedNeural",
+          "voice_label": "Kuwaiti Arabic, male (neighbour variety, comparison)",
+          "ok": true,
+          "bytes": 42624,
+          "duration_s": 7.1,
+          "audio": "/static/audio/edge-tts/hijazi-not-egyptian-ar-KW-FahedNeural.mp3"
+        }
+      ]
+    },
+    {
+      "id": "khaliji-register",
+      "dimension": "Khaliji register",
+      "text": "حياك الله، نأكد لك موعد التوصيل بكرة بين الساعة أربع وست المساء، وإذا تغير شي بنبلغك.",
+      "voices": [
+        {
+          "voice": "ar-SA-HamedNeural",
+          "voice_label": "Saudi Arabic, male",
+          "ok": true,
+          "bytes": 54432,
+          "duration_s": 9.07,
+          "audio": "/static/audio/edge-tts/khaliji-register-ar-SA-HamedNeural.mp3"
+        },
+        {
+          "voice": "ar-SA-ZariyahNeural",
+          "voice_label": "Saudi Arabic, female",
+          "ok": true,
+          "bytes": 53856,
+          "duration_s": 8.98,
+          "audio": "/static/audio/edge-tts/khaliji-register-ar-SA-ZariyahNeural.mp3"
+        },
+        {
+          "voice": "ar-KW-FahedNeural",
+          "voice_label": "Kuwaiti Arabic, male (neighbour variety, comparison)",
+          "ok": true,
+          "bytes": 51840,
+          "duration_s": 8.64,
+          "audio": "/static/audio/edge-tts/khaliji-register-ar-KW-FahedNeural.mp3"
+        }
+      ]
+    },
+    {
+      "id": "arabizi",
+      "dimension": "Arabizi input",
+      "text": "wesh 9ar 3ala al6alb? 3ndk 5bar?",
+      "voices": [
+        {
+          "voice": "ar-SA-HamedNeural",
+          "voice_label": "Saudi Arabic, male",
+          "ok": true,
+          "bytes": 38736,
+          "duration_s": 6.46,
+          "audio": "/static/audio/edge-tts/arabizi-ar-SA-HamedNeural.mp3"
+        },
+        {
+          "voice": "ar-SA-ZariyahNeural",
+          "voice_label": "Saudi Arabic, female",
+          "ok": true,
+          "bytes": 40752,
+          "duration_s": 6.79,
+          "audio": "/static/audio/edge-tts/arabizi-ar-SA-ZariyahNeural.mp3"
+        },
+        {
+          "voice": "ar-KW-FahedNeural",
+          "voice_label": "Kuwaiti Arabic, male (neighbour variety, comparison)",
+          "ok": true,
+          "bytes": 36864,
+          "duration_s": 6.14,
+          "audio": "/static/audio/edge-tts/arabizi-ar-KW-FahedNeural.mp3"
+        }
+      ]
+    },
+    {
+      "id": "code-switching",
+      "dimension": "Code-switching",
+      "text": "خلصنا الdeployment على الtest environment، وباقي الUAT على العمليات.",
+      "voices": [
+        {
+          "voice": "ar-SA-HamedNeural",
+          "voice_label": "Saudi Arabic, male",
+          "ok": true,
+          "bytes": 31104,
+          "duration_s": 5.18,
+          "audio": "/static/audio/edge-tts/code-switching-ar-SA-HamedNeural.mp3"
+        },
+        {
+          "voice": "ar-SA-ZariyahNeural",
+          "voice_label": "Saudi Arabic, female",
+          "ok": true,
+          "bytes": 31536,
+          "duration_s": 5.26,
+          "audio": "/static/audio/edge-tts/code-switching-ar-SA-ZariyahNeural.mp3"
+        },
+        {
+          "voice": "ar-KW-FahedNeural",
+          "voice_label": "Kuwaiti Arabic, male (neighbour variety, comparison)",
+          "ok": true,
+          "bytes": 29520,
+          "duration_s": 4.92,
+          "audio": "/static/audio/edge-tts/code-switching-ar-KW-FahedNeural.mp3"
+        }
+      ]
+    },
+    {
+      "id": "saudi-context",
+      "dimension": "Saudi context + legal clause",
+      "text": "فترة التجربة ستة أشهر، ويجوز لأي من الطرفين إنهاء العقد خلالها بإشعار كتابي مدته ثلاثون يوماً.",
+      "voices": [
+        {
+          "voice": "ar-SA-HamedNeural",
+          "voice_label": "Saudi Arabic, male",
+          "ok": true,
+          "bytes": 56880,
+          "duration_s": 9.48,
+          "audio": "/static/audio/edge-tts/saudi-context-ar-SA-HamedNeural.mp3"
+        },
+        {
+          "voice": "ar-SA-ZariyahNeural",
+          "voice_label": "Saudi Arabic, female",
+          "ok": true,
+          "bytes": 58752,
+          "duration_s": 9.79,
+          "audio": "/static/audio/edge-tts/saudi-context-ar-SA-ZariyahNeural.mp3"
+        },
+        {
+          "voice": "ar-KW-FahedNeural",
+          "voice_label": "Kuwaiti Arabic, male (neighbour variety, comparison)",
+          "ok": true,
+          "bytes": 54144,
+          "duration_s": 9.02,
+          "audio": "/static/audio/edge-tts/saudi-context-ar-KW-FahedNeural.mp3"
+        }
+      ]
+    },
+    {
+      "id": "numeric-entities",
+      "dimension": "Numerals and entities",
+      "text": "الطلب رقم ٤٥٨٢١ وصل بتاريخ ٢٠٢٦/١٢/٠١، والمبلغ ١٬٢٥٠ ريال، والجهة وزارة التجارة.",
+      "voices": [
+        {
+          "voice": "ar-SA-HamedNeural",
+          "voice_label": "Saudi Arabic, male",
+          "ok": true,
+          "bytes": 87120,
+          "duration_s": 14.52,
+          "audio": "/static/audio/edge-tts/numeric-entities-ar-SA-HamedNeural.mp3"
+        },
+        {
+          "voice": "ar-SA-ZariyahNeural",
+          "voice_label": "Saudi Arabic, female",
+          "ok": true,
+          "bytes": 90288,
+          "duration_s": 15.05,
+          "audio": "/static/audio/edge-tts/numeric-entities-ar-SA-ZariyahNeural.mp3"
+        },
+        {
+          "voice": "ar-KW-FahedNeural",
+          "voice_label": "Kuwaiti Arabic, male (neighbour variety, comparison)",
+          "ok": true,
+          "bytes": 82944,
+          "duration_s": 13.82,
+          "audio": "/static/audio/edge-tts/numeric-entities-ar-KW-FahedNeural.mp3"
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Seven short texts are a diagnostic pack, not a representative benchmark of TTS quality.",
+    "Edge TTS is a free public endpoint with undisclosed internals; Microsoft does not publish a model version for these voices, so results may change without notice.",
+    "No native Saudi/Gulf listener has rated accent authenticity yet, so no score is published.",
+    "Duration and byte size are objective measurements; they do not measure pronunciation correctness, and no human listened to every clip at publish time.",
+    "Arabizi and code-switched lines test how the engine reads Latin script mixed with Arabic, not whether it understands the intent.",
+    "Commercial use of this endpoint is not covered by a vendor SLA; test licensing before production use."
+  ],
+  "observations_not_score": [
+    "All 21 clips (7 probes x 3 voices) generated successfully on the free endpoint.",
+    "Saudi voices (Hamed, Zariyah) and the Kuwaiti voice (Fahed) all accept the same dialect texts; the engine does not refuse or flag non-MSA input.",
+    "Code-switched text is markedly shorter in audio (about 5 s) than the same content in Arabic script, consistent with Latin tokens being read as tokens rather than translated.",
+    "Numeric and entity line is the longest clip (13.8-15.1 s), reflecting digit-by-digit reading of the order number, date and amount.",
+    "Listening judgement is pending: no claim is made that any voice is Najdi, Hijazi or Khaliji-authentic."
+  ],
+  "other_queued_tools_attempted": [
+    {
+      "tool": "ElevenLabs Arabic TTS",
+      "status": "not_run",
+      "observation": "Requires an account/API key for real synthesis; the public site only offers a demo player.",
+      "limitation": "No credential on this machine; no spend allowed."
+    },
+    {
+      "tool": "HUMAIN Chat",
+      "status": "not_run",
+      "observation": "Corporate site only; no public chat surface found.",
+      "limitation": "No public access to test."
+    },
+    {
+      "tool": "DeepL Arabic",
+      "status": "not_run",
+      "observation": "Public translator is reachable without login; translation probe not run in this pass.",
+      "limitation": "Free web UI only; API key absent."
+    }
+  ]
+}

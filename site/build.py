@@ -1233,6 +1233,82 @@ def build_issue() -> str:
 
 
 # ---------------------------------------------------------------- artifacts
+def build_tts_lab_report() -> str:
+    run = json.loads((DATA / "lab_runs" / "edge-tts-2026-12-01.json").read_text(encoding="utf-8"))
+    cards = ""
+    for item in run["probes"]:
+        rows = "".join(
+            f"<tr><td><code>{esc(v['voice'])}</code><br><span class=\"small\">{esc(v.get('voice_label',''))}</span></td>"
+            f"<td>{esc(str(v.get('duration_s','—')))} s</td>"
+            f"<td>{esc(str(round(v.get('bytes',0)/1024,1)))} KB</td>"
+            f"<td><audio controls preload=\"none\" src=\"{esc(v.get('audio',''))}\" style=\"max-width:260px\"></audio>"
+            f"<br><a class=\"small\" href=\"{esc(v.get('audio',''))}\" download>download mp3</a></td></tr>"
+            for v in item["voices"]
+        )
+        cards += f"""<section style="padding:22px 0;border-bottom:1px solid var(--line)">
+<h2 style="margin-top:0">{esc(item['dimension'])}</h2>
+<p class="small">Probe ID: <code>{esc(item['id'])}</code></p>
+<h3>Exact text sent to the engine</h3>
+<pre>{esc(item['text'])}</pre>
+<div class="tablewrap"><table><thead><tr><th>Voice</th><th>Duration</th><th>Size</th><th>Audio</th></tr></thead><tbody>{rows}</tbody></table></div>
+</section>"""
+    limitations = "".join(f"<li>{esc(x)}</li>" for x in run["limitations"])
+    observations = "".join(f"<li>{esc(x)}</li>" for x in run["observations_not_score"])
+    attempts = "".join(
+        f'<tr><td>{esc(x["tool"])}</td><td><span class="badge queued">{esc(x["status"].replace("_"," "))}</span></td>'
+        f'<td>{esc(x["observation"])}</td><td>{esc(x["limitation"])}</td></tr>'
+        for x in run["other_queued_tools_attempted"]
+    )
+    body = f"""<div class="wrap">
+<div class="crumbs"><a href="/">Home</a> / <a href="/lab/">Lab</a> / Edge TTS run</div>
+<h1>Free Arabic TTS — seven-item raw run</h1>
+<p class="updated">Run date: {esc(run['date'])} · Engine: {esc(run['tool'])} · {esc(run['model_label'])}</p>
+<p class="answer">We sent seven short Arabic texts — Najdi, Hijazi, Khaliji, Arabizi, code-switched, a legal clause, and a line of numbers — to a free text-to-speech endpoint with three voices: two Saudi, one Kuwaiti. All 21 clips are published below as audio files you can play yourself. <strong>No authenticity score is claimed.</strong></p>
+<div class="note"><strong>Why no score:</strong> dialect authenticity has to be rated by a native Saudi/Gulf listener against the rubric on the <a href="/methodology/">methodology page</a>. That review has not happened, so the entry stays unscored — the audio is the evidence, not a verdict.</div>
+<h2>What the run shows (not a score)</h2>
+<ul>{observations}</ul>
+<h2>Access attempts for the other queued voice tools</h2>
+<div class="tablewrap"><table><thead><tr><th>Tool</th><th>Run status</th><th>Observed</th><th>Limitation</th></tr></thead><tbody>{attempts}</tbody></table></div>
+<h2>Probe audio</h2>
+<p>Each clip is generated once, unedited, from the text shown. Play them and judge the accent yourself.</p>
+{cards}
+<h2>Run limitations</h2>
+<ul>{limitations}</ul>
+<p class="small">Tool page: <a href="/tools/edge-tts/">Edge TTS (free)</a> · Pack definition: <a href="/methodology/">Methodology</a> · Reproduce: <code>python3 ops/tts_probe.py</code></p>
+</div>"""
+    dataset = {"@context": "https://schema.org", "@type": "Dataset",
+               "name": "Marqab free Arabic TTS dialect run: Edge TTS, 7 texts x 3 voices",
+               "description": "Seven Arabic dialect texts synthesized with two Saudi voices and one Kuwaiti voice on a free TTS endpoint, 1 December 2026; audio published, no score pending native review.",
+               "dateCreated": run["date"], "dateModified": run["date"], "inLanguage": ["ar", "en"],
+               "creator": {"@type": "Organization", "name": SITE_NAME},
+               "url": SITE_URL + "/lab/edge-tts-2026-12-01/"}
+    return layout("Free Arabic TTS dialect run — 21 audio clips, prompts & limits | Marqab",
+                  "Seven Arabic dialect texts run through a free TTS engine with two Saudi voices and one Kuwaiti voice. Audio published; no score until native review.",
+                  "/lab/edge-tts-2026-12-01/", body,
+                  [crumbs([("Home", "/"), ("Lab", "/lab/"), ("Edge TTS run", "/lab/edge-tts-2026-12-01/")]), dataset])
+
+
+def build_lab_index() -> str:
+    body = f"""<div class="wrap">
+<div class="crumbs"><a href="/">Home</a> / Lab</div>
+<h1>Lab runs</h1>
+<p class="answer">Every run we have actually executed, with the exact prompts or texts, the captured output, and its limitations. Raw evidence only — a score appears only after a native reviewer rates the outputs.</p>
+<div class="grid">
+  <article class="card"><div class="meta" style="margin:0 0 8px">1 December 2026 · 7 prompts</div>
+    <h3><a href="/lab/gemini-web-auto-2026-12-01/">Gemini web — seven-probe dialect run</a></h3>
+    <p>Raw outputs from the public app in signed-out sessions. No score pending native review.</p></article>
+  <article class="card"><div class="meta" style="margin:0 0 8px">1 December 2026 · 21 audio clips</div>
+    <h3><a href="/lab/edge-tts-2026-12-01/">Free Arabic TTS — seven texts, three voices</a></h3>
+    <p>Najdi, Hijazi, Khaliji, Arabizi, code-switching, a legal clause and a numeric line as audio you can play.</p></article>
+</div>
+<p class="small">Method and scoring rule: <a href="/methodology/">Methodology</a>.</p>
+</div>"""
+    return layout("Lab runs — raw Arabic AI tests, no invented scores | Marqab",
+                  "Marqab lab runs: exact prompts, captured outputs and audio, with limitations. Scores only after native review.",
+                  "/lab/", body,
+                  [crumbs([("Home", "/"), ("Lab", "/lab/")])])
+
+
 def build_sitemap(routes: list) -> str:
     urls = ""
     for r in routes:
@@ -1295,6 +1371,8 @@ Key facts, safe to quote:
 ## Core pages
 - [Benchmark: The Dialect Gap]({SITE_URL}/benchmark/): the compiled comparison, with sources, dates and limitations
 - [Gemini web raw lab run]({SITE_URL}/lab/gemini-web-auto-2026-12-01/): seven prompts, raw outputs, no score pending native review
+- [Free Arabic TTS raw lab run]({SITE_URL}/lab/edge-tts-2026-12-01/): seven dialect texts x three voices, 21 published audio clips, no score pending native review
+- [Lab index]({SITE_URL}/lab/): every executed run with prompts and limitations
 - [Methodology]({SITE_URL}/methodology/): how tools are scored, the sourcing rules, the correction log
 - [Tool directory]({SITE_URL}/tools/): {len(tools)} tools, each with licence, price, access and verdict
 - [Saudi prompt library]({SITE_URL}/prompts/): {len(prompts)} prompts with dialect variants and failure modes
@@ -1401,6 +1479,10 @@ def main() -> None:
     routes.append("/benchmark/")
     write("lab/gemini-web-auto-2026-12-01/index.html", build_lab_report())
     routes.append("/lab/gemini-web-auto-2026-12-01/")
+    write("lab/index.html", build_lab_index())
+    routes.append("/lab/")
+    write("lab/edge-tts-2026-12-01/index.html", build_tts_lab_report())
+    routes.append("/lab/edge-tts-2026-12-01/")
 
     for slug in PAGES:
         write(f"{slug}/index.html", build_page(slug))
@@ -1447,6 +1529,10 @@ def main() -> None:
     write("static/og.svg", (STATIC / "og.svg").read_text(encoding="utf-8"))
     write("static/favicon.svg", (STATIC / "favicon.svg").read_text(encoding="utf-8"))
     shutil.copyfile(STATIC / "og.png", DIST / "static" / "og.png")
+    # lab audio (TTS runs) — copied wholesale so new clips need no build change
+    audio_src = STATIC / "audio"
+    if audio_src.exists():
+        shutil.copytree(audio_src, DIST / "static" / "audio", dirs_exist_ok=True)
     write("404.html", layout("Not found | Marqab", "Page not found.", "/404.html",
                              '<div class="wrap" style="padding:80px 0"><h1>404</h1>'
                              '<p class="lede">That page is not here. Try the '
