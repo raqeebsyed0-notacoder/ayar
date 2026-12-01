@@ -759,3 +759,11 @@ nav.main a.cta{margin-inline-start:8px}
 
 /* v6.4 — item #1 starts past the fade edge, not half-eaten by it */
 .ticker-track{padding-inline-start:26px}
+
+/* v7 — the ticker is a <section>; it was inheriting the 72px section rhythm and
+   rendering as a 181px band around 36px of content. Strip it back to a bar. */
+section.ticker{padding:0!important;margin:0!important;min-height:42px;border-bottom:1px solid var(--line);background:var(--card)}
+section.ticker .ticker-label{height:42px;display:flex;align-items:center}
+section.ticker .ticker-view{height:42px;display:flex;align-items:center}
+section.ticker .ticker-track{align-items:center;height:42px}
+section.ticker .tk{height:42px;display:inline-flex;align-items:center}
