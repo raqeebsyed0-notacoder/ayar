@@ -203,7 +203,9 @@ def layout(title: str, desc: str, path: str, body: str, schema: list | None = No
     # that actually exists, never to a phantom /en/<path> that would 404.
     _p = path if path.endswith("/") else path + "/"
     if lang == "ar":
-        _en = _p[len("/ar"):] if _p.startswith("/ar/") else "/"
+        # the Arabic home lives at "/", whose English counterpart is /en/ — not "/" itself.
+        # That self-link was the desktop language switch doing nothing.
+        _en = _p[len("/ar"):] if _p.startswith("/ar/") else "/en/"
         if _en.endswith(".html"):
             _en = "/"
         nav_html += ('<a href="/ar/sponsor/">للرعاة</a>'
