@@ -673,10 +673,12 @@ def build_benchmark(tools) -> str:
             continue
         msa_s = "—" if msa is None else f"{msa:g}%"
         dia_s = "—" if dia is None else f"{dia:g}%"
+        src_date = (t["evidence"][0].get("date") if t.get("evidence") else None) or "—"
         rows += (f'<tr><td><a href="/tools/{t["slug"]}/">{esc(t["name"])}</a></td>'
                  f"<td>{esc(t['vendor'])}</td>"
                  f'<td class="num">{msa_s}</td>'
                  f'<td class="num">{dia_s}</td>'
+                 f'<td class="num small">{esc(src_date)}</td>'
                  f"<td>{badge(t['status'])}</td></tr>")
     ds = {
         "@context": "https://schema.org", "@type": "Dataset",
@@ -705,7 +707,7 @@ that because pretending otherwise is the failure mode of every AI review site. W
 the number is not comparable to the others and the table says so.</p>
 
 <table>
-<thead><tr><th>Tool</th><th>Vendor</th><th>General / MSA</th><th>Dialect</th><th>Evidence</th></tr></thead>
+<thead><tr><th>Tool</th><th>Vendor</th><th>General / MSA</th><th>Dialect</th><th>Source date</th><th>Evidence</th></tr></thead>
 <tbody>{rows}</tbody></table>
 <p class="small">General/MSA and Dialect columns come from different instruments. Falcon-H1's dialect figure is
 AraDiCE; ChatGPT and Claude figures are from the RLE-SA rubric (31 items, macro average). Jais 2's figure is the
