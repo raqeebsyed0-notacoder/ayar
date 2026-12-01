@@ -447,7 +447,7 @@ def build_home(tools, prompts, path="/") -> str:
     {build_statgrid(tools)}
     <p class="lede">{SITE_NAME} tests tools on the tasks Saudis actually do — Absher letters, Qiwa contract questions,
     Najdi WhatsApp replies, Arabizi, code-switched meetings — and publishes what held up, with dates and sources.
-    {len(sourced)} tools are sourced. {len(verified)} are lab-tested by us. {len(queued)} are queued with no score.</p>
+    {len(sourced)} are sourced only (a published figure, not our run), {len(verified)} are lab-tested by us and still unscored, and {len(queued)} are queued with no score at all — {len(tools)} tools in total.</p>
     <div class="hero-actions">
       <a class="btn" href="/benchmark/">See the benchmark</a>
       <a class="btn ghost" href="/prompts/">Browse {len(prompts)} prompts</a>

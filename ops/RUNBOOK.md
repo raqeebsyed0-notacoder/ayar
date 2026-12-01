@@ -169,3 +169,17 @@ Deliberately **not** doing: display ads (destroys the reading experience and the
 - The header search posts `?q=` to `/tools/` (EN) or `/ar/tools/` (AR); both tools pages prefill and filter on load.
 - `style.css` is requested with `?v=<sha1>` because `/static/*` is served `immutable` for a year — without the
   version, browsers keep the old CSS after a redesign.
+
+## Consistency contract (enforced by ops/audit_consistency.py)
+
+- Counts are never typed. `len(tools)`, `len(prompts)`, status buckets and `data/lab_runs/*.json`
+  feed every number: hero copy, stat strip, CTA labels, JSON API, llms.txt, RSS.
+  Sourced (11), lab-tested (3) and queued (2) are mutually exclusive buckets that sum to the total (16).
+- One precision: every percentage renders through the same 1-decimal format (`75.4%`). A data file
+  that carries `75.36` fails the audit.
+- One date per locale: machine badges read `2026-12-01`, human text reads `1 Dec 2026` /
+  `١ ديسمبر ٢٠٢٦`. `1 December 2026` and `1 DEC 2026` fail the audit.
+- The language switch is route-preserving: EN `/tools/` → AR `/ar/tools/` and back. A page with no
+  translation falls back to the locale home at build time, never to a 404.
+- `<html lang dir>` is emitted on every page (`en`/`ltr`, `ar`/`rtl`).
+- Run `python3 ops/audit_consistency.py` before every deploy; it exits 1 on any FAIL.
