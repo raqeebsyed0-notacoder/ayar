@@ -914,3 +914,13 @@ header.site .wrap{height:auto;min-height:68px}
   .stat{padding:14px!important}
   .stat .n{font-size:1.6rem!important}
 }
+
+/* v9.4 — .statgrid is the real class; ticker items were 535px wide in a 390px viewport */
+@media(max-width:640px){
+  .statgrid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+  .statgrid .stat{padding:14px!important}
+  .statgrid .stat .n{font-size:1.5rem!important}
+  .statgrid .stat .l{font-size:11.5px!important;line-height:1.35}
+  section.ticker .tk{max-width:82vw}
+  section.ticker .tk-txt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}
+}
