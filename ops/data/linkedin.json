@@ -1,0 +1,16 @@
+{
+  "posts": [],
+  "comments": [],
+  "searches": [
+    {
+      "at": "2026-12-01T23:25:57+00:00",
+      "query": "Arabic AI dialect",
+      "results": 0
+    },
+    {
+      "at": "2026-12-01T23:26:11+00:00",
+      "query": "Arabic AI",
+      "results": 2
+    }
+  ]
+}

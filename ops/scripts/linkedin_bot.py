@@ -180,6 +180,113 @@ def cmd_post(text: str, image: str | None, dry: bool) -> int:
     return rc
 
 
+
+def cmd_search(query: str, limit: int = 10) -> int:
+    """Find recent LinkedIn posts worth commenting on, newest first."""
+    import urllib.parse
+    pw, browser, page = connect()
+    url = ("https://www.linkedin.com/search/results/content/?keywords="
+           + urllib.parse.quote(query) + "&datePosted=%22past-week%22&sortBy=%22date_posted%22")
+    page.goto(url, wait_until="domcontentloaded")
+    time.sleep(6)
+    rows = page.evaluate(r"""(n) => {
+      const seen = new Set(), out = [];
+      const links = [...document.querySelectorAll('a[href*="/feed/update/"], a[href*="urn:li:activity"]')];
+      for (const a of links) {
+        if (out.length >= n) break;
+        const href = a.href.split('?')[0];
+        if (seen.has(href)) continue;
+        seen.add(href);
+        let box = a;
+        for (let i = 0; i < 6 && box.parentElement; i++) box = box.parentElement;
+        const text = (box.innerText || '').replace(/\s+/g, ' ').trim();
+        if (text.length < 80) continue;
+        out.push({url: href, text: text.slice(0, 260)});
+      }
+      return {count: links.length, items: out};
+    }""", limit)
+    d = load()
+    d.setdefault("searches", []).append({"at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                                         "query": query, "results": len(rows)})
+    save(d)
+    print(f"matched {rows.get('count', 0)} post links")
+    print(json.dumps(rows.get("items", []), ensure_ascii=False, indent=1))
+    rows = rows.get("items", [])
+    browser.close(); pw.stop()
+    return 0
+
+
+def cmd_comment_search(query: str, index: int, text: str, dry: bool) -> int:
+    """Comment on the Nth post of a LinkedIn search, without needing its permalink.
+
+    LinkedIn's 2026 search results are server-driven and do not expose /feed/update/ links,
+    so the comment is written inside the result card itself.
+    """
+    import urllib.parse
+    pw, browser, page = connect()
+    page.goto("https://www.linkedin.com/search/results/content/?keywords=" + urllib.parse.quote(query)
+              + "&datePosted=%22past-week%22", wait_until="domcontentloaded")
+    time.sleep(6)
+    posts = page.evaluate(r"""() => {
+      const cands = [...document.querySelectorAll('div')].filter(el => {
+        const t = (el.innerText || '');
+        if (!t.startsWith('Feed post') || t.length < 300) return false;
+        if (!el.querySelector('button[aria-label*="Comment" i]')) return false;
+        // keep the deepest container so we do not pick a wrapper of all results
+        return ![...el.querySelectorAll('div')].some(c => (c.innerText || '').startsWith('Feed post')
+          && c.innerText.length > 300 && c.querySelector('button[aria-label*="Comment" i]'));
+      });
+      return cands.map(c => (c.innerText || '').replace(/\s+/g, ' ').slice(0, 220));
+    }""")
+    print(f"posts found: {len(posts)}")
+    for i, preview in enumerate(posts[:5]):
+        print(f"  [{i}] {preview[:150]}")
+    if index >= len(posts):
+        print("FAIL — index out of range")
+        browser.close(); pw.stop(); return 4
+
+    ok = page.evaluate("""(idx) => {
+      const cands = [...document.querySelectorAll('div')].filter(el => {
+        const t = (el.innerText || '');
+        if (!t.startsWith('Feed post') || t.length < 300) return false;
+        if (!el.querySelector('button[aria-label*="Comment" i]')) return false;
+        return ![...el.querySelectorAll('div')].some(c => (c.innerText || '').startsWith('Feed post')
+          && c.innerText.length > 300 && c.querySelector('button[aria-label*="Comment" i]'));
+      });
+      const el = cands[idx];
+      if (!el) return false;
+      el.scrollIntoView({block: 'center'});
+      el.querySelector('button[aria-label*="Comment" i]').click();
+      return true;
+    }""", index)
+    if not ok:
+        print("FAIL — could not open the comment box")
+        browser.close(); pw.stop(); return 5
+    time.sleep(2.5)
+    editor = page.query_selector('div[contenteditable="true"]:focus, div[contenteditable="true"]')
+    if not editor:
+        print("FAIL — no comment editor")
+        browser.close(); pw.stop(); return 6
+    editor.click(); time.sleep(0.4)
+    page.keyboard.type(text, delay=12)
+    if dry:
+        print("DRY RUN — typed into the comment box, not submitted:\n" + text)
+        page.keyboard.press("Escape"); time.sleep(1)
+        browser.close(); pw.stop(); return 0
+    page.keyboard.press("Control+Return")
+    time.sleep(5)
+    landed = page.evaluate("(t) => document.body.innerText.includes(t)", text[:40])
+    if landed:
+        d = load(); d.setdefault("comments", []).append(
+            {"at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+             "query": query, "index": index, "text": text, "via": "search"})
+        save(d)
+        print("COMMENTED — visible in the result card")
+    else:
+        print("UNVERIFIED — not found on the page")
+    browser.close(); pw.stop()
+    return 0 if landed else 7
+
 def cmd_comment(url: str, text: str) -> int:
     pw, browser, page = connect()
     page.goto(url, wait_until="domcontentloaded")
@@ -211,10 +318,13 @@ def cmd_comment(url: str, text: str) -> int:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["status", "post", "comment", "check"])
+    ap.add_argument("cmd", choices=["status", "post", "comment", "check", "search", "comment-search"])
     ap.add_argument("--text"); ap.add_argument("--text-file")
     ap.add_argument("--image"); ap.add_argument("--url")
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--query")
+    ap.add_argument("--limit", type=int, default=10)
+    ap.add_argument("--index", type=int, default=0)
     a = ap.parse_args()
     if a.cmd == "status":
         return cmd_status()
@@ -228,6 +338,14 @@ def main() -> int:
         if not text.strip():
             sys.exit("post needs --text or --text-file")
         return cmd_post(text.strip(), a.image, a.dry_run)
+    if a.cmd == "comment-search":
+        if not (a.query and text.strip()):
+            sys.exit("comment-search needs --query and --text")
+        return cmd_comment_search(a.query, a.index, text.strip(), a.dry_run)
+    if a.cmd == "search":
+        if not a.query:
+            sys.exit("search needs --query")
+        return cmd_search(a.query, a.limit)
     if a.cmd == "comment":
         if not (a.url and text.strip()):
             sys.exit("comment needs --url and --text")
