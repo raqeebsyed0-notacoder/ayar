@@ -1,0 +1,58 @@
+{
+  "note": "Ticker slots. 'house' = our own content, never labelled sponsored. 'sponsor' = a paid slot (needs name, href, since, placement). 'open' = a clickable empty box that opens the inquiry modal. Cap is six paid placements; the ticker reads this file, nothing else.",
+  "updated": "2026-12-01",
+  "tiers": {
+    "directory": 500,
+    "prompts": 500,
+    "newsletter_primary": 750,
+    "newsletter_secondary": 500,
+    "context": 600,
+    "benchmark": 750
+  },
+  "slots": [
+    {
+      "id": "house-watch",
+      "kind": "house",
+      "tag_en": "Marqab",
+      "tag_ar": "مرقب",
+      "text_en": "The Watch — Issue 001: the dialect column is the only column that matters",
+      "text_ar": "المرصد — العدد ١: عمود اللهجة هو العمود الوحيد الذي يهم",
+      "href": "/newsletter/issue-001/"
+    },
+    {
+      "id": "open-directory",
+      "kind": "open",
+      "placement_en": "Directory featured listing",
+      "placement_ar": "ظهور مميز في الدليل",
+      "rate": 500
+    },
+    {
+      "id": "open-prompts",
+      "kind": "open",
+      "placement_en": "Prompt library sponsor",
+      "placement_ar": "رعاية مكتبة الأوامر",
+      "rate": 500
+    },
+    {
+      "id": "open-newsletter",
+      "kind": "open",
+      "placement_en": "Newsletter primary (The Watch)",
+      "placement_ar": "النشرة — الموضع الأول",
+      "rate": 750
+    },
+    {
+      "id": "open-context",
+      "kind": "open",
+      "placement_en": "Context guide sponsor",
+      "placement_ar": "رعاية دليل السياق",
+      "rate": 600
+    },
+    {
+      "id": "open-benchmark",
+      "kind": "open",
+      "placement_en": "Benchmark sidebar",
+      "placement_ar": "جانب صفحة المقارنة",
+      "rate": 750
+    }
+  ]
+}

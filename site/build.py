@@ -277,6 +277,75 @@ def crumbs(items: list) -> dict:
 
 
 # ---------------------------------------------------------------- pages
+
+def sponsor_ticker(lang: str = "en") -> str:
+    """Horizontal sponsorship ticker. Data: data/sponsors.json (the only place to edit).
+
+    House items are ours and never labelled sponsored. Open slots are buttons that
+    open the inquiry dialog; paid slots (kind="sponsor") are links marked rel=sponsored.
+    The track is rendered twice for a seamless loop; the duplicate is aria-hidden and
+    its controls are removed from the tab order.
+    """
+    sp = load("sponsors.json")
+    slots = sp["slots"]
+    ar = lang == "ar"
+
+    def item(slot, dup=False):
+        tab = ' tabindex="-1"' if dup else ""
+        if slot["kind"] == "house":
+            tag = slot.get("tag_ar" if ar else "tag_en", "Marqab")
+            txt = slot.get("text_ar" if ar else "text_en", "")
+            return (f'<a class="tk tk-house" href="{esc(slot["href"])}"{tab}>'
+                    f'<span class="tk-tag">{esc(tag)}</span><span class="tk-txt">{esc(txt)}</span></a>')
+        if slot["kind"] == "sponsor":
+            tag = "إعلان" if ar else "Sponsored"
+            return (f'<a class="tk tk-paid" href="{esc(slot["href"])}" rel="sponsored nofollow noopener"'
+                    f'{tab}><span class="tk-tag">{tag}</span><span class="tk-txt">{esc(slot.get("name",""))}</span>'
+                    f'<span class="tk-rate">{esc(slot.get("placement_ar" if ar else "placement_en",""))}</span></a>')
+        placement = slot.get("placement_ar" if ar else "placement_en", "")
+        tag = "موضع متاح" if ar else "Open slot"
+        rate = slot.get("rate")
+        rate_html = f'<span class="tk-rate">SAR {rate:g}/mo</span>' if rate else ""
+        return (f'<button type="button" class="tk tk-open" data-placement="{esc(placement)}"'
+                f' data-rate="{rate}{'"' if rate else ''}"{tab}>'
+                f'<span class="tk-tag">{tag}</span><span class="tk-txt">{esc(placement)}</span>{rate_html}</button>')
+
+    first = "".join(item(x) for x in slots)
+    dup = "".join(item(x, dup=True) for x in slots)
+    label = "رعاية" if ar else "Sponsorship"
+    aria = "مواضع الرعاية — اضغط على موضع متاح للاستفسار" if ar else "Sponsorship slots — select an open slot to inquire"
+    title = "خذ هذا الموضع" if ar else "Take this slot"
+    body_txt = ("الرعاية تشتري ظهوراً موسوماً فقط: لا درجة، ولا ترتيب، ولا حكم. "
+                "الأسعار للثلاثة أشهر الأولى، والحد الأقصى ستة مواضع." if ar else
+                "A sponsorship buys a labelled placement only — no score, no rank, no verdict. "
+                "Founding rates are for the first three months, capped at six placements.")
+    cta = "اطّلع على الأسعار" if ar else "See the rate card"
+    mail = "راسل المؤسس" if ar else "Email the founder"
+    close = "إغلاق" if ar else "Close"
+
+    return f"""<section class="ticker" data-ticker role="region" aria-label="{aria}">
+  <span class="ticker-label"><span class="ticker-dot" aria-hidden="true"></span>{label}</span>
+  <div class="ticker-view">
+    <div class="ticker-track">{first}{dup}</div>
+  </div>
+</section>
+<dialog id="sponsor-modal" class="sponsor-modal" aria-labelledby="sp-title">
+  <form method="dialog" class="sponsor-modal-x"><button type="submit" aria-label="{close}">×</button></form>
+  <h2 id="sp-title">{title}</h2>
+  <p class="sp-placement"><strong id="sp-placement">—</strong> · <span id="sp-rate">—</span></p>
+  <p class="small">{body_txt}</p>
+  <p class="sponsor-actions"><a class="btn accent" href="/sponsor/">{"الأسعار" if ar else cta}</a>
+  <a class="btn ghost" id="sp-mail" href="mailto:betterbell398@agentmail.to?subject=Sponsorship%20inquiry">{mail}</a></p>
+</dialog>
+<script>(function(){{var d=document.getElementById('sponsor-modal');if(!d||!d.showModal)return;
+document.querySelectorAll('.tk-open').forEach(function(b){{b.addEventListener('click',function(){{
+document.getElementById('sp-placement').textContent=b.dataset.placement;
+document.getElementById('sp-rate').textContent=b.dataset.rate?('SAR '+b.dataset.rate+'/mo'):'';
+var m=document.getElementById('sp-mail');
+m.href='mailto:betterbell398@agentmail.to?subject='+encodeURIComponent('Sponsorship inquiry — '+b.dataset.placement);
+d.showModal();}});}});}})();</script>"""
+
+
 def build_home(tools, prompts, path="/") -> str:
     sourced = [t for t in tools if t["status"] == "sourced"]
     verified = [t for t in tools if t["status"] == "verified"]
@@ -342,6 +411,7 @@ def build_home(tools, prompts, path="/") -> str:
 
     body = f"""
 <div class="wrap">
+  {sponsor_ticker("en")}
   <div class="hero">
     <div class="kicker">Saudi Arabia &amp; the Gulf · Updated {TODAY}</div>
     <h1>Which AI tools actually work in real Saudi Arabic?</h1>
@@ -779,6 +849,7 @@ def build_page(slug: str) -> str:
 <div class="crumbs"><a href="/">Home</a> / {esc(p['title'])}</div>
 <h1>{esc(p['h1'])}</h1>
 <p class="updated">Updated {esc(p.get('updated', TODAY))}</p>
+{sponsor_ticker("en") if slug == "sponsor" else ""}
 {md(p['body'])}
 {_cite_methodology() if slug == 'methodology' else ''}
 </div>"""
@@ -973,6 +1044,7 @@ def build_ar_home_v2(tools, prompts, path="/") -> str:
     dialect_count=sum(1 for t in tools if t["scores"]["gulf_dialect"] is not None)
     lab_count=len(list((DATA/"lab_runs").glob("*.json")))
     body=f"""<div class="wrap explore">
+{sponsor_ticker("ar")}
 <section class="ar-masthead">
   <div class="mast-copy">
     <div class="kicker"><span class="dot"></span> مرقب · رصد واختبار الذكاء الاصطناعي العربي</div>

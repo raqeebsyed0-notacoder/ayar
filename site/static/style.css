@@ -295,3 +295,35 @@ header.site .wrap{height:68px}
 .explore section{padding:28px 0}.tool-row[hidden]{display:none!important}
 @media(max-width:800px){.ar-masthead{grid-template-columns:1fr;gap:24px;padding-top:34px}.tower-card{display:none}.pulse-strip{grid-template-columns:repeat(2,1fr)}.pulse-strip small{grid-column:1/-1;text-align:right}.tool-row{grid-template-columns:minmax(0,1fr) auto;gap:7px 14px}.row-verdict{grid-column:1/-1;grid-row:2}.row-score{grid-column:1;grid-row:3;flex-direction:row;gap:6px}.row-open{grid-column:2;grid-row:1/4}.lab-callout{grid-template-columns:60px 1fr}.lab-callout .text-link{grid-column:2}.gap-band{grid-template-columns:1fr;gap:18px}.gap-number{border-right:0;border-top:1px solid rgba(255,255,255,.22);padding:16px 0 0}.prompt-band,.subscribe-band{align-items:flex-start;flex-direction:column}}
 @media(max-width:460px){.wrap{padding:0 17px}.pulse-strip>div{gap:5px}.pulse-strip strong{font-size:19px}.filter-tabs{width:100%;justify-content:space-between}.filter-tabs button{padding:6px 7px;font-size:10px}.tool-row{padding:13px 2px}.section-head{align-items:flex-start}}
+
+/* ── sponsorship ticker ───────────────────────────────────────────── */
+.ticker{display:flex;align-items:stretch;border-block:1px solid var(--line);background:var(--bg-soft);overflow:hidden;position:relative}
+.ticker-label{display:flex;align-items:center;gap:7px;flex:0 0 auto;padding:0 14px;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);background:var(--bg);border-inline-end:1px solid var(--line);z-index:2}
+.ticker-dot{width:6px;height:6px;border-radius:50%;background:var(--coral);box-shadow:0 0 0 3px color-mix(in srgb,var(--coral) 22%,transparent)}
+.ticker-view{overflow:hidden;flex:1;min-width:0;-webkit-mask-image:linear-gradient(to right,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(to right,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.ticker-track{display:flex;width:max-content;animation:marqab-ticker 54s linear infinite;will-change:transform}
+.ticker:hover .ticker-track,.ticker:focus-within .ticker-track{animation-play-state:paused}
+@keyframes marqab-ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk{display:inline-flex;align-items:center;gap:9px;padding:9px 16px;border:0;border-inline-end:1px solid var(--line);background:transparent;color:var(--fg-2);font-family:inherit;font-size:12.5px;line-height:1.25;text-decoration:none;cursor:pointer;white-space:nowrap;transition:background .15s,color .15s}
+html[dir="rtl"] .tk{font-family:var(--ar);font-size:12px}
+.tk:hover{background:var(--card);color:var(--fg)}
+.tk:focus-visible{outline:2px solid var(--coral);outline-offset:-3px;background:var(--card)}
+.tk-tag{font-family:var(--mono);font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;padding:3px 5px;border-radius:3px;background:var(--bg);border:1px solid var(--line-2);color:var(--muted)}
+.tk-house .tk-tag{border-color:var(--accent);color:var(--accent)}
+.tk-open{border-style:dashed}
+.tk-open .tk-tag{border-color:var(--coral);color:var(--coral)}
+.tk-open:hover .tk-txt{text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px}
+.tk-open .tk-rate{color:var(--coral)}
+.tk-rate{font-family:var(--mono);font-size:10px;color:var(--muted)}
+.tk-paid .tk-tag{background:var(--coral);border-color:var(--coral);color:#fff}
+@media (max-width:700px){.tk-rate{display:none}.tk{padding:9px 13px;font-size:12px}.ticker-label{padding:0 10px}}
+@media (max-width:520px){.ticker-label{display:none}.tk-txt{max-width:190px;overflow:hidden;text-overflow:ellipsis}}
+@media (prefers-reduced-motion:reduce){.ticker-track{animation:none}.ticker-view{overflow-x:auto;scrollbar-width:thin}}
+.sponsor-modal{border:1px solid var(--line);border-radius:var(--r-lg);background:var(--card);color:var(--fg);max-width:min(480px,92vw);padding:26px 26px 22px;margin:auto}
+.sponsor-modal::backdrop{background:rgba(10,14,12,.55)}
+.sponsor-modal h2{margin:0 0 6px;font-size:20px;letter-spacing:-.01em}
+.sponsor-modal-x{position:absolute;inset-inline-end:10px;top:8px;margin:0}
+.sponsor-modal-x button{border:0;background:transparent;font-size:22px;line-height:1;color:var(--muted);cursor:pointer;padding:6px 8px;border-radius:6px}
+.sponsor-modal-x button:hover{background:var(--bg-soft);color:var(--fg)}
+.sp-placement{font-family:var(--mono);font-size:12px;color:var(--muted);margin:0 0 12px}
+.sponsor-actions{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 0}
