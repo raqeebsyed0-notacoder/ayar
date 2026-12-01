@@ -706,3 +706,9 @@ html[dir="rtl"] .mast-copy p{text-align:right}
 /* v5.6 — .explore section padding was inflating the strip and callout */
 .explore .pulse-strip{padding:0!important;margin:0 0 var(--s5)!important;align-content:start}
 .explore .lab-callout{padding:18px 20px!important;margin:0 0 var(--s5)!important;align-content:start}
+
+/* v5.7 — headline scale + ticker label that never clips */
+html[dir="rtl"] .ar-masthead h1{font-size:clamp(1.75rem,3.1vw,2.35rem);line-height:1.4;max-width:24ch}
+.ticker-label{flex:0 0 auto;white-space:nowrap;padding-inline:16px 14px}
+.ticker{display:flex;align-items:stretch}
+.ticker-track{flex:1;min-width:0}
