@@ -422,8 +422,8 @@ def build_home(tools, prompts, path="/") -> str:
     }
 
     body = f"""
+{sponsor_ticker("en")}
 <div class="wrap">
-  {sponsor_ticker("en")}
   <div class="hero">
     <div class="kicker">Saudi Arabia &amp; the Gulf · Updated {TODAY}</div>
     <h1>Which AI tools actually work in real Saudi Arabic?</h1>
@@ -1055,8 +1055,8 @@ def build_ar_home_v2(tools, prompts, path="/") -> str:
 </article>"""
     dialect_count=sum(1 for t in tools if t["scores"]["gulf_dialect"] is not None)
     lab_count=len(list((DATA/"lab_runs").glob("*.json")))
-    body=f"""<div class="wrap explore">
-{sponsor_ticker("ar")}
+    body=f"""{sponsor_ticker("ar")}
+<div class="wrap explore">
 <section class="ar-masthead">
   <div class="mast-copy">
     <div class="kicker"><span class="dot"></span> مرقب · رصد واختبار الذكاء الاصطناعي العربي</div>
