@@ -16,14 +16,18 @@ fi
 
 cp vercel.json dist/
 echo "== deploy =="
-cd dist
-if ! deploy_output=$(vercel --prod --yes --name marqab 2>&1); then
+# Vercel OAuth tokens expire; read the CLI auth file (or $VERCEL_TOKEN) and deploy
+# prebuilt so the project's git build settings cannot try to rebuild dist/.
+TOKEN="${VERCEL_TOKEN:-$(python3 -c "import json;print(json.load(open('$HOME/.local/share/com.vercel.cli/auth.json'))['token'])" 2>/dev/null || true)}"
+[[ -n "$TOKEN" ]] || { echo "no Vercel token: run 'vercel login' or export VERCEL_TOKEN" >&2; exit 1; }
+# Deploy from the repo root: the project builds with `python3 site/build.py` and
+# serves `dist` (set on the Vercel project), so no prebuilt upload is needed.
+if ! deploy_output=$(vercel deploy --prod --yes --token "$TOKEN" 2>&1); then
   printf '%s\n' "$deploy_output"
   echo "DEPLOY FAILED; refusing to continue to live checks." >&2
   exit 1
 fi
 printf '%s\n' "$deploy_output" | grep -E 'Production URL|readyState|deployed to production' || printf '%s\n' "$deploy_output"
-cd ..
 
 echo "== live check =="
 URL="https://marqab-orpin.vercel.app"
