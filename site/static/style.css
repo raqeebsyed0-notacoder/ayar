@@ -667,3 +667,20 @@ html[dir="rtl"] .hero h1,html[dir="rtl"] .hero-title{line-height:1.35;max-width:
 .ticker{min-height:38px}
 .ticker .tk{padding:9px 16px;font-size:12.5px;gap:8px}
 .ticker .tk-tag{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;padding:2px 6px}
+
+/* v5.1 — kill the dark chip around the mark; make the lockup read as a wordmark */
+.brand{background:none!important;border:0!important;padding:0!important}
+.brand .mark{background:transparent!important;color:var(--fg)!important;width:26px!important;height:26px!important;border-radius:0!important}
+.brand .mark svg{width:26px;height:26px}
+.nowrap{white-space:nowrap}
+
+/* v5.2 — ticker reads as a rate strip, not confetti */
+.ticker{min-height:42px;background:var(--card);border-bottom:1px solid var(--line)}
+.ticker-label{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--muted);padding:0 14px;border-inline-end:1px solid var(--line);display:flex;align-items:center;height:100%}
+.tk{font-size:13px;padding:11px 18px;gap:10px;border:0!important;background:none}
+.tk .tk-tag,.tk-tag{font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;padding:2px 6px;border-radius:4px;border:1px solid var(--line-2);color:var(--muted);background:transparent}
+.tk-open .tk-tag{color:var(--coral);border-color:color-mix(in srgb,var(--coral) 40%,var(--line))}
+.tk .tk-rate{font-family:var(--mono);font-size:11.5px;color:var(--muted);letter-spacing:0}
+.tk-open:hover{background:var(--coral-soft)}
+.tk-open:hover .tk-tag{background:var(--coral);color:#fff;border-color:var(--coral)}
+.tk-house .tk-tag{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 35%,var(--line))}

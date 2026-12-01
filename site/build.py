@@ -1081,11 +1081,11 @@ def build_ar_home_v2(tools, prompts, path="/") -> str:
 <section class="ar-masthead">
   <div class="mast-copy">
     <div class="kicker"><span class="dot"></span> مرقب · رصد واختبار الذكاء الاصطناعي العربي</div>
-    <h1>الذكاء الاصطناعي الذي <em>يفهمنا</em> — لا الفصحى وحدها.</h1>
+    <h1>الذكاء الاصطناعي الذي <em>يفهمنا</em><br><span class="nowrap">— لا الفصحى وحدها.</span></h1>
     <p class="mast-lede">دليل مستقل لأدوات الذكاء الاصطناعي على أرض السعودية والخليج: نجدي، حجازي، خليجي، عربيزي، وسياق الأعمال الحقيقي.</p>
     <div class="hero-actions"><a class="btn accent" href="/ar/benchmark/">اكتشف فجوة اللهجة ↗</a><a class="btn ghost" href="/ar/prompts/">جرّب أمراً عملياً</a></div>
   </div>
-  <div class="tower-card" aria-hidden="true"><div class="tower-sky">{ar_digits(TODAY.split('-')[2])} / {ar_digits(TODAY.split('-')[1])}</div><svg viewBox="0 0 180 180" role="img"><path d="M42 148V78L90 42l48 36v70" fill="none" stroke="currentColor" stroke-width="5"/><path d="M58 148v-42h64v42M70 92h40M90 73v17" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="90" cy="62" r="7" fill="var(--accent)"/><path d="M30 148h120" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg><span>نراقب. نختبر. نوثّق.</span></div>
+  <div class="tower-card" aria-hidden="true"><div class="tower-sky">{ar_digits(TODAY.split('-')[2])} / {ar_digits(TODAY.split('-')[1])}</div><svg viewBox="0 0 180 180" role="img"><g stroke="currentColor" stroke-width="6" stroke-linecap="round" fill="none"><path d="M60 144V96"/><path d="M90 144V64"/><path d="M120 144v-36"/><path d="M36 144h108"/></g><circle cx="90" cy="48" r="6.5" fill="var(--coral)"/><g stroke="var(--coral)" stroke-width="3.5" fill="none" opacity=".55" stroke-linecap="round"><path d="M104 40a13 13 0 0 1 0 16"/><path d="M113 33a25 25 0 0 1 0 30"/></g></svg><span>نراقب. نختبر. نوثّق.</span></div>
 </section>
 
 <section class="pulse-strip" aria-label="ملخص الدليل">
