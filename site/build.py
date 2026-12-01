@@ -170,8 +170,8 @@ NAV_AR = [
 
 
 def layout(title: str, desc: str, path: str, body: str, schema: list | None = None,
-           lang: str = "en", extra_head: str = "") -> str:
-    canonical = SITE_URL + path
+           lang: str = "en", extra_head: str = "", canonical_path: str | None = None) -> str:
+    canonical = SITE_URL + (canonical_path if canonical_path is not None else path)
     ar_home = SITE_URL + "/"
     en_home = SITE_URL + "/en/"
     # Only emit hreflang where a real counterpart exists; a wrong alternate is worse than none.
