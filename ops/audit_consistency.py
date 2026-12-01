@@ -36,10 +36,10 @@ print("== data ==", json.dumps(N), f"| pages {len(pages)}")
 # ---------------------------------------------------------------- 1. counts agree with data
 en_home = (DIST / "en/index.html").read_text(encoding="utf-8")
 for label, pat, want in [
-    ("hero sourced", r"(\d+) tools are sourced", N["sourced"]),
+    ("hero sourced", r"(\d+) are sourced only", N["sourced"]),
     ("hero lab-tested", r"(\d+) are lab-tested by us", N["verified"]),
     ("hero queued", r"(\d+) are queued with no score", N["queued"]),
-    ("CTA total", r"All (\d+) tools in the directory", N["total"]),
+    ("hero total", r"(\d+) tools in total", N["total"]), ("CTA total", r"All (\d+) tools in the directory", N["total"]),
 ]:
     m = re.search(pat, en_home)
     if not m:
