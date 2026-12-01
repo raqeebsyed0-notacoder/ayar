@@ -318,9 +318,10 @@ def sponsor_ticker(lang: str = "en") -> str:
         tag = "موضع متاح" if ar else "Open slot"
         rate = slot.get("rate")
         rate_html = f'<span class="tk-rate">SAR {rate:g}/mo</span>' if rate else ""
-        return (f'<button type="button" class="tk tk-open" data-placement="{esc(placement)}"'
+        href = ("/ar/sponsor/" if ar else "/sponsor/") + "#inquire"
+        return (f'<a class="tk tk-open" href="{href}" data-placement="{esc(placement)}"'
                 f' data-rate="{rate}{'"' if rate else ''}"{tab}>'
-                f'<span class="tk-tag">{tag}</span><span class="tk-txt">{esc(placement)}</span>{rate_html}</button>')
+                f'<span class="tk-tag">{tag}</span><span class="tk-txt">{esc(placement)}</span>{rate_html}</a>')
 
     first = "".join(item(x) for x in slots)
     dup = "".join(item(x, dup=True) for x in slots)
@@ -350,7 +351,7 @@ def sponsor_ticker(lang: str = "en") -> str:
   <a class="btn ghost" id="sp-mail" href="mailto:betterbell398@agentmail.to?subject=Sponsorship%20inquiry">{mail}</a></p>
 </dialog>
 <script>(function(){{var d=document.getElementById('sponsor-modal');if(!d||!d.showModal)return;
-document.querySelectorAll('.tk-open').forEach(function(b){{b.addEventListener('click',function(){{
+document.querySelectorAll('a.tk-open').forEach(function(b){{b.addEventListener('click',function(ev){{ev.preventDefault();
 document.getElementById('sp-placement').textContent=b.dataset.placement;
 document.getElementById('sp-rate').textContent=b.dataset.rate?('SAR '+b.dataset.rate+'/mo'):'';
 var m=document.getElementById('sp-mail');
@@ -881,6 +882,7 @@ def build_page(slug: str) -> str:
 <h1>{esc(p['h1'])}</h1>
 <p class="updated">Updated {esc(p.get('updated', TODAY))}</p>
 {sponsor_ticker("en") if slug == "sponsor" else ""}
+{'<div id="inquire" class="note" style="margin:8px 0 22px"><h2 style="margin:0 0 8px">Claim a founding slot</h2><p style="margin:0 0 10px">Three founding placements, three months, SAR 500-750 per placement, no bundle. Email the founder with the placement you want and we will reply with availability, the exact placement page, and the disclosure line that will appear with it.</p><p style="margin:0"><a class="btn accent" href="mailto:betterbell398@agentmail.to?subject=Founding%20sponsor%20slot">Email the founder</a> <a class="btn ghost" href="/methodology/">What sponsorship cannot buy</a></p></div>' if slug == "sponsor" else ""}
 {md(p['body'])}
 {_cite_methodology() if slug == 'methodology' else ''}
 </div>"""
