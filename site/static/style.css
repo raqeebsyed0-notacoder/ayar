@@ -756,3 +756,6 @@ html,body{overflow-x:clip}
   header.site .wrap{gap:14px}
 }
 nav.main a.cta{margin-inline-start:8px}
+
+/* v6.4 — item #1 starts past the fade edge, not half-eaten by it */
+.ticker-track{padding-inline-start:26px}
