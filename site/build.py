@@ -41,6 +41,14 @@ ISSUE = PAGES_MOD.ISSUE
 
 
 # ---------------------------------------------------------------- helpers
+def _asset_version() -> str:
+    import hashlib
+    src = ROOT / "site" / "static" / "style.css"
+    return hashlib.sha1(src.read_bytes()).hexdigest()[:8]
+
+ASSET_VER = _asset_version()
+
+
 def esc(s: str) -> str:
     return html.escape(str(s), quote=True)
 
@@ -237,7 +245,7 @@ def layout(title: str, desc: str, path: str, body: str, schema: list | None = No
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Noto+Kufi+Arabic:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/static/style.css">
+<link rel="stylesheet" href="/static/style.css?v={ASSET_VER}">
 {ld}{extra_head}
 </head>
 <body>
@@ -291,7 +299,7 @@ def sponsor_ticker(lang: str = "en") -> str:
     ar = lang == "ar"
 
     def item(slot, dup=False):
-        tab = ' tabindex="-1"' if dup else ""
+        tab = ' tabindex="-1" aria-hidden="true"' if dup else ""
         if slot["kind"] == "house":
             tag = slot.get("tag_ar" if ar else "tag_en", "Marqab")
             txt = slot.get("text_ar" if ar else "text_en", "")
