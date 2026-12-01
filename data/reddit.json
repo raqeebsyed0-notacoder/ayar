@@ -1,1 +1,27 @@
-{"posts": [], "recent_drafts": []}
+{
+  "posts": [],
+  "recent_drafts": [],
+  "comments": [
+    {
+      "platform": "reddit",
+      "kind": "comment",
+      "thread": "https://www.reddit.com/r/SaudiForSaudis/comments/1y9wach/",
+      "permalink": "https://www.reddit.com/r/SaudiForSaudis/comments/1y9wach/comment/19thbff3q3ew2/",
+      "id": "t1_19thbff3q3ew2",
+      "author": "PlaneMiserable9632",
+      "text": "نقطة تستاهل: النموذج ما «يعرفك»، هو يستنتج من آخر محادثة. جرب نفس السؤال بالفصحى وبعدين بلهجتك — بالفصحى يعطيك كلام عام يصلح لأي شخص، وباللهجة يقرب أكثر ويذكر تفاصيل أدق. يعني الصندوق اللي يعبيه يقولك عن طريقة كلامك أكثر مما يقولك عنك.",
+      "posted_at": "2026-12-01T19:39:42Z",
+      "public_visibility": "unverified — logged-out view hits Reddit bot wall"
+    },
+    {
+      "platform": "reddit",
+      "kind": "comment",
+      "thread": "https://www.reddit.com/r/saudiarabia/comments/1xu6q9q/",
+      "permalink": "https://www.reddit.com/r/saudiarabia/comments/1xu6q9q/comment/19thbixwd15vn/",
+      "id": "t1_19thbixwd15vn",
+      "author": "PlaneMiserable9632",
+      "text": "أتفق معك في القلق، بس أنصح نفرّق بين الاعتماد الأعمى والاستخدام الواعي. الأداة قوية في الصياغة والتلخيص، وضعيفة في أشياء كثيرة يظنونها محلولة — خصوصًا العربي بلهجاتنا: جرّب تطلب شرح موضوع بلهجتنا وبعدها بالفصحى، وبتشوف فرق واضح في الدقة والأخطاء. الأداة اللي ما تعرف حدودها هي اللي تضرك، مو الأداة نفسها.",
+      "posted_at": "2026-12-01T19:41:01Z"
+    }
+  ]
+}

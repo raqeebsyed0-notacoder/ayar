@@ -1,6 +1,6 @@
 # Marqab — Master Task List (recalled from session start)
 
-## ✅ Completed (10/17)
+## ✅ Completed (12/17)
 
 1. **Concept & structure** — Arabic-first AI directory + prompt library + newsletter + benchmark. Name: Marqab (مرقب). Noto Kufi Arabic, RTL, custom watchtower logo.
 
@@ -22,11 +22,9 @@
 
 10. **Cron jobs** — Daily scan (7am), Daily X posting (9am), Weekly report (Sun 8am). Hermes cron IDs: 37ca6e22bd2b, 1fa7ce08639e, 14f719a2ac3e.
 
-## 🔄 In Progress (1/17)
+## 🔄 In Progress (0/17)
 
-11. **Vercel production deployment** to `marqab-orpin.vercel.app` — Build passes QA (96 pages, 0 errors). CLI auth expires; MCP connected but needs team auth for `raqeeb-syeds-projects`. Temporary deployment live at `prompt-emerald-i1lc1bk.tmp.now` (expires ~50 min).
-
-## ⏳ Pending (6/17)
+## ⏳ Pending (5/17)
 
 12. **Beehiiv Issue 001 email send** — Requires Google SSO past Cloudflare. Static page published; admin login blocked; need browser vault Google sign-in flow.
 
@@ -34,8 +32,21 @@
 
 14. **Prospect outreach** — 15 decision-maker drafts ready with source links. 19 companies tracked. Send after sender/recipient verification. Resend connector needs sender confirmation.
 
-15. **GitHub push** — Local commit `0b0bb9c` not synced to remote `ae947b1`. `gh auth` unavailable; need `gh auth login`.
+15. **GitHub push** — `origin/main` at `fb6adb1`; gh authenticated as `raqeebsyed0-notacoder`. Working tree clean.
 
-16. **Custom domain decision** — `marqab.ai` and `marqab.sa` had no DNS earlier; `marqab.dev` resolves.
+16. **Vercel production deployment** — live at `https://marqab-orpin.vercel.app`, project `marqab` under `raqeeb-syeds-projects`. 2026-12-01 deploy verified: 96 pages, 2,061 links, 0 QA errors, six routes 200. Sponsor pages serve per-placement SAR 500–750/month; live grep finds no bundle figure.
 
-17. **Weekly review & reporting to founder** — RUNBOOK.md updated with daily/weekly tasks; x-daily-log.md tracks X queue.
+17. **Custom domain decision** — `marqab.ai` and `marqab.sa` had no DNS earlier; `marqab.dev` resolves.
+
+18. **Weekly review & reporting to founder** — RUNBOOK.md updated with daily/weekly tasks; `ops/reports/x-daily-log.md` tracks X queue.
+
+## 🧪 Active channel: Reddit
+
+- Account `u/PlaneMiserable9632` (0 days old, 1 karma) driven through the bot-screen Chrome on `DISPLAY=:20` (profile `~/.cache/google-chrome-bot`, CDP 9333) by `ops/scripts/reddit_bot.py`.
+- 2026-12-01 posted 2 verified comments:
+  - r/SaudiForSaudis «اكتب ذا السؤال لذكاءك الصناعي» → https://www.reddit.com/r/SaudiForSaudis/comments/1y9wach/comment/19thbff3q3ew2/
+  - r/saudiarabia «الذكاء الاصطناعي ( الذكالي )» → https://www.reddit.com/r/saudiarabia/comments/1xu6q9q/comment/19thbixwd15vn/
+- Daily job `bcd42e999763` (12:00 Riyadh) posts at most one keyword-matched comment from `data/reddit_queue.json`; it posts nothing rather than an off-topic comment.
+- Gates: no standalone posts and no Marqab links until age ≥ 7 days and karma ≥ 25. r/SaudiForSaudis bans ads, r/arabic bans links, r/saudiarabia removes low-karma posts.
+- Public (logged-out) visibility is blocked by Reddit's bot wall, so entries carry `public_visibility: unverified`. Karma rising is the only public signal so far.
+- X queue verified 2026-12-01 — 10 posts in Postiz for 1–10 Dec: 1 PUBLISHED, 9 QUEUE at 10:00 Riyadh, one per calendar day, all 154–252 chars, single X integration `cmx4kvpl701y0n507h22ua4gp`. The public API key returns empty; the `postiz` CLI is the working readback path.

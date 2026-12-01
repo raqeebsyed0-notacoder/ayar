@@ -1,3 +1,6 @@
 dist/
 .vercel/
 __pycache__/
+
+# transient state
+ops/state/
