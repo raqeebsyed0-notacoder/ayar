@@ -18,10 +18,28 @@
       "comment": "A small evidence-first LLM dialect benchmark for Arabic/Saudi/Gulf contexts. Scores are sourced or awaiting native review; we never publish an unverified number. https://marqab-orpin.vercel.app/benchmark/",
       "drafted_at": "2026-12-02",
       "posted": false
+    },
+    {
+      "id": "tools:2026-12-02-0",
+      "topic": "tools",
+      "title": "Marqab's guide to AI tools for Saudi & Gulf Arabic",
+      "comment": "We review AI tools against Saudi/Gulf usage, dialect and context - no paid placement, no invented scores. The full directory: https://marqab-orpin.vercel.app/tools/",
+      "drafted_at": "2026-12-02",
+      "posted": false
+    },
+    {
+      "id": "prompts:2026-12-02-0",
+      "topic": "prompts",
+      "title": "Marqab's practical prompt library for Arabic-first AI",
+      "comment": "A growing library of practical prompts for Arabic-first AI - Saudi context, dialect-aware, ready to reuse. https://marqab-orpin.vercel.app/prompts/",
+      "drafted_at": "2026-12-02",
+      "posted": false
     }
   ],
   "recent_drafts": [
-    "benchmark"
+    "benchmark",
+    "tools",
+    "prompts"
   ],
   "comments": [
     {
@@ -77,6 +95,28 @@
       "author": "PlaneMiserable9632",
       "text": "Before paying for any AI tool in a Gulf business, test it on 20 real customer messages from your own inbox. Three things to check: does it handle the local dialect, does it respect your policy constraints, and how much of each answer still needs a human edit. Tools that demo well often collapse on the third.",
       "posted_at": "2026-12-02T05:10:25Z"
+    },
+    {
+      "platform": "reddit",
+      "kind": "comment",
+      "entry_id": "gulf-deploy-en",
+      "thread": "https://www.reddit.com/r/UAE/comments/1yauy6w/happy_55th_national_day_i_turned_the_history_of/",
+      "permalink": "https://www.reddit.com/r/UAE/comments/1yauy6w/comment/19tixfxj7v0pt/",
+      "id": "t1_19tixfxj7v0pt",
+      "author": "PlaneMiserable9632",
+      "text": "Deploying Arabic AI in the Gulf, the model choice matters less than the evaluation set. Build a small set of real messages from your own customers — dialect, Arabizi, code-switching — and score candidates on that. Public Arabic leaderboards are dominated by MSA, so they rank models that will not necessarily work on your inbound queue.",
+      "posted_at": "2026-12-02T17:19:30Z"
+    },
+    {
+      "platform": "reddit",
+      "kind": "comment",
+      "entry_id": "verify-ai-answers",
+      "thread": "https://www.reddit.com/r/Saudi_Ai/comments/1yazsm7/بنيت_أداة_مفتوحة_المصدر_من_46_سطر_بايثون/",
+      "permalink": "https://www.reddit.com/r/Saudi_Ai/comments/1yazsm7/comment/19tixl5hfk5cy/",
+      "id": "t1_19tixl5hfk5cy",
+      "author": "PlaneMiserable9632",
+      "text": "قاعدة تستاهل: لا تأخذ معلومة من نموذج بدون مصدر، خصوصًا الأنظمة واللوائح والتواريخ. أسرع طريقة: اطلب منه يذكر المصدر ثم افتحه، وإذا ما لقيت المصدر اعتبر الجواب مسودة مو حقيقة. النموذج ما «يكذب» بقدر ما يكمل الفراغ بثقة.",
+      "posted_at": "2026-12-02T17:22:46Z"
     }
   ]
 }

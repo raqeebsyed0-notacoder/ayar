@@ -97,3 +97,63 @@ Every cold email carries the opt-out line: "If this is not relevant, reply stop 
 
 ## Credit ledger — run 2026-12-02 (Pass A 10 domains + Pass B)
 - Lead credits before: 167 · after: **162** · spent: **5** (five enrichments, all verified).
+
+## Run 2026-12-02 17:00 — Pass A (extended domains) + Pass B, five enrichments, five verified
+
+Price read live from https://marqab-orpin.vercel.app/sponsor/ at 17:02 +03: founding rate **40% off list for
+the first three sponsors, on a three-month commitment, permission to be named, each placement bought separately
+(no bundle, no minimum)**. Example from the same page: Directory featured listing SAR 900/month founding,
+list SAR 1,500/month. Quoted below exactly as it appears there.
+
+### 6. Mistral AI — Brian H (Apollo returns the surname as "H"; email local part is brian.hall), Chief Marketing Officer
+- Email: `brian.hall@mistral.ai` — Apollo status **verified** (domain catchall allowed)
+- Placement fit: `mistral-saba` is in the directory; directory or benchmark sidebar
+- Subject: Marqab — founding sponsor slot for Mistral
+
+> Brian — Marqab tests AI on the Arabic Gulf buyers actually speak: Najdi, Hijazi, Khaliji and Arabizi, not MSA.
+> Saba is in our directory, and the dialect column is the first thing a Gulf CTO asks about. Founding rate is
+> 40% off list for the first three sponsors, three months, each placement bought separately. Want the rate card?
+
+### 7. DeepL — Scott Ivell, VP Product Marketing
+- Email: `scott.ivell@deepl.com` — Apollo status **verified**
+- Placement fit: directory or context guide sponsor (Arabic translation buyers)
+- Subject: Marqab — founding sponsor slot for DeepL
+
+> Scott — Marqab measures how AI handles Gulf Arabic customer text, where MSA-trained translation drifts on
+> dialect and code-switching. Your Arabic buyers are the people making that judgement weekly. Founding rate is
+> 40% off list for the first three sponsors, three months, each placement bought separately. Shall I send the
+> one-page rate card?
+
+### 8. CNTXT AI — Rym Bachouche, Vice President Marketing
+- Email: `rym.bachouche@cntxt.tech` — Apollo status **verified**
+- Placement fit: directory featured listing or benchmark sidebar
+- Subject: Marqab — founding sponsor slot for CNTXT
+
+> Rym — Marqab is an independent Arabic dialect test bench: dated, sourced scores on Najdi, Hijazi, Khaliji and
+> Arabizi prompts. The enterprises deploying models on your cloud ask exactly that question first. Founding rate
+> is 40% off list for the first three sponsors, three months, each placement bought separately. Want the rate card?
+
+### 9. Magna AI — Lisiane Lenz, VP Marketing and Communications
+- Email: `lisiane_lenz@magnaai.com` — Apollo status **verified**
+- Placement fit: directory featured listing
+- Subject: Marqab — founding sponsor slot for Magna AI
+
+> Lisiane — Marqab publishes independent, dated scores for AI on Gulf Arabic dialect rather than MSA, which is
+> the question enterprise buyers in the region open with. A labelled placement puts Magna in front of them
+> without touching any ranking. Founding rate: 40% off list for the first three sponsors, three months, each
+> placement separate. Want the rate card?
+
+### 10. Harmattan AI — Yasmin Alahmad, Marketing and Communications Director MEA
+- Email: `yasmin.alahmad@harmattan.ai` — Apollo status **verified**
+- Placement fit: directory featured listing
+- Subject: Marqab — founding sponsor slot for Harmattan
+
+> Yasmin — Marqab tests AI on the Arabic spoken in Saudi and the Gulf: Najdi, Hijazi, Khaliji, Arabizi, and
+> code-switching. For a buyer's technical team it is the independent number to cite before signing. Founding
+> rate is 40% off list for the first three sponsors, three months, each placement bought separately. Want the
+> rate card?
+
+## Credit ledger for this run
+- Lead credits: 162 before, **157 after**, spent **5** (five enrichments, one credit each). Searches: 5 calls, 0 credits.
+- Cycle ends 2026-12-19. Requests left today: 588 of 600.
+- Sends: **none**. The one-a-day cap was already used on 2026-12-02 (Mozn, SILMA, Unifonic, Mezmars, Quantara via proton).

@@ -5,3 +5,17 @@ HTML: <!DOCTYPE html>
 <body><h1>LLM dialect benchmark: evidence first, one model, one metric</h1><p>اختبار اللهجة: نموذج واحد، مقياس واحد - أدلة أولًا</p><p>A small evidence-first LLM dialect benchmark for Arabic/Saudi/Gulf contexts. Scores are sourced or awaiting native review; we never publish an unverified number. https://marqab-orpin.vercel.app/benchmark/</p>
 <p><em>Marqab</em> - Arabic-first AI tools for Saudi &amp; Gulf contexts.</p>
 </body></html>
+TITLE: Marqab's guide to AI tools for Saudi & Gulf Arabic
+COMMENT: We review AI tools against Saudi/Gulf usage, dialect and context - no paid placement, no invented scores. The full directory: https://marqab-orpin.vercel.app/tools/
+HTML: <!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Marqab&#x27;s guide to AI tools for Saudi &amp; Gulf Arabic</title></head>
+<body><h1>Marqab&#x27;s guide to AI tools for Saudi &amp; Gulf Arabic</h1><p>دليل مرقب لأدوات الذكاء الاصطناعي للعربية السعودية والخليجية</p><p>We review AI tools against Saudi/Gulf usage, dialect and context - no paid placement, no invented scores. The full directory: https://marqab-orpin.vercel.app/tools/</p>
+<p><em>Marqab</em> - Arabic-first AI tools for Saudi &amp; Gulf contexts.</p>
+</body></html>
+TITLE: Marqab's practical prompt library for Arabic-first AI
+COMMENT: A growing library of practical prompts for Arabic-first AI - Saudi context, dialect-aware, ready to reuse. https://marqab-orpin.vercel.app/prompts/
+HTML: <!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Marqab&#x27;s practical prompt library for Arabic-first AI</title></head>
+<body><h1>Marqab&#x27;s practical prompt library for Arabic-first AI</h1><p>مكتبة أوامر عملية للذكاء الاصطناعي بالعربية من دليل مرقب</p><p>A growing library of practical prompts for Arabic-first AI - Saudi context, dialect-aware, ready to reuse. https://marqab-orpin.vercel.app/prompts/</p>
+<p><em>Marqab</em> - Arabic-first AI tools for Saudi &amp; Gulf contexts.</p>
+</body></html>

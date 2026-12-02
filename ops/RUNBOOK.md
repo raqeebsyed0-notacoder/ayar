@@ -315,8 +315,10 @@ the wordmark clipped in Arabic, a 26px logo mark that read as a hamburger, and 1
 | Every 10m | Chrome guard | marqab-chrome |
 | Sun 08:00 | weekly report | ops/report.py |
 
-Paused: **X queue ramp** (Postiz had zero integrations; superseded by x_bot.py) and
-**growth: sponsors + newsletter** (duplicated the daily Apollo job and carried a stale SAR 500–750 line).
+Paused: **X queue ramp** (paused while the profile pointed at the empty self-hosted Postiz; the live
+cloud account now reads 3 integrations — re-enable only on the Founder's word, because `x_bot.py`
+already posts X daily) and **growth: sponsors + newsletter** (duplicated the daily Apollo job and
+carried a stale SAR 500–750 line).
 
 Run `python3 ~/.hermes/profiles/dialectai/scripts/cron_audit.py` after touching any job.
 
@@ -387,10 +389,23 @@ channel; every line here cost a diagnosis once.
   Same result with a video, with a still frame, and with text alone. `linkedin_bot.py` correctly refuses
   to record an unverified post. Do not retry blindly: a second submit risks a duplicate if the first
   one is merely delayed. Fix the publish step, then post once and verify on the feed.
-- **X (Postiz)** — Postiz runs locally at 127.0.0.1:4007 with no account and no X integration; it opens
-  on registration. The `POSTIZ_API_KEY` in the profile `.env` authorizes only the provider catalogue
-  (`/integrations` 200, `/posts` 401). X cannot send until an account exists and X is connected by OAuth
-  from the bot screen.
+- **X (Postiz)** — two Postiz surfaces exist and only one posts. The self-hosted container
+  (127.0.0.1:4007, social.euphoria-vision.com) holds one organization and zero integrations — it is
+  not the account. The live account is the cloud one at `https://api.postiz.com`, authenticated by the
+  OAuth token in `~/.postiz/credentials.json` (what the `postiz` CLI uses, verified valid). The
+  dialectai profile `.env` now carries that same credential as `POSTIZ_API_URL` +
+  `POSTIZ_API_KEY`. **Do not trust a frozen channel list — read it live** (`postiz integrations:list`, or
+  `scripts/postiz_guard.py --check`). The Founder sets the channel list himself (2026-12-03: X
+  `zombie_1810`, Instagram `marqab.ksa`, Facebook `Marqab`, LinkedIn
+  `ravoof-hussain-raqeeb-syed-0104931b2`) — when a channel changes, ask him what he wants rather than
+  writing a cause. Public API reads need `startDate`/`endDate` ISO strings; `postiz posts:list` is the
+  readback path. Guard: cron `a4e0098d8ec6` (`scripts/postiz_guard.py`, every 6h) re-reads the
+  credential, counts integrations and resyncs `.env` — failures alert Telegram, successes stay local.
+- **Publishing rule (Founder, 2026-12-03)** — posts, reels and carousels go out on **all four** channels
+  through Postiz: `python3 ops/scripts/postiz_publish.py --text "..." --media <file|url>`, which reads the
+  live channels, creates one grouped post, and proves it by reading the queue back (draft by default;
+  `--type schedule --when <ISO>` to publish). Articles, research, comments and learning stay on the
+  bot-screen lane for X and LinkedIn. Full rule: skill `marqab-publishing-lanes`.
 - **Reddit** — comments work (two landed 2026-12-02). Standalone posts are gated by design: the account
   must be 7+ days old and 25+ karma, so the "draft … (not posted)" lines in the log are the gate, not a bug.
 - **Newsletter** — issue 001 is live at `/newsletter/issue-001/`. The email send is pending a Beehiiv draft.

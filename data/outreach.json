@@ -424,5 +424,50 @@
     "thread_id": null,
     "sent_at": "2026-12-02T17:57:48Z",
     "ok": true
+  },
+  {
+    "from": "raqeeb@euphoriaexperiences.com",
+    "to": [
+      "raqeeb@euphoriaexperiences.com"
+    ],
+    "cc": null,
+    "subject": "Re: watcher latency test",
+    "chars": 70,
+    "status": 250,
+    "provider": "proton",
+    "message_id": "<179623725242.899682.5580043153873320801@euphoriaexperiences.com>",
+    "thread_id": null,
+    "sent_at": "2026-12-02T18:47:36Z",
+    "ok": true
+  },
+  {
+    "from": "raqeeb@euphoriaexperiences.com",
+    "to": [
+      "raqeeb@euphoriaexperiences.com"
+    ],
+    "cc": null,
+    "subject": "Re: idle probe",
+    "chars": 15,
+    "status": 250,
+    "provider": "proton",
+    "message_id": "<179623727583.900379.17162563938107198944@euphoriaexperiences.com>",
+    "thread_id": null,
+    "sent_at": "2026-12-02T18:48:00Z",
+    "ok": true
+  },
+  {
+    "from": "raqeeb@euphoriaexperiences.com",
+    "to": [
+      "raqeeb@euphoriaexperiences.com"
+    ],
+    "cc": null,
+    "subject": "Re: footer banner check",
+    "chars": 57,
+    "status": 250,
+    "provider": "proton",
+    "message_id": "<179624018894.962705.9877009253328605597@euphoriaexperiences.com>",
+    "thread_id": null,
+    "sent_at": "2026-12-02T19:36:31Z",
+    "ok": true
   }
 ]

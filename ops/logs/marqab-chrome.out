@@ -1,0 +1,3 @@
+[431042:431042:1202/170108.865155:ERROR:chrome/browser/process_singleton_posix.cc:238] read() failed: Connection reset by peer (104)
+[431042:431042:1202/170108.876516:ERROR:ui/ozone/platform/x11/ozone_platform_x11.cc:259] Missing X server or $DISPLAY
+[431042:431042:1202/170108.876522:ERROR:ui/aura/env.cc:262] The platform failed to initialize.  Exiting.

@@ -700,6 +700,56 @@ The single most useful filter is not the category — it is the dialect column. 
                                           "url": f"{SITE_URL}/tools/{t['slug']}/"} for i, t in enumerate(tools)]}])
 
 
+SCORE_LABELS = {
+    "msa": "MSA / general score (%)",
+    "gulf_dialect": "Gulf dialect score (%)",
+    "saudi_context": "Saudi context score (%)",
+}
+SCORE_LABELS_AR = {
+    "msa": "درجة الفصحى / العام (%)",
+    "gulf_dialect": "درجة اللهجة الخليجية (%)",
+    "saudi_context": "درجة السياق السعودي (%)",
+}
+
+
+def marqab_measurement_schema(t, lang="en") -> dict:
+    """The measurement itself, in structured form.
+
+    An assistant answering "which AI handles Najdi Arabic" should be able to read the
+    number, the date it was checked and the source behind it from the page, not scrape
+    prose. Only scores that were published are emitted; a null score stays absent, and
+    the vendor's price is carried as their own wording rather than asserted as 0 SAR.
+    """
+    labels = SCORE_LABELS_AR if lang == "ar" else SCORE_LABELS
+    props = []
+    for key in ("msa", "gulf_dialect", "saudi_context"):
+        v = (t.get("scores") or {}).get(key)
+        if v is None:
+            continue
+        props.append({
+            "@type": "PropertyValue",
+            "propertyID": "marqab-" + key.replace("_", "-"),
+            "name": labels[key],
+            "value": v,
+            "unitText": "%",
+            "measurementTechnique": "Marqab rubric; dated, sourced, native review",
+        })
+    props.append({
+        "@type": "PropertyValue",
+        "propertyID": "listed-price",
+        "name": "السعر المعلن بصيغة المزوّد" if lang == "ar" else "Listed price, in the vendor's own wording",
+        "value": t["price_sar"],
+    })
+    out = {"additionalProperty": props}
+    cites = [e["source_url"] for e in t.get("evidence", []) if e.get("source_url")]
+    if cites:
+        out["citation"] = cites
+    if t.get("tested_on"):
+        out["dateModified"] = t["tested_on"]
+    out["creativeWorkStatus"] = t["status"]
+    return out
+
+
 def build_tool_page(t) -> str:
     scores = (score_bar("MSA / general", t["scores"]["msa"])
               + score_bar("Gulf dialect", t["scores"]["gulf_dialect"])
@@ -726,8 +776,7 @@ def build_tool_page(t) -> str:
         "operatingSystem": "Web / API", "inLanguage": ["ar", "en"],
         "url": t["url"], "description": t["summary"],
         "author": {"@type": "Organization", "name": t["vendor"]},
-        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "SAR",
-                   "description": t["price_sar"]},
+        **marqab_measurement_schema(t, "en"),
     }
     body = f"""<div class="wrap">
 <div class="crumbs"><a href="/">Home</a> / <a href="/tools/">Tools</a> / {esc(t['name'])}</div>
@@ -1059,7 +1108,8 @@ def build_ar_tool_page(t) -> str:
 </div>"""
     schema={"@context":"https://schema.org","@type":"SoftwareApplication","name":t["name_ar"],"inLanguage":"ar",
             "url":SITE_URL+f"/ar/tools/{t['slug']}/","description":t["verdict_ar"],
-            "applicationCategory":"AIApplication","author":{"@type":"Organization","name":t["vendor"]}}
+            "applicationCategory":"AIApplication","author":{"@type":"Organization","name":t["vendor"]},
+            **marqab_measurement_schema(t, "ar")}
     return layout(f"{t['name_ar']} — تقييم الأداة | مرقب",t["verdict_ar"],f"/ar/tools/{t['slug']}/",body,
                   [crumbs([("الرئيسية","/"),("الأدوات","/ar/tools/"),(t["name_ar"],f"/ar/tools/{t['slug']}/")]),schema],lang="ar")
 

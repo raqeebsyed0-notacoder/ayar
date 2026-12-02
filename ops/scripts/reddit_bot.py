@@ -71,7 +71,11 @@ def browser():
     from playwright.sync_api import sync_playwright
     p = sync_playwright().start()
     b = p.chromium.connect_over_cdp(CDP)
-    return p, b, b.contexts[0].pages[0]
+    pages = b.contexts[0].pages
+    # The bot screen keeps other tabs open (LinkedIn, X, Gmail); never assume
+    # pages[0] is Reddit — same-origin fetches (/api/me.json) return HTML there.
+    page = next((pg for pg in pages if "reddit.com" in (pg.url or "")), pages[0])
+    return p, b, page
 
 def me(page):
     return page.evaluate("""async () => {
@@ -355,6 +359,9 @@ def main():
         print(json.dumps({"subs": subs, "every": "3h"}, ensure_ascii=False)); return
     if cmd == "status":
         p, b, page = browser()
+        if "reddit.com" not in (page.url or ""):
+            page.goto("https://www.reddit.com/", wait_until="domcontentloaded", timeout=60000)
+            page.wait_for_timeout(2500)
         print("CDP:", cdp_up(), "| page:", page.url)
         print("me:", me(page))
         print(json.dumps({"posts": len(d["posts"]), "comments": len(d["comments"])}, ensure_ascii=False))

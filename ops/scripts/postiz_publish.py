@@ -1,0 +1,249 @@
+#!/usr/bin/env python3
+"""Publish one piece of content to every connected Marqab channel through Postiz.
+
+Founder's rule (2026-12-03): posts, reels and carousels go out on ALL four connected
+channels through Postiz. Articles, research, comments and learning stay on the
+bot-screen lane for X and LinkedIn. This script is the Postiz half of that rule:
+it reads the live channel list every run, refuses when an expected channel is gone,
+creates one grouped post, then proves it by reading the queue back.
+
+  python3 ops/scripts/postiz_publish.py --check
+  python3 ops/scripts/postiz_publish.py --text "..." --media card.png
+  python3 ops/scripts/postiz_publish.py --text "..." --media a.png,b.png          # carousel
+  python3 ops/scripts/postiz_publish.py --text "..." --media reel.mp4 --platforms x,facebook,linkedin
+  python3 ops/scripts/postiz_publish.py --text "..." --when 2026-12-04T07:00:00Z --type schedule
+  python3 ops/scripts/postiz_publish.py --delete <postId>[,<postId>]
+
+Draft is the default type: nothing reaches a network until --type schedule is passed
+with a publish time. Exit 0 only when the readback shows one row per requested channel.
+"""
+import argparse
+import json
+import os
+import subprocess
+import sys
+import tempfile
+from datetime import datetime, timedelta, timezone
+
+RIYADH = timezone(timedelta(hours=3))
+DEFAULT_PLATFORMS = ["x", "instagram-standalone", "facebook", "linkedin"]
+LABEL = {"x": "X", "instagram-standalone": "Instagram", "facebook": "Facebook", "linkedin": "LinkedIn"}
+ALIASES = {
+    "x": "x", "twitter": "x",
+    "instagram": "instagram-standalone", "ig": "instagram-standalone",
+    "instagram-standalone": "instagram-standalone",
+    "facebook": "facebook", "fb": "facebook",
+    "linkedin": "linkedin", "li": "linkedin",
+}
+MAXLEN = {"x": 280, "instagram-standalone": 2200, "facebook": 63206, "linkedin": 3000}
+VIDEO_EXT = (".mp4", ".mov", ".webm", ".m4v")
+
+
+def run(args, timeout=180):
+    proc = subprocess.run(["postiz"] + args, capture_output=True, text=True, timeout=timeout)
+    return proc.returncode, proc.stdout + proc.stderr
+
+
+def _json_from(text, opener):
+    idx = text.find(opener)
+    if idx < 0:
+        raise RuntimeError(f"no JSON in postiz output: {text[-300:]}")
+    return json.loads(text[idx:])
+
+
+def live_channels():
+    code, out = run(["integrations:list"])
+    if code != 0:
+        raise RuntimeError(f"postiz integrations:list failed: {out[-300:]}")
+    return {r["identifier"]: r for r in _json_from(out, "[") if not r.get("disabled")}
+
+
+def all_posts():
+    code, out = run(["posts:list"])
+    if code != 0:
+        raise RuntimeError(f"postiz posts:list failed: {out[-300:]}")
+    data = _json_from(out, "{")
+    return data.get("posts", data) if isinstance(data, dict) else data
+
+
+def upload(item):
+    """Local path -> uploaded media object; http(s) URL is passed through."""
+    if item.startswith(("http://", "https://")):
+        return {"id": item, "path": item}
+    code, out = run(["upload", item])
+    if code != 0:
+        raise RuntimeError(f"upload failed for {item}: {out[-300:]}")
+    media = _json_from(out, "{")
+    return {"id": media["id"], "path": media["path"]}
+
+
+def settings_for(ident, story=False, carousel_name=None, image_count=0):
+    if ident == "x":
+        return {"__type": "x", "who_can_reply_post": "everyone"}
+    if ident == "instagram-standalone":
+        return {"__type": "instagram-standalone", "post_type": "story" if story else "post"}
+    if ident == "facebook":
+        return {"__type": "facebook"}
+    if ident == "linkedin":
+        s = {"__type": "linkedin"}
+        if image_count >= 2:
+            s["post_as_images_carousel"] = True
+            s["carousel_name"] = (carousel_name or "Marqab")[:64]
+        return s
+    return {}
+
+
+def check():
+    chans = live_channels()
+    missing = [p for p in DEFAULT_PLATFORMS if p not in chans]
+    for ident in DEFAULT_PLATFORMS:
+        row = chans.get(ident)
+        who = (row.get("profile") or row.get("name")) if row else None
+        print(f"  {LABEL[ident]:10} {'OK  ' + str(who) if row else 'MISSING'}")
+    if missing:
+        print("POSTIZ REFUSED: missing " + ", ".join(LABEL[m] for m in missing)
+              + " — reconnect in the Postiz dashboard before posting.")
+        return 1
+    print("POSTIZ READY: 4/4 channels live")
+    return 0
+
+
+def resolve_platforms(raw):
+    if not raw:
+        return list(DEFAULT_PLATFORMS)
+    wanted = []
+    for token in raw.split(","):
+        token = token.strip().lower()
+        if not token:
+            continue
+        ident = ALIASES.get(token, token)
+        if ident not in DEFAULT_PLATFORMS:
+            raise SystemExit(f"unknown platform {token!r}; use x, instagram, facebook, linkedin")
+        if ident not in wanted:
+            wanted.append(ident)
+    return wanted
+
+
+def create(text, media_items, platforms, when, post_type, story, carousel_name):
+    chans = live_channels()
+    missing = [p for p in platforms if p not in chans]
+    if missing:
+        print("POSTIZ REFUSED: missing " + ", ".join(LABEL[m] for m in missing)
+              + " — reconnect in the Postiz dashboard before posting.")
+        return 1
+
+    media = [upload(m) for m in media_items] if media_items else []
+    is_video = bool(media_items) and media_items[0].lower().endswith(VIDEO_EXT)
+
+    targets, skipped = [], []
+    for ident in platforms:
+        if ident == "instagram-standalone" and not media:
+            skipped.append("Instagram (needs a photo or video)")
+            continue
+        if ident == "x" and len(text) > MAXLEN["x"]:
+            skipped.append(f"X (text is {len(text)} chars, X caps at {MAXLEN['x']})")
+            continue
+        if len(text) > MAXLEN[ident]:
+            skipped.append(f"{LABEL[ident]} (text is {len(text)} chars, cap {MAXLEN[ident]})")
+            continue
+        targets.append(ident)
+
+    if not targets:
+        print("POSTIZ REFUSED: nothing to post — " + "; ".join(skipped))
+        return 1
+
+    if not when:
+        when = (datetime.now(RIYADH) + timedelta(days=1)).replace(
+            hour=10, minute=0, second=0, microsecond=0).astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+    body = {"type": post_type, "shortLink": False, "date": when, "tags": [], "posts": []}
+    for ident in targets:
+        value = {"content": text, "image": media}
+        body["posts"].append({
+            "integration": {"id": chans[ident]["id"]},
+            "value": [value],
+            "settings": settings_for(ident, story=story, carousel_name=carousel_name,
+                                     image_count=0 if is_video else len(media)),
+        })
+
+    with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as fh:
+        json.dump(body, fh)
+        path = fh.name
+    try:
+        code, out = run(["posts:create", "--json", path])
+    finally:
+        os.unlink(path)
+    if code != 0:
+        print(f"POSTIZ CREATE FAILED: {out[-400:]}")
+        return 1
+    created = {r["integration"]: r["postId"] for r in _json_from(out, "[")}
+
+    # Readback: not done until the queue shows one row per requested channel.
+    day = when[:10]
+    rows = [p for p in all_posts() if p.get("publishDate", "").startswith(day)
+            and p.get("content", "").strip() == text.strip()]
+    got = {p["integration"]["id"]: p for p in rows if p.get("integration")}
+    absent = []
+    for ident in targets:
+        row = got.get(chans[ident]["id"])
+        if row:
+            print(f"  {LABEL[ident]:10} {row['state']:8} id={row['id']}")
+        else:
+            print(f"  {LABEL[ident]:10} NOT FOUND")
+            absent.append(LABEL[ident])
+    for note in skipped:
+        print(f"  SKIPPED    {note}")
+    if absent:
+        print(f"POSTIZ PARTIAL: queued on {len(targets) - len(absent)}/{len(targets)}; missing {', '.join(absent)}")
+        return 1
+    print(f"POSTIZ {post_type.upper()} {day}: {', '.join(LABEL[t] for t in targets)} — readback matched {len(targets)}/{len(targets)}"
+          + (f" (created via {len(created)} ids)" if created else ""))
+    return 0
+
+
+def delete(ids):
+    bad = []
+    for post_id in [i.strip() for i in ids.split(",") if i.strip()]:
+        code, out = run(["posts:delete", post_id])
+        if code != 0:
+            print(f"POSTIZ DELETE FAILED {post_id}: {out[-200:]}")
+            bad.append(post_id)
+    live = {p.get("id") for p in all_posts()}
+    left = [i for i in [x.strip() for x in ids.split(",") if x.strip()] if i in live]
+    if bad or left:
+        print(f"POSTIZ DELETE UNVERIFIED: {', '.join(bad + left)}")
+        return 1
+    print(f"POSTIZ DELETED: {ids} (absent from readback)")
+    return 0
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--check", action="store_true")
+    ap.add_argument("--text")
+    ap.add_argument("--text-file", help="read the copy from a file (avoids shell quoting on long copy)")
+    ap.add_argument("--media", help="comma list of local paths or public URLs; two or more photos = carousel")
+    ap.add_argument("--platforms", help="comma list; default all four")
+    ap.add_argument("--when", help="ISO publish time; default tomorrow 10:00 Riyadh")
+    ap.add_argument("--type", default="draft", choices=["draft", "schedule"])
+    ap.add_argument("--story", action="store_true", help="Instagram story instead of a feed post")
+    ap.add_argument("--carousel-name", help="LinkedIn carousel title")
+    ap.add_argument("--delete")
+    args = ap.parse_args()
+
+    if args.check:
+        return check()
+    if args.delete:
+        return delete(args.delete)
+    if args.text_file:
+        with open(args.text_file, encoding="utf-8") as fh:
+            args.text = fh.read().strip()
+    if not args.text:
+        ap.error("--text or --text-file is required unless --check or --delete")
+    media = [m.strip() for m in (args.media or "").split(",") if m.strip()]
+    return create(args.text, media, resolve_platforms(args.platforms), args.when, args.type,
+                  args.story, args.carousel_name)
+
+
+if __name__ == "__main__":
+    sys.exit(main())
