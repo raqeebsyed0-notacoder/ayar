@@ -145,6 +145,26 @@ Deliberately **not** doing: display ads (destroys the reading experience and the
 - **A 200 is not a healthy listing.** On 2026-12-02 three tools were alive by status code and wrong by content: `huggingface.co/inceptionai` renders an "org not operational, models 0" placeholder, and ALLaM/SILMA/Command R7B all redirected to renamed orgs. The scan now fingerprints HF model cards through the API (`scan: "hf"`) instead of hashing rendered HTML, so a licence or card edit shows up and download counters do not.
 - **Publishing proves itself.** `site/build.py` emits `<meta name="marqab-build" content="<UTC>">`; `ops/publish.sh` reads it back from the live site and fails if the live build is older than the local one. Never report a deploy as done from the host's "deployed" line alone.
 
+## After a host outage (measured 2026-12-02)
+
+The gateway was down ~08:00-16:59 Riyadh. The scheduler replayed every missed fire at 16:59:56 as a
+"catch-up"; six of those replays were then killed at 17:06 when the gateway dropped again, and the
+scheduler recorded `interrupted` / "Gateway disconnected; turn outcome is unknown" on the jobs.
+Nine jobs ended with incidents that day (leads, LinkedIn reach, article, X post, LinkedIn post, Reddit,
+revenue operator, daily scan, website pass).
+
+Reconcile before re-running anything:
+
+1. Read the job's own artifact, not its status: `data/linkedin.json`, `data/x.json`,
+   `data/leads.json`, `data/outreach.json`, `ops/reports/articles.md`, `git log` for site passes.
+   A poster that already published must not be re-run — the X duplicate came from exactly that.
+2. A job whose work landed but whose run died at delivery is reported as landed, not re-run.
+3. Only the jobs with no artifact are re-run: `HERMES_HOME=.hermes/profiles/dialectai hermes cron run <id>`
+   (it fires on the next tick, one per minute). Watch `hermes cron runs` and the artifact after.
+4. Do not re-run a payer blind: the Apollo pass spends lead_credit on enrichment.
+5. `hermes cron status` prints the catch-up list ("catch-up after missed fire … 7h late") — use it to
+   recover the outage window instead of guessing.
+
 ## Marketing mailbox (switched 2026-12-02)
 
 - Address: `raqeeb@euphoriaexperiences.com` — the founder's Proton mailbox, served by
