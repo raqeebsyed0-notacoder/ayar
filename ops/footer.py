@@ -6,6 +6,9 @@ only adds the palette and rules.
 """
 
 SITE = "https://marqab-orpin.vercel.app"
+BANNER = f"{SITE}/static/email/marqab-footer@2x.png"
+BANNER_ALT = ("مرقب Marqab — an independent test bench for AI on the Arabic people actually speak. "
+              "raqeeb@euphoriaexperiences.com · marqab-orpin.vercel.app")
 FROM_NAME = "Raqeeb Syed"
 FROM_ROLE = "Founder, Marqab — مرقب"
 FROM_EMAIL = "raqeeb@euphoriaexperiences.com"
@@ -45,7 +48,16 @@ HTML = f"""<div style="font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial
     funding. If something here is wrong, tell us and we will publish the correction. If it is useful,
     a share or an introduction helps more than a compliment.</p>
   <p style="margin:14px 0 0;font-size:11px;color:#b7b5a8;letter-spacing:.08em">MARQAB · مرقب</p>
-</div>"""
+</div>
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="560"
+       style="width:100%;max-width:560px;border-collapse:collapse;margin:18px 0 0 0">
+  <tr><td style="padding:0">
+    <a href="{SITE}" style="text-decoration:none;border:0">
+      <img src="{BANNER}" width="560" height="207" alt="{BANNER_ALT}"
+           style="display:block;width:100%;max-width:560px;height:auto;border:0;outline:none">
+    </a>
+  </td></tr>
+</table>"""
 
 
 def append(body: str) -> str:
