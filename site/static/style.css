@@ -3,7 +3,7 @@
    Depth from borders, not shadows. Green is signal, never decoration. */
 
 :root{
-  --bg:#f7f5ef; --bg-soft:#eeece4; --fg:#18211f; --fg-2:#33403b; --muted:#69736d;
+  --bg:#f7f5ef; --bg-soft:#eeece4; --fg:#18211f; --fg-2:#33403b; --muted:#5f6a64;
   --line:#d9d7ce; --line-2:#b8b9ae;
   --card:#fffefa; --accent:#176552; --accent-bright:#bce7d6; --accent-soft:#e3f1e9;
   --coral:#df7956; --amber:#a96717; --amber-soft:#f7eddc; --red:#bd5050; --red-soft:#f8e7e4;
@@ -512,7 +512,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
    ══════════════════════════════════════════════════════════════════ */
 :root{
   --bg:#f6f4ee; --bg-soft:#eeebe2; --card:#fffdf8;
-  --fg:#14201d; --fg-2:#394742; --muted:#68736d;
+  --fg:#14201d; --fg-2:#394742; --muted:#5f6a64;
   --line:#dfdcd1; --line-2:#b7b5a8;
   --accent:#14624f; --accent-soft:#e4f0e9; --accent-bright:#bfe3d3;
   --coral:#b4482c; --coral-soft:#f7e8e2;
@@ -619,7 +619,7 @@ html[dir="rtl"] .nav-search input{text-align:right}
   :root:not([data-theme="light"]){ /* keep light: the brand is paper, not charcoal */
     color-scheme:light;
     --bg:#f6f4ee; --bg-soft:#eeebe2; --card:#fffdf8;
-    --fg:#14201d; --fg-2:#394742; --muted:#68736d;
+    --fg:#14201d; --fg-2:#394742; --muted:#5f6a64;
     --line:#dfdcd1; --line-2:#b7b5a8;
     --accent:#14624f; --accent-soft:#e4f0e9;
     --coral:#b4482c; --amber:#8a5a12; --red:#a83f3f;
