@@ -609,7 +609,7 @@ status: Sourced (published evidence), Lab-tested (our own run), or Queued (not t
 {md('''
 **Sourced** means a number came from a published benchmark, the vendor's own tables, or a peer-reviewed paper, and the URL is on the tool page. **Lab-tested** means Marqab ran its own dialect pack. **Queued** means we have not tested it and will not invent a figure.
 
-The single most useful filter is not the category — it is the dialect column. A tool that tops a general Arabic leaderboard can still be the wrong choice for a Najdi call centre.
+The single most useful filter is not the category — it is the dialect column. A tool that tops a general Arabic leaderboard can still be the wrong choice for a Najdi call centre. If that is your case, start with [which Arabic AI for a call centre](/decide/call-centre/).
 ''')}
 <script>
 (function(){{
@@ -848,7 +848,9 @@ Qimma composite. Treat the gap within a row as meaningful; do not rank across ro
 against 19%–66% of MSA words. Every system on the Open Universal Arabic ASR Leaderboard made more errors on Khaliji
 than on MSA.<br><span class="small">— Qantara survey, 14 October 2026</span></blockquote>
 <p>If your product touches voice notes, call-centre audio or IVR, the dialect gap is not a quality issue, it is a
-correctness issue. Measure word error rate on your own recorded calls before you deploy.</p>
+correctness issue. Measure word error rate on your own recorded calls before you deploy. If you are picking a model
+for a contact centre, the decision page sets out what to test in week one and what the numbers above do not prove:
+<a href="/decide/call-centre/">which Arabic AI for a call centre</a>.</p>
 
 <h2>Why the gap exists</h2>
 {md('''
