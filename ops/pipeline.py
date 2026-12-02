@@ -82,8 +82,15 @@ def main() -> int:
     sent = [r for r in rows if (r.get("send_status") or "").startswith("sent")]
     never_addressed = [r for r in rows if "@" not in (r.get("contact_email") or "")]
 
-    healthy = [r for r in rows if address_quality(r.get("contact_email", ""), r["company"]) in ("role", "unknown")]
-    guessed = [r for r in rows if address_quality(r.get("contact_email", ""), r["company"]) == "guessed"]
+    # A dotted local part is only a guess when nothing verified it: an Apollo-enriched
+    # person email carries its apollo.io record in source_url and must not be discarded.
+    def _verified(r) -> bool:
+        return "apollo" in str(r.get("source_url") or "").lower() or "verified" in str(r.get("contact_email") or "").lower()
+
+    healthy = [r for r in rows if address_quality(r.get("contact_email", ""), r["company"]) in ("role", "unknown")
+               or (address_quality(r.get("contact_email", ""), r["company"]) == "guessed" and _verified(r))]
+    guessed = [r for r in rows if address_quality(r.get("contact_email", ""), r["company"]) == "guessed"
+               and not _verified(r)]
 
     followups = []
     for r in sent:
@@ -147,11 +154,16 @@ def main() -> int:
         print("  · today's one cold email is spent — no second cold send, on any transport.")
         print("      a) LinkedIn DM the named decision-maker — linkedin_bot.py dm --company X --text ...")
         print("      b) harvest role addresses daily so tomorrow's send is not wasted")
-    for company, email, d in [(r["company"], r["contact_email"], 0) for r in guessed][:0]:
-        pass
+    # the addressed-but-unsent queue exists even when today's slot is spent; saying
+    # "nothing actionable" over a non-empty queue hid eight ready prospects
+    queue = [r for r in healthy if r.get("contact_email")
+             and not (r.get("send_status") or "").startswith("sent")]
+    if queue:
+        names = ", ".join(f"{r['company']} <{r['contact_email']}>" for r in queue[:3])
+        print(f"  · {len(queue)} addressed and unsent — tomorrow's send takes the first: {names}")
     if len(never_addressed) > 5:
         print(f"  · {len(never_addressed)} companies still have no address — the lead pass should harvest 5/day")
-    if n == 0:
+    if n == 0 and not queue:
         print("  · nothing actionable: every addressed company has been contacted and no follow-up is due")
     return 0
 

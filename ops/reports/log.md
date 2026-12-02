@@ -89,3 +89,29 @@ weekly pass, and neither new entry has a Marqab run behind it).
 
 **Needs the founder:** `vercel login` (or `export VERCEL_TOKEN=...`) when convenient — until then publishes go
 through the git path, which works but is a dependency on the host integration rather than on our own credential.
+
+## 2026-12-02 17:00 — inbox watch (both mailboxes)
+
+Read 10 agent inbox / 10 founder inbox messages (scanned 40 proton + 30 agentmail to be sure). One real reply in the window: `Karim Ouda <karim@silma.ai>` declined — "We do not have a need for such a platform. Thanks for reaching out" (2026-12-02 08:51+01).
+
+The founder had already answered that thread by hand at 09:56Z ("No problem. Do visit our website ... refer to someone"). The watch did not check Sent first and sent the template acknowledgement at 14:01Z, so the thread now carries two replies and the ack ("I will not write again") contradicts the founder's referral ask. Evidence: Sent folder 438 msgs; ack id 179622008495.432228, body "Understood, thank you for the reply. I will not write again."
+
+SILMA row in `ops/reports/sponsors.csv` set to `do-not-solicit` per the reply template (no second attempt). No pricing answers, no umbrella-template case, no other replies. Everything else in both boxes: newsletters, LinkedIn notifications, our own sends, old EUP/test threads.
+
+Fix carried: the watcher procedure now reads Sent/All Mail for an existing reply on a thread before it sends anything.
+
+## 2026-12-02 17:0x — Apollo sponsor pass (Pass A extended + Pass B)
+
+Metered 162 lead_credit left (cycle ends 2026-12-19). Pass A on 14 domains returned 26 entries; new at new companies: Mistral, DeepL (G42/TII/SDAIA/HUMAIN/MOZN/Elm/Unifonic/SILMA/Inception already in sponsors.csv). Pass B (AI, KSA/UAE) returned 76 entries, previewed 20; new qualified: CNTXT AI, Magna AI, Harmattan AI (dropped recruiters AI Talent Hunt, Grantify, Qubits Learning). Enriched 5, all five returned **verified** emails: brian.hall@mistral.ai, scott.ivell@deepl.com, rym.bachouche@cntxt.tech, lisiane_lenz@magnaai.com, yasmin.alahmad@harmattan.ai. Credits 162 → 157. sponsors.csv 57 → 62 rows. No send: the one-a-day cap was already used today. Drafts in ops/reports/outreach-drafts-apollo.md, price read live from /sponsor/ (40% off list, first three, three months, per placement).
+
+## 2026-12-02 21:2x — revenue operator (daily, catch-up run)
+
+Email: no send. The one-cold-a-day cap is spent four times over — four Proton cold emails went out at 05:17Z (carl@mozn.sa, kyassin@unifonic.com, azoher@quantaraai.ae, waleed@mezmars.com) from a sender that is one day old. Proved the transport guard live: `ops/mail.py send` refused with "12 new cold email(s) already sent today; cap is 1/day" (exit 1). No second cold send on any transport.
+
+LinkedIn: three connection requests, the day's cap. Yara Alzemaia (Product Owner, Carevision), Ibrahem Ali (Founder & CEO, Gabster), Sarah AlHumoud (Co-Founder & Chief AI Officer, Wittify) — all recorded in `data/linkedin.json` (18:19–18:20Z) and in `ops/reports/sponsors.csv` with channel, sender and date.
+
+Fixes carried in the same run, because they were producing wrong output:
+- `ops/scripts/linkedin_bot.py` find-people walked five parents up and returned the first card's text for every row; Connect was searched page-wide, so it could click a stranger's invite in "People you may know"; the invite dialog was looked up through `.artdeco-modal` while it is fixed-position (offsetParent null), and "Add a note" was queried by role although it renders as a link. All four fixed; the note path is verified by a dry run that typed the note and escaped without sending.
+- `ops/pipeline.py` reported "nothing actionable: every addressed company has been contacted" over a queue of unsent addressed companies, and listed five Apollo-verified person emails as "addresses to discard" because their local part contains a dot. Both corrected: the queue is printed (16 addressed and unsent), and an apollo.io source counts as verification.
+
+No replies waiting: SILMA declined and is do-not-solicit; the rest of the inbox is newsletters and LinkedIn notifications.
