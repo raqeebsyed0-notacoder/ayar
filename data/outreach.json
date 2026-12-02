@@ -325,5 +325,75 @@
     "thread_id": null,
     "sent_at": "2026-12-01T23:39:43Z",
     "ok": true
+  },
+  {
+    "from": "betterbell398@agentmail.to",
+    "to": [
+      "carl@mozn.sa"
+    ],
+    "subject": "Marqab: the dialect question your buyers keep asking",
+    "chars": 789,
+    "status": 429,
+    "provider": "agentmail",
+    "message_id": null,
+    "thread_id": null,
+    "sent_at": "2026-12-02T05:17:16Z",
+    "ok": false
+  },
+  {
+    "from": "raqeeb@euphoriaexperiences.com",
+    "to": [
+      "carl@mozn.sa"
+    ],
+    "subject": "Marqab: the dialect question your buyers keep asking",
+    "chars": 789,
+    "status": 200,
+    "provider": "proton",
+    "message_id": "<179618863944.4004266.6329463951512408101@euphoriaexperiences.com>",
+    "thread_id": null,
+    "sent_at": "2026-12-02T05:17:23Z",
+    "ok": true
+  },
+  {
+    "from": "raqeeb@euphoriaexperiences.com",
+    "to": [
+      "kyassin@unifonic.com"
+    ],
+    "subject": "Marqab: the dialect gap in the threads you send",
+    "chars": 784,
+    "status": 200,
+    "provider": "proton",
+    "message_id": "<179618864364.4004374.11342518986562890135@euphoriaexperiences.com>",
+    "thread_id": null,
+    "sent_at": "2026-12-02T05:17:27Z",
+    "ok": true
+  },
+  {
+    "from": "raqeeb@euphoriaexperiences.com",
+    "to": [
+      "azoher@quantaraai.ae"
+    ],
+    "subject": "Marqab: where Arabic QA transcripts break",
+    "chars": 769,
+    "status": 200,
+    "provider": "proton",
+    "message_id": "<179618864948.4004490.1522350752958581631@euphoriaexperiences.com>",
+    "thread_id": null,
+    "sent_at": "2026-12-02T05:17:33Z",
+    "ok": true
+  },
+  {
+    "from": "raqeeb@euphoriaexperiences.com",
+    "to": [
+      "waleed@mezmars.com"
+    ],
+    "subject": "Marqab: the mid-sentence switch your agents hear",
+    "chars": 739,
+    "status": 200,
+    "provider": "proton",
+    "message_id": "<179618865312.4004590.7760991753330763245@euphoriaexperiences.com>",
+    "thread_id": null,
+    "sent_at": "2026-12-02T05:17:35Z",
+    "ok": true
   }
 ]

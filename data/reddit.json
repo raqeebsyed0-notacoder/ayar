@@ -10,9 +10,19 @@
       "score_at_check": 1,
       "posted_at": "2026-12-01T20:05:00Z",
       "visibility": "absent from /r/Saudi_Ai/new listing at 20:12Z — treated as pending filter/mod approval, not live reach"
+    },
+    {
+      "id": "benchmark:2026-12-02-0",
+      "topic": "benchmark",
+      "title": "LLM dialect benchmark: evidence first, one model, one metric",
+      "comment": "A small evidence-first LLM dialect benchmark for Arabic/Saudi/Gulf contexts. Scores are sourced or awaiting native review; we never publish an unverified number. https://marqab-orpin.vercel.app/benchmark/",
+      "drafted_at": "2026-12-02",
+      "posted": false
     }
   ],
-  "recent_drafts": [],
+  "recent_drafts": [
+    "benchmark"
+  ],
   "comments": [
     {
       "platform": "reddit",
@@ -56,6 +66,17 @@
       "author": "PlaneMiserable9632",
       "text": "عند اختيار أداة عربية، جرّب ثلاث أشياء قبل ما تدفع: (١) اكتب لها نص بلهجتك مو بالفصحى، (٢) جرّب أرقام ومصطلحات محلية (جهات حكومية، منصات)، (٣) شوف هل تعطيك مصدر أو بس كلام مرتب. الأدوات تتفاوت كثير في هذي النقاط، والفرق ما يبين من الإعلان.",
       "posted_at": "2026-12-01T23:05:36Z"
+    },
+    {
+      "platform": "reddit",
+      "kind": "comment",
+      "entry_id": "biz-ai-en",
+      "thread": "https://www.reddit.com/r/ChatGPT/comments/1yalgeq/every_ai_business_starter_stack_list_skips_the/",
+      "permalink": "https://www.reddit.com/r/ChatGPT/comments/1yalgeq/comment/19ti0x8mxss68/",
+      "id": "t1_19ti0x8mxss68",
+      "author": "PlaneMiserable9632",
+      "text": "Before paying for any AI tool in a Gulf business, test it on 20 real customer messages from your own inbox. Three things to check: does it handle the local dialect, does it respect your policy constraints, and how much of each answer still needs a human edit. Tools that demo well often collapse on the third.",
+      "posted_at": "2026-12-02T05:10:25Z"
     }
   ]
 }

@@ -1,0 +1,7 @@
+TITLE: LLM dialect benchmark: evidence first, one model, one metric
+COMMENT: A small evidence-first LLM dialect benchmark for Arabic/Saudi/Gulf contexts. Scores are sourced or awaiting native review; we never publish an unverified number. https://marqab-orpin.vercel.app/benchmark/
+HTML: <!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>LLM dialect benchmark: evidence first, one model, one metric</title></head>
+<body><h1>LLM dialect benchmark: evidence first, one model, one metric</h1><p>اختبار اللهجة: نموذج واحد، مقياس واحد - أدلة أولًا</p><p>A small evidence-first LLM dialect benchmark for Arabic/Saudi/Gulf contexts. Scores are sourced or awaiting native review; we never publish an unverified number. https://marqab-orpin.vercel.app/benchmark/</p>
+<p><em>Marqab</em> - Arabic-first AI tools for Saudi &amp; Gulf contexts.</p>
+</body></html>
