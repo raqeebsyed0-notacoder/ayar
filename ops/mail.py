@@ -146,6 +146,38 @@ def append_log(entry):
     json.dump(data, open(LOG, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
 
 
+def cold_sends_today() -> int:
+    """Count new-thread cold sends recorded for the current local (Riyadh) day.
+
+    Replies (subject starts with 'Re:') and self-addressed test messages do not count.
+    """
+    if not os.path.exists(LOG):
+        return 0
+    from datetime import datetime, timezone
+    today = datetime.now().astimezone().date()
+    n = 0
+    try:
+        rows = json.load(open(LOG, encoding="utf-8"))
+    except Exception:
+        return 0
+    for e in rows:
+        if not e.get("ok") and e.get("status") != 250:
+            continue
+        stamp = str(e.get("sent_at", ""))
+        try:
+            when = datetime.fromisoformat(stamp.replace("Z", "+00:00")).astimezone().date()
+        except Exception:
+            continue
+        if when != today:
+            continue
+        if (e.get("subject") or "").strip().lower().startswith("re:"):
+            continue
+        if any(FROM in str(t) for t in (e.get("to") or [])):
+            continue
+        n += 1
+    return n
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("cmd", choices=["whoami", "inbox", "send", "log"])
@@ -188,6 +220,12 @@ def main():
     if a.dry_run:
         print("DRY RUN →", ", ".join(a.to), "|", a.subject, "|", len(body), "chars", "| from", FROM)
         return
+
+    # One new cold email per day, enforced at the transport so no batch script can exceed it.
+    if not a.subject.strip().lower().startswith("re:"):
+        used = cold_sends_today()
+        if used >= 1:
+            sys.exit(f"REFUSED — {used} new cold email(s) already sent today; cap is 1/day. Replies (Re:) still allowed.")
 
     ok, meta = send_mail(a.to, a.subject, body, a.cc)
     entry = {"from": meta.get("from", FROM), "to": a.to, "cc": a.cc, "subject": a.subject,

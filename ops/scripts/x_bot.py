@@ -141,8 +141,9 @@ def cmd_reply(url: str, text: str) -> int:
     try:
         page.click('[data-testid="reply"]', timeout=10000); time.sleep(1.5)
         page.click('[data-testid="tweetTextarea_0"]', timeout=8000)
+        page.keyboard.press("Control+A")  # clear a restored draft before typing
         page.keyboard.type(text, delay=12)
-        page.keyboard.press("Control+Return"); time.sleep(5)
+        page.keyboard.press("Control+Enter"); time.sleep(5)
         ok = page.evaluate("(t)=>document.body.innerText.includes(t)", text[:30])
         if ok:
             d = load(); d["replies"].append({"at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
