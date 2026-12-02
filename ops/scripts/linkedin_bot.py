@@ -344,6 +344,29 @@ def cmd_connect(person_url: str, note: str, dry: bool) -> int:
 
     labels = visible_buttons()
     has_note = any(l.lower() == "add a note" for l in labels)
+
+    # Guard: the invitee named in the dialog must be the person whose profile we opened.
+    # A page-wide "Connect" match once invited six strangers from the sidebar.
+    def profile_name() -> str:
+        return page.evaluate(r"""() => {
+          const f = [...document.querySelectorAll('button, a')].find(el => el.offsetParent !== null &&
+            /^follow\s/i.test(el.getAttribute('aria-label') || ''));
+          return f ? (f.getAttribute('aria-label') || '').replace(/^follow\s+/i, '').trim() : '';
+        }""")
+
+    def dialog_name() -> str:
+        return page.evaluate(r"""() => {
+          const m = (document.body.innerText || '').match(/invitation to ([^\n]{2,80}?) by adding a note/i)
+                 || (document.body.innerText || '').match(/invitation to ([^\n]{2,80})/i);
+          return m ? m[1].trim() : '';
+        }""")
+
+    who, invited = profile_name(), dialog_name()
+    if who and invited and who.split()[0].lower() not in invited.lower():
+        print(f"FAIL — MISMATCH: profile is {who!r} but the dialog invites {invited!r}; escaped without sending")
+        page.keyboard.press("Escape"); time.sleep(1)
+        browser.close(); pw.stop(); return 7
+
     if has_note:
         if click_label("^add a note$") == 'none':
             print("FAIL — Add a note control vanished")

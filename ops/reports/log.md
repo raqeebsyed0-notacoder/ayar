@@ -115,3 +115,11 @@ Fixes carried in the same run, because they were producing wrong output:
 - `ops/pipeline.py` reported "nothing actionable: every addressed company has been contacted" over a queue of unsent addressed companies, and listed five Apollo-verified person emails as "addresses to discard" because their local part contains a dot. Both corrected: the queue is printed (16 addressed and unsent), and an apollo.io source counts as verification.
 
 No replies waiting: SILMA declined and is do-not-solicit; the rest of the inbox is newsletters and LinkedIn notifications.
+
+### 2026-12-02 21:4x — unintended LinkedIn invitations withdrawn
+
+The sent-invitations page held eleven pending invites to people who are not on any target list: a procurement officer (Sharjah RTA), three property/commodity contacts, a PhD candidate, an aftermarket sales manager, a tourism CEO, an AI support engineer and two unlabelled profiles. All eleven were sent by a page-wide "Connect" match inside the old `linkedin_bot.py` (it clicked the first visible Connect control, including the "People you may know" sidebar), not by a target list.
+
+Withdrawn and verified gone one by one (Withdraw link → confirm panel → reload, `gone=True` for each). Left in place: the three real targets sent today (Sarah AlHumoud, Yara Alzemaia, Ibrahem Ali) and five pending invites from earlier whose intent is unclear (Abdullah Asiri, Abdullah Alshalan, Mohammed Hashmi, Naeem Shahzad, Karim Selim, Amal Dokhan, Majed Alsaif) — removing a possible deliberate relationship invite is worse than leaving it; they are recorded here for review.
+
+Guard added in the same commit: `connect` now reads the invitee name out of the dialog ("invitation to X by adding a note") and refuses to send unless the profile's own name matches. Verified by a dry run that typed the note and escaped.
