@@ -6,6 +6,8 @@ Two standing rules (Founder rulings, 2026-12-03):
   * Arabic is ALWAYS right-to-left — in mail, posts, articles, everywhere. The HTML builder
     detects Arabic in a paragraph and gives it dir="rtl" lang="ar" with right alignment, so a
     mixed bilingual mail never renders Arabic as a left-aligned wall.
+  * Brand names are never translated: Euphoria Experiences stays Latin and appears in Arabic
+    as يوفوريا إكسبيرينسز. A translated brand name is a different brand.
   * Below the signature and above the footer there is at most ONE sentence, and the identity
     line is fifteen words or fewer. A signature is a signature, not a manifesto.
 """
@@ -21,7 +23,8 @@ FROM_EMAIL = "raqeeb@euphoriaexperiences.com"
 # One sentence, fifteen words. The old three-paragraph block is gone.
 IDENTITY = ("Marqab: independent Arabic dialect test bench. No score without a source. "
             "Part of Euphoria Experiences.")
-IDENTITY_AR = "مرقب — منصة اختبار مستقلة للعربية التي يتحدثها الناس. لا درجة بلا مصدر."
+IDENTITY_AR = ("مرقب — منصة اختبار مستقلة للعربية. لا درجة بلا مصدر. "
+               "جزء من يوفوريا إكسبيرينسز.")
 
 TEXT = f"""
 --
