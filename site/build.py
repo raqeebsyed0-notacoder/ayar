@@ -1131,7 +1131,7 @@ def build_ar_static_pages() -> dict[str,str]:
 <div class="tablewrap"><table><thead><tr><th>الموضع</th><th>ريال/شهر لأول ٣ رعاة</th></tr></thead><tbody>
 <tr><td>ظهور مميز في دليل الأدوات</td><td>٥٠٠</td></tr><tr><td>راعي النشرة — الموضع الرئيسي</td><td>٧٥٠</td></tr><tr><td>راعي دليل سياقي</td><td>٦٠٠</td></tr><tr><td>مساحة جانبية في المعيار</td><td>٧٥٠</td></tr><tr><td>تذييل صفحة أمر</td><td>٤٠٠</td></tr><tr><td>النشرة — موضع ثانوي</td><td>٣٠٠</td></tr></tbody></table></div>
 <p><strong>جميع المواضع الستة: ٣٬٣٠٠ ريال شهرياً</strong> لأول ثلاثة أشهر (الحساب الكامل ظاهر في الجدول).</p>
-<p>للتواصل: <a href="mailto:raqeeb@euphoriaexperiences.com?subject=SPONSOR">راسلنا عن الرعاية</a>. <a href="/sponsor/one-pager/">الملخص بالإنجليزية</a>.</p></div>"""
+<div id="inquire" class="note"><h2 style="margin:0 0 8px">احجز موضع الرعاية</h2><p style="margin:0 0 10px">اختر الموضع الذي تريده من الجدول واذكره في الرسالة؛ نرد بتوفر الموضع، وصفحة الموضع نفسها، والفاتورة، وسطر الإفصاح الذي سيظهر معه.</p><p style="margin:0">للتواصل: <a class="btn accent" href="mailto:raqeeb@euphoriaexperiences.com?subject=SPONSOR">راسلنا عن الرعاية</a> <a class="btn ghost" href="/sponsor/one-pager/">الملخص بالإنجليزية</a></p></div></div>"""
     pages['sponsor']=layout("رعاية مرقب — الأسعار التأسيسية","أسعار الرعاية التأسيسية لنشرة ودليل مرقب، مع فصل الإعلان عن التقييم.","/ar/sponsor/",sponsor_body,lang="ar")
     return pages
 
