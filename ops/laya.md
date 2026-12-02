@@ -101,3 +101,19 @@ Evidence: `python3 ops/verify_laya_logging.py` → an HTML mail now logs
 Still missing (the next real step): nothing writes the **truth** — `answer` and `verdict` stay empty
 until an outcome is appended with `python3 ops/laya_feedback.py verdict --id <row> --answer <label>`.
 Until the reply is read and the row labelled, `compact` has nothing to emit and no fine-tune can run.
+
+## Marketplace plugins that speak this protocol (checked 2026-12-03)
+
+`hermes plugins search jev` returns 45 community plugins; the ones that matter here:
+
+| Plugin | What it is | Fit for Marqab |
+|---|---|---|
+| **`system-one`** (salismt) | Provider-neutral System One client: one `system_one` tool for noul / choice / score / extraction, per-model limits checked first, total/daily/per-call spend caps from a local ledger, bundled skill on writing questions. Explicitly supports **Laya in Ollama** and "any endpoint that implements the System One contract". | **Best fit.** Our Laya at `127.0.0.1:8010` is exactly that contract, so it becomes a typed tool with caps instead of the hand-rolled client, for every profile. Self-hosted = free. |
+| `nerve` (keeltrace) | Supervisory nervous system: Jev/Laya/OpenJev/SystemOne/D1 backends, kanban supervision, context governance. | Laya is a supported local backend, but the default sends every turn's prompt to **hosted** Jev on your key — spends credits per turn. Hold until revenue. |
+| `jev-judge` (DoGMaTiiC) | Pre-tool gate on terminal/write_file/patch, shadow by default. | Sends redacted tool args to TypeSafe/OpenRouter → a cloud call per judged tool use. Not under zero-spend. |
+| `rails` (grimmjoww) | Local d1-3B guardrail on 127.0.0.1, holds money/email actions until authorized. | Local-only and no third-party calls, but wants its own 3B server on a card already shared. Optional later. |
+| `receipt-printer` | Completion receipts from observed tool history (local; Jev off by default). | Interesting for "proof" reporting; not a Laya consumer. |
+
+Rule of record: a plugin that calls a hosted decision model spends money on every turn, and a
+plugin that decides silently violates "a signal with its accuracy attached". `system-one` against
+our own endpoint is the only one that satisfies both.
