@@ -377,3 +377,23 @@ Two collisions have already cost a run each:
   `UNVERIFIED — text still sitting in the comment box` otherwise. Independent readback is the post's own
   thread: open the company posts page, click the post's Comment button, and read the comment with its
   timestamp (that is how the 2026-12-02 pass was confirmed).
+
+## Channel status — measured 2026-12-02 (late)
+
+State of each publishing path, as read from the systems that own them. Read this before retrying a
+channel; every line here cost a diagnosis once.
+
+- **LinkedIn (bot screen)** — the composer accepts the text and the post never appears on the profile.
+  Same result with a video, with a still frame, and with text alone. `linkedin_bot.py` correctly refuses
+  to record an unverified post. Do not retry blindly: a second submit risks a duplicate if the first
+  one is merely delayed. Fix the publish step, then post once and verify on the feed.
+- **X (Postiz)** — Postiz runs locally at 127.0.0.1:4007 with no account and no X integration; it opens
+  on registration. The `POSTIZ_API_KEY` in the profile `.env` authorizes only the provider catalogue
+  (`/integrations` 200, `/posts` 401). X cannot send until an account exists and X is connected by OAuth
+  from the bot screen.
+- **Reddit** — comments work (two landed 2026-12-02). Standalone posts are gated by design: the account
+  must be 7+ days old and 25+ karma, so the "draft … (not posted)" lines in the log are the gate, not a bug.
+- **Newsletter** — issue 001 is live at `/newsletter/issue-001/`. The email send is pending a Beehiiv draft.
+- **Bot desktop** — Xvfb `:20` and Chrome on CDP 9333 are guarded every 10 minutes by
+  `marqab_botdesktop_guard.sh`. After a crash, clear `~/.local/share/marqab-chrome/Singleton{Lock,Socket,Cookie}`
+  before relaunching, or the launcher exits on the stale lock.
