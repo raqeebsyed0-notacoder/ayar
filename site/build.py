@@ -1877,6 +1877,10 @@ def main() -> None:
     audio_src = STATIC / "audio"
     if audio_src.exists():
         shutil.copytree(audio_src, DIST / "static" / "audio", dirs_exist_ok=True)
+    # brand assets used inside email (the footer banner must be an absolute URL)
+    email_src = STATIC / "email"
+    if email_src.exists():
+        shutil.copytree(email_src, DIST / "static" / "email", dirs_exist_ok=True)
     write("404.html", layout("Not found | Marqab", "Page not found.", "/404.html",
                              '<div class="wrap" style="padding:80px 0"><h1>404</h1>'
                              '<p class="lede">That page is not here. Try the '
