@@ -413,3 +413,7 @@ channel; every line here cost a diagnosis once.
 - **Bot desktop** — Xvfb `:20` and Chrome on CDP 9333 are guarded every 10 minutes by
   `marqab_botdesktop_guard.sh`. After a crash, clear `~/.local/share/marqab-chrome/Singleton{Lock,Socket,Cookie}`
   before relaunching, or the launcher exits on the stale lock.
+
+## Arabic direction — non-negotiable
+
+Every Arabic paragraph is `dir="rtl" lang="ar"`, right-aligned, in mail, posts, articles and pages. `ops/footer.py::para_html` sets it per paragraph; `footer.is_arabic()` decides by letter ratio, never by guessing. A bilingual mail carries both directions in one message — the English mirror is LTR, the Arabic is RTL, and neither is retyped.

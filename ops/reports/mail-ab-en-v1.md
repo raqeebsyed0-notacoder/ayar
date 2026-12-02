@@ -1,31 +1,23 @@
 مرحباً كارل،
 
-موزن تبيع فهم العربية للمؤسسات، وأنا لا أريد إجابة مجاملة على سؤالي الوحيد: ما رقم دقتكم في اللهجة النجدية، وأي جهة مستقلة قاسته لكم؟
+أكتب إليك من مرقب، منصة اختبار مستقلة للعربية التي يتحدثها الناس فعلًا. سؤالي واحد، وأقدّر أن يكون الجواب صريحًا: كيف تقيسون دقة موزن في اللهجة النجدية، ومن قاسها لكم من جهة مستقلة؟
 
-لوحات الترتيب كلها تقيس الفصحى. عملاؤكم في الرياض لا يتحدثون الفصحى. لهذا بنينا مرقب: منصة اختبار مستقلة للعربية التي تُقال فعلًا. اليوم 18 أداة مسجّلة و17 سؤالًا، وكل رقم ننشره يحمل تاريخه ومصدره، وما لم يثبت يبقى «قيد الانتظار» بلا درجة.
+أغلب لوحات الترتيب تقيس الفصحى، وعملاء الرياض لا يتحدثون بها. لذلك نجمع ما نختبره في مكان واحد: 18 أداة و17 سؤالًا حتى الآن، وكل رقم ننشره يحمل تاريخه ومصدره، وما لم يثبت يبقى «قيد الانتظار» بلا درجة.
 
-ثلاثة مواضع رعاية تأسيسية فقط، 500–750 ريالًا شهريًا، ثلاثة أشهر مدفوعة مقدمًا:
+لدينا ثلاثة مواضع رعاية تأسيسية، ويبدأ السعر من 500 ريال شهريًا لمدة ثلاثة أشهر:
 https://marqab-orpin.vercel.app/sponsor/
 
-إن لم يكن هذا مناسبًا لكم، ردّ بكلمة «لا» وأزيلك من القائمة نهائيًا.
-
-رقيب
-مرقب — أدلة لا شعارات
-https://marqab-orpin.vercel.app
-
-────────────────────────
+إن لم يكن هذا مناسبًا لكم، ردّ بكلمة «لا» وأزيل عنوانك من القائمة.
 
 Hello Carl,
 
-Mozn sells Arabic language understanding to enterprises, so one question, and I would rather not have a polite answer: what is your accuracy on Najdi Arabic, and which independent party measured it?
+I write from Marqab, an independent test bench for the Arabic people actually speak. One question, and I would value a straight answer: how do you measure Mozn's accuracy on Najdi Arabic, and who measured it independently?
 
-Every Arabic leaderboard ranks Modern Standard Arabic. Your customers in Riyadh do not speak it. That is why we built Marqab: an independent test bench for the Arabic people actually speak. Today: 18 tools on file, 17 prompts, and every number we publish carries its date and its source. What is unproven stays queued with no score.
+Most leaderboards rank Modern Standard Arabic, and customers in Riyadh do not speak it. So we keep what we test in one place: 18 tools and 17 prompts so far, every number dated and sourced, and anything unproven left queued with no score.
 
-Three founding placements only, SAR 500–750 a month, three months paid up front:
+We hold three founding placements, from SAR 500 a month for three months:
 https://marqab-orpin.vercel.app/sponsor/
 
-If this is not for you, reply "no" and I will remove you for good.
+If this is not for you, reply "no" and I will remove your address.
 
-Raqeeb
-Marqab — evidence, not slogans
-https://marqab-orpin.vercel.app
+If anything here is wrong, tell us and we publish the correction.
