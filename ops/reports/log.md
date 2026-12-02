@@ -30,3 +30,62 @@ locally and will go live with the next successful publish once the token is rene
 
 **Deliberately skipped this run** (one improvement per run): hreflang self-reference + `x-default`, the six
 out-of-range titles/descriptions, the `&amp;amp;` double-escape, and the `/ar/` canonical-vs-sitemap contradiction.
+
+## 2026-12-02 — daily scan + inventory correction
+
+**Scan:** 18/18 vendor links reachable, 0 failing. `Claude` answers 403 to the bot UA (documented bot wall,
+already handled). First pass flagged 5 as changed; that was the old hash basis.
+
+**Fixed — the scan's change signal was mostly noise.** `ops/scan.py` hashed raw page bytes, so every JS app
+(chatgpt.com, gemini.google.com, deepl.com) and every GitHub/HF page with counters reported CHANGED daily.
+Now each tool carries `scan`: `content` (static page, hash the bytes), `hf` (hash the model card's licence,
+lastModified, pipeline and parameter count from the model API) or `status` (liveness only — we do not claim
+change detection we do not have). Second pass after the change: 18/18 reachable, **0 changed**.
+
+**Fixed — three vendor URLs pointed at renamed or empty pages (all HTTP 200, so the scanner never failed them):**
+- ALLaM → `huggingface.co/humain-ai/...` (org renamed from `ALLaM-AI`; old URL only redirects)
+- Jais 2 → `huggingface.co/inception42/Jais-2-8B-Chat` (the `inceptionai` org page now says "not operational,
+  models 0" — a live 200 with nothing behind it)
+- SILMA 9B → `huggingface.co/silma-ai/SILMA-9B-Instruct-v1.0` (silma.ai now leads with TTS, not the LLM)
+- Command R7B Arabic → `CohereLabs/...` (org renamed from `CohereForAI`)
+
+Verified from the model API, not from prose: ALLaM 7B `apache-2.0`, Jais 2 8.09B `apache-2.0`, SILMA 9B 9.24B
+`gemma`, Command R7B Arabic `cc-by-nc-4.0` + Acceptable Use Policy, AceGPT `apache-2.0`. Whisper repo `MIT`
+via the GitHub API. Prices were not changed and `tested_on` was not bumped for chatgpt/gemini/deepl — their
+pricing pages are geo-gated and I could not read a figure, so no claim is made.
+
+**Two real releases added, both `queued`, no score:**
+- **Jais 3** (IFM/MBZUAI + Inception42, 15 Oct 2026): six open models 0.9B–375B, Apache 2.0, 512K context,
+  claims MSA + regional dialect coverage. Sources: ifm.ai press release, docs.ifm.ai, HF model card.
+- **HUMAIN Voice** (HUMAIN, 19 Nov 2026): Arabic-first speech platform naming Najdi/Hijazi, open
+  `HUMAIN-Voice-Lite-80M` ASR model under Apache 2.0, no accuracy figures published at launch. Sources:
+  humain.com newsroom + Al Jazeera's independent read.
+
+**Fixed — inventory numbers on `/methodology/` were typed.** The changelog's newest entry is now generated from
+`data/tools.json` at build time (`{{CHANGELOG_LATEST}}`), so it says 18 tools / 11 sourced / 3 lab-tested /
+4 queued without anyone typing it. Older entries stay frozen history, and the audit now checks a queued count
+against its own line date, so a dated entry is not read as a current claim. The Arabic footer's "last updated"
+date is derived from `TODAY` instead of being typed.
+
+**Fixed — deploy was broken and now proves itself.** The Vercel CLI token expired 2026-12-01T21:21Z
+(`invalidToken: true`, refresh needs the CLI's own OAuth client). `ops/publish.sh` now: builds, runs verify and
+the consistency audit (the audit was missing from the publish path), commits, tries the CLI, and falls back to a
+git push that lets the project's git integration build from source. It then reads a new `<meta name="marqab-build">`
+marker back from the live site and fails if the live build is older than the local one — the host's
+"deployed" line is not evidence.
+
+Measured: live build `2026-12-02T04:35:58Z` vs local `04:35:30Z` after 30s; 7 routes 200
+(`/`, `/benchmark/`, `/tools/`, `/llms.txt`, `/sitemap.xml`, `/ar/`, `/api/tools.json`); `/api/tools.json`
+serves 18 tools; `/tools/jais-3/`, `/ar/tools/jais-3/` and `/tools/humain-voice/` render with the Queued badge
+and null scores; AR footer reads ٢ ديسمبر ٢٠٢٦.
+
+**Correction to yesterday's log:** it recorded "the GitHub repo has zero webhooks so a push cannot trigger a
+Vercel build". Measured today, twice: a push does trigger the build (live build id advanced within 30s). The
+integration is the Vercel GitHub App, which does not need a per-repo webhook. The deploy was not blocked yesterday
+by the repo; it was blocked by the token only.
+
+**Deliberately skipped:** prices for the geo-gated consumer tools; promoting anything out of `queued` (that is the
+weekly pass, and neither new entry has a Marqab run behind it).
+
+**Needs the founder:** `vercel login` (or `export VERCEL_TOKEN=...`) when convenient — until then publishes go
+through the git path, which works but is a dependency on the host integration rather than on our own credential.

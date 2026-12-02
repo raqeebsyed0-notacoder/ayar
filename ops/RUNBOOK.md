@@ -22,6 +22,7 @@ Then, agent work:
 
 1. Read `ops/reports/scan-<date>.md`.
 2. Failing links → fix `data/tools.json` URL, rebuild, deploy. If the vendor is gone, move the tool to `status: queued` with a note rather than deleting the history.
+2b. **Read the page, not only the status code.** A 200 can be an empty placeholder (a renamed Hugging Face org renders "models 0") or a redirect to a different product. Each tool's `scan` field decides what "changed" means: `content` (static page bytes), `hf` (the model card's licence/lastModified/pipeline via the API), `status` (liveness only).
 3. `CHANGED` pages → open the page, check price / licence / access. Update the JSON, bump `tested_on`.
 4. **One search pass** for new releases: `Arabic LLM release`, `نموذج عربي جديد`, `Saudi dialect AI`, site:arxiv.org Arabic dialect 2026. Anything real → add to `queued` with a source URL.
 5. If a change is material (new model from a sovereign lab, a big price cut), draft 3 lines for the next issue.
@@ -139,7 +140,10 @@ Deliberately **not** doing: display ads (destroys the reading experience and the
 - Reddit reading must go through `old.reddit.com` HTML: `www.reddit.com` listings answer **429** under automation and `/r/*/new.json` returns **403** for this young account. Posting still goes through the www UI on the bot-screen Chrome.
 - Reddit constraints in force: r/SaudiForSaudis bans ads/commercial content (Arabic-only posts), r/arabic bans links and self-promo, r/saudiarabia auto-removes low-karma posts. The account is 0 days old with ~1 karma, so no standalone posts and no Marqab links until age ≥ 7 days and karma ≥ 25. Logged-out verification is blocked by Reddit's bot wall, so public visibility is marked unverified on each entry.
 - The local prospect file has 19 companies; 15 decision-makers have drafts and source links. Recipient channels and the sender address remain unverified, so no outreach was sent.
-- Three tools are currently `queued` (ElevenLabs Arabic TTS, DeepL Arabic, HUMAIN Chat). Modality/access credentials are required to run their full probes; no scores have been inferred.
+- The queued set carries no score by design (live list: `data/tools.json`): ElevenLabs Arabic TTS, HUMAIN Chat, Jais 3 and HUMAIN Voice. Do not infer a number for any of them.
+- **Vercel CLI token expiry (2026-12-02).** The token in `~/.local/share/com.vercel.cli/auth.json` expired `2026-12-01T21:21Z` (`invalidToken: true`); refreshing it needs the CLI's own OAuth client, so `vercel deploy` answers `Not authorized` until a human runs `vercel login`. `ops/publish.sh` now falls back to a git push, which the Vercel GitHub App builds from source — proved twice on 2026-12-02 (live build id advanced within 30s of the push). The earlier note that "zero repo webhooks means a push cannot trigger a build" was wrong; the App integration needs no per-repo webhook.
+- **A 200 is not a healthy listing.** On 2026-12-02 three tools were alive by status code and wrong by content: `huggingface.co/inceptionai` renders an "org not operational, models 0" placeholder, and ALLaM/SILMA/Command R7B all redirected to renamed orgs. The scan now fingerprints HF model cards through the API (`scan: "hf"`) instead of hashing rendered HTML, so a licence or card edit shows up and download counters do not.
+- **Publishing proves itself.** `site/build.py` emits `<meta name="marqab-build" content="<UTC>">`; `ops/publish.sh` reads it back from the live site and fails if the live build is older than the local one. Never report a deploy as done from the host's "deployed" line alone.
 
 ## Marketing mailbox (verified 2026-12-01)
 
