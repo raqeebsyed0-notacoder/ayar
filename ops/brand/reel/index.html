@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: "Kufi";
+        src: url("fonts/NotoKufiArabic-Black.ttf") format("truetype");
+        font-weight: 900;
+        font-display: block;
+      }
+      @font-face {
+        font-family: "Kufi";
+        src: url("fonts/NotoKufiArabic-Bold.ttf") format("truetype");
+        font-weight: 700;
+        font-display: block;
+      }
+      @font-face {
+        font-family: "Kufi";
+        src: url("fonts/NotoKufiArabic-Medium.ttf") format("truetype");
+        font-weight: 500;
+        font-display: block;
+      }
+      @font-face {
+        font-family: "Mono";
+        src: url("fonts/IBMPlexMono-Medium.ttf") format("truetype");
+        font-weight: 500;
+        font-display: block;
+      }
+
+      :root {
+        --paper: #f8f6f0;
+        --ink: #14201d;
+        --green: #14624f;
+        --coral: #b4482c;
+        --muted: #5f6a64;
+        --hair: rgba(20, 32, 29, 0.14);
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: var(--paper);
+      }
+      #root {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        background: var(--paper);
+        font-family: "Kufi", serif;
+        color: var(--ink);
+        overflow: hidden;
+      }
+
+      .grid {
+        position: absolute;
+        inset: 0;
+        background-image: linear-gradient(to right, rgba(20, 32, 29, 0.055) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(20, 32, 29, 0.055) 1px, transparent 1px);
+        background-size: 36px 36px;
+      }
+      .glow {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+          70% 55% at 50% 42%,
+          rgba(248, 246, 240, 0) 0%,
+          rgba(248, 246, 240, 0.86) 74%,
+          #f8f6f0 100%
+        );
+      }
+      .topline {
+        position: absolute;
+        top: 0;
+        right: 0;
+        height: 6px;
+        width: 100%;
+        background: var(--green);
+        transform-origin: right center;
+      }
+      .bottomline {
+        position: absolute;
+        bottom: 0;
+        right: 0;
+        height: 6px;
+        width: 100%;
+        background: var(--coral);
+        transform-origin: right center;
+      }
+      .scene {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .inner {
+        position: relative;
+        width: 100%;
+        padding: 0 118px 250px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+
+      /* scene 1 */
+      .kicker {
+        font-family: "Kufi", serif;
+        font-weight: 500;
+        font-size: 36px;
+        letter-spacing: 0;
+        color: var(--green);
+        margin-bottom: 54px;
+      }
+      .word {
+        font-family: "Kufi", serif;
+        font-weight: 900;
+        font-size: 236px;
+        line-height: 0.94;
+        letter-spacing: -0.02em;
+      }
+      .rule {
+        width: 520px;
+        height: 3px;
+        background: var(--ink);
+        margin: 58px 0 44px;
+        transform-origin: center;
+      }
+      .sub {
+        font-family: "Kufi", serif;
+        font-weight: 500;
+        white-space: nowrap;
+        font-size: 34px;
+        color: var(--muted);
+      }
+      .sub b {
+        color: var(--ink);
+        font-weight: 700;
+      }
+
+      /* scene 2 */
+      .head {
+        font-family: "Kufi", serif;
+        font-weight: 700;
+        font-size: 36px;
+        letter-spacing: 0;
+        color: var(--green);
+        margin-bottom: 64px;
+      }
+      .rows {
+        width: 100%;
+      }
+      .row {
+        display: flex;
+        align-items: center;
+        gap: 30px;
+        padding: 20px 0;
+        border-bottom: 1px solid var(--hair);
+      }
+      .row:first-child {
+        border-top: 1px solid var(--hair);
+      }
+      .num {
+        font-family: "Mono", monospace;
+        font-size: 30px;
+        color: var(--coral);
+        width: 54px;
+        text-align: center;
+      }
+      .name {
+        font-family: "Kufi", serif;
+        font-weight: 700;
+        font-size: 76px;
+        line-height: 1.12;
+        min-width: 190px;
+        text-align: right;
+      }
+      .bar {
+        flex: 1;
+        height: 10px;
+        background: rgba(20, 32, 29, 0.1);
+        position: relative;
+      }
+      .fill {
+        position: absolute;
+        inset: 0;
+        background: var(--green);
+        transform-origin: right center;
+      }
+
+      /* scene 3 */
+      .say1 {
+        font-family: "Kufi", serif;
+        font-weight: 500;
+        font-size: 56px;
+        white-space: nowrap;
+        color: var(--muted);
+        line-height: 1.55;
+      }
+      .say2 {
+        font-family: "Kufi", serif;
+        font-weight: 900;
+        font-size: 64px;
+        white-space: nowrap;
+        line-height: 1.35;
+        margin-top: 24px;
+      }
+      .accent {
+        width: 140px;
+        height: 12px;
+        background: var(--coral);
+        margin-top: 62px;
+        transform-origin: right center;
+      }
+
+      /* scene 4 */
+      .law {
+        font-family: "Kufi", serif;
+        font-weight: 900;
+        font-size: 78px;
+        white-space: nowrap;
+        line-height: 1.3;
+      }
+      .law span {
+        color: var(--green);
+      }
+      .url {
+        font-family: "Mono", monospace;
+        font-size: 42px;
+        color: var(--green);
+        margin-top: 64px;
+        direction: ltr;
+      }
+      .mark {
+        font-family: "Kufi", serif;
+        font-weight: 500;
+        font-size: 32px;
+        letter-spacing: 0;
+        color: var(--muted);
+        margin-top: 34px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="marqab-reel" data-width="1080" data-height="1920" data-duration="18">
+      <div class="grid"></div>
+      <div class="glow"></div>
+      <div class="topline" id="topline"></div>
+      <div class="bottomline" id="bottomline"></div>
+
+      <div class="scene clip" id="s1" data-start="0" data-duration="5" data-track-index="0">
+        <div class="inner">
+          <div class="kicker">منصة مرقب</div>
+          <div class="word">مرقب</div>
+          <div class="rule"></div>
+          <div class="sub">مُختبر مستقل للذكاء الاصطناعي <b>على العربية</b></div>
+        </div>
+      </div>
+
+      <div class="scene clip" id="s2" data-start="4.6" data-duration="5" data-track-index="1">
+        <div class="inner">
+          <div class="head">خمس قنوات</div>
+          <div class="rows">
+            <div class="row"><span class="num">01</span><span class="name">نجدي</span><span class="bar"><span class="fill"></span></span></div>
+            <div class="row"><span class="num">02</span><span class="name">حجازي</span><span class="bar"><span class="fill"></span></span></div>
+            <div class="row"><span class="num">03</span><span class="name">خليجي</span><span class="bar"><span class="fill"></span></span></div>
+            <div class="row"><span class="num">04</span><span class="name">عربيزي</span><span class="bar"><span class="fill"></span></span></div>
+            <div class="row"><span class="num">05</span><span class="name">متنقّل</span><span class="bar"><span class="fill"></span></span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="scene clip" id="s3" data-start="9.2" data-duration="5" data-track-index="2">
+        <div class="inner">
+          <div class="say1">لوحة الصدارة تكافئ الفصحى</div>
+          <div class="say2">عملاؤك لا يتحدثون بها</div>
+          <div class="accent"></div>
+        </div>
+      </div>
+
+      <div class="scene clip" id="s4" data-start="13.8" data-duration="4.2" data-track-index="3">
+        <div class="inner">
+          <div class="law">لا رقم <span>بلا مصدر</span></div>
+          <div class="url">marqab-orpin.vercel.app</div>
+          <div class="mark">مُختبر عربي مستقل</div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+
+      tl.fromTo("#topline", { scaleX: 0 }, { scaleX: 1, duration: 1.1, ease: "power2.inOut" }, 0)
+        .fromTo("#bottomline", { scaleX: 0 }, { scaleX: 1, duration: 1.1, ease: "power2.inOut" }, 0.2)
+        .fromTo("#s1 .kicker", { y: 26, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: "power3.out" }, 0.3)
+        .fromTo("#s1 .word", { y: 90, opacity: 0 }, { y: 0, opacity: 1, duration: 1.05, ease: "power3.out" }, 0.45)
+        .fromTo("#s1 .rule", { scaleX: 0 }, { scaleX: 1, duration: 0.9, ease: "power2.inOut" }, 1.25)
+        .fromTo("#s1 .sub", { y: 22, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: "power3.out" }, 1.6)
+        .to("#s1 .inner", { opacity: 0, duration: 0.45, ease: "power1.in" }, 4.35)
+
+        .fromTo("#s2 .inner", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 4.7)
+        .fromTo("#s2 .head", { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "power3.out" }, 4.8)
+        .fromTo("#s2 .row", { x: 70, opacity: 0 }, { x: 0, opacity: 1, duration: 0.62, stagger: 0.14, ease: "power3.out" }, 5.05)
+        .fromTo("#s2 .fill", { scaleX: 0 }, { scaleX: 0.86, duration: 0.7, stagger: 0.14, ease: "power2.out" }, 5.35)
+        .to("#s2 .inner", { opacity: 0, duration: 0.4, ease: "power1.in" }, 9.0)
+
+        .fromTo("#s3 .inner", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 9.3)
+        .fromTo("#s3 .say1", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: "power3.out" }, 9.35)
+        .fromTo("#s3 .say2", { y: 46, opacity: 0 }, { y: 0, opacity: 1, duration: 0.85, ease: "power3.out" }, 10.15)
+        .fromTo("#s3 .accent", { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: "power2.inOut" }, 10.95)
+        .to("#s3 .inner", { opacity: 0, duration: 0.4, ease: "power1.in" }, 13.6)
+
+        .fromTo("#s4 .inner", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 13.9)
+        .fromTo("#s4 .law", { y: 50, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9, ease: "power3.out" }, 13.95)
+        .fromTo("#s4 .url", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: "power3.out" }, 14.65)
+        .fromTo("#s4 .mark", { opacity: 0 }, { opacity: 1, duration: 0.6 }, 15.05);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["marqab-reel"] = tl;
+    </script>
+  </body>
+</html>
