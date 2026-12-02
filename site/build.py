@@ -29,7 +29,7 @@ NEWSLETTER_URL = os.environ.get("NEWSLETTER_URL", "https://raqeebs-newsletter.be
 NEWSLETTER_PROVIDER = os.environ.get("NEWSLETTER_PROVIDER", "beehiiv")
 FOUNDER_EMAIL = os.environ.get("MARQAB_EMAIL", "raqeeb@euphoriaexperiences.com")
 TAGLINE = "Tested AI that works in real Saudi Arabic"
-TODAY = "2026-12-01"
+TODAY = "2026-12-02"
 
 sys_path_insert = None
 import sys
@@ -891,6 +891,22 @@ def _cite_methodology() -> str:
 Marqab Methodology · updated {TODAY} · Canonical URL: <code>{SITE_URL}/methodology/</code> · Rules also in <code>{SITE_URL}/llms.txt</code></div>"""
 
 
+def _changelog_latest() -> str:
+    """The newest changelog entry is generated from the data, never typed.
+
+    Older entries are frozen history: they say what was true on their own date and are not
+    rewritten when the inventory moves.
+    """
+    tools = load("tools.json")["tools"]
+    n = len(tools)
+    by = {s: sum(1 for t in tools if t["status"] == s) for s in ("sourced", "verified", "queued")}
+    scored = sum(1 for t in tools if t["scores"].get("gulf_dialect") is not None)
+    return (f"- **{TODAY}** — v0.2. {n} tools indexed: {by['sourced']} sourced, "
+            f"{by['verified']} lab-tested by Marqab, {by['queued']} queued with no score. "
+            f"{scored} tools carry a published dialect figure. Counts on this page are generated "
+            f"from the same data file the directory reads.")
+
+
 def build_page(slug: str) -> str:
     p = PAGES[slug]
     body = f"""<div class="wrap">
@@ -899,7 +915,7 @@ def build_page(slug: str) -> str:
 <p class="updated">Updated {esc(p.get('updated', TODAY))}</p>
 {sponsor_ticker("en") if slug == "sponsor" else ""}
 {'<div id="inquire" class="note" style="margin:8px 0 22px"><h2 style="margin:0 0 8px">Claim a founding slot</h2><p style="margin:0 0 10px">Three founding placements, three months, SAR 500-750 per placement, no bundle. Email the founder with the placement you want and we will reply with availability, the exact placement page, and the disclosure line that will appear with it.</p><p style="margin:0"><a class="btn accent" href="mailto:betterbell398@agentmail.to?subject=Founding%20sponsor%20slot">Email the founder</a> <a class="btn ghost" href="/methodology/">What sponsorship cannot buy</a></p></div>' if slug == "sponsor" else ""}
-{md(p['body'])}
+{md(p['body'].replace('{{CHANGELOG_LATEST}}', _changelog_latest()))}
 {_cite_methodology() if slug == 'methodology' else ''}
 </div>"""
     return layout(f"{p['title']} | {SITE_NAME}", p["desc"], f"/{slug}/", body,

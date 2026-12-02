@@ -23,6 +23,26 @@ REPORTS = ROOT / "ops" / "reports"
 UA = "Mozilla/5.0 (compatible; MarqabBot/1.0; +https://marqab-orpin.vercel.app/methodology/)"
 
 
+def hf_fingerprint(url: str) -> str | None:
+    """Fingerprint a Hugging Face model by its card metadata, not its rendered HTML.
+
+    A model page's HTML carries download counters, badges and "spaces" lists that change
+    daily, so hashing it reported a false CHANGED on every run. The fields that actually
+    matter for a listing — licence, last card edit, pipeline — come from the API.
+    """
+    path = url.split("huggingface.co/", 1)[-1].split("?", 1)[0].strip("/")
+    if path.count("/") < 1 or not path:
+        return None
+    api = "https://huggingface.co/api/models/" + path
+    req = urllib.request.Request(api, headers={"User-Agent": UA})
+    with urllib.request.urlopen(req, timeout=25) as r:
+        d = json.loads(r.read().decode())
+    card = d.get("cardData") or {}
+    parts = [str(card.get("license")), str(d.get("lastModified")), str(d.get("pipeline_tag")),
+             str((d.get("safetensors") or {}).get("total"))]
+    return hashlib.sha256("|".join(parts).encode()).hexdigest()[:16]
+
+
 def fetch(url: str) -> tuple[int, str, bytes]:
     req = urllib.request.Request(url, headers={
         "User-Agent": UA,
@@ -49,16 +69,31 @@ def main() -> int:
     results = []
     for t in tools:
         url = t["url"]
-        rec = {"slug": t["slug"], "name": t["name"], "url": url}
+        mode = t.get("scan", "content")  # content | hf | status
+        rec = {"slug": t["slug"], "name": t["name"], "url": url, "scan": mode}
         try:
             status, final, body = fetch(url)
             rec.update(status=status, final_url=final, bytes=len(body), ok=200 <= status < 400)
-            digest = hashlib.sha256(body).hexdigest()[:16]
-            rec["hash"] = digest
-            prev = state.get(t["slug"], {}).get("hash")
-            rec["changed"] = bool(prev and prev != digest)
-            rec["first_seen"] = not prev
-            state[t["slug"]] = {"hash": digest, "checked": today, "url": final}
+            digest = None
+            if mode == "status":
+                # A JS app or a code host redraws its HTML constantly; the only honest
+                # signal there is liveness, so we do not claim to detect content change.
+                rec["changed"] = False
+                rec["note"] = "liveness only (scan: status)"
+            elif mode == "hf":
+                try:
+                    digest = hf_fingerprint(url)
+                except Exception as e:  # noqa: BLE001 - API hiccup must not read as a change
+                    rec["fingerprint_error"] = type(e).__name__
+            if mode == "content":
+                digest = hashlib.sha256(body).hexdigest()[:16]
+            if digest:
+                rec["hash"] = digest
+                prev = state.get(t["slug"], {}).get("hash")
+                rec["changed"] = bool(prev and prev != digest)
+                rec["first_seen"] = not prev
+                state[t["slug"]] = {"hash": digest, "checked": today, "url": final, "mode": mode}
+
         except urllib.error.HTTPError as e:
             # 403/429 from a vendor site is bot protection, not a dead link.
             blocked = e.code in (401, 403, 429)

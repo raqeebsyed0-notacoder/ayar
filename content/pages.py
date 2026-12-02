@@ -146,6 +146,7 @@ If that ever changes, this page changes first and the date at the top of the sit
 
 ## Changelog
 
+{{CHANGELOG_LATEST}}
 - **2026-12-01** — v0.1. 16 tools indexed: 11 sourced, 3 lab-tested by Marqab, 2 queued with no score. 3 tools carry a published dialect figure. The benchmark is a compilation of secondary sources and is labelled as such; three lab runs were published separately, none scored.
 """,
     },

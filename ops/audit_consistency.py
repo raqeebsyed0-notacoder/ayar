@@ -56,12 +56,20 @@ for label, want in [("total", N["total"]), ("scored", N["scored"]),
         fail(f"AR home: {label} count {want} not found")
 print("PASS  AR home counts present (total/scored/lab/prompts)")
 
-# stat cards anywhere
+# stat cards anywhere. A dated changelog line is frozen history: it says what was true on its
+# own date, so only lines dated on/after the data's last update are treated as current claims.
+DATA_DATE = json.load(open(ROOT / "data/tools.json", encoding="utf-8"))["meta"].get("updated", "")
 for p in pages:
     t = p.read_text(encoding="utf-8", errors="ignore")
-    for m in re.findall(r"(\d+) (?:tools )?queued", t):
-        if int(m) != N["queued"]:
-            fail(f"{p.relative_to(DIST)}: queued stat says {m}, data says {N['queued']}")
+    for line in t.splitlines():
+        m = re.search(r"(\d+) (?:tools )?queued", line)
+        if not m:
+            continue
+        d = re.search(r"(\d{4}-\d{2}-\d{2})", line)
+        if d and DATA_DATE and d.group(1) < DATA_DATE:
+            continue  # frozen dated entry, not a current stat
+        if int(m.group(1)) != N["queued"]:
+            fail(f"{p.relative_to(DIST)}: queued stat says {m.group(1)}, data says {N['queued']}")
 
 # ---------------------------------------------------------------- 2. one precision
 for p in pages:

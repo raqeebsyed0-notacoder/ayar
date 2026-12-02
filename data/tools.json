@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updated": "2026-12-01",
+    "updated": "2026-12-02",
     "note": "Every score is either Sourced (published evidence with URL/date), Lab-tested (Marqab run with raw outputs archived), or Untested. A Lab-tested status does not imply a numeric score: scores wait for native review. Untested means untested, not bad. Marqab does not invent numbers."
   },
   "tools": [
@@ -65,12 +65,12 @@
       "vendor": "SDAIA, operated by HUMAIN",
       "country": "Saudi Arabia",
       "category": "Sovereign Arabic LLM",
-      "url": "https://huggingface.co/ALLaM-AI/ALLaM-7B-Instruct-preview",
+      "url": "https://huggingface.co/humain-ai/ALLaM-7B-Instruct-preview",
       "licence": "Apache 2.0 for 7B preview; larger sizes closed",
       "access": "Open 7B weights; 34B/70B via HUMAIN Chat and API",
       "price_sar": "7B free; hosted tiers paid",
       "status": "sourced",
-      "tested_on": "2026-12-01",
+      "tested_on": "2026-12-02",
       "confidence": "medium",
       "summary": "Saudi Arabia's sovereign Arabic model, built by SDAIA and now run commercially by HUMAIN. Ships up to 70B parameters and tops ArabicMMLU, but only the 7B instruct checkpoint is downloadable — the big ones are a service, which changes your data-residency options.",
       "verdict": "The default choice for Saudi public-sector and Arabic-first writing tasks. Buyers must check which size they can actually self-host: the open checkpoint is the small one.",
@@ -103,6 +103,13 @@
           "source": "Qantara survey",
           "source_url": "https://qantara.systems/insights/arabic-language-models",
           "date": "2026-10-14"
+        },
+        {
+          "claim": "Model-card licence tag",
+          "value": "apache-2.0 (7B instruct preview)",
+          "source": "Hugging Face model API",
+          "source_url": "https://huggingface.co/humain-ai/ALLaM-7B-Instruct-preview",
+          "date": "2026-12-02"
         }
       ],
       "tags": [
@@ -110,7 +117,8 @@
         "saudi",
         "government",
         "sovereign"
-      ]
+      ],
+      "scan": "hf"
     },
     {
       "slug": "jais-2",
@@ -119,12 +127,12 @@
       "vendor": "Inception (G42) & MBZUAI",
       "country": "UAE",
       "category": "Open-weight Arabic LLM",
-      "url": "https://huggingface.co/inceptionai",
+      "url": "https://huggingface.co/inception42/Jais-2-8B-Chat",
       "licence": "Apache 2.0",
-      "access": "Open weights + API",
+      "access": "Open weights + API (Inception42 org; the old inceptionai org page is an empty placeholder)",
       "price_sar": "Free weights; API priced per token",
       "status": "sourced",
-      "tested_on": "2026-12-01",
+      "tested_on": "2026-12-02",
       "confidence": "medium",
       "summary": "Trained from scratch on 116B Arabic and 279B English tokens — the largest from-scratch Arabic training effort. Jais-2-70B-Chat placed third in Qimma's April 2026 ranking at 65.81.",
       "verdict": "Genuinely Arabic-native rather than an adapted English model, which shows in morphology and idiom. Third, not first, on the composite board — but permissive licence and real Arabic pretraining make it the safest open licence for commercial products.",
@@ -150,6 +158,13 @@
           "source": "AI in Arabia",
           "source_url": "https://aiinarabia.com/arabic-ai/arabic-llm-leaderboard-falcon-allam-fanar-arabic-ai-quick-take-2026-08-11",
           "date": "2026-08-11"
+        },
+        {
+          "claim": "Model card: licence and size",
+          "value": "apache-2.0, 8.09B params, context 4K",
+          "source": "Hugging Face model API",
+          "source_url": "https://huggingface.co/inception42/Jais-2-8B-Chat",
+          "date": "2026-12-02"
         }
       ],
       "tags": [
@@ -157,7 +172,8 @@
         "apache",
         "uae",
         "arabic-native"
-      ]
+      ],
+      "scan": "hf"
     },
     {
       "slug": "fanar-2",
@@ -213,12 +229,12 @@
       "vendor": "SILMA AI",
       "country": "Saudi Arabia",
       "category": "Open-weight Arabic LLM",
-      "url": "https://silma.ai/",
+      "url": "https://huggingface.co/silma-ai/SILMA-9B-Instruct-v1.0",
       "licence": "Open weights (Gemma terms)",
-      "access": "Hugging Face + API + Ollama",
+      "access": "Hugging Face weights + API + Ollama (silma.ai now leads with voice models)",
       "price_sar": "Free weights; API paid",
       "status": "sourced",
-      "tested_on": "2026-12-01",
+      "tested_on": "2026-12-02",
       "confidence": "medium",
       "summary": "A Saudi-built 9B model on a Gemma base, built for Arabic quality at a size that runs on a single GPU. Was #1 on the Open Arabic LLM Leaderboard v1 when released, and the team now runs the Arabic LLM Leaderboard (ABL) and ships Saudi-accented TTS.",
       "verdict": "The best value-per-GPU Arabic model for startups. Small enough to run in-country on modest hardware, which matters more for Saudi data-residency than a leaderboard point.",
@@ -244,6 +260,13 @@
           "source": "SILMA model index",
           "source_url": "https://silma.ai/arabic-large-language-models",
           "date": "2026-11-01"
+        },
+        {
+          "claim": "Model card: licence",
+          "value": "gemma licence, 9.24B params",
+          "source": "Hugging Face model API",
+          "source_url": "https://huggingface.co/silma-ai/SILMA-9B-Instruct-v1.0",
+          "date": "2026-12-02"
         }
       ],
       "tags": [
@@ -251,7 +274,8 @@
         "saudi",
         "small",
         "self-host"
-      ]
+      ],
+      "scan": "hf"
     },
     {
       "slug": "acegpt",
@@ -265,7 +289,7 @@
       "access": "Open weights",
       "price_sar": "Free weights",
       "status": "sourced",
-      "tested_on": "2026-12-01",
+      "tested_on": "2026-12-02",
       "confidence": "medium",
       "summary": "An Arabic-adapted Llama derivative that was one of the first credible open Arabic chat models. Still useful as a cheap baseline, and its Apache 2.0 licence removes legal friction.",
       "verdict": "Dated by 2026 standards but a clean baseline for research comparisons. Not a product choice anymore.",
@@ -284,13 +308,21 @@
           "source": "SILMA model index",
           "source_url": "https://silma.ai/arabic-large-language-models",
           "date": "2026-11-01"
+        },
+        {
+          "claim": "Model-card licence tag",
+          "value": "apache-2.0",
+          "source": "Hugging Face model API",
+          "source_url": "https://huggingface.co/FreedomIntelligence/AceGPT-7B-chat",
+          "date": "2026-12-02"
         }
       ],
       "tags": [
         "open-weight",
         "apache",
         "baseline"
-      ]
+      ],
+      "scan": "hf"
     },
     {
       "slug": "command-r7b-arabic",
@@ -299,12 +331,12 @@
       "vendor": "Cohere",
       "country": "Canada",
       "category": "Arabic RAG model",
-      "url": "https://huggingface.co/CohereForAI/c4ai-command-r7b-arabic-02-2025",
+      "url": "https://huggingface.co/CohereLabs/c4ai-command-r7b-arabic-02-2025",
       "licence": "CC BY-NC 4.0 (non-commercial)",
       "access": "Open weights + API",
       "price_sar": "Free weights non-commercial; API paid",
       "status": "sourced",
-      "tested_on": "2026-12-01",
+      "tested_on": "2026-12-02",
       "confidence": "medium",
       "summary": "Purpose-built for Arabic retrieval-augmented generation with citations — the pattern most Saudi enterprises actually need (answer questions over policy documents, contracts, manuals).",
       "verdict": "The best-specified Arabic RAG model in the open field. Watch the licence: non-commercial weights mean a paid API or a separate agreement for a commercial product.",
@@ -323,13 +355,21 @@
           "source": "SILMA model index",
           "source_url": "https://silma.ai/arabic-large-language-models",
           "date": "2026-11-01"
+        },
+        {
+          "claim": "Model card: licence",
+          "value": "CC-BY-NC 4.0 plus Cohere Labs Acceptable Use Policy; 128K context",
+          "source": "Hugging Face model API",
+          "source_url": "https://huggingface.co/CohereLabs/c4ai-command-r7b-arabic-02-2025",
+          "date": "2026-12-02"
         }
       ],
       "tags": [
         "rag",
         "citations",
         "non-commercial"
-      ]
+      ],
+      "scan": "hf"
     },
     {
       "slug": "mistral-saba",
@@ -407,7 +447,8 @@
         "frontier",
         "chat",
         "best-general"
-      ]
+      ],
+      "scan": "status"
     },
     {
       "slug": "claude",
@@ -446,7 +487,8 @@
         "frontier",
         "long-context",
         "documents"
-      ]
+      ],
+      "scan": "status"
     },
     {
       "slug": "gemini",
@@ -485,7 +527,8 @@
         "frontier",
         "workspace",
         "lab-tested"
-      ]
+      ],
+      "scan": "status"
     },
     {
       "slug": "whisper-arabic",
@@ -499,7 +542,7 @@
       "access": "Self-host or API",
       "price_sar": "Free self-host; cloud API per minute",
       "status": "sourced",
-      "tested_on": "2026-12-01",
+      "tested_on": "2026-12-02",
       "confidence": "medium",
       "summary": "Speech is the weakest link in Arabic AI, and this is where Gulf businesses feel it first: voice notes and call-centre audio are dialect, not MSA. On one Saudi television test set, open recognisers got 48%–93% of Gulf dialect words wrong, against 19%–66% for MSA.",
       "verdict": "Do not deploy an open Arabic ASR into a Gulf call centre without measuring WER on your own dialect audio. The published MSA numbers do not transfer.",
@@ -525,13 +568,21 @@
           "source": "Open Universal Arabic ASR Leaderboard via Qantara",
           "source_url": "https://qantara.systems/insights/arabic-language-models",
           "date": "2026-10-14"
+        },
+        {
+          "claim": "Repository licence",
+          "value": "MIT (spdx), last push 2026-08-31",
+          "source": "GitHub REST API",
+          "source_url": "https://github.com/openai/whisper",
+          "date": "2026-12-02"
         }
       ],
       "tags": [
         "asr",
         "speech",
         "dialect-weak"
-      ]
+      ],
+      "scan": "status"
     },
     {
       "slug": "elevenlabs-arabic",
@@ -601,7 +652,8 @@
         "translation",
         "msa",
         "lab-run"
-      ]
+      ],
+      "scan": "status"
     },
     {
       "slug": "humain-chat",
@@ -641,7 +693,8 @@
         "consumer",
         "queued",
         "closed"
-      ]
+      ],
+      "scan": "status"
     },
     {
       "slug": "edge-tts",
@@ -688,6 +741,115 @@
         "voice",
         "free",
         "lab-run"
+      ],
+      "scan": "status"
+    },
+    {
+      "slug": "jais-3",
+      "name": "Jais 3",
+      "name_ar": "جيس 3",
+      "vendor": "Institute of Foundation Models (MBZUAI) & Inception42",
+      "country": "UAE",
+      "category": "Open-weight Arabic LLM fleet",
+      "url": "https://huggingface.co/inception42/Jais-3-7B",
+      "licence": "Apache 2.0 (all six sizes)",
+      "access": "Open weights 0.9B–375B; hosted API for the 36B MoVA model",
+      "price_sar": "Free weights; API priced per token",
+      "status": "queued",
+      "tested_on": null,
+      "confidence": "none",
+      "summary": "Released 15 October 2026: six open models from 0.9B to 375B built on IFM's K2 Horizon fleet, plus Jais Speech for Arabic ASR. Vendors claim MSA and regional dialect coverage and a 512K context (128K on the 0.9B).",
+      "verdict": "Queued: the only open release that claims dialect coverage as a design goal rather than a side effect, which is exactly what this bench measures. Every performance figure so far is the vendor's own audited suite — untested here.",
+      "verdict_ar": "قيد الاختبار: أول إصدار مفتوح يضع تغطية اللهجات هدفاً تصميمياً، وهو بالضبط ما تقيسه المنصة. كل الأرقام المنشورة حتى الآن من تقييم المطوّر نفسه.",
+      "best_for": "Self-hosted Arabic work with a 512K context, agentic Arabic workflows, dialect research.",
+      "avoid_for": "Quoting its benchmark numbers as independent — they are the vendor's own evaluation.",
+      "scores": {
+        "msa": null,
+        "gulf_dialect": null,
+        "saudi_context": null
+      },
+      "evidence": [
+        {
+          "claim": "Release, sizes and licence",
+          "value": "Six models 0.9B–375B, Apache 2.0, released 15 Oct 2026",
+          "source": "Institute of Foundation Models press release",
+          "source_url": "https://ifm.ai/jais3/press-release/",
+          "date": "2026-10-15"
+        },
+        {
+          "claim": "Model series and context",
+          "value": "512K context (128K on 0.9B), vLLM and SGLang support",
+          "source": "IFM Jais 3 documentation",
+          "source_url": "https://docs.ifm.ai/docs/jais-3.md",
+          "date": "2026-11-11"
+        },
+        {
+          "claim": "Weights in the wild",
+          "value": "inception42/Jais-3-7B, apache-2.0, created 2026-09-29",
+          "source": "Hugging Face model API",
+          "source_url": "https://huggingface.co/inception42/Jais-3-7B",
+          "date": "2026-12-02"
+        }
+      ],
+      "scan": "hf",
+      "tags": [
+        "open-weight",
+        "apache",
+        "uae",
+        "arabic-native",
+        "dialect",
+        "agentic",
+        "queued"
+      ]
+    },
+    {
+      "slug": "humain-voice",
+      "name": "HUMAIN Voice",
+      "name_ar": "هيومين فويس",
+      "vendor": "HUMAIN (PIF)",
+      "country": "Saudi Arabia",
+      "category": "Arabic speech (ASR + TTS + voice agents)",
+      "url": "https://www.humain.com/ar/news/humain-launches-humain-voice",
+      "licence": "Apache 2.0 for the open 80M ASR model; the platform itself is proprietary",
+      "access": "Open 80M ASR weights; platform via API",
+      "price_sar": "Weights free; platform pricing not published",
+      "status": "queued",
+      "tested_on": null,
+      "confidence": "none",
+      "summary": "Launched 19 November 2026 in Riyadh: an Arabic-first speech platform claiming Saudi (Najdi, Hijazi) and Gulf dialect coverage, natural Arabic-English switching, and an open 80M ASR model under Apache 2.0.",
+      "verdict": "Queued: a Saudi-built speech stack that names Najdi and Hijazi explicitly, and no accuracy figures were published at launch. Dialect recognition is the first thing to test, not the last.",
+      "verdict_ar": "قيد الاختبار: منصة صوت سعودية تذكر النجدي والحجازي صراحة، ولم تُنشر أي أرقام دقة عند الإطلاق. التعرف على اللهجة هو أول ما يجب قياسه.",
+      "best_for": "Arabic call-centre transcription, Saudi dialect speech input, on-prem ASR with the open 80M model.",
+      "avoid_for": "Assuming 15+ dialects means equal accuracy in each — the vendor published no per-dialect numbers.",
+      "scores": {
+        "msa": null,
+        "gulf_dialect": null,
+        "saudi_context": null
+      },
+      "evidence": [
+        {
+          "claim": "Launch, dialect coverage and open model licence",
+          "value": "19 Nov 2026; Najdi/Hijazi/Gulf support; HUMAIN-Voice-Lite-80M under Apache 2.0",
+          "source": "HUMAIN newsroom",
+          "source_url": "https://www.humain.com/ar/news/humain-launches-humain-voice",
+          "date": "2026-11-19"
+        },
+        {
+          "claim": "Independent read: no accuracy figures at launch",
+          "value": "15+ dialects claimed; no quantitative ASR accuracy published",
+          "source": "Al Jazeera",
+          "source_url": "https://www.aljazeera.net/tech/2026/11/22/%d8%a3%d8%b5%d9%88%d8%a7%d8%aa-%d8%a7%d9%84%d8%b9%d8%b1%d8%a8-%d9%88%d9%84%d9%87%d8%ac%d8%a7%d8%aa%d9%87%d9%85-%d8%aa%d8%b1%d8%b3%d9%85-%d9%85%d9%84%d8%a7%d9%85%d8%ad-%d8%ac%d9%8a%d9%84",
+          "date": "2026-11-22"
+        }
+      ],
+      "scan": "content",
+      "tags": [
+        "saudi",
+        "asr",
+        "tts",
+        "voice",
+        "dialect",
+        "queued"
       ]
     }
   ]
