@@ -1881,6 +1881,14 @@ def main() -> None:
     email_src = STATIC / "email"
     if email_src.exists():
         shutil.copytree(email_src, DIST / "static" / "email", dirs_exist_ok=True)
+
+    # Root-level verification files (Google Search Console and friends) must survive a rebuild,
+    # because the build wipes dist/ before writing it.
+    verify_src = STATIC / "root"
+    if verify_src.exists():
+        for f in sorted(verify_src.iterdir()):
+            if f.is_file():
+                shutil.copyfile(f, DIST / f.name)
     write("404.html", layout("Not found | Marqab", "Page not found.", "/404.html",
                              '<div class="wrap" style="padding:80px 0"><h1>404</h1>'
                              '<p class="lede">That page is not here. Try the '

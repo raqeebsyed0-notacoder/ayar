@@ -42,7 +42,12 @@ def main() -> int:
     if not DIST.exists():
         print("dist/ missing — run site/build.py first")
         return 2
-    pages = sorted(DIST.rglob("*.html"))
+    # Google Search Console and similar verification files are plain text with an .html
+    # extension; they are not pages and must not be held to page rules.
+    pages = sorted(
+        p for p in DIST.rglob("*.html")
+        if not (p.parent == DIST and p.name.startswith("google") and "site-verification" in p.read_text(errors="ignore"))
+    )
     if not pages:
         print("no HTML generated")
         return 2

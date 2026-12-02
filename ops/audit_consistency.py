@@ -23,7 +23,8 @@ def fail(msg):
 
 
 AR_DIGITS = str.maketrans("٠١٢٣٤٥٦٧٨٩", "0123456789")
-pages = sorted(DIST.rglob("*.html"))
+# Search-engine verification files are plain text with an .html name, not pages.
+pages = sorted(p for p in DIST.rglob("*.html") if not p.name.startswith("google"))
 is_ar = lambda p: "/ar/" in str(p) or pathlib.Path(p).parent.name == "ar" or pathlib.Path(p).name == "index.html" and pathlib.Path(p).parent == DIST
 
 
