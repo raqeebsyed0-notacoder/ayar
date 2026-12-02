@@ -20,7 +20,7 @@ OUTREACH = ROOT / "data/outreach.json"
 LEADS = ROOT / "data/leads.json"
 LINKEDIN = ROOT / "data/linkedin.json"
 
-RAMP_LIMIT = 10          # AgentMail: distinct new recipients in the first week
+COLD_PER_DAY = 1         # policy: one new cold email a day, on the single Proton sender
 FOLLOW_UP_AFTER_DAYS = 3
 ROLE_LOCAL = {"contact","contact.us","hello","info","sales","support","main","deep","careers",
               "partners","customer.support","press","team","admin","office","enquiries","bd"}
@@ -64,15 +64,19 @@ def main() -> int:
     li_comments = li.get("comments", [])
 
     confirmed = [e for e in log if e.get("ok")]
-    # the AgentMail ramp only governs AgentMail; Proton sends are a different pipe
-    def via_agentmail(e):
-        return (e.get("provider") or "agentmail") == "agentmail"
-    am_ok = [e for e in confirmed if via_agentmail(e)]
-    am_fail = [e for e in log if not e.get("ok") and via_agentmail(e)]
+    # One sender since 2026-12-02: Proton Bridge as raqeeb@euphoriaexperiences.com.
+    # AgentMail rows stay in the log as history and are not counted as a live channel.
     proton_sends = [e for e in confirmed if e.get("provider") == "proton"]
     refused = [e for e in log if not e.get("ok")]
-    external = [e for e in am_ok if not str(e["to"]).endswith("agentmail.to")]
-    recips = {e["to"][0] if isinstance(e["to"], list) else e["to"] for e in external}
+    today = datetime.datetime.now(datetime.timezone.utc).date().isoformat()
+
+    def cold(e):
+        to = e["to"][0] if isinstance(e["to"], list) and e["to"] else e.get("to")
+        subj = str(e.get("subject") or "")
+        return (e.get("provider") == "proton" and to
+                and "euphoriaexperiences.com" not in str(to) and not subj.lower().startswith("re:"))
+
+    cold_today = [e for e in proton_sends if str(e.get("sent_at", ""))[:10] == today and cold(e)]
 
     with_addr = [r for r in rows if "@" in (r.get("contact_email") or "")]
     sent = [r for r in rows if (r.get("send_status") or "").startswith("sent")]
@@ -89,26 +93,18 @@ def main() -> int:
         if d >= FOLLOW_UP_AFTER_DAYS:
             followups.append((r["company"], r.get("contact_email"), d))
 
-    ramp_used = len(recips)
-    # the provider is the authority: if the most recent external attempt was refused after the
-    # last success, the ramp is closed no matter what the arithmetic suggests
-    last_ok = max((e["sent_at"] for e in external), default="")
-    last_fail = max((e["sent_at"] for e in am_fail
-                     if not str(e["to"]).endswith("agentmail.to")), default="")
-    blocked = bool(last_fail and last_fail > last_ok)
-    ramp_left = 0 if blocked else max(0, RAMP_LIMIT - ramp_used)
-    last_refusal = last_fail[:16] if last_fail else None
+    cold_left = max(0, COLD_PER_DAY - len(cold_today))
+    last_failure = max((e.get("sent_at", "") for e in refused), default="")[:16] or None
 
     summary = {
         "companies": len(rows),
         "with_address": len(with_addr),
         "need_address": len(never_addressed),
         "contacted": len(sent),
-        "distinct_recipients": ramp_used,
-        "ramp_left": ramp_left,
-        "ramp_blocked": blocked,
+        "cold_today": len(cold_today),
+        "cold_left_today": cold_left,
         "guessed_addresses": [r["company"] for r in guessed],
-        "last_refusal": last_refusal,
+        "last_failure": last_failure,
         "followups_due": followups,
         "new_leads": len(leads),
         "proton_sends": len(proton_sends),
@@ -125,11 +121,10 @@ def main() -> int:
     print(f"  with a verified address    {len(with_addr):>4}")
     print(f"  still needs an address     {len(never_addressed):>4}")
     print(f"contacted (confirmed)        {len(sent):>4}")
-    print(f"  distinct recipients used   {ramp_used:>4} / {RAMP_LIMIT} this ramp window")
-    print(f"  ramp state                 {'BLOCKED (429 on the last try)' if blocked else 'open'}")
-    print(f"  remaining on the ramp      {ramp_left:>4}")
+    print(f"cold emails today            {len(cold_today):>4} / {COLD_PER_DAY}  (one sender: raqeeb@euphoriaexperiences.com)")
+    print(f"  remaining today            {cold_left:>4}")
     print(f"replies received             {0:>4}   (inbox checked; none yet)")
-    print(f"sent via proton              {len(proton_sends):>4}   (no ramp; founder address)")
+    print(f"sent via proton (all time)   {len(proton_sends):>4}")
     print(f"LinkedIn invites sent        {len(connects):>4}   ({len(dms)} DMs, {len(li_comments)} comments)")
     if guessed:
         print(f"  addresses to discard       {len(guessed):>4}   (guessed person patterns, never send)")
@@ -142,16 +137,16 @@ def main() -> int:
     for company, email, d in followups[:5]:
         n += 1
         print(f"  {n}. follow up with {company} ({email}) — {d} days silent")
-    if ramp_left:
+    if cold_left:
         unsent = [r for r in healthy if r.get("contact_email")
-                  and not (r.get("send_status") or "").startswith("sent")][:ramp_left]
+                  and not (r.get("send_status") or "").startswith("sent")][:cold_left]
         for r in unsent:
             n += 1
-            print(f"  {n}. email {r['company']} — {r['contact_email']} (ramp slot available)")
-    elif blocked:
-        print(f"  · email is BLOCKED by the AgentMail ramp (last refusal {last_refusal}). The unblock is a second channel:")
+            print(f"  {n}. email {r['company']} — {r['contact_email']} (today's one cold send is still open)")
+    else:
+        print("  · today's one cold email is spent — no second cold send, on any transport.")
         print("      a) LinkedIn DM the named decision-maker — linkedin_bot.py dm --company X --text ...")
-        print("      b) harvest role addresses daily so the next window is not wasted")
+        print("      b) harvest role addresses daily so tomorrow's send is not wasted")
     for company, email, d in [(r["company"], r["contact_email"], 0) for r in guessed][:0]:
         pass
     if len(never_addressed) > 5:

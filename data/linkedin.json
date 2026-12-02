@@ -9,7 +9,24 @@
       "path": "sharing/compose"
     }
   ],
-  "comments": [],
+  "comments": [
+    {
+      "at": "2026-12-02T18:17:07+00:00",
+      "query": "Arabic AI Saudi",
+      "index": 0,
+      "text": "The number-grammar fix is the part I would underline. On the benchmark side the slide into fusha shows up exactly where the utterance stops being conversational, amounts, dates, invoice references, and it is a decoding problem as much as a data one. We measured the gap from the other end: the strongest open Arabic model scores 75.4% on the MSA leaderboard and lands in the low 50s on a dialect measure, and the best frontier number I could find on a Saudi dialect-and-culture rubric is 52.6%. Honest caveat on that last one: 31 items is enough to rank models, not enough to trust to one decimal. Is the glossary published anywhere, or is everyone rebuilding it privately?",
+      "via": "search",
+      "post_head": "Feed post Stuut Learn more 2d • Follow If your voice agent sounds local for 90% of the collections call, you'll have a h"
+    },
+    {
+      "at": "2026-12-02T18:17:55+00:00",
+      "query": "Gulf dialect AI",
+      "index": 0,
+      "text": "The alef forms are the quietest failure on that list: unless the alef with and without hamza collapse to one form in the index, exact matching breaks on words users consider identical, and no amount of better prompting fixes it. A question asked in Gulf dialect against a fusha source document is the same problem one level up, and the published numbers are wide: the strongest open Arabic model sits at 75.4% on the MSA leaderboard and in the low 50s on a dialect measure, so retrieval tuned on fusha text is graded on a different task from the one users hand it. One limit worth naming on our side: the only public Saudi dialect rubric I could find is 31 items, enough to rank models, not enough to trust to one decimal. For the term list, did you keep the officially approved rendering as canonical and match the variants, or normalize everything and lose the approved term?",
+      "via": "search",
+      "post_head": "Feed post Caalm-AI 2d • Follow Translating an English-first AI system into Arabic is not the same as building a bilingua"
+    }
+  ],
   "connections": [
     {
       "at": "2026-12-01T23:35:47+00:00",
@@ -29,6 +46,18 @@
       "note": "",
       "with_note": false,
       "path": "pending-confirmed"
+    },
+    {
+      "at": "2026-12-02T18:19:33+00:00",
+      "person": "https://www.linkedin.com/in/sarahalhumoud/",
+      "note": "",
+      "with_note": false
+    },
+    {
+      "at": "2026-12-02T18:19:59+00:00",
+      "person": "https://www.linkedin.com/in/yara-alzemaia-538013285/",
+      "note": "",
+      "with_note": false
     }
   ],
   "dms": [],
@@ -42,6 +71,17 @@
       "at": "2026-12-01T23:26:11+00:00",
       "query": "Arabic AI",
       "results": 2
+    }
+  ],
+  "articles": [
+    {
+      "at": "2026-12-02T14:05:00+00:00",
+      "text": "Long-form article: The licence is part of the benchmark. On what to ask an Arabic AI vendor before signing: which checkpoint you may run, which licence covers commercial use, and a dialect score with a date and source.",
+      "chars": 0,
+      "image": "ops/state/article_2026-12-02.png",
+      "verified_on_profile": true,
+      "path": "article/editor",
+      "url": "https://www.linkedin.com/pulse/licence-part-benchmark-ravoof-hussain-raqeeb-syed--smnme/"
     }
   ]
 }
