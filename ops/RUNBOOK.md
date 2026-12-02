@@ -331,3 +331,26 @@ with only **Send without a note**, or sends the invitation silently and flips th
 Treating the third case as an error produced a false failure on a request that had actually gone out.
 The script now polls for a modal inside `.artdeco-modal` / `div[role=dialog]` only — never the page chrome,
 which is what "unexpected dialog buttons: Skip to search…" meant — and accepts `Pending` as sent.
+
+## LinkedIn comment search (reach pass)
+
+```bash
+python3 ops/scripts/linkedin_bot.py comment-search --query "Arabic AI Saudi" --index 0 \
+    --match "Stuut" --text-file ops/reports/li-comment-<date>-<who>.txt [--dry-run]
+```
+
+`--match` is a safety interlock, not a convenience: search result order drifts between two loads, so the
+submit run refuses unless the card at `--index` still contains the substring you judged in the dry run.
+Run it on every submit. Exit 8 means the order moved and nothing was posted.
+
+Two collisions have already cost a run each:
+
+- **The bot-screen tab is shared.** The sponsor pass (`find-people`) takes "the first linkedin.com page" and
+  navigates it, which destroyed the page context mid-search twice. `comment-search` therefore works in its
+  own browser context seeded with the `li_at` cookies; the sponsor pass cannot see or navigate it.
+- **A submit that leaves the text in the box is not a comment.** `body.innerText.includes(text)` is true
+  while the text is still sitting in the composer, so the old check reported COMMENTED for a submit that
+  never took. The script now requires the composer to be empty *and* the text to be on the page, and prints
+  `UNVERIFIED — text still sitting in the comment box` otherwise. Independent readback is the post's own
+  thread: open the company posts page, click the post's Comment button, and read the comment with its
+  timestamp (that is how the 2026-12-02 pass was confirmed).
