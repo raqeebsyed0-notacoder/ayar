@@ -109,31 +109,37 @@ def cmd_status() -> int:
 
 
 def cmd_post(text: str, image: str | None, dry: bool) -> int:
+    """Publish a post.
+
+    LinkedIn moved the composer: the feed modal no longer opens from the "Start a post" box, and
+    /feed/?shareActive=true now redirects to /sharing/compose, whose editor is
+    div[role=textbox][contenteditable="true"] rather than a contenteditable inside a dialog.
+    Success is only ever the text appearing in the profile's own recent activity.
+    """
     d = load()
     ok, why = pace_ok(d)
     if not ok and not dry:
         print(f"REFUSED — {why}")
         return 3
-    pw, browser, page = connect()
-    page.goto("https://www.linkedin.com/feed/", wait_until="domcontentloaded")
-    time.sleep(3)
-    page.click('div[aria-label="Start a post"]', timeout=15000)
-    time.sleep(3)
 
-    pos = page.evaluate(DEEP_EDITOR_JS)
-    if not pos:
-        print("FAIL — composer editor not found")
+    pw, browser, page = connect()
+    page.goto("https://www.linkedin.com/feed/?shareActive=true", wait_until="domcontentloaded")
+    time.sleep(6)
+
+    ed = page.locator('div[role=textbox][contenteditable="true"]').first
+    if not ed.count():
+        print(f"FAIL — composer editor not found (url {page.url[:60]})")
         browser.close(); pw.stop(); return 4
-    x, y = json.loads(pos)["x"], json.loads(pos)["y"]
-    page.mouse.click(x, y)
-    time.sleep(0.6)
-    # type in chunks: LinkedIn's editor drops long pastes
-    for i in range(0, len(text), 400):
-        page.keyboard.type(text[i:i+400], delay=8)
-        time.sleep(0.3)
+    ed.click()
+    time.sleep(0.5)
+
+    # LinkedIn's editor drops long single pastes; type in chunks
+    for i in range(0, len(text), 300):
+        page.keyboard.type(text[i:i + 300], delay=5)
+        time.sleep(0.25)
+    time.sleep(1.5)
 
     if image and os.path.exists(image):
-        # attach via the hidden file input so we never depend on the file dialog
         try:
             inputs = page.locator('input[type="file"]')
             if inputs.count():
@@ -146,352 +152,41 @@ def cmd_post(text: str, image: str | None, dry: bool) -> int:
     if dry:
         print("DRY RUN — text typed into the composer, not posted:")
         print(text[:400])
-        page.keyboard.press("Escape"); time.sleep(1)
         browser.close(); pw.stop()
         return 0
 
-    # a composer left open by an earlier attempt blocks the feed; clear it first
-    if page.evaluate("!!document.querySelector('div[role=dialog]')"):
-        page.keyboard.press("Escape")
-        time.sleep(1)
-        page.evaluate(r"""() => {const b=[...document.querySelectorAll('button')]
-          .find(el=>/discard/i.test(el.innerText||'')); if(b) b.click();}""")
-        time.sleep(1.5)
-
-    def click_post() -> bool:
-        for sel in ('div[role="dialog"] button.artdeco-button--primary',
-                    'div[role="dialog"] button[aria-label*="Post"]',
-                    'button.share-actions__primary-action'):
-            try:
-                btn = page.locator(sel).first
-                if btn.count() and btn.is_visible():
-                    btn.click(timeout=8000)
-                    return True
-            except Exception:
-                continue
-        return bool(page.evaluate(DEEP_BUTTON_JS % json.dumps("post")))
-
-    posted = click_post()
-    if not posted:
+    btn = page.locator('button:has-text("Post")').first
+    if not btn.count():
         print("FAIL — Post button not found")
         browser.close(); pw.stop(); return 5
+    if btn.is_disabled():
+        print("FAIL — Post button still disabled after typing (over the account limit?)")
+        browser.close(); pw.stop(); return 6
+    btn.click()
+    time.sleep(8)
 
-    # the dialog closing is the only honest success signal; the composer also contains the text
-    closed = False
-    for _ in range(12):
-        time.sleep(2)
-        if not page.evaluate("!!document.querySelector('div[role=dialog]')"):
-            closed = True
-            break
-    time.sleep(3)
-
-    snippet = text.strip().splitlines()[0][:60]
-    in_feed = False
-    try:
-        in_feed = page.evaluate(
-            r"""(s) => {const posts=[...document.querySelectorAll('.feed-shared-update-v2')];
-              return posts.some(p => (p.innerText||'').includes(s));}""", snippet)
-    except Exception:
-        pass
-
-    dialog_open = page.evaluate("!!document.querySelector('div[role=dialog]')")
-    appeared = in_feed
+    # verify on the profile, not on the page we just left
+    snippet = text.strip().splitlines()[0][:50]
+    page.goto("https://www.linkedin.com/in/ravoof-hussain-raqeeb-syed-0104931b2/recent-activity/all/",
+              wait_until="domcontentloaded")
+    time.sleep(6)
+    appeared = page.evaluate("(s) => (document.body.innerText||'').includes(s)", snippet)
 
     entry = {"at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
              "text": text, "chars": len(text), "image": image,
-             "dialog_open_after": dialog_open, "appeared_in_feed": appeared}
-    if appeared and not dialog_open:
-        d["posts"].append(entry); save(d)
-        print(f"POSTED — {len(text)} chars, confirmed in feed. {snippet!r}")
-        rc = 0
+             "verified_on_profile": appeared, "path": "sharing/compose"}
+    if appeared:
+        d.setdefault("posts", []).append(entry)
+        save(d)
+        print(f"POSTED — {len(text)} chars, verified on the profile")
     else:
-        print(f"UNVERIFIED — dialog_open={dialog_open} appeared={appeared}; not recorded as a post")
-        rc = 6
-    browser.close(); pw.stop()
-    return rc
+        print("UNVERIFIED — composer accepted the text but the post is not on the profile; not recorded")
+        browser.close(); pw.stop()
+        return 7
 
-
-
-def cmd_search(query: str, limit: int = 10) -> int:
-    """Find recent LinkedIn posts worth commenting on, newest first."""
-    import urllib.parse
-    pw, browser, page = connect()
-    url = ("https://www.linkedin.com/search/results/content/?keywords="
-           + urllib.parse.quote(query) + "&datePosted=%22past-week%22&sortBy=%22date_posted%22")
-    page.goto(url, wait_until="domcontentloaded")
-    time.sleep(6)
-    rows = page.evaluate(r"""([n, company]) => {
-      const seen = new Set(), out = [];
-      const links = [...document.querySelectorAll('a[href*="/feed/update/"], a[href*="urn:li:activity"]')];
-      for (const a of links) {
-        if (out.length >= n) break;
-        const href = a.href.split('?')[0];
-        if (seen.has(href)) continue;
-        seen.add(href);
-        let box = a;
-        for (let i = 0; i < 6 && box.parentElement; i++) box = box.parentElement;
-        const text = (box.innerText || '').replace(/\s+/g, ' ').trim();
-        if (text.length < 80) continue;
-        out.push({url: href, text: text.slice(0, 260)});
-      }
-      return {count: links.length, items: out};
-    }""", [limit, company])
-    d = load()
-    d.setdefault("searches", []).append({"at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-                                         "query": query, "results": len(rows)})
-    save(d)
-    print(f"matched {rows.get('count', 0)} post links")
-    print(json.dumps(rows.get("items", []), ensure_ascii=False, indent=1))
-    rows = rows.get("items", [])
     browser.close(); pw.stop()
     return 0
 
-
-
-
-def cmd_connect(person_url: str, note: str, dry: bool) -> int:
-    """Send a connection request with a note when LinkedIn offers one, otherwise without.
-
-    The Connect button sits far below the fold on a profile, so it must be scrolled to before
-    it can be clicked — a coordinate click at the pre-scroll position hits nothing.
-    """
-    if len(note) > 300:
-        print(f"FAIL — note is {len(note)} chars, limit is 300")
-        return 3
-    pw, browser, page = connect()
-    page.goto(person_url, wait_until="domcontentloaded")
-    time.sleep(5)
-    clicked = page.evaluate(r"""() => {
-      const cands = [...document.querySelectorAll('button, a')].filter(el => {
-        if (el.offsetParent === null) return false;
-        const t = (el.innerText || '').trim().toLowerCase();
-        const a = (el.getAttribute('aria-label') || '').toLowerCase();
-        return t === 'connect' || /invite .* to connect/.test(a);
-      });
-      if (!cands.length) return 'none';
-      const el = cands[0];
-      el.scrollIntoView({block: 'center'});
-      el.click();
-      return 'clicked';
-    }""")
-    if clicked == 'none':
-        print("FAIL — no visible Connect control (already connected, or following only)")
-        browser.close(); pw.stop(); return 4
-    time.sleep(2.5)
-
-    def visible_buttons():
-        # only buttons inside a live dialog/modal, never the page chrome
-        return page.evaluate(r"""() => {
-          const scope = document.querySelector('.artdeco-modal, div[role=dialog]:not([aria-hidden=true])') || null;
-          if (!scope) return [];
-          return [...scope.querySelectorAll('button')]
-            .filter(b => b.offsetParent !== null && (b.innerText || '').trim())
-            .map(b => (b.innerText || '').trim());
-        }""")
-
-    def pending():
-        return page.evaluate(r"""() => /pending/i.test((document.body.innerText || '').slice(0, 3000))""")
-
-    labels = []
-    for _ in range(4):
-        labels = visible_buttons()
-        if labels or pending():
-            break
-        page.evaluate(r"""() => {const b=[...document.querySelectorAll('button,a')].filter(el=>{
-          if (el.offsetParent === null) return false;
-          const t=(el.innerText||'').trim().toLowerCase(); const a=(el.getAttribute('aria-label')||'').toLowerCase();
-          return t==='connect' || /invite .* to connect/.test(a);}); if(b.length){b[0].scrollIntoView({block:'center'}); b[0].click();}}""")
-        time.sleep(2.5)
-
-    if not labels and pending():
-        d = load(); d.setdefault("connections", []).append(
-            {"at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-             "person": person_url, "note": "", "with_note": False, "path": "no-dialog"})
-        save(d)
-        print("SENT — invitation recorded as Pending (LinkedIn sent it without opening a dialog)")
-        browser.close(); pw.stop(); return 0
-
-    labels = visible_buttons()
-    has_note = any(l.lower() == "add a note" for l in labels)
-    if has_note:
-        page.get_by_role("button", name="Add a note", exact=True).first.click()
-        time.sleep(1.5)
-        ed = page.query_selector('textarea, div[contenteditable="true"]')
-        if not ed:
-            print("FAIL — note field did not open")
-            browser.close(); pw.stop(); return 5
-        ed.click(); time.sleep(0.3)
-        page.keyboard.type(note, delay=12)
-        if dry:
-            print("DRY RUN — note typed in the invitation box, not sent:\n" + note)
-            page.keyboard.press("Escape"); time.sleep(1)
-            browser.close(); pw.stop(); return 0
-        page.get_by_role("button", name="Send invitation", exact=False).first.click()
-        time.sleep(3)
-        d = load(); d.setdefault("connections", []).append(
-            {"at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-             "person": person_url, "note": note, "with_note": True})
-        save(d)
-        print("SENT — invitation with note")
-        browser.close(); pw.stop(); return 0
-
-    send_plain = [l for l in labels if l.lower() == "send without a note"]
-    if send_plain:
-        if dry:
-            print("DRY RUN — LinkedIn offers no note field here; would send a bare invitation")
-            page.keyboard.press("Escape"); time.sleep(1)
-            browser.close(); pw.stop(); return 0
-        page.get_by_role("button", name="Send without a note", exact=True).first.click()
-        time.sleep(3)
-        d = load(); d.setdefault("connections", []).append(
-            {"at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-             "person": person_url, "note": "", "with_note": False})
-        save(d)
-        print("SENT — invitation without a note (LinkedIn offered no note field)")
-        browser.close(); pw.stop(); return 0
-
-    print(f"FAIL — unexpected dialog buttons: {labels[:8]}")
-    browser.close(); pw.stop(); return 6
-
-
-def cmd_find_people(company: str, limit: int = 5) -> int:
-    """Find named decision-makers at a company (profile links, title)."""
-    import urllib.parse
-    pw, browser, page = connect()
-    q = urllib.parse.quote(company)
-    page.goto(f"https://www.linkedin.com/search/results/people/?keywords={q}", wait_until="domcontentloaded")
-    time.sleep(6)
-    rows = page.evaluate(r"""([n, company]) => {
-      const seen = new Set(), out = [];
-      document.querySelectorAll('a[href*="/in/"]').forEach(a => {
-        if (out.length >= n) return;
-        const href = a.href.split('?')[0];
-        if (seen.has(href) || href.includes('/in/me')) return;
-        seen.add(href);
-        let box = a;
-        for (let i = 0; i < 5 && box.parentElement; i++) box = box.parentElement;
-        const t = (box.innerText || '').replace(/\s+/g, ' ').trim();
-        if (t.length < 10) return;
-        if (!t.toLowerCase().includes(company.toLowerCase())) return;
-        out.push({url: href, text: t.slice(0, 160)});
-      });
-      return out;
-    }""", [limit, company])
-    print(json.dumps(rows, ensure_ascii=False, indent=1))
-    browser.close(); pw.stop()
-    return 0
-
-
-def cmd_dm(person_url: str, text: str, dry: bool) -> int:
-    """Send a LinkedIn message to one profile. Refuses if LinkedIn gates it behind InMail."""
-    pw, browser, page = connect()
-    page.goto(person_url, wait_until="domcontentloaded")
-    time.sleep(5)
-    clicked = page.evaluate(r"""() => {
-      const btns = [...document.querySelectorAll('button, a')].filter(b =>
-        /^message$/i.test((b.innerText || '').trim()) || /message/i.test(b.getAttribute('aria-label') || ''));
-      if (!btns.length) return 'no-button';
-      btns[0].click();
-      return 'clicked';
-    }""")
-    if clicked == 'no-button':
-        print("FAIL — no Message control on this profile (needs InMail or a connection)")
-        browser.close(); pw.stop(); return 4
-    time.sleep(2.5)
-    gated = page.evaluate(r"""() => /inmail|premium|upgrade/i.test(document.body.innerText.slice(0, 4000))""")
-    editor = page.query_selector('div[contenteditable="true"]')
-    if not editor or gated:
-        print("FAIL — message composer unavailable (InMail/premium gate)")
-        browser.close(); pw.stop(); return 5
-    editor.click(); time.sleep(0.4)
-    page.keyboard.type(text, delay=14)
-    if dry:
-        print("DRY RUN — typed into the LinkedIn message box, not sent:\n" + text)
-        page.keyboard.press("Escape"); time.sleep(1)
-        browser.close(); pw.stop(); return 0
-    page.keyboard.press("Enter")
-    time.sleep(4)
-    landed = page.evaluate("(t) => document.body.innerText.includes(t)", text[:30])
-    if landed:
-        d = load(); d.setdefault("dms", []).append(
-            {"at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "person": person_url, "text": text})
-        save(d)
-        print("SENT — message visible in the thread")
-    else:
-        print("UNVERIFIED — message text not found after send")
-    browser.close(); pw.stop()
-    return 0 if landed else 6
-
-def cmd_comment_search(query: str, index: int, text: str, dry: bool) -> int:
-    """Comment on the Nth post of a LinkedIn search, without needing its permalink.
-
-    LinkedIn's 2026 search results are server-driven and do not expose /feed/update/ links,
-    so the comment is written inside the result card itself.
-    """
-    import urllib.parse
-    pw, browser, page = connect()
-    page.goto("https://www.linkedin.com/search/results/content/?keywords=" + urllib.parse.quote(query)
-              + "&datePosted=%22past-week%22", wait_until="domcontentloaded")
-    time.sleep(6)
-    posts = page.evaluate(r"""() => {
-      const cands = [...document.querySelectorAll('div')].filter(el => {
-        const t = (el.innerText || '');
-        if (!t.startsWith('Feed post') || t.length < 300) return false;
-        if (!el.querySelector('button[aria-label*="Comment" i]')) return false;
-        // keep the deepest container so we do not pick a wrapper of all results
-        return ![...el.querySelectorAll('div')].some(c => (c.innerText || '').startsWith('Feed post')
-          && c.innerText.length > 300 && c.querySelector('button[aria-label*="Comment" i]'));
-      });
-      return cands.map(c => (c.innerText || '').replace(/\s+/g, ' ').slice(0, 220));
-    }""")
-    print(f"posts found: {len(posts)}")
-    for i, preview in enumerate(posts[:5]):
-        print(f"  [{i}] {preview[:150]}")
-    if index >= len(posts):
-        print("FAIL — index out of range")
-        browser.close(); pw.stop(); return 4
-
-    ok = page.evaluate("""(idx) => {
-      const cands = [...document.querySelectorAll('div')].filter(el => {
-        const t = (el.innerText || '');
-        if (!t.startsWith('Feed post') || t.length < 300) return false;
-        if (!el.querySelector('button[aria-label*="Comment" i]')) return false;
-        return ![...el.querySelectorAll('div')].some(c => (c.innerText || '').startsWith('Feed post')
-          && c.innerText.length > 300 && c.querySelector('button[aria-label*="Comment" i]'));
-      });
-      const el = cands[idx];
-      if (!el) return false;
-      el.scrollIntoView({block: 'center'});
-      el.querySelector('button[aria-label*="Comment" i]').click();
-      return true;
-    }""", index)
-    if not ok:
-        print("FAIL — could not open the comment box")
-        browser.close(); pw.stop(); return 5
-    time.sleep(2.5)
-    editor = page.query_selector('div[contenteditable="true"]:focus, div[contenteditable="true"]')
-    if not editor:
-        print("FAIL — no comment editor")
-        browser.close(); pw.stop(); return 6
-    editor.click(); time.sleep(0.4)
-    page.keyboard.type(text, delay=12)
-    if dry:
-        print("DRY RUN — typed into the comment box, not submitted:\n" + text)
-        page.keyboard.press("Escape"); time.sleep(1)
-        browser.close(); pw.stop(); return 0
-    page.keyboard.press("Control+Return")
-    time.sleep(5)
-    landed = page.evaluate("(t) => document.body.innerText.includes(t)", text[:40])
-    if landed:
-        d = load(); d.setdefault("comments", []).append(
-            {"at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-             "query": query, "index": index, "text": text, "via": "search"})
-        save(d)
-        print("COMMENTED — visible in the result card")
-    else:
-        print("UNVERIFIED — not found on the page")
-    browser.close(); pw.stop()
-    return 0 if landed else 7
 
 def cmd_comment(url: str, text: str) -> int:
     pw, browser, page = connect()

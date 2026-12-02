@@ -1,0 +1,8 @@
+{"text": "Thanks, this is interesting. Can you send the rate card and a call slot next week?", "intent": "asks a question"}
+{"text": "We are not in a position to sponsor anything this quarter. Please follow up in Q2.", "intent": "not now"}
+{"text": "Please remove me from this list.", "intent": "stop contacting"}
+{"text": "Not the right person, I lead engineering. Our marketing team handles sponsorships.", "intent": "wrong person"}
+{"text": "This is exactly the gap we keep hitting. What would the founding package include?", "intent": "positive interest"}
+{"text": "Could you share one example of a dialect result you published?", "intent": "asks a question"}
+{"text": "No thanks.", "intent": "stop contacting"}
+{"text": "Keen. Send the details.", "intent": "positive interest"}
