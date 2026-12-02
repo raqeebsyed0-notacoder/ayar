@@ -30,6 +30,9 @@ NEWSLETTER_PROVIDER = os.environ.get("NEWSLETTER_PROVIDER", "beehiiv")
 FOUNDER_EMAIL = os.environ.get("MARQAB_EMAIL", "raqeeb@euphoriaexperiences.com")
 TAGLINE = "Tested AI that works in real Saudi Arabic"
 TODAY = "2026-12-02"
+# Deploy marker: publish.sh reads this back from the live site to prove the build it sees
+# is the build it just made. Without it a "deployed" claim rests on the host's word.
+BUILD_ID = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 sys_path_insert = None
 import sys
@@ -227,7 +230,7 @@ def layout(title: str, desc: str, path: str, body: str, schema: list | None = No
     brand_text = "مرقب" if lang == "ar" else SITE_NAME
     footer_html = (
         '<div class="wrap"><div><strong>مرقب</strong> — اختبار أدوات الذكاء الاصطناعي للعربية السعودية والخليجية.<br>'
-        '<span class="small">مستقل. كل رقم بمصدر أو موسوم بأنه غير مختبر. آخر تحديث: ١ ديسمبر ٢٠٢٦.<br>تعارض المصالح: الرعاية موسومة، وبحد أقصى ستة مواضع، ومستثناة من المقارنة وواجهة JSON وملف llms.txt. لا درجة ولا ترتيب ولا حكم للبيع.</span></div>'
+        f'<span class="small">مستقل. كل رقم بمصدر أو موسوم بأنه غير مختبر. آخر تحديث: {ar_date(TODAY)}.<br>تعارض المصالح: الرعاية موسومة، وبحد أقصى ستة مواضع، ومستثناة من المقارنة وواجهة JSON وملف llms.txt. لا درجة ولا ترتيب ولا حكم للبيع.</span></div>'
         '<div class="small"><a href="/ar/methodology/">المنهجية</a> · <a href="/ar/about/">عن مرقب</a> · '
         '<a href="/ar/sponsor/">للرعاة</a> · <a href="/llms.txt">llms.txt</a> · <a href="/rss.xml">RSS</a></div></div>'
         if lang == "ar" else
@@ -242,6 +245,7 @@ def layout(title: str, desc: str, path: str, body: str, schema: list | None = No
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
+<meta name="marqab-build" content="{BUILD_ID}">
 <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
 <link rel="canonical" href="{canonical}">
 {ar_alt}
@@ -1116,6 +1120,16 @@ def ar_country(c: str) -> str:
 
 def ar_digits(value) -> str:
     return str(value).translate(str.maketrans("0123456789", "٠١٢٣٤٥٦٧٨٩"))
+
+
+_AR_MONTHS = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو",
+              "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"]
+
+
+def ar_date(iso: str) -> str:
+    """2026-12-02 -> ٢ ديسمبر ٢٠٢٦ — one human date format per locale, derived from the data date."""
+    y, m, d = (int(x) for x in iso.split("-"))
+    return f"{ar_digits(d)} {_AR_MONTHS[m - 1]} {ar_digits(y)}"
 
 
 def build_ar_home_v2(tools, prompts, path="/") -> str:
