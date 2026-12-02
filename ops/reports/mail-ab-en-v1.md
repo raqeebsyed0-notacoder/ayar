@@ -1,3 +1,7 @@
+<!-- APPROVED by the Founder, 2026-12-03. Arabic first, then the English mirror. Use verbatim:
+     substitute only the person's name, the company and its one factual hook. Arabic is RTL — it is
+     set by ops/footer.py, never retyped by hand. No score or percentage that is not in data/. -->
+
 مرحباً كارل،
 
 أكتب إليك من مرقب، منصة اختبار مستقلة للعربية التي يتحدثها الناس فعلًا. سؤالي واحد، وأقدّر أن يكون الجواب صريحًا: كيف تقيسون دقة موزن في اللهجة النجدية، ومن قاسها لكم من جهة مستقلة؟
