@@ -24,7 +24,7 @@ check.
 | Positioning | `product-marketing` | one-page position, category, differentiation | a stranger repeats it back in one sentence |
 | ICP | `customer-research` | 3 segments with the words they use | 10 real quotes per segment, sourced |
 | Offer | `offers`, `pricing` | founding slot SAR 500–750/month, billed quarterly (SAR 1,500–2,250) with a monthly option | 3 slots filled or price re-tested |
-| Cold email | `cold-email` | 1 send/day, one follow-up at +3 days | reply rate per 20 sends |
+| Cold email | `cold-email` | up to 15 sends/day (Founder ruling 2026-12-03), one follow-up at +3 days | reply rate per 20 sends |
 | Prospecting | `prospecting` | 5 qualified companies/day from Apollo | verified address + named human |
 | Content | `content-strategy` | quarterly theme → weekly slot | publish rate, not ideas |
 | SEO / AI search | `seo-audit`, `ai-seo`, `schema` | one page per dialect benchmark + Q&A schema | indexed, cited by an LLM, or rewritten |
@@ -57,7 +57,7 @@ What runs every day, whether or not anything else happens:
 - **X** — one post minimum, two maximum (the cap that already exists in the cron).
 - **Reddit** — one comment in an Arabic/LLM thread, no link in the first comment. A post 2–3× a week,
   because the account is new and the last post was filtered from /new.
-- **Email** — at most one cold send per day from `raqeeb@euphoriaexperiences.com`, one follow-up at
+- **Email** — up to 15 cold sends per day from `raqeeb@euphoriaexperiences.com`, one follow-up at
   +3 days, and same-day handling of any reply.
 - **Inbox + engagement** — replies triaged within the day; comments answered in the same thread.
 
@@ -106,7 +106,7 @@ re-tested at SAR 500 before any discount is offered.
 
 - No invented number, ever; every claim carries a date and a source.
 - Sponsored placements never touch scores or rankings.
-- One sender, one cold email a day. A founder reply closes the thread.
+- One sender, up to 15 cold emails a day, a stop on the first bounce. A founder reply closes the thread.
 - Arabic is authored, not translated; English and Arabic stay separate assets.
 - Every asset ends with the same line: no score without a source, no rank for sale.
 

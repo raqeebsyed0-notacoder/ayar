@@ -20,7 +20,7 @@ OUTREACH = ROOT / "data/outreach.json"
 LEADS = ROOT / "data/leads.json"
 LINKEDIN = ROOT / "data/linkedin.json"
 
-COLD_PER_DAY = 1         # policy: one new cold email a day, on the single Proton sender
+COLD_PER_DAY = 15        # Founder ruling 2026-12-03: 15 new cold emails a day; one sender, always verified
 FOLLOW_UP_AFTER_DAYS = 3
 ROLE_LOCAL = {"contact","contact.us","hello","info","sales","support","main","deep","careers",
               "partners","customer.support","press","team","admin","office","enquiries","bd"}
