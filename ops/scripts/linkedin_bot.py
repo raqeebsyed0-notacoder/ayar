@@ -150,21 +150,52 @@ def cmd_post(text: str, image: str | None, dry: bool) -> int:
         browser.close(); pw.stop()
         return 0
 
-    clicked = page.evaluate(DEEP_BUTTON_JS % json.dumps("post"))
-    if not clicked:
+    # a composer left open by an earlier attempt blocks the feed; clear it first
+    if page.evaluate("!!document.querySelector('div[role=dialog]')"):
+        page.keyboard.press("Escape")
+        time.sleep(1)
+        page.evaluate(r"""() => {const b=[...document.querySelectorAll('button')]
+          .find(el=>/discard/i.test(el.innerText||'')); if(b) b.click();}""")
+        time.sleep(1.5)
+
+    def click_post() -> bool:
+        for sel in ('div[role="dialog"] button.artdeco-button--primary',
+                    'div[role="dialog"] button[aria-label*="Post"]',
+                    'button.share-actions__primary-action'):
+            try:
+                btn = page.locator(sel).first
+                if btn.count() and btn.is_visible():
+                    btn.click(timeout=8000)
+                    return True
+            except Exception:
+                continue
+        return bool(page.evaluate(DEEP_BUTTON_JS % json.dumps("post")))
+
+    posted = click_post()
+    if not posted:
         print("FAIL — Post button not found")
         browser.close(); pw.stop(); return 5
-    time.sleep(6)
 
-    dialog_open = page.evaluate("!!document.querySelector('div[role=\"dialog\"]')")
+    # the dialog closing is the only honest success signal; the composer also contains the text
+    closed = False
+    for _ in range(12):
+        time.sleep(2)
+        if not page.evaluate("!!document.querySelector('div[role=dialog]')"):
+            closed = True
+            break
+    time.sleep(3)
+
     snippet = text.strip().splitlines()[0][:60]
-    appeared = False
+    in_feed = False
     try:
-        page.wait_for_function(
-            "(s) => document.body.innerText.includes(s)", arg=snippet, timeout=20000)
-        appeared = True
+        in_feed = page.evaluate(
+            r"""(s) => {const posts=[...document.querySelectorAll('.feed-shared-update-v2')];
+              return posts.some(p => (p.innerText||'').includes(s));}""", snippet)
     except Exception:
         pass
+
+    dialog_open = page.evaluate("!!document.querySelector('div[role=dialog]')")
+    appeared = in_feed
 
     entry = {"at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
              "text": text, "chars": len(text), "image": image,

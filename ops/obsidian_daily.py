@@ -90,6 +90,30 @@ def cron_state() -> dict:
     return {"active": len(active), "paused": len(jobs) - len(active), "failing": failing}
 
 
+def today_commits() -> list[str]:
+    try:
+        out = subprocess.run(["git", "log", "--since=midnight", "--pretty=%h %s"],
+                             cwd=ROOT, capture_output=True, text=True, timeout=30).stdout
+        return [l for l in out.splitlines() if l.strip()][:8]
+    except Exception:
+        return []
+
+
+def published_today() -> list[str]:
+    items = []
+    li = read_json("data/linkedin.json", {})
+    for key, label in (("posts", "LinkedIn post"), ("comments", "LinkedIn comment"), ("connections", "LinkedIn invitation")):
+        for e in li.get(key, []):
+            if str(e.get("at", ""))[:10] == TODAY:
+                detail = (e.get("text") or e.get("person") or "").split("\n")[0][:80]
+                items.append(f"{label}: {detail}")
+    x = read_json("data/x.json", {})
+    for e in x.get("posts", []):
+        if str(e.get("at", ""))[:10] == TODAY:
+            items.append("X post: " + (e.get("text") or "").split("\n")[0][:80])
+    return items
+
+
 def labs() -> list[str]:
     d = ROOT / "data/lab_runs"
     return sorted(p.stem for p in d.glob("*.json")) if d.exists() else []
@@ -165,6 +189,14 @@ AgentMail ramp: **{'BLOCKED' if p['blocked'] else 'open'}**. {'Email is closed b
 | Tools: sourced / lab-tested / queued | {t.get('sourced',0)} / {t.get('verified',0)} / {t.get('queued',0)} of {t.get('total',0)} |
 | Machine surfaces | `/llms.txt`, `/llms-full.txt`, `/rss.xml`, `/api/tools.json` |
 | Languages | Arabic at `/`, English at `/en/`, switch preserves the route |
+
+## What changed on the site today
+
+{chr(10).join('- `' + c + '`' for c in today_commits()) if today_commits() else '- no commits today'}
+
+## Published today
+
+{chr(10).join('- ' + i for i in published_today()) if published_today() else '- nothing published yet today'}
 
 ## Operations
 
