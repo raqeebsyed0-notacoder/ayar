@@ -1028,3 +1028,12 @@ header.site .wrap{height:auto;min-height:68px}
   td{overflow-wrap:break-word;word-break:normal}
   .table-scroll table:has(thead th:nth-child(4)){min-width:560px}
 }
+
+/* v10.5 — the pinned column reads as a boundary, so a half-visible header behind it is
+   understood as scrolled content, not as a broken label */
+@media(max-width:640px){
+  .table-scroll th:first-child,.table-scroll td:first-child,
+  .tablewrap th:first-child,.tablewrap td:first-child{box-shadow:6px 0 8px -6px rgba(20,32,29,.30)}
+  html[dir="rtl"] .table-scroll th:first-child,html[dir="rtl"] .table-scroll td:first-child,
+  html[dir="rtl"] .tablewrap th:first-child,html[dir="rtl"] .tablewrap td:first-child{box-shadow:-6px 0 8px -6px rgba(20,32,29,.30)}
+}
