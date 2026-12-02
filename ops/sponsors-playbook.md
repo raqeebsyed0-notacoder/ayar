@@ -115,5 +115,6 @@ Never solicit, ever:
 2. **Read the price, do not remember it.** Every draft quotes the founding structure from the live
    `/sponsor/` page: 40% off list, first three sponsors, three-month commitment, per placement.
    A number that is not on that page does not go in an email.
-3. **One sender.** `ops/mail.py` from `betterbell398@agentmail.to` is the only path; the AgentMail
-   recipient ramp governs volume, and a 429 means stop and queue, never retry in a loop.
+3. **One sender.** `ops/mail.py` from `raqeeb@euphoriaexperiences.com` (Proton Bridge) is the only
+   path. The one-new-cold-email-per-day cap holds; a delivery error or bounce means stop and queue,
+   never retry in a loop.

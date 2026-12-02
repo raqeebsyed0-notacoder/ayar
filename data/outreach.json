@@ -395,5 +395,34 @@
     "thread_id": null,
     "sent_at": "2026-12-02T05:17:35Z",
     "ok": true
+  },
+  {
+    "from": "raqeeb@euphoriaexperiences.com",
+    "to": [
+      "karim@silma.ai"
+    ],
+    "subject": "Re: SILMA: one question about Arabic dialect",
+    "chars": 60,
+    "status": 200,
+    "provider": "proton",
+    "message_id": "<179622008495.432228.506469309752252679@euphoriaexperiences.com>",
+    "thread_id": null,
+    "sent_at": "2026-12-02T14:01:28Z",
+    "ok": true
+  },
+  {
+    "from": "raqeeb@euphoriaexperiences.com",
+    "to": [
+      "raqeeb@euphoriaexperiences.com"
+    ],
+    "cc": null,
+    "subject": "Marqab mail switch — send/receive test",
+    "chars": 210,
+    "status": 250,
+    "provider": "proton",
+    "message_id": "<179623426651.818999.4491598672570318141@euphoriaexperiences.com>",
+    "thread_id": null,
+    "sent_at": "2026-12-02T17:57:48Z",
+    "ok": true
   }
 ]

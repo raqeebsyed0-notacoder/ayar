@@ -411,14 +411,14 @@ def sponsor_ticker(lang: str = "en") -> str:
   <p class="sp-placement"><strong id="sp-placement">—</strong> · <span id="sp-rate">—</span></p>
   <p class="small">{body_txt}</p>
   <p class="sponsor-actions"><a class="btn accent" href="/sponsor/">{"الأسعار" if ar else cta}</a>
-  <a class="btn ghost" id="sp-mail" href="mailto:betterbell398@agentmail.to?subject=Sponsorship%20inquiry">{mail}</a></p>
+  <a class="btn ghost" id="sp-mail" href="mailto:raqeeb@euphoriaexperiences.com?subject=Sponsorship%20inquiry">{mail}</a></p>
 </dialog>
 <script>(function(){{var d=document.getElementById('sponsor-modal');if(!d||!d.showModal)return;
 document.querySelectorAll('a.tk-open').forEach(function(b){{b.addEventListener('click',function(ev){{ev.preventDefault();
 document.getElementById('sp-placement').textContent=b.dataset.placement;
 document.getElementById('sp-rate').textContent=b.dataset.rate?('SAR '+b.dataset.rate+'/mo'):'';
 var m=document.getElementById('sp-mail');
-m.href='mailto:betterbell398@agentmail.to?subject='+encodeURIComponent('Sponsorship inquiry — '+b.dataset.placement);
+m.href='mailto:raqeeb@euphoriaexperiences.com?subject='+encodeURIComponent('Sponsorship inquiry — '+b.dataset.placement);
 d.showModal();}});}});}})();</script>"""
 
 
@@ -963,7 +963,7 @@ def build_page(slug: str) -> str:
 <h1>{esc(p['h1'])}</h1>
 <p class="updated">Updated {esc(p.get('updated', TODAY))}</p>
 {sponsor_ticker("en") if slug == "sponsor" else ""}
-{'<div id="inquire" class="note" style="margin:8px 0 22px"><h2 style="margin:0 0 8px">Claim a founding slot</h2><p style="margin:0 0 10px">Three founding placements, three months, 40% off list, per placement, no bundle. Email the founder with the placement you want and we will reply with availability, the exact placement page, and the disclosure line that will appear with it.</p><p style="margin:0"><a class="btn accent" href="mailto:betterbell398@agentmail.to?subject=Founding%20sponsor%20slot">Email the founder</a> <a class="btn ghost" href="/methodology/">What sponsorship cannot buy</a></p></div>' if slug == "sponsor" else ""}
+{'<div id="inquire" class="note" style="margin:8px 0 22px"><h2 style="margin:0 0 8px">Claim a founding slot</h2><p style="margin:0 0 10px">Three founding placements, three months, 40% off list, per placement, no bundle. Email the founder with the placement you want and we will reply with availability, the exact placement page, and the disclosure line that will appear with it.</p><p style="margin:0"><a class="btn accent" href="mailto:raqeeb@euphoriaexperiences.com?subject=Founding%20sponsor%20slot">Email the founder</a> <a class="btn ghost" href="/methodology/">What sponsorship cannot buy</a></p></div>' if slug == "sponsor" else ""}
 {md(p['body'].replace('{{CHANGELOG_LATEST}}', _changelog_latest()))}
 {_cite_methodology() if slug == 'methodology' else ''}
 </div>"""

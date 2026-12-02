@@ -145,13 +145,21 @@ Deliberately **not** doing: display ads (destroys the reading experience and the
 - **A 200 is not a healthy listing.** On 2026-12-02 three tools were alive by status code and wrong by content: `huggingface.co/inceptionai` renders an "org not operational, models 0" placeholder, and ALLaM/SILMA/Command R7B all redirected to renamed orgs. The scan now fingerprints HF model cards through the API (`scan: "hf"`) instead of hashing rendered HTML, so a licence or card edit shows up and download counters do not.
 - **Publishing proves itself.** `site/build.py` emits `<meta name="marqab-build" content="<UTC>">`; `ops/publish.sh` reads it back from the live site and fails if the live build is older than the local one. Never report a deploy as done from the host's "deployed" line alone.
 
-## Marketing mailbox (verified 2026-12-01)
+## Marketing mailbox (switched 2026-12-02)
 
-- Address: `betterbell398@agentmail.to` (AgentMail, org 752c0e44-…). Key lives in `marqab/.env` as `AGENTMAIL_MARKETING_API_KEY` (gitignored, 0600). Never commit it, never print it.
-- Proof of both directions: a scripted send to the address returned `message_id 010001a233761288-…` and the same message appeared in `ops/mail.py inbox`. The CLI is `python3 ops/mail.py whoami|inbox|send|log`; every send is appended to `data/outreach.json`.
-- First real outreach: HUMAIN (`connect@humain.ai`), 2026-12-01, message id `010001a233764c6d-…`. The message asks two factual questions about ALLaM dialect scoring and offers a public correction path; it carries an opt-out line.
-- Sending policy until the mailbox has reputation: **max 1 new cold email per day**, always personalised, always with an opt-out line, never a bulk template. Reply "stop" is honoured permanently. No auto-replies — the daily inbox job only reports.
-- `data/outreach.json` is the only source of truth for "sent": a send without a `message_id` there did not happen.
+- Address: `raqeeb@euphoriaexperiences.com` — the founder's Proton mailbox, served by
+  `protonmail-bridge.service` on loopback (SMTP 1025, IMAP 1143). `ops/mail.py whoami` prints the
+  identity and the inbox count; it never prints the Bridge password. AgentMail and
+  `betterbell398@agentmail.to` are retired — no key, no API path, no second provider.
+- Proof of both directions, 2026-12-02: a scripted send to the same address returned message id
+  `<179623426651.…@euphoriaexperiences.com>` and the message appeared in `ops/mail.py inbox` with
+  `From: Raqeeb Syed <raqeeb@euphoriaexperiences.com>`.
+- CLI: `python3 ops/mail.py whoami|inbox|send|log`; every send is appended to `data/outreach.json`
+  with `provider: proton`, a `status: 250` and its message id. A send without an id there did not happen.
+- Sending policy: **max 1 new cold email per day**, always personalised, always with an opt-out line,
+  never a bulk template. A delivery error means stop and queue, never retry in a loop. Replies are
+  read by the daily inbox job, which only reports; no auto-replies.
+- Historical AgentMail sends stay in `data/outreach.json` as history (append-only). Do not rewrite them.
 
 ## Sponsorship ticker (added 2026-12-01)
 
@@ -208,9 +216,17 @@ with `--password-store=basic` (there is no keyring on this headless display, so 
 depend on one) and CDP on 9333. `scripts/marqab_chrome_guard.sh` runs every 10 minutes to restart it if it dies.
 The kiosk autostart no longer uses `--incognito` and has its own profile.
 
+- **The bot screen has two layers, and the guard must check both (fixed 2026-12-02 17:05 +03).** Xvfb `:20`
+  itself died and left a stale `/tmp/.X11-unix/X20` socket behind. The guard only tested that the socket file
+  existed, so every tick relaunched Chrome against a dead display (`Missing X server or $DISPLAY`) while the
+  Reddit/LinkedIn/X jobs all failed with `Chrome CDP did not come up on 9333`. The guard now proves the display
+  answers with `xdpyinfo` and restarts `Xvfb :20 -screen 0 1600x1000x24 -auth <profile>/bot-desktop/Xauthority`
+  before it touches Chrome; it logs to `~/.local/share/marqab-chrome/guard.log` and stays silent when healthy.
+  A socket file is not a display.
+
 Check who is signed in with `python3 ops/scripts/session_check.py` — it tests for the auth cookie itself
 (`SID`, `li_at`, `auth_token`, `reddit_session`), never a page title and never a generic "session" cookie.
-- **AgentMail org ramp (measured 2026-12-02 01:45 +03):** the three inboxes (`betterbell398` Marqab, `gloriouscell6` mdd, `shystrategy475` Leadjin) share one organization, so they share one new-recipient ramp. The ramp restarted 2026-11-25T12:53:40Z and caps the org at 10 distinct recipients in the first week; the Marqab cold send returned `429 rate_limit_exceeded` on `2026-12-02T22:45Z`. Expect the cap to lift at 2026-12-02T12:53:40Z and never burn a run retrying inside the window — one attempt per day, logged in `data/outreach.json`.
+- **AgentMail org ramp (measured 2026-12-02 01:45 +03; RETIRED 2026-12-02 — AgentMail discontinued, this ramp no longer constrains anything):** the three inboxes (`betterbell398` Marqab, `gloriouscell6` mdd, `shystrategy475` Leadjin) share one organization, so they share one new-recipient ramp. The ramp restarted 2026-11-25T12:53:40Z and caps the org at 10 distinct recipients in the first week; the Marqab cold send returned `429 rate_limit_exceeded` on `2026-12-02T22:45Z`. Expect the cap to lift at 2026-12-02T12:53:40Z and never burn a run retrying inside the window — one attempt per day, logged in `data/outreach.json`.
 
 ## Daily website pass (cron c9a8ba6ea610, 06:45 Riyadh)
 
