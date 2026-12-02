@@ -1,0 +1,53 @@
+[{"stream_name":"stderr","time":7.2520863779999996,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":7.252141771,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":8.201161292,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.201196081,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.201201508,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.201205553,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":8.788068036,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.788092179,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.788096815,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.788100714,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":9.899905594,"data":"Marqab Laya head | gate: held-out accuracy up AND temp in (0.5,5)\n"}
+,{"stream_name":"stdout","time":18.515911355,"data":"  Installing build dependencies ... \u001b[?25l\u001b[?25hdone\r\n"}
+,{"stream_name":"stdout","time":19.073735348,"data":"  Getting requirements to build wheel ... \u001b[?25l\u001b[?25hdone\r\n"}
+,{"stream_name":"stdout","time":19.276984634,"data":"  Preparing metadata (pyproject.toml) ... \u001b[?25l\u001b[?25hdone\r\n"}
+,{"stream_name":"stdout","time":20.087390891,"data":"  Building wheel for laya (pyproject.toml) ... \u001b[?25l\u001b[?25hdone\r\n"}
+,{"stream_name":"stdout","time":21.747951773,"data":"laya ok\n"}
+,{"stream_name":"stdout","time":21.747973341,"data":"0.5.10\n"}
+,{"stream_name":"stdout","time":21.801723642,"data":"name, memory.total [MiB]\r\n"}
+,{"stream_name":"stdout","time":21.801761624,"data":"Tesla T4, 15360 MiB\r\n"}
+,{"stream_name":"stdout","time":21.801769282,"data":"Tesla T4, 15360 MiB\r\n"}
+,{"stream_name":"stdout","time":28.575540587,"data":"cuda: True\n"}
+,{"stream_name":"stderr","time":31.390545601,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":31.391157925999998,"data":"  File \"\u003cstring\u003e\", line 1, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":31.391172641,"data":"    import sys;import papermill as pm;pm.execute_notebook(\"__notebook__.ipynb\",\"__notebook__.ipynb\",progress_bar=False,log_output=True,stdout_file=sys.stdout,stderr_file=sys.stderr,allow_errors=False,timeout=43200)\n"}
+,{"stream_name":"stderr","time":31.391179619,"data":"                                      ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":31.391183584,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/execute.py\", line 131, in execute_notebook\n"}
+,{"stream_name":"stderr","time":31.391187351,"data":"    raise_for_execution_errors(nb, output_path)\n"}
+,{"stream_name":"stderr","time":31.391190786,"data":"    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":31.391214313,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/execute.py\", line 251, in raise_for_execution_errors\n"}
+,{"stream_name":"stderr","time":31.39121744,"data":"    raise error\n"}
+,{"stream_name":"stderr","time":31.391219894,"data":"papermill.exceptions.PapermillExecutionError: \n"}
+,{"stream_name":"stderr","time":31.391222307,"data":"---------------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":31.391224782,"data":"Exception encountered at \"In [4]\":\n"}
+,{"stream_name":"stderr","time":31.39122727,"data":"---------------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":31.391229749,"data":"FileNotFoundError                         Traceback (most recent call last)\n"}
+,{"stream_name":"stderr","time":31.391232149,"data":"/tmp/ipykernel_23/171455250.py in \u003ccell line: 0\u003e()\n"}
+,{"stream_name":"stderr","time":31.391234752,"data":"      1 import json\n"}
+,{"stream_name":"stderr","time":31.391237092,"data":"      2 D='/kaggle/input/marqab-laya-decisions/'\n"}
+,{"stream_name":"stderr","time":31.391239526,"data":"----\u003e 3 tr=[json.loads(l) for l in open(D+'train.jsonl')]\n"}
+,{"stream_name":"stderr","time":31.391241965,"data":"      4 va=[json.loads(l) for l in open(D+'val.jsonl')]\n"}
+,{"stream_name":"stderr","time":31.391244343,"data":"      5 import collections\n"}
+,{"stream_name":"stderr","time":31.391246719,"data":"\n"}
+,{"stream_name":"stderr","time":31.391249108,"data":"FileNotFoundError: [Errno 2] No such file or directory: '/kaggle/input/marqab-laya-decisions/train.jsonl'\n"}
+,{"stream_name":"stderr","time":31.391251605,"data":"\n"}
+,{"stream_name":"stderr","time":33.624013047,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":33.624037938,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":33.773084947,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":33.773107885,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":34.563762646,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":34.641247289,"data":"[NbConvertApp] Writing 9931 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":37.155561788,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":37.654557228,"data":"[NbConvertApp] Writing 287894 bytes to __results__.html\n"}
+]
