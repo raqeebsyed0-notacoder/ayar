@@ -117,3 +117,35 @@ Until the reply is read and the row labelled, `compact` has nothing to emit and 
 Rule of record: a plugin that calls a hosted decision model spends money on every turn, and a
 plugin that decides silently violates "a signal with its accuracy attached". `system-one` against
 our own endpoint is the only one that satisfies both.
+
+## Installed 2026-12-03 — `system-one` v0.4.1, pointed at our own Laya
+
+`hermes -p dialectai plugins install system-one --ref 9a48299c73db92e7cb175b23af24dc4315afd49a`
+→ plugin at `.hermes/profiles/dialectai/plugins/system-one`, validated (`plugins validate <dir>`:
+security scan safe, no core override, isolation host), enabled in `plugins.enabled`.
+
+Settings (written through `atomic_config_write`, `ops/wire_system_one.py`):
+
+| key | value | why |
+|---|---|---|
+| `provider` | `local` | a self-hosted System One server, not Ollama's 11434 |
+| `base_url` | `http://127.0.0.1:8010` | our Laya |
+| `model_name` | `laya` | |
+| `usd_per_mtok` | `0` | it runs on this host |
+| `total/daily/per_call_cap_usd` | `-1` | the plugin reads **0 as "block every call"**; local calls cost nothing so there is nothing to cap |
+| `allow_provider_override` | `false` | a call never silently leaves the host |
+| `log_payloads` | `false` | the state may hold client mail |
+
+Live proof (`python3 ops/probe_system_one.py`, the plugin's own client against our endpoint):
+
+```
+noul  → {"hard_stop": 0.8}          usd 0.0
+choice→ {"intent": {"choice": "not now", "probabilities": {not now 0.371, stop contacting 0.316, ...}}}
+ledger → written
+```
+
+Note: `system_one` becomes a callable tool in sessions started after the plugin was enabled; a session
+already running keeps the tool list it started with.
+
+Still true: the plugin does not train anything. It is a typed client with caps — the fine-tune gate
+(200 rows/task, 30 per class) is unchanged and unmet.
