@@ -7,3 +7,13 @@ ops/state/
 .vercel
 
 .env
+
+# kernel output + downloaded datasets are large; they live on Kaggle, not in git
+data/laya/out/
+data/laya/out_marqab/
+data/laya/taste/
+data/laya/kernel/
+data/laya/kaggle/
+data/laya/kaggle_marqab/*.jsonl
+*.safetensors
+*.bin

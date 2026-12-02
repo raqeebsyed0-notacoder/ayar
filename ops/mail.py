@@ -100,6 +100,27 @@ def proton_inbox(limit: int) -> None:
             head = email.message_from_bytes(msg_data[0][1])
             subj = (head.get("Subject") or "").replace("\n", " ")[:70]
             print(f"- {head.get('Date','')[:31]} | {head.get('From','')[:38]} | {subj}")
+            # Laya reads the body and hints at intent; a hint, never a verdict (measured 0.62)
+            try:
+                typ, body = m.fetch(i, "(RFC822)")
+                msg = email.message_from_bytes(body[0][1])
+                text = ""
+                if msg.is_multipart():
+                    for part in msg.walk():
+                        if part.get_content_type() == "text/plain":
+                            text = part.get_payload(decode=True).decode("utf-8", "ignore")
+                            break
+                else:
+                    text = msg.get_payload(decode=True).decode("utf-8", "ignore")
+                text = " ".join(text.split())[:900]
+                if text:
+                    import subprocess, sys as _s
+                    out = subprocess.run([_s.executable, "ops/laya.py", "reply", text],
+                                         capture_output=True, text=True, timeout=25).stdout.strip()
+                    if out:
+                        print(f"    laya: {out}")
+            except Exception:
+                pass
     finally:
         try:
             m.logout()

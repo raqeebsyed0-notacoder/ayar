@@ -60,3 +60,28 @@ never a verdict. If its number is quoted anywhere, the accuracy above comes with
 It prefers CUDA (`/health` reports the actual device). On a 10 GB card already shared with other
 models it silently falls back to CPU and gets ~10-15x slower rather than failing — check
 `device` and `cpu_fallbacks` in `/health` before blaming latency on the model.
+
+## The standing rule — Laya everywhere it can help
+
+Founder directive, 2026-12-02: Laya is part of the business, used wherever a decision is cheap and
+fast, and trained daily.
+
+Where it is wired today:
+
+| Surface | Role | Honesty note |
+|---|---|---|
+| Inbox (`ops/mail.py inbox`) | hints the intent of each new message | measured 0.62 — a hint, never a verdict |
+| Both posters (LinkedIn, X) | voice gate before publish | measured 0.50 — advisory flag, never a silent block |
+| Computer use (`ops/cua_laya.py`) | tie-breaker after the deterministic prefilter | alone it is 0.33; escalates under 0.6 |
+| Sponsor list | pre-sort before a human or strong model looks | sorting only |
+| Daily microtask (22:30) | log → compact → publish → fine-tune | gate: no leakage, beats majority baseline, temp in (0.5,5) |
+
+## The flywheel
+
+Every call writes a row to `data/laya/feedback.jsonl` with what Laya answered. When the outcome is
+known — the click worked, the reply really was a "not now", the strong model disagreed — the truth is
+appended to that row. `compact` turns each confirmed pair into a training row, the daily job versions
+the dataset on Kaggle, and the kernel runs when a task clears 200 rows and 30 per class.
+
+A wrong answer with a known truth is the most valuable row in the set. That is why the log records the
+wrong ones instead of hiding them.

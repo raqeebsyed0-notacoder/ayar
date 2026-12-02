@@ -14,7 +14,7 @@ message, every draft and every classification.
   python3 ops/laya.py noul --state "..." --instructions "Is this message a hard refusal?"
 """
 from __future__ import annotations
-import argparse, json, os, sys, urllib.error, urllib.request
+import argparse, json, os, pathlib, sys, urllib.error, urllib.request
 
 BASE = os.environ.get("LAYA_URL", "http://127.0.0.1:8010")
 KEY = os.environ.get("LAYA_API_KEY", "")
@@ -51,13 +51,28 @@ REPLY_INTENTS = ["positive interest", "asks a question", "not now", "stop contac
                  "wrong person"]
 
 
+def _log(task: str, state: str, laya_answer: str, source: str = "") -> None:
+    """Record the call. The truth arrives later, from an outcome — never guessed here."""
+    try:
+        import subprocess, sys
+        subprocess.Popen([sys.executable, str(pathlib.Path(__file__).with_name("laya_feedback.py")),
+                          "log", "--task", task, "--state", state[:600],
+                          "--laya", str(laya_answer), "--source", source or "laya.py"],
+                         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    except Exception:
+        pass
+
+
 def classify_reply(text: str) -> dict:
     r = ask(text, {"intent": {"type": "choice",
                               "instructions": "What is the intent of this reply from a prospect?",
                               "criteria": REPLY_INTENTS}})
     a = (r.get("answers") or {}).get("intent", {})
-    return {"intent": a.get("choice"), "confidence": a.get("answer_confidence"),
-            "probabilities": a.get("probabilities"), "model": r.get("model")}
+    res = {"intent": a.get("choice"), "confidence": a.get("answer_confidence"),
+           "probabilities": a.get("probabilities"), "model": r.get("model")}
+    if res["intent"]:
+        _log("reply_intent", text, res["intent"])
+    return res
 
 
 def main() -> int:

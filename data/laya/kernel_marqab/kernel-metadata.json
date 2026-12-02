@@ -1,0 +1,16 @@
+{
+  "id": "raqeebsyed/marqab-laya-head",
+  "title": "marqab-laya-head",
+  "code_file": "marqab-laya-head.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "dataset_sources": [
+    "raqeebsyed/marqab-laya-decisions"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}

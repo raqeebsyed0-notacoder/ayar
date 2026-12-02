@@ -100,6 +100,18 @@ def cmd_post(text: str, image: str | None, dry: bool) -> int:
             print("image attached")
         except Exception as e:
             print("image attach failed:", str(e)[:70])
+    # Laya voice gate: advisory only, because its measured accuracy on this task is 0.50.
+    # A flag the agent must look at is useful; an automatic block on a coin flip is not.
+    try:
+        import subprocess as _sp, sys as _s
+        _q = _sp.run([_s.executable, "ops/laya.py", "choice", "--state", text[:900],
+                      "--instructions", "Is this social post written in a calm, evidence-first voice, or is it hyped or vague?",
+                      "--options", "on-voice|hyped|vague"], capture_output=True, text=True, timeout=30).stdout.strip()
+        if _q and not _q.startswith("on-voice"):
+            print(f"VOICE FLAG — {_q} (advisory; reconsider the wording before posting)")
+    except Exception:
+        pass
+
     if dry:
         print("DRY RUN — typed, not posted:\n" + text[:300])
         page.keyboard.press("Escape"); time.sleep(1)

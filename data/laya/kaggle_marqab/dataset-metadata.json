@@ -1,0 +1,10 @@
+{
+  "title": "Marqab Laya Decisions",
+  "id": "raqeebsyed/marqab-laya-decisions",
+  "licenses": [
+    {
+      "name": "CC0-1.0"
+    }
+  ],
+  "description": "Labelled decision rows for Marqab's own Laya head: voice, reply intent, click targets. Grown by ops/laya_feedback.py from confirmed outcomes."
+}

@@ -56,3 +56,54 @@ decision task, not an instruction-tuning task, and that changes the whole plan.
 - **Gemma 4.** Not used, not planned, not in any lane. It appears in Marqab only as a benchmark
   subject in `data/tools.json` and in old run folders — i.e. as a thing we test, never as a model
   we run.
+
+## Three Laya surfaces on this host — keep them separate
+
+| Surface | Port | Checkpoints | Owner |
+|---|---|---|---|
+| LeadJin / Euphoria instance | **8020** | `convaiinnovations/laya/typed-decisions` | leadgen lanes — do not touch |
+| **Marqab instance** | **8010** | `english` + `multilingual` (Jev `/v1/systemone`) | this repo, `ops/laya.py`, guarded by `laya_guard.sh` |
+| CashFlowEngine approval screen | 8011 | not a model server | unrelated |
+
+Marqab's head is trained on its **own** dataset and never on LeadJin's:
+
+| Artifact | Ref |
+|---|---|
+| Training data | `raqeebsyed/marqab-laya-decisions` (built by `ops/laya_dataset.py`) |
+| Kernel | `raqeebsyed/marqab-laya-head` (GPU, private) |
+| Training code | `laya-train` from the `NandhaKishorM/laya` fork — the published wheel is inference-only |
+| Gate | held-out accuracy must rise **and** calibration temperature must land inside (0.5, 5) |
+
+The gate is not decoration: the base checkpoint ships invalid temperatures, which is exactly why the
+confidence gauge reads 0.4 whether the answer is right or wrong. A head that improves accuracy while
+leaving the gauge broken is not shippable.
+
+## Adopting a head into the live server
+
+1. Publish the checkpoint as a Kaggle dataset (never as a kernel output only — kernel outputs vanish).
+2. Pull it to `~/marqab/models/<name>/`.
+3. Point the 8010 server at it (`LAYA_CHECKPOINT` / the serve flag for a local path) and restart.
+4. Re-run `ops/laya_eval.py` **locally**; adopt only if accuracy beats the base's 0.62 by more than
+   run noise, and write the new number into `ops/laya.md`.
+
+## The gate that was missing: leakage
+
+Before any accuracy number is believed, run `python3 ops/laya_overlap_check.py`. It compares the
+held-out rows against the training rows by content and prints the majority-class baseline.
+
+Measured on the earlier Euphoria set (`euphoria-ops-taste-pairs`):
+
+| Check | Value | Meaning |
+|---|---|---|
+| held-out rows also present in train | **42.2%** | contamination |
+| majority-class baseline on held-out | **81.25%** (always answer "new") | trivial floor |
+| reported "before" accuracy | 0.675 | **below the trivial floor** |
+| reported "after" accuracy | 1.0 | impossible without leakage |
+
+So the earlier run's `after = 1.0` is not a fine-tune result; it is the model recognising rows it was
+trained on. Any head whose evaluation set overlaps its training set is unmeasured, however good the
+number looks.
+
+**Rule:** a checkpoint is accepted only when (1) zero content overlap between train and held-out,
+(2) accuracy beats the majority baseline by a real margin, and (3) the calibration temperature lands
+inside (0.5, 5). Two out of three is a rejection.
