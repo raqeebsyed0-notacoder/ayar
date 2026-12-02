@@ -97,11 +97,23 @@ def inbox(limit: int) -> None:
                 if msg.is_multipart():
                     for part in msg.walk():
                         if part.get_content_type() == "text/plain":
-                            text = part.get_payload(decode=True).decode("utf-8", "ignore")
+                            payload = part.get_payload(decode=True) or b""
+                            text = payload.decode("utf-8", "ignore")
                             break
+                    if not text:
+                        for part in msg.walk():
+                            if part.get_content_type() == "text/html":
+                                payload = part.get_payload(decode=True) or b""
+                                text = payload.decode("utf-8", "ignore")
+                                break
                 else:
-                    text = msg.get_payload(decode=True).decode("utf-8", "ignore")
-                text = " ".join(text.split())[:900]
+                    payload = msg.get_payload(decode=True) or b""
+                    text = payload.decode("utf-8", "ignore")
+                # an HTML-only mail must reach Laya as words, not as markup
+                import os as _os, sys as _sys
+                _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+                from laya import plain as _plain
+                text = " ".join(_plain(text, 900).split())[:900]
                 if text:
                     import subprocess, sys as _s
                     out = subprocess.run([_s.executable, "ops/laya.py", "reply", text],

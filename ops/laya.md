@@ -85,3 +85,19 @@ the dataset on Kaggle, and the kernel runs when a task clears 200 rows and 30 pe
 
 A wrong answer with a known truth is the most valuable row in the set. That is why the log records the
 wrong ones instead of hiding them.
+
+## Fixed 2026-12-03 — the flywheel was judging HTML
+
+Measured before the fix: 187 logged rows, **128 of them asking Laya what a `<!DOCTYPE html>` document
+means**, because `ops/mail.py` handed the raw HTML part straight to `classify_reply`. Laya's answer was
+in fact being recorded every time (`laya` is non-empty on all 187 rows); what was wrong was the *state*.
+
+Now `ops/laya.py` exposes `plain()`, which strips script/style/head, tags, entities and cut-off markup
+and caps the state at 900 characters, and both `classify_reply` and `ops/mail.py` send that instead.
+Evidence: `python3 ops/verify_laya_logging.py` → an HTML mail now logs
+`state: 'We are not in a position to sponsor anything this quarter...'`, `laya: not now (0.37)`,
+`html_state: False`.
+
+Still missing (the next real step): nothing writes the **truth** — `answer` and `verdict` stay empty
+until an outcome is appended with `python3 ops/laya_feedback.py verdict --id <row> --answer <label>`.
+Until the reply is read and the row labelled, `compact` has nothing to emit and no fine-tune can run.

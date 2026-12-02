@@ -51,6 +51,28 @@ REPLY_INTENTS = ["positive interest", "asks a question", "not now", "stop contac
                  "wrong person"]
 
 
+def plain(text: str, limit: int = 900) -> str:
+    """Turn a mail body into the sentence Laya should judge.
+
+    Mail arrives as HTML often enough that 128 of the first 187 logged rows were asking Laya
+    what a `<!DOCTYPE html>` document means. Strip tags, scripts, styles and entities before
+    the state reaches the model, and never send more than a few paragraphs.
+    """
+    import re
+    t = text or ""
+    if "<" in t and ">" in t:
+        t = re.sub(r"(?is)<(script|style|head)\b.*?</\1>", " ", t)
+        t = re.sub(r"(?is)<!--.*?-->", " ", t)
+        t = re.sub(r"(?s)<[^>]{1,400}>", " ", t)
+    import html as _html
+    t = _html.unescape(t)
+    t = re.sub(r"<[^>]*$", " ", t)          # a cut-off tag at the tail
+    t = re.sub(r"^<[^>]*>?", " ", t) if t.startswith("<") else t   # a cut-off tag at the head
+    t = re.sub(r"[ \t\u00a0]+", " ", t)
+    t = re.sub(r"\n{3,}", "\n\n", t).strip()
+    return t[:limit]
+
+
 def _log(task: str, state: str, laya_answer: str, source: str = "") -> None:
     """Record the call. The truth arrives later, from an outcome — never guessed here."""
     try:
@@ -64,14 +86,15 @@ def _log(task: str, state: str, laya_answer: str, source: str = "") -> None:
 
 
 def classify_reply(text: str) -> dict:
-    r = ask(text, {"intent": {"type": "choice",
+    state = plain(text)
+    r = ask(state, {"intent": {"type": "choice",
                               "instructions": "What is the intent of this reply from a prospect?",
                               "criteria": REPLY_INTENTS}})
     a = (r.get("answers") or {}).get("intent", {})
     res = {"intent": a.get("choice"), "confidence": a.get("answer_confidence"),
            "probabilities": a.get("probabilities"), "model": r.get("model")}
     if res["intent"]:
-        _log("reply_intent", text, res["intent"])
+        _log("reply_intent", state, res["intent"])
     return res
 
 
