@@ -947,3 +947,84 @@ header.site .wrap{height:auto;min-height:68px}
     border:1px solid var(--line-2);font-weight:600;font-size:12px;padding:6px 10px}
   nav.main a.cta:hover{background:var(--bg-soft)!important;color:var(--fg)!important}
 }
+
+/* v9.7 — mobile header reconciliation.
+   v9.3 put margin-inline-start:auto on the language switch, which pushed it onto a third nav
+   line (92px of nav + brand row = 167px header). Two lines hold every link; the CTA sits inline. */
+@media(max-width:640px){
+  nav.main a.cta{margin-inline-start:0!important;min-height:36px}
+  nav.main{row-gap:1px;column-gap:1px}
+  nav.main a{padding:5px 8px;min-height:36px}
+  .nav-search input{font-size:16px!important}   /* iOS Safari zooms the page at <16px */
+  /* wide tables: visible affordance that the block scrolls sideways */
+  .tablewrap{box-shadow:inset -16px 0 12px -12px rgba(20,32,29,.22)}
+  html[dir="rtl"] .tablewrap{box-shadow:inset 16px 0 12px -12px rgba(20,32,29,.22)}
+}
+
+/* v9.8 — labels that were breaking mid-token on a phone */
+.nb{white-space:nowrap}
+@media(max-width:640px){
+  .kicker{font-size:11px;letter-spacing:.04em;gap:6px;row-gap:4px}
+  /* the ticker is a marquee: let an item finish its sentence instead of ellipsizing it */
+  section.ticker .tk{max-width:none}
+  section.ticker .tk-txt{overflow:visible;text-overflow:clip;white-space:nowrap}
+}
+
+/* v9.9 — a wide table on a phone keeps its row label while the other columns scroll */
+@media(max-width:640px){
+  .tablewrap{overflow-x:auto;cursor:grab;box-shadow:inset -22px 0 16px -16px rgba(20,32,29,.34)}
+  html[dir="rtl"] .tablewrap{box-shadow:inset 22px 0 16px -16px rgba(20,32,29,.34)}
+  .tablewrap th:first-child,.tablewrap td:first-child{position:sticky;inset-inline-start:0;z-index:2;background:var(--card)}
+  .tablewrap th:first-child{background:var(--bg-soft)}
+  .tablewrap:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .updated{font-size:10.5px;letter-spacing:.03em}
+}
+
+/* v10 — one scroll container for every table, with the row label pinned while columns move */
+@media(max-width:640px){
+  .table-scroll,.tablewrap{cursor:grab;box-shadow:inset -22px 0 16px -16px rgba(20,32,29,.34)}
+  html[dir="rtl"] .table-scroll,html[dir="rtl"] .tablewrap{box-shadow:inset 22px 0 16px -16px rgba(20,32,29,.34)}
+  .table-scroll th:first-child,.table-scroll td:first-child,
+  .tablewrap th:first-child,.tablewrap td:first-child{position:sticky;inset-inline-start:0;z-index:2;background:var(--card)}
+  .table-scroll th:first-child,.tablewrap th:first-child{background:var(--bg-soft)}
+  .table-scroll:focus-visible,.tablewrap:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  /* a wide table keeps its column rhythm and scrolls; a two-column table just wraps */
+  .table-scroll table{min-width:0}
+  .table-scroll table:has(thead th:nth-child(4)){min-width:520px}
+}
+
+/* v10.1 — the status chip sits after the meta line, never behind an orphaned separator */
+.updated .badge{margin-inline-start:6px;vertical-align:baseline}
+@media(max-width:640px){
+  /* pinned row label: wide enough that a tool name does not shred into three lines */
+  .table-scroll th:first-child,.table-scroll td:first-child,
+  .tablewrap th:first-child,.tablewrap td:first-child{min-width:104px}
+}
+
+/* v10.2 — a three-column table should fit a phone; only genuinely wide tables scroll */
+@media(max-width:640px){
+  th,td{overflow-wrap:anywhere}
+  td.num,th.num{overflow-wrap:normal}
+  .table-scroll table:not(:has(thead th:nth-child(4))){min-width:0}
+  .table-scroll{box-shadow:none}
+  .table-scroll:has(table:is(:has(thead th:nth-child(4)))){box-shadow:inset -22px 0 16px -16px rgba(20,32,29,.34)}
+  html[dir="rtl"] .table-scroll:has(table:is(:has(thead th:nth-child(4)))){box-shadow:inset 22px 0 16px -16px rgba(20,32,29,.34)}
+}
+
+/* v10.3 — headers may wrap on a phone (they were white-space:nowrap, which forced a 3-column
+   table past the viewport), and the scroll shadow is keyed to a genuinely wide table. */
+@media(max-width:640px){
+  th{white-space:normal}
+  .table-scroll,.tablewrap{box-shadow:none}
+  .table-scroll:has(thead th:nth-child(4)),.tablewrap:has(thead th:nth-child(4)){
+    box-shadow:inset -22px 0 16px -16px rgba(20,32,29,.34)}
+  html[dir="rtl"] .table-scroll:has(thead th:nth-child(4)),html[dir="rtl"] .tablewrap:has(thead th:nth-child(4)){
+    box-shadow:inset 22px 0 16px -16px rgba(20,32,29,.34)}
+}
+
+/* v10.4 — headers stay whole words; body cells break only when there is no room */
+@media(max-width:640px){
+  th{overflow-wrap:normal;word-break:normal}
+  td{overflow-wrap:break-word;word-break:normal}
+  .table-scroll table:has(thead th:nth-child(4)){min-width:560px}
+}

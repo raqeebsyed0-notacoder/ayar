@@ -180,6 +180,51 @@ NAV_AR = [
 ]
 
 
+def _bdi_dates(html_src: str) -> str:
+    """Isolate ISO dates from the paragraph direction. Inside an RTL paragraph "2026-12-01"
+    is re-ordered by bidi into "01-12-2026", which reads as a different date. Text nodes only;
+    attributes and tags are untouched."""
+    parts = re.split(r"(<[^>]+>)", html_src)
+    out = []
+    for i, part in enumerate(parts):
+        if i % 2:
+            out.append(part)
+        else:
+            out.append(re.sub(r"(?<![\d-])(\d{4}-\d{2}-\d{2})(?![\d-])",
+                              r'<bdi dir="ltr">\1</bdi>', part))
+    return "".join(out)
+
+
+def _wrap_tables(html_src: str, lang: str = "en") -> str:
+    """Put every bare <table> in a scrollable wrapper so wide tables can be read on a phone
+    instead of being clipped by `html,body{overflow-x:clip}`. Tables already inside a
+    .table-scroll / .tablewrap wrapper are left untouched. The wrapper is a named region so
+    keyboard users can focus it and scroll sideways."""
+    label = "جدول قابل للتمرير أفقياً" if lang == "ar" else "Table, scroll sideways for all columns"
+    out, pos = [], 0
+    for m in re.finditer(r"<table\b", html_src):
+        head = html_src[max(0, m.start() - 160):m.start()]
+        last_div = head.rfind("<div")
+        already = False
+        if last_div != -1:
+            tag = head[last_div:]
+            already = ('table-scroll' in tag or 'tablewrap' in tag) and ">" not in tag.split("class=", 1)[-1][:120].split(">")[0] if "class=" in tag else False
+        endp = html_src.find("</table>", m.start())
+        if endp == -1:
+            continue
+        endp += len("</table>")
+        out.append(html_src[pos:m.start()])
+        chunk = html_src[m.start():endp]
+        if already:
+            out.append(chunk)
+        else:
+            out.append(f'<div class="table-scroll" role="region" tabindex="0" aria-label="{label}">'
+                       + chunk + "</div>")
+        pos = endp
+    out.append(html_src[pos:])
+    return "".join(out)
+
+
 def layout(title: str, desc: str, path: str, body: str, schema: list | None = None,
            lang: str = "en", extra_head: str = "", canonical_path: str | None = None) -> str:
     canonical = SITE_URL + (canonical_path if canonical_path is not None else path)
@@ -276,7 +321,7 @@ def layout(title: str, desc: str, path: str, body: str, schema: list | None = No
   </form>
 </div></header>
 <main>
-{body}
+{_bdi_dates(_wrap_tables(body, lang))}
 </main>
 <footer class="site">{footer_html}</footer>
 </body></html>"""
@@ -444,7 +489,7 @@ def build_home(tools, prompts, path="/") -> str:
 {sponsor_ticker("en")}
 <div class="wrap">
   <div class="hero">
-    <div class="kicker">Saudi Arabia &amp; the Gulf · Updated {TODAY}</div>
+    <div class="kicker"><span class="nb">Saudi Arabia &amp; the Gulf</span> · <span class="nb">Updated {TODAY}</span></div>
     <h1>Which AI tools actually work in real Saudi Arabic?</h1>
     <p class="answer" style="max-width:70ch">Short answer: not the ones the leaderboards recommend. The best Arabic
     model on the open leaderboard scores 75.4% overall and around 51% on dialect. The strongest frontier chatbot
@@ -684,7 +729,7 @@ def build_tool_page(t) -> str:
     body = f"""<div class="wrap">
 <div class="crumbs"><a href="/">Home</a> / <a href="/tools/">Tools</a> / {esc(t['name'])}</div>
 <h1>{esc(t['name'])} <span style="font-family:var(--ar);font-size:.6em;color:var(--muted)">{esc(t['name_ar'])}</span></h1>
-<p class="updated">Last checked {esc(t['tested_on'] or 'not yet')} · Confidence: {esc(t['confidence'])} · {badge(t['status'])}</p>
+<p class="updated">Last checked {esc(t['tested_on'] or 'not yet')} · Confidence: {esc(t['confidence'])} {badge(t['status'])}</p>
 <p class="answer">{esc(t['verdict'])}</p>
 <p dir="rtl" class="ar">{esc(t['verdict_ar'])}</p>
 <div class="split">
@@ -992,7 +1037,7 @@ def build_ar_tool_page(t) -> str:
     body = f"""<div class="wrap">
 <div class="crumbs"><a href="/">الرئيسية</a> / <a href="/ar/tools/">الأدوات</a> / {esc(t['name_ar'])}</div>
 <h1>{esc(t['name_ar'])}</h1>
-<p class="updated">{esc(t['country'])} · آخر تحقق: {esc(t['tested_on'] or 'لم يُختبر')} · {badge(t['status'])}</p>
+<p class="updated">{esc(t['country'])} · آخر تحقق: {esc(t['tested_on'] or 'لم يُختبر')} {badge(t['status'])}</p>
 <p class="answer">{esc(t['verdict_ar'])}</p>
 <h2>الدرجات المتاحة</h2>
 {scores}
@@ -1235,7 +1280,7 @@ def build_ar_home(tools, path="/") -> str:
                  f'<td class="num">{msa_s}</td><td class="num">{dia_s}</td></tr>')
     body = f"""<div class="wrap">
 <div class="hero">
-  <div class="kicker">المملكة العربية السعودية والخليج · تحديث {TODAY}</div>
+  <div class="kicker"><span class="nb">المملكة العربية السعودية والخليج</span> · <span class="nb">تحديث {TODAY}</span></div>
   <h1>أي أدوات الذكاء الاصطناعي تنجح فعلاً في العربية السعودية؟</h1>
   <p class="answer" style="max-width:70ch">الجواب المختصر: ليست الأدوات التي تتصدّر لوحات التقييم. أفضل نموذج عربي
   على اللوحة المفتوحة يسجّل ٧٥٫٤٪ في المتوسط العام ونحو ٥١٪ في اللهجة. وأقوى مساعد محادثة يسجّل ٥٢٫٦٪ في اختبار
@@ -1848,7 +1893,10 @@ def main() -> None:
         # every table gets a scroll container: on a phone a 630px table inside a 360px
         # viewport was simply clipped, with no way to reach the last columns
         if "<table" in t and "table-scroll" not in t:
-            t = t.replace("<table", '<div class="table-scroll"><table').replace("</table>", "</table></div>")
+            _lbl = ("جدول قابل للتمرير أفقياً" if 'lang="ar"' in t
+                    else "Table, scroll sideways for all columns")
+            t = t.replace("<table", f'<div class="table-scroll" role="region" tabindex="0" aria-label="{_lbl}"><table') \
+                 .replace("</table>", "</table></div>")
         def _fix(m):
             href = m.group(1)
             if href in built or (DIST / href.lstrip("/")).exists() or (DIST / href.lstrip("/") / "index.html").exists():
