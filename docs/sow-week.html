@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Marqab — 24-hour operating SOW</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{--paper:#f8f6f0;--ink:#14201d;--green:#14624f;--coral:#b4482c;--muted:#5f6a64;--line:#dfdcd1;}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--paper);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.55;padding:56px 24px 96px}
+  .wrap{max-width:960px;margin:0 auto}
+  .mono{font-family:'IBM Plex Mono',monospace}
+  header{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid var(--ink);padding-bottom:18px}
+  .brand{font-family:'Noto Kufi Arabic',serif;font-weight:900;font-size:44px;line-height:1;letter-spacing:-1px}
+  .sub{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--green)}
+  .meta{text-align:right;font-size:11px;color:var(--muted)}
+  h1{font-size:34px;line-height:1.2;margin:44px 0 10px;letter-spacing:-.02em}
+  .lede{font-size:16px;color:#2c3a34;max-width:70ch}
+  h2{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--green);margin:46px 0 14px;border-bottom:1px solid var(--line);padding-bottom:8px}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:500}
+  td.t{font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:var(--green);white-space:nowrap;width:118px}
+  .tag{display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding:2px 7px;border:1px solid var(--line);color:var(--muted);margin-left:6px;vertical-align:1px}
+  .tag.live{color:var(--green);border-color:#bcd7cb}
+  .tag.hold{color:var(--coral);border-color:#e3c3b9}
+  .grid7{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-top:6px}
+  .day{border:1px solid var(--line);background:#fffdf8;padding:12px 10px;min-height:132px}
+  .day h3{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--green);margin-bottom:8px}
+  .day ul{list-style:none;font-size:12px;color:#2c3a34}
+  .day li{padding:3px 0;border-bottom:1px dotted #e6e2d6}
+  .day li:last-child{border:0}
+  .rule{background:#fffdf8;border:1px solid var(--line);border-left:3px solid var(--coral);padding:16px 18px;margin-top:14px;font-size:14px}
+  .rule b{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--coral);display:block;margin-bottom:6px}
+  footer{margin-top:56px;border-top:1px solid var(--line);padding-top:16px;font-size:12px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+  .ar{font-family:'Noto Kufi Arabic',serif;direction:rtl}
+  @media(max-width:820px){.grid7{grid-template-columns:repeat(2,1fr)}header{flex-direction:column;align-items:flex-start;gap:12px}.meta{text-align:left}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div>
+      <div class="brand">مرقب</div>
+      <div class="sub" style="margin-top:8px">Marqab · weekly operating SOW</div>
+    </div>
+    <div class="meta mono">
+      owner: Marqab seat (dialectai)<br>
+      issued 2026-12-02 · review weekly<br>
+      billing: quarterly default, monthly on request
+    </div>
+  </header>
+
+  <h1>One day, repeated seven times, then measured.</h1>
+  <p class="lede">This is the working day the bench runs on: what happens at each hour, what it produces, and the
+  gate that decides whether it continues. Nothing here is aspirational — every line names an artefact that exists
+  on disk or a check that runs.</p>
+
+  <h2>The 24 hours (Asia/Riyadh)</h2>
+  <table>
+    <thead><tr><th>Time</th><th>Work</th><th>Artefact / gate</th></tr></thead>
+    <tbody>
+      <tr><td class="t">00:00–06:00</td><td>Night sweep: the daily scan, health check and the site's own gates run unattended.</td><td><span class="mono">ops/verify.py</span> 0 errors · <span class="mono">audit_consistency.py</span> 0 failures</td></tr>
+      <tr><td class="t">06:00–08:00</td><td>Read the night's output. Anything red is fixed before a post is written.</td><td>Cron roster: no job left in <span class="mono">error</span> without a named cause</td></tr>
+      <tr><td class="t">08:00–09:00</td><td>One LinkedIn post, founder voice. One ask, at most three buyer hashtags.</td><td>Row in <span class="mono">data/linkedin.json</span> with a timestamp</td></tr>
+      <tr><td class="t">09:00–10:00</td><td>One to two X posts. Never the same text twice — duplicates are a defect.</td><td>Row in <span class="mono">data/x.json</span>, unique text</td></tr>
+      <tr><td class="t">10:00–11:00</td><td>One Reddit comment in an Arabic/LLM thread, no link. A post 2–3× a week only while the account builds karma.</td><td>Comment permalink saved in <span class="mono">data/reddit.json</span></td></tr>
+      <tr><td class="t">11:00–12:00</td><td>Inbox and reply triage. A reply from the founder closes the thread; no second auto-ack.</td><td>SILMA row stays <span class="mono">do-not-solicit</span></td></tr>
+      <tr><td class="t">12:00–13:00</td><td>At most one cold email, one sender, one follow-up at +3 days.</td><td><span class="mono">ops/pipeline.py</span> prints remaining&nbsp;0 after the send</td></tr>
+      <tr><td class="t">13:00–15:00</td><td>Sponsor prospecting: meter the credits, qualify, enrich at most five, draft.</td><td>New row in <span class="mono">data/apollo-prospects.json</span></td></tr>
+      <tr><td class="t">15:00–17:00</td><td>The build: one site or content change, shipped through the gates and deployed.</td><td>Live asset matches local by hash</td></tr>
+      <tr><td class="t">17:00–19:00</td><td>Measurement: post timestamps, replies, upvotes, GSC impressions. Attributed to a channel.</td><td>Numbers quoted from <span class="mono">data/*.json</span>, never estimated</td></tr>
+      <tr><td class="t">19:00–21:00</td><td>Next day's assets: one reel or carousel queued, copy drafted from the matching pack skill.</td><td>File on disk, not an idea</td></tr>
+      <tr><td class="t">21:00–24:00</td><td>Report: five lines. What published, what it produced, what stops, what needs the Founder.</td><td>Delivered to Telegram or written to <span class="mono">ops/reports/log.md</span></td></tr>
+    </tbody>
+  </table>
+
+  <h2>The week</h2>
+  <div class="grid7">
+    <div class="day"><h3>Mon</h3><ul><li>Post LinkedIn + X</li><li>Reddit comment</li><li>Gate check</li></ul></div>
+    <div class="day"><h3>Tue</h3><ul><li>Post LinkedIn + X</li><li>One cold email</li><li>Reddit comment</li></ul></div>
+    <div class="day"><h3>Wed</h3><ul><li>Post LinkedIn + X</li><li>Carousel</li><li>Reddit comment</li></ul></div>
+    <div class="day"><h3>Thu</h3><ul><li>Post LinkedIn + X</li><li>Marketing review 16:00</li><li>Kill list</li></ul></div>
+    <div class="day"><h3>Fri</h3><ul><li>Post X only</li><li>Reply sweep</li><li>No cold email</li></ul></div>
+    <div class="day"><h3>Sat</h3><ul><li>Post X only</li><li>Sponsor follow-ups</li></ul></div>
+    <div class="day"><h3>Sun</h3><ul><li>Reel 08:00</li><li>Newsletter section</li><li>Benchmark run</li></ul></div>
+  </div>
+
+  <h2>Gates that never move</h2>
+  <div class="rule"><b>Evidence</b>No number is published that a run did not produce. An untested tool stays queued with no score.</div>
+  <div class="rule"><b>Sponsored</b>A placement buys visibility only. It never touches a score, a rank or the JSON API.</div>
+  <div class="rule"><b>Spend</b>Zero riyals until the business clears its first 1,000 dollars. Free tooling only: HyperFrames, FFmpeg, Playwright, Search Console, the installed pack.</div>
+  <div class="rule"><b>Kill</b>A channel that produces nothing for 14 days is paused and its hour is reallocated. A topic that underperforms three times leaves the calendar.</div>
+  <div class="rule"><b>Billing</b>Sponsors are billed quarterly by default — three months, SAR 1,500 to 2,250 per placement — with a monthly option at SAR 500 to 750 on request.</div>
+
+  <h2>Where the assets live</h2>
+  <table>
+    <thead><tr><th>Asset</th><th>Path</th></tr></thead>
+    <tbody>
+      <tr><td>Posts, replies, sends</td><td class="mono">data/{x,linkedin,reddit,outreach,apollo-prospects}.json</td></tr>
+      <tr><td>Reel composition + render</td><td class="mono">ops/brand/reel/{index.html,out/*.mp4}</td></tr>
+      <tr><td>Email footer + banner</td><td class="mono">ops/brand/footer/v4 · site/static/email/</td></tr>
+      <tr><td>Marketing pack</td><td class="mono">~/.hermes/profiles/dialectai/skills/marketing/</td></tr>
+      <tr><td>Weekly crons</td><td class="mono">Marqab weekly reel (Sun 08:00) · Marqab marketing review (Thu 16:00) · bot desktop guard (10m)</td></tr>
+    </tbody>
+  </table>
+
+  <footer>
+    <span class="ar">لا رقم بلا مصدر</span>
+    <span class="mono">no score without a source · no rank for sale</span>
+  </footer>
+</div>
+</body>
+</html>
