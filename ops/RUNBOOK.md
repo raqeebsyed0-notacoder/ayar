@@ -165,6 +165,20 @@ Reconcile before re-running anything:
 5. `hermes cron status` prints the catch-up list ("catch-up after missed fire … 7h late") — use it to
    recover the outage window instead of guessing.
 
+## How a reply reaches the founder
+
+- `Marqab new-mail watch` (cron `1e0d39d72830`, every 20 minutes, script
+  `~/.hermes/profiles/dialectai/scripts/mail_watch.py`, no agent) reads the Bridge inbox, prints only a
+  message that answers us — a sender we wrote to, or a subject starting `Re:` in the last two days, with no
+  `List-Unsubscribe` header — and records Message-IDs in `ops/state/mail_seen.json` so nothing repeats.
+  It delivers to the founder's Telegram and prints nothing when there is no news.
+- `Marqab inbox check (daily)` stays the job that classifies and replies. It may never reply on a thread
+  the founder answered himself; the founder's own Proton reply counts as answered.
+- 2026-12-02, why a rejection went unseen: Karim Ouda (SILMA) declined at 07:51Z. The inbox job runs once
+  a day at 10:00 and had already run, so nothing covered the 10:51 arrival; the gateway was down 08:00-17:00;
+  the catch-up run at 14:01Z replied a second time on the thread the founder had answered at 09:56Z, and
+  printed nothing, so its report never reached him. The 20-minute watcher exists because of that gap.
+
 ## Marketing mailbox (switched 2026-12-02)
 
 - Address: `raqeeb@euphoriaexperiences.com` — the founder's Proton mailbox, served by
