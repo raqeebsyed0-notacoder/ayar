@@ -292,6 +292,7 @@ def layout(title: str, desc: str, path: str, body: str, schema: list | None = No
 <meta name="description" content="{esc(desc)}">
 <meta name="marqab-build" content="{BUILD_ID}">
 <meta name="google-site-verification" content="0O2XgsObbrEGGHwqECmHfja0VIBym5G9eMH5zKlxPw4">
+<script defer src="/_vercel/speed-insights/script.js"></script>
 <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
 <link rel="canonical" href="{canonical}">
 {ar_alt}
