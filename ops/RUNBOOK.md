@@ -199,7 +199,8 @@ nothing, so its report never reached him.
   `From: Raqeeb Syed <raqeeb@euphoriaexperiences.com>`.
 - CLI: `python3 ops/mail.py whoami|inbox|send|log`; every send is appended to `data/outreach.json`
   with `provider: proton`, a `status: 250` and its message id. A send without an id there did not happen.
-- Sending policy: **max 15 new cold emails per day** (Founder ruling 2026-12-03, raised from 1 so the 41 ready companies can be asked inside December). Stop the day the moment Proton returns a bounce or a refusal, and queue the rest for tomorrow; never retry in a loop., always personalised, always with an opt-out line,
+- Sending policy: **at least 50 new cold emails per day**
+- Pacing (Founder ruling 2026-12-03, second): **never one burst.** `python3 ops/paced_send.py --queue data/queue/<date>.jsonl --batch 5 --gap-min 20` sends five, sleeps twenty minutes, repeats; it rewrites the queue after every send so a restart resumes, holds a pid lock so two senders cannot run, and stops the day on the first bounce or refusal. Launch it detached (`setsid nohup ... >> ops/logs/paced_send.log 2>&1 &`) and let the agent exit. (Founder ruling 2026-12-03, raised from 1 so the 41 ready companies can be asked inside December). Stop the day the moment Proton returns a bounce or a refusal, and queue the rest for tomorrow; never retry in a loop., always personalised, always with an opt-out line,
   never a bulk template. A delivery error means stop and queue, never retry in a loop. Replies are
   read by the daily inbox job, which only reports; no auto-replies.
 - Historical AgentMail sends stay in `data/outreach.json` as history (append-only). Do not rewrite them.

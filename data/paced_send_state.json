@@ -1,0 +1,11 @@
+{
+ "started_at": "2026-12-03T02:19:53+03:00",
+ "queue": "/home/euphoria/marqab/data/queue/test-pacing.jsonl",
+ "total": 3,
+ "sent": 3,
+ "failed": 0,
+ "status": "done",
+ "updated_at": "2026-12-03T02:20:06+03:00",
+ "last_sent_to": "raqeeb@euphoriaexperiences.com",
+ "finished_at": "2026-12-03T02:20:06+03:00"
+}
