@@ -21,7 +21,12 @@ Measured on 2026-12-02 from `connectors__apollo__VIEW_CREDIT_USAGE_STATS`:
 Rules, non-negotiable:
 
 1. Read `VIEW_CREDIT_USAGE_STATS` first. If `lead_credit.left_over` is under 20, search only — no enrichment.
-2. Search is free; enrichment is not. **Maximum 5 enrichments per run**, and only for companies that pass the fit test.
+2. Search is free; enrichment is not. **Maximum 40 enrichments per run** (Founder ruling 2026-12-03, raised from 5 so the 35 address-less rows can be worked). Spend them in rank order and never waste one:
+   - qualify first: Arabic AI, NLU, CPaaS, enterprise AI or government AI in KSA/GCC, with a hook already written in `sponsors.csv`;
+   - never enrich a company that already has a `contact_email`, is marked `contacted` or `do-not-solicit`, or appears in `data/apollo-prospects.json` with an address;
+   - one enrichment per target company per day, never a second attempt on a person who returned no email;
+   - stop at 20 credits remaining — below that, search only and say why;
+   - record the credit delta before and after, and require it to equal the number of addresses actually written.
 3. After the run, read the stats again and record `consumed_after - consumed_before` in the run log.
 4. Never upgrade the plan, never buy credits, never start an Apollo sequence (sequences send and bill). A paid Apollo motion is a Founder decision.
 4b. Do not use organization search to discover accounts: it costs a lead credit and a keyword like `enterprise AI` returned 17,479 rows that were mostly recruitment firms. Discover accounts by domain with people search instead (Pass A below), which is free.
