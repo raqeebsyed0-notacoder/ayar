@@ -54,5 +54,22 @@
       "placement_ar": "جانب صفحة المقارنة",
       "rate": 1500
     }
-  ]
+  ],
+  "billing": {
+    "default": "quarter",
+    "months_per_term": 3,
+    "options": [
+      "quarter",
+      "month"
+    ],
+    "note": "Founder ruling 2026-12-02: sponsors are billed quarterly by default (three months up front). A monthly option exists on request at the same monthly rate, with no discount for pre-paying the quarter.",
+    "monthly_rate_range_sar": [
+      500,
+      750
+    ],
+    "quarterly_rate_range_sar": [
+      1500,
+      2250
+    ]
+  }
 }

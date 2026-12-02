@@ -25,8 +25,9 @@ carries a source URL or it is not published.
 - A correction is published, not quietly edited.
 
 ## Offer
-Founding sponsor placement: SAR 500–750/month per placement, three-month term, first three sponsors.
-No bundle required. Sponsor page: /sponsor/.
+Founding sponsor placement: SAR 500–750/month per placement, first three sponsors, no bundle.
+Billing is quarterly by default — three months up front, SAR 1,500–2,250 per placement — with a
+monthly option at the same monthly rate on request (Founder ruling 2026-12-02). Sponsor page: /sponsor/.
 
 ## Channels and their state (2026-12-02)
 - LinkedIn company page + Founder profile: posting works; the licence article is the best performer.

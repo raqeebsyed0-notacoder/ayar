@@ -23,7 +23,7 @@ check.
 |---|---|---|---|
 | Positioning | `product-marketing` | one-page position, category, differentiation | a stranger repeats it back in one sentence |
 | ICP | `customer-research` | 3 segments with the words they use | 10 real quotes per segment, sourced |
-| Offer | `offers`, `pricing` | founding sponsor slot at SAR 500–750, 3-month term | 3 slots filled or price re-tested |
+| Offer | `offers`, `pricing` | founding slot SAR 500–750/month, billed quarterly (SAR 1,500–2,250) with a monthly option | 3 slots filled or price re-tested |
 | Cold email | `cold-email` | 1 send/day, one follow-up at +3 days | reply rate per 20 sends |
 | Prospecting | `prospecting` | 5 qualified companies/day from Apollo | verified address + named human |
 | Content | `content-strategy` | quarterly theme → weekly slot | publish rate, not ideas |
@@ -113,6 +113,6 @@ re-tested at SAR 500 before any discount is offered.
 ## 10. What the Founder owns
 
 1. The DataForSEO $50 top-up if OpenSEO goes live.
-2. The three founding sponsor slots at SAR 500–750 — price is a Founder call, not mine.
+2. The three founding sponsor slots at SAR 500–750/month, billed quarterly by default with a monthly option — the rate is a Founder call, not mine.
 3. Whether Reddit stays in the daily mix while the account builds karma.
 4. Approval of any plugin install that spends money or holds a credential.

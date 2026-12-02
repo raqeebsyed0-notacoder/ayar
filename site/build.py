@@ -964,7 +964,7 @@ def build_page(slug: str) -> str:
 <h1>{esc(p['h1'])}</h1>
 <p class="updated">Updated {esc(p.get('updated', TODAY))}</p>
 {sponsor_ticker("en") if slug == "sponsor" else ""}
-{'<div id="inquire" class="note" style="margin:8px 0 22px"><h2 style="margin:0 0 8px">Claim a founding slot</h2><p style="margin:0 0 10px">Three founding placements, three months, 40% off list, per placement, no bundle. Email the founder with the placement you want and we will reply with availability, the exact placement page, and the disclosure line that will appear with it.</p><p style="margin:0"><a class="btn accent" href="mailto:raqeeb@euphoriaexperiences.com?subject=Founding%20sponsor%20slot">Email the founder</a> <a class="btn ghost" href="/methodology/">What sponsorship cannot buy</a></p></div>' if slug == "sponsor" else ""}
+{'<div id="inquire" class="note" style="margin:8px 0 22px"><h2 style="margin:0 0 8px">Claim a founding slot</h2><p style="margin:0 0 10px">Three founding placements, 40% off list, per placement, no bundle. Billed quarterly by default — three months up front, SAR 1,500 to 2,250 per placement; a monthly option is available at the same monthly rate, SAR 500 to 750. Email the founder with the placement you want and we will reply with availability, the exact placement page, the billing option you chose, and the disclosure line that will appear with it.</p><p style="margin:0"><a class="btn accent" href="mailto:raqeeb@euphoriaexperiences.com?subject=Founding%20sponsor%20slot">Email the founder</a> <a class="btn ghost" href="/methodology/">What sponsorship cannot buy</a></p></div>' if slug == "sponsor" else ""}
 {md(p['body'].replace('{{CHANGELOG_LATEST}}', _changelog_latest()))}
 {_cite_methodology() if slug == 'methodology' else ''}
 </div>"""
