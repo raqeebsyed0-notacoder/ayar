@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Marqab operator for X (@zombie_1810), driven through the logged-in bot-screen Chrome.
+"""Ayar operator for X (@zombie_1810), driven through the logged-in bot-screen Chrome.
 
   python3 ops/scripts/x_bot.py status
   python3 ops/scripts/x_bot.py post --text-file path.txt [--image path.png] [--dry-run]

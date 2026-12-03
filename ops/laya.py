@@ -8,7 +8,7 @@ message, every draft and every classification.
 
   python3 ops/laya.py health
   python3 ops/laya.py reply "A sponsor replied: we only work with established media, sorry."
-  python3 ops/laya.py choice --state "..." --instructions "Is this on-voice for Marqab?" \
+  python3 ops/laya.py choice --state "..." --instructions "Is this on-voice for Ayar?" \
       --options "yes, on-voice|no, hyped|no, vague"
   python3 ops/laya.py score --state "..." --instructions "How likely is this company to sponsor an Arabic AI bench?" --min 0 --max 10
   python3 ops/laya.py noul --state "..." --instructions "Is this message a hard refusal?"

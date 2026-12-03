@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Marqab marketing mailbox — send and read mail as raqeeb@euphoriaexperiences.com.
+"""Ayar marketing mailbox — send and read mail as raqeeb@euphoriaexperiences.com.
 
 Transport: Proton Mail Bridge on loopback (SMTP 1025, IMAP 1143), account
 `protonmail-bridge.service`. The login is read from himalaya's config and is never
@@ -18,7 +18,7 @@ from email.message import EmailMessage
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import footer  # Marqab footer
+import footer  # Ayar footer
 
 PROTON_HOST, PROTON_PORT = "127.0.0.1", 1025
 PROTON_IMAP = 1143
@@ -42,7 +42,7 @@ def env(key):
     return None
 
 
-FROM = env("MARQAB_MAIL_FROM") or DEFAULT_FROM
+FROM = env("AYAR_MAIL_FROM") or DEFAULT_FROM
 
 
 def proton_credentials() -> tuple[str, str]:
@@ -53,7 +53,7 @@ def proton_credentials() -> tuple[str, str]:
 
 
 def send_mail(to: list[str], subject: str, body: str, cc: list[str] | None = None) -> tuple[bool, dict]:
-    """Send through Proton Bridge on loopback, with the Marqab footer in text and HTML."""
+    """Send through Proton Bridge on loopback, with the Ayar footer in text and HTML."""
     login, pw = proton_credentials()
     msg = EmailMessage()
     msg["From"] = f"{footer.FROM_NAME} <{FROM}>"

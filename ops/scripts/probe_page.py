@@ -4,7 +4,7 @@ import json
 import sys
 from playwright.sync_api import sync_playwright
 
-BASE = "https://marqab-orpin.vercel.app"
+BASE = "https://ayar-orpin.vercel.app"
 
 JS = r"""
 () => {

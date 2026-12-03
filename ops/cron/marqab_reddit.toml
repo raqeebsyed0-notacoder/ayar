@@ -1,4 +1,4 @@
-# Marqab Reddit draft schedule — NOT INSTALLED. No Reddit account/API credentials exist,
+# Ayar Reddit draft schedule — NOT INSTALLED. No Reddit account/API credentials exist,
 # so nothing posts. These cron lines are a proposal only; installing them would create
 # drafts (local state), not live Reddit posts.
 daily = ["0 8 * * *", "0 13 * * *"]

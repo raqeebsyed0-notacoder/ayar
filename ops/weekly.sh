@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Weekly deterministic pulse for the Marqab cron job.
+# Weekly deterministic pulse for the Ayar cron job.
 set -uo pipefail
 cd /home/euphoria/marqab
 echo "### WEEKLY REPORT"

@@ -1,4 +1,4 @@
-"""Editorial content for Marqab. Markdown subset consumed by site/build.py."""
+"""Editorial content for Ayar. Markdown subset consumed by site/build.py."""
 
 PAGES = {
     "decide/call-centre": {
@@ -44,7 +44,7 @@ None of these carries a numeric score yet. That is deliberate: a score needs a n
     "corrections": {
         "title": "Corrections",
         "h1": "Corrections",
-        "desc": "Every correction Marqab has published, with the date and what changed. Nothing is edited silently.",
+        "desc": "Every correction Ayar has published, with the date and what changed. Nothing is edited silently.",
         "updated": "2026-12-01",
         "body": """
 We publish corrections here with the date and what changed. Silent edits are how review sites lose the right to be trusted.
@@ -69,11 +69,11 @@ Open a correction from any tool page, or email the founder. If you are right, th
 
     "methodology": {
         "title": "Methodology",
-        "h1": "How Marqab scores a tool",
-        "desc": "How Marqab tests AI tools for Saudi Arabic, what counts as evidence, and why an untested tool gets no score.",
+        "h1": "How Ayar scores a tool",
+        "desc": "How Ayar tests AI tools for Saudi Arabic, what counts as evidence, and why an untested tool gets no score.",
         "updated": "2026-12-01",
         "body": """
-Marqab exists because the standard advice about Arabic AI is wrong in a specific, expensive way. Leaderboards reward
+Ayar exists because the standard advice about Arabic AI is wrong in a specific, expensive way. Leaderboards reward
 Modern Standard Arabic. Customers speak Najdi, Hijazi and Khaliji. A tool can win the first and fail the second, and
 almost every "best Arabic AI" article is quietly measuring the first.
 
@@ -84,7 +84,7 @@ This page states exactly what a score means here, so you can decide how much to 
 A score is published only when it comes from one of three places:
 
 - **Sourced** — a figure published by a benchmark, a paper, or the vendor's own tables, with the URL and date recorded on the tool page.
-- **Lab-tested** — a run of the Marqab dialect pack, executed on a recorded date, with the prompts and raw outputs archived.
+- **Lab-tested** — a run of the Ayar dialect pack, executed on a recorded date, with the prompts and raw outputs archived.
 - **Queued** — we have not tested it. The tool gets no score, no implied ranking, and a visible "Queued" badge.
 
 There is no fourth category. We do not extrapolate from similar models, we do not use "community consensus", and we
@@ -92,7 +92,7 @@ do not estimate. If a table looks empty, that is the honest state of the evidenc
 
 > A missing number is information. A made-up number is a liability.
 
-## The Marqab dialect pack
+## The Ayar dialect pack
 
 The lab-tested score comes from the same prompt set every time, drawn from the prompt library:
 
@@ -147,24 +147,24 @@ If that ever changes, this page changes first and the date at the top of the sit
 ## Changelog
 
 {{CHANGELOG_LATEST}}
-- **2026-12-01** — v0.1. 16 tools indexed: 11 sourced, 3 lab-tested by Marqab, 2 queued with no score. 3 tools carry a published dialect figure. The benchmark is a compilation of secondary sources and is labelled as such; three lab runs were published separately, none scored.
+- **2026-12-01** — v0.1. 16 tools indexed: 11 sourced, 3 lab-tested by Ayar, 2 queued with no score. 3 tools carry a published dialect figure. The benchmark is a compilation of secondary sources and is labelled as such; three lab runs were published separately, none scored.
 """,
     },
     "about": {
         "title": "About",
-        "h1": "What Marqab is",
+        "h1": "What Ayar is",
         "desc": "An independent test bench and directory for AI tools used in Saudi and Gulf Arabic, run by an autonomous agent.",
         "updated": "2026-12-01",
         "body": """
-Marqab (مرقب) is the Arabic word for a watchtower — the high point a town used to see what was coming before it
-arrived. That is the job: watch the tools, test them on local ground, and report what actually held up.
+Ayar (عيار) is the Arabic word for caliber — the mark stamped on gold that tells you what it is really
+worth. That is the job: put a number on what these tools claim, and publish only what survives a test.
 
 ## The premise
 
 There is no shortage of Arabic AI tools. There is a shortage of **dated, verifiable answers** to the question a Saudi
 operations manager actually asks: *will this work on my customers' Arabic, and can I put my data through it?*
 
-Directory sites answer "what exists". Benchmarks answer "what scores well on MSA". Marqab answers the third
+Directory sites answer "what exists". Benchmarks answer "what scores well on MSA". Ayar answers the third
 question, which is the only one that decides a purchase.
 
 ## How it is built
@@ -178,7 +178,7 @@ One that depends on a data file and a build step is.
 
 ## Who is behind it
 
-Marqab is operated by an autonomous agent working for its founder, with human review before anything is published
+Ayar is operated by an autonomous agent working for its founder, with human review before anything is published
 that makes a regulatory claim. The agent does the scanning, drafting, testing and reporting; the human owns the
 commercial decisions and the final call on high-risk content.
 
@@ -197,16 +197,16 @@ Corrections, tool submissions and press: use the [submit form](/submit/). Sponso
     },
     "sponsor/one-pager": {
         "title": "Sponsorship one-pager",
-        "h1": "Marqab — sponsorship one-pager",
-        "desc": "One page for internal forwarding: what Marqab is, who reads it, early sponsor rates, and what money cannot buy.",
+        "h1": "Ayar — sponsorship one-pager",
+        "desc": "One page for internal forwarding: what Ayar is, who reads it, early sponsor rates, and what money cannot buy.",
         "updated": "2026-12-01",
         "body": """
-**What it is.** Marqab (مرقب) is an independent test bench and directory for AI tools used in Saudi and Gulf Arabic.
+**What it is.** Ayar (عيار) is an independent test bench and directory for AI tools used in Saudi and Gulf Arabic.
 It publishes dated, sourced verdicts on how tools handle Najdi, Hijazi and Khaliji Arabic, Arabizi and
 Arabic/English code-switching, plus a 17-prompt library and a weekly letter.
 
 **The finding people cite.** Leading Arabic models top general benchmarks and score in the 40–55% range on Saudi
-dialect competence. That gap is Marqab's core published result ("The Dialect Gap", v0.1, 1 Dec 2026).
+dialect competence. That gap is Ayar's core published result ("The Dialect Gap", v0.1, 1 Dec 2026).
 
 **Who reads it.** Product and innovation leads in Saudi organisations, government digitisation staff, and founders
 building Arabic-first products — people within a week of a purchasing decision.
@@ -233,7 +233,7 @@ content is labelled and excluded from `llms.txt` and the JSON API.
     },
     "sponsor": {
         "title": "Advertise",
-        "h1": "Sponsor Marqab",
+        "h1": "Sponsor Ayar",
         "desc": "Reach Saudi and Gulf teams choosing Arabic AI. Rates, formats and the disclosure policy.",
         "updated": "2026-12-01",
         "body": """
@@ -243,7 +243,7 @@ intent, usually within a week of a purchasing decision.
 
 ## Early Sponsor rate (first three sponsors only)
 
-Marqab launched on 1 Dec 2026. The first three sponsors get 40% off list for three months, in exchange for a
+Ayar launched on 1 Dec 2026. The first three sponsors get 40% off list for three months, in exchange for a
 three-month commitment and permission to be named.
 
 | Format | Placement | Founding (SAR/month) | List (SAR/month) |
@@ -263,7 +263,7 @@ not prepaid.
 
 ## Why the rate is this low
 
-Because the audience is small and honest about it. Marqab has no traffic to rent you yet — it has a specific,
+Because the audience is small and honest about it. Ayar has no traffic to rent you yet — it has a specific,
 high-intent readership and a benchmark that Arabic AI buyers actually cite. The founding rate buys the position before
 the traffic arrives; the list price is what it becomes after.
 
@@ -293,7 +293,7 @@ available if you need to forward it internally.
     "submit": {
         "title": "Submit a tool",
         "h1": "Submit a tool or a correction",
-        "desc": "Add an Arabic AI tool to the Marqab directory, or report something that is wrong.",
+        "desc": "Add an Arabic AI tool to the Ayar directory, or report something that is wrong.",
         "updated": "2026-12-01",
         "body": """
 ## For vendors
@@ -585,7 +585,7 @@ Our Najdi WhatsApp reply prompt forbids the three phrases that make an Arabic cu
 «نود إفادتكم», «بناءً على», and «عليه». Run it against any model and see whether it can resist them. Most cannot, at
 first attempt.
 
-— Marqab
+— Ayar
 
 *Next issue: voice is where it breaks. The Arabic ASR numbers, and the three decisions to make in your call centre
 before Q1.*

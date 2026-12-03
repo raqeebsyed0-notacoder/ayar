@@ -1,9 +1,9 @@
-# Marqab — operating runbook
+# Ayar — operating runbook
 
 The business is: a dated, sourced test bench for AI in Saudi Arabic; a directory that links from it; a
 prompt library that earns the links; and a weekly letter that converts readers into sponsors.
 
-Repo: `~/marqab` · Live: https://marqab-orpin.vercel.app · Data: `data/*.json` · Build: `python3 site/build.py`
+Repo: `~/marqab` · Live: https://ayar-orpin.vercel.app · Data: `data/*.json` · Build: `python3 site/build.py`
 
 **The one rule that keeps this credible: never publish a number without a source URL or a recorded run.
 `status: queued` is a feature, not a gap.**
@@ -27,7 +27,7 @@ Then, agent work:
 4. **One search pass** for new releases: `Arabic LLM release`, `نموذج عربي جديد`, `Saudi dialect AI`, site:arxiv.org Arabic dialect 2026. Anything real → add to `queued` with a source URL.
 5. If a change is material (new model from a sovereign lab, a big price cut), draft 3 lines for the next issue.
 6. Log the day in `ops/reports/log.md`: what changed, what you skipped, why.
-7. **X daily posting:** the Hermes job `Marqab daily X posting` runs at 09:00 Riyadh. Check `ops/reports/x-daily-log.md`; maintain one X root post per calendar day, schedule for 10:00 Riyadh where possible, and count a scheduled thread for its day. The job must verify the X integration, read back Postiz queue state/date/content, keep each post under 280 characters, and use only sourced facts or evergreen prompt/method tips. Because Postiz may omit URLs from `posts:list` content, never claim a destination link is attached until a published post confirms it; ensure copy reads as a complete sentence without relying on the URL. If the queue is missing a day or verification fails, fix or report it that day; do not claim a post is published until state is `PUBLISHED`.
+7. **X daily posting:** the Hermes job `Ayar daily X posting` runs at 09:00 Riyadh. Check `ops/reports/x-daily-log.md`; maintain one X root post per calendar day, schedule for 10:00 Riyadh where possible, and count a scheduled thread for its day. The job must verify the X integration, read back Postiz queue state/date/content, keep each post under 280 characters, and use only sourced facts or evergreen prompt/method tips. Because Postiz may omit URLs from `posts:list` content, never claim a destination link is attached until a published post confirms it; ensure copy reads as a complete sentence without relying on the URL. If the queue is missing a day or verification fails, fix or report it that day; do not claim a post is published until state is `PUBLISHED`.
 
 ## Weekly (Sunday 08:00) — 90 minutes
 
@@ -68,7 +68,7 @@ python3 ops/report.py           # deterministic numbers
 | Lever | Action | Cadence |
 |---|---|---|
 | Intent pages | One page per real query: "best Arabic AI for customer service", "Absher letter AI", "Qiwa contract explainer" | weekly |
-| Title pattern | `<query> — <proof> \| Marqab` (e.g. "AI tools for Saudi dialect — tested, dated") | always |
+| Title pattern | `<query> — <proof> \| Ayar` (e.g. "AI tools for Saudi dialect — tested, dated") | always |
 | Internal links | Every tool page links to 2 prompts and 1 benchmark; every prompt links to 1 tool page | always |
 | Freshness | Visible `Last checked` date on every page + sitemap `lastmod` | every publish |
 | E-E-A-T | Methodology + corrections log + named operator + no fake authors | standing |
@@ -85,27 +85,27 @@ Everything below serves that.
 3. **`llms.txt`** at the root, hand-curated: key facts, core pages, tool list, prompt list. Also `llms-full.txt` with the whole corpus in markdown.
 4. **`robots.txt` explicitly allows** GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Google-Extended, Grok. Most competitors block them.
 5. **Structured data**: Organization, WebSite+SearchAction, ItemList, SoftwareApplication per tool, FAQPage, HowTo per prompt, Dataset for the benchmark, Article per issue.
-6. **Entity consistency**: the name "Marqab", the tagline and the date must be identical everywhere — page, schema, llms.txt, RSS.
+6. **Entity consistency**: the name "Ayar", the tagline and the date must be identical everywhere — page, schema, llms.txt, RSS.
 7. **JSON API** (`/api/tools.json`, `/api/benchmark.json`) so an agent can ingest structured facts rather than scrape.
 8. **Quotable uniqueness**: the "Dialect Gap" is the only place this specific comparison (leaderboard vs dialect) exists as a dated artifact. That is what makes a model cite you instead of paraphrasing a vendor blog.
-9. **Monitor**: monthly, ask each assistant "what are the best AI tools for Saudi Arabic?" and "how good are LLMs at Gulf dialect?" — record whether Marqab appears. Log it in `ops/reports/aeo-log.md`.
+9. **Monitor**: monthly, ask each assistant "what are the best AI tools for Saudi Arabic?" and "how good are LLMs at Gulf dialect?" — record whether Ayar appears. Log it in `ops/reports/aeo-log.md`.
 
 ## Monetisation (in order of effort → revenue)
 
 1. **Early sponsor slots** — founding rate card at `/sponsor/`: SAR 500–750 per placement per month for the first three sponsors, with a three-month term; six-format bundle SAR 3,600/month. After launch, list prices range from SAR 750–2,500/month. Every placement is labelled; no paid score or rank.
 2. **Featured listing** — SAR 500/month early sponsor, labelled and excluded from benchmark; after launch SAR 1,500/month. Sell only to tools already indexed.
 3. **Newsletter sponsorship** — the highest-value unit once the list passes ~800. One sponsor per issue, 120 words.
-4. **Paid tier (later)** — "Marqab Pro": full dialect-pack raw outputs, the private monthly briefing, and vendor scorecards. SAR 99/month. Only after the free tier has 20+ scored tools.
+4. **Paid tier (later)** — "Ayar Pro": full dialect-pack raw outputs, the private monthly briefing, and vendor scorecards. SAR 99/month. Only after the free tier has 20+ scored tools.
 5. **Testing-as-a-service (later)** — a company pays for its own dialect pack run on its product. SAR 4,000–15,000 per engagement. This is the highest-margin option and uses the harness already built.
 
 Deliberately **not** doing: display ads (destroys the reading experience and the trust the whole model depends on), affiliate links (creates an incentive to recommend), paid scores (kills the business).
 
 ## Sponsor email template
 
-> Subject: Marqab — early sponsor slot for <product>
+> Subject: Ayar — early sponsor slot for <product>
 >
 > Hello <name>,
-> Marqab is a dated test bench for AI in Saudi Arabic; we publish a directory and prompt library alongside the benchmark.
+> Ayar is a dated test bench for AI in Saudi Arabic; we publish a directory and prompt library alongside the benchmark.
 > <one specific observation about their product>.
 > We have founding placements from SAR 500–750/month for three months, labelled as sponsored and excluded from scores.
 > Would you like the one-page rate card?
@@ -127,23 +127,23 @@ Deliberately **not** doing: display ads (destroys the reading experience and the
 
 ## Known issues
 
-- `marqab-orpin.vercel.app` is still the placeholder host. Canonical URLs are correct for it; when a real domain is approved, set `SITE_URL=<domain>` and republish.
+- `ayar-orpin.vercel.app` is still the placeholder host. Canonical URLs are correct for it; when a real domain is approved, set `SITE_URL=<domain>` and republish.
 - Beehiiv is live: Issue 001 was published to Email + Web on 2026-12-01 23:48 Riyadh and delivered to **1 active subscriber**. Hosted edition: https://raqeebs-newsletter.beehiiv.com/p/the-dialect-column-is-the-only-column-that-matters . The bot-screen Chrome profile holds the session; exported cookies do not replay (the app answers 401), so operate the browser directly.
 - Beehiiv MCP is connected: `hermes mcp add beehiiv --url https://mcp.beehiiv.com/mcp --auth oauth`, OAuth consented by Raqeeb on the bot screen, 258 tools enabled. See `hermes mcp test beehiiv`. CX note: a new session/process is needed before those tools appear in an already-running agent session.
-- Issue 001 was shared on X: https://twitter.com/zombie_1810/status/2127868793468694775 and on LinkedIn (Euphoria Experiences page, approved by Raqeeb on 2026-12-01): https://www.linkedin.com/feed/update/urn:li:share:7533635254021029890 . The page is a different brand — future Marqab posts there need per-post approval unless a Marqab LinkedIn account is connected.
+- Issue 001 was shared on X: https://twitter.com/zombie_1810/status/2127868793468694775 and on LinkedIn (Euphoria Experiences page, approved by Raqeeb on 2026-12-01): https://www.linkedin.com/feed/update/urn:li:share:7533635254021029890 . The page is a different brand — future Ayar posts there need per-post approval unless a Ayar LinkedIn account is connected.
 - `submit@marqab.vercel.app` is not a real mailbox yet; submissions and corrections should use the public founder contact until this is replaced.
-- Deploy path: the Vercel project `marqab` builds with `buildCommand=python3 site/build.py`, `outputDirectory=dist`, no install step, and **deployment protection is disabled** (2026-12-01 outage: protection + missing build config made every git-triggered deploy answer `x-vercel-error: NOT_FOUND`). `ops/publish.sh` now reads the token from `~/.local/share/com.vercel.cli/auth.json` (or `$VERCEL_TOKEN`) because the CLI session expires, deploys from the repo root, and fails loudly on a non-200 live check. Watchdog job `1ab76a51317d` probes nine routes every 3 hours and stays silent when healthy.
-- Vercel CLI is authenticated as `raqeebsyed0-notacoder` under team `raqeeb-syeds-projects`; `./ops/publish.sh` deploys project `marqab` and live-verifies six routes. Latest verified production deploy: 2026-12-01, serving per-placement sponsor rates (SAR 500–750/month, no bundle) on `/sponsor/` and `/sponsor/one-pager/`.
+- Deploy path: the Vercel project `ayar` builds with `buildCommand=python3 site/build.py`, `outputDirectory=dist`, no install step, and **deployment protection is disabled** (2026-12-01 outage: protection + missing build config made every git-triggered deploy answer `x-vercel-error: NOT_FOUND`). `ops/publish.sh` now reads the token from `~/.local/share/com.vercel.cli/auth.json` (or `$VERCEL_TOKEN`) because the CLI session expires, deploys from the repo root, and fails loudly on a non-200 live check. Watchdog job `1ab76a51317d` probes nine routes every 3 hours and stays silent when healthy.
+- Vercel CLI is authenticated as `raqeebsyed0-notacoder` under team `raqeeb-syeds-projects`; `./ops/publish.sh` deploys project `ayar` and live-verifies six routes. Latest verified production deploy: 2026-12-01, serving per-placement sponsor rates (SAR 500–750/month, no bundle) on `/sponsor/` and `/sponsor/one-pager/`.
 - GitHub CLI is authenticated as `raqeebsyed0-notacoder`; `origin/main` is current. Push before deploying so the deployed tree matches the remote.
 - Reddit is now an active channel, operated through the real Chrome on the bot screen (`DISPLAY=:20`, profile `/home/euphoria/.cache/google-chrome-bot`, CDP port 9333) as `u/PlaneMiserable9632`. `ops/scripts/reddit_bot.py` attaches over CDP and can post/verify comments; `ops/cron/` still holds the old draft-only toml, which is superseded. Daily job `bcd42e999763` posts at most one comment at 12:00 Riyadh from a keyword-matched queue (`data/reddit_queue.json`) and logs the permalink in `data/reddit.json`.
 - Cadence: `data/cadence.json` controls both channels (+1 per day every alternate day, then cap). X cap 4/day, Reddit cap 6/day. `ops/scripts/x_queue.py fill` tops up Postiz and verifies each date; `ops/scripts/reddit_bot.py daily` reads the same file. Job `1fa7ce08639e` runs 08:00 Riyadh (X), `bcd42e999763` every 3 hours (Reddit).
 - Reddit reading must go through `old.reddit.com` HTML: `www.reddit.com` listings answer **429** under automation and `/r/*/new.json` returns **403** for this young account. Posting still goes through the www UI on the bot-screen Chrome.
-- Reddit constraints in force: r/SaudiForSaudis bans ads/commercial content (Arabic-only posts), r/arabic bans links and self-promo, r/saudiarabia auto-removes low-karma posts. The account is 0 days old with ~1 karma, so no standalone posts and no Marqab links until age ≥ 7 days and karma ≥ 25. Logged-out verification is blocked by Reddit's bot wall, so public visibility is marked unverified on each entry.
+- Reddit constraints in force: r/SaudiForSaudis bans ads/commercial content (Arabic-only posts), r/arabic bans links and self-promo, r/saudiarabia auto-removes low-karma posts. The account is 0 days old with ~1 karma, so no standalone posts and no Ayar links until age ≥ 7 days and karma ≥ 25. Logged-out verification is blocked by Reddit's bot wall, so public visibility is marked unverified on each entry.
 - The local prospect file has 19 companies; 15 decision-makers have drafts and source links. Recipient channels and the sender address remain unverified, so no outreach was sent.
 - The queued set carries no score by design (live list: `data/tools.json`): ElevenLabs Arabic TTS, HUMAIN Chat, Jais 3 and HUMAIN Voice. Do not infer a number for any of them.
 - **Vercel CLI token expiry (2026-12-02).** The token in `~/.local/share/com.vercel.cli/auth.json` expired `2026-12-01T21:21Z` (`invalidToken: true`); refreshing it needs the CLI's own OAuth client, so `vercel deploy` answers `Not authorized` until a human runs `vercel login`. `ops/publish.sh` now falls back to a git push, which the Vercel GitHub App builds from source — proved twice on 2026-12-02 (live build id advanced within 30s of the push). The earlier note that "zero repo webhooks means a push cannot trigger a build" was wrong; the App integration needs no per-repo webhook.
 - **A 200 is not a healthy listing.** On 2026-12-02 three tools were alive by status code and wrong by content: `huggingface.co/inceptionai` renders an "org not operational, models 0" placeholder, and ALLaM/SILMA/Command R7B all redirected to renamed orgs. The scan now fingerprints HF model cards through the API (`scan: "hf"`) instead of hashing rendered HTML, so a licence or card edit shows up and download counters do not.
-- **Publishing proves itself.** `site/build.py` emits `<meta name="marqab-build" content="<UTC>">`; `ops/publish.sh` reads it back from the live site and fails if the live build is older than the local one. Never report a deploy as done from the host's "deployed" line alone.
+- **Publishing proves itself.** `site/build.py` emits `<meta name="ayar-build" content="<UTC>">`; `ops/publish.sh` reads it back from the live site and fails if the live build is older than the local one. Never report a deploy as done from the host's "deployed" line alone.
 
 ## After a host outage (measured 2026-12-02)
 
@@ -179,10 +179,10 @@ thread we started. Bulk mail (`List-Unsubscribe`) and our own address never do. 
 `ops/state/mail_seen.json` so nothing repeats. Log: `ops/logs/mail_idle.log`, sends in
 `ops/logs/mail_idle.out`. The escalation watch restarts the unit if it is down.
 
-`Marqab new-mail watch` (cron `1e0d39d72830`, every 20 minutes) is paused: the daemon supersedes it,
+`Ayar new-mail watch` (cron `1e0d39d72830`, every 20 minutes) is paused: the daemon supersedes it,
 and two writers on one state file risk a duplicate.
 
-`Marqab inbox check (daily)` stays the job that classifies and replies. It may never reply on a thread
+`Ayar inbox check (daily)` stays the job that classifies and replies. It may never reply on a thread
 the founder answered himself. 2026-12-02, why a rejection went unseen: Karim Ouda (SILMA) declined at
 07:51Z; the daily job runs at 10:00 and had already run, the gateway was down 08:00-17:00, and the
 catch-up at 14:01Z replied a second time on the thread the founder had answered at 09:56Z and printed
@@ -270,7 +270,7 @@ The kiosk autostart no longer uses `--incognito` and has its own profile.
 
 Check who is signed in with `python3 ops/scripts/session_check.py` — it tests for the auth cookie itself
 (`SID`, `li_at`, `auth_token`, `reddit_session`), never a page title and never a generic "session" cookie.
-- **AgentMail org ramp (measured 2026-12-02 01:45 +03; RETIRED 2026-12-02 — AgentMail discontinued, this ramp no longer constrains anything):** the three inboxes (`betterbell398` Marqab, `gloriouscell6` mdd, `shystrategy475` Leadjin) share one organization, so they share one new-recipient ramp. The ramp restarted 2026-11-25T12:53:40Z and caps the org at 10 distinct recipients in the first week; the Marqab cold send returned `429 rate_limit_exceeded` on `2026-12-02T22:45Z`. Expect the cap to lift at 2026-12-02T12:53:40Z and never burn a run retrying inside the window — one attempt per day, logged in `data/outreach.json`.
+- **AgentMail org ramp (measured 2026-12-02 01:45 +03; RETIRED 2026-12-02 — AgentMail discontinued, this ramp no longer constrains anything):** the three inboxes (`betterbell398` Ayar, `gloriouscell6` mdd, `shystrategy475` Leadjin) share one organization, so they share one new-recipient ramp. The ramp restarted 2026-11-25T12:53:40Z and caps the org at 10 distinct recipients in the first week; the Ayar cold send returned `429 rate_limit_exceeded` on `2026-12-02T22:45Z`. Expect the cap to lift at 2026-12-02T12:53:40Z and never burn a run retrying inside the window — one attempt per day, logged in `data/outreach.json`.
 
 ## Daily website pass (cron c9a8ba6ea610, 06:45 Riyadh)
 
@@ -283,7 +283,7 @@ are out of scope for that job.
 ## Images
 
 Prompt grammar borrowed from the God of Prompt library (subject, action, setting, light, lens/finish,
-palette, composition, explicit negatives) and encoded in `ops/scripts/image_prompt.py` with six Marqab
+palette, composition, explicit negatives) and encoded in `ops/scripts/image_prompt.py` with six Ayar
 scenes. The platform image tool generates from that prompt; `make_visual.py --from-url` saves it.
 
 ## Mobile passes
@@ -397,7 +397,7 @@ channel; every line here cost a diagnosis once.
   dialectai profile `.env` now carries that same credential as `POSTIZ_API_URL` +
   `POSTIZ_API_KEY`. **Do not trust a frozen channel list — read it live** (`postiz integrations:list`, or
   `scripts/postiz_guard.py --check`). The Founder sets the channel list himself (2026-12-03: X
-  `zombie_1810`, Instagram `marqab.ksa`, Facebook `Marqab`, LinkedIn
+  `zombie_1810`, Instagram `marqab.ksa`, Facebook `Ayar`, LinkedIn
   `ravoof-hussain-raqeeb-syed-0104931b2`) — when a channel changes, ask him what he wants rather than
   writing a cause. Public API reads need `startDate`/`endDate` ISO strings; `postiz posts:list` is the
   readback path. Guard: cron `a4e0098d8ec6` (`scripts/postiz_guard.py`, every 6h) re-reads the

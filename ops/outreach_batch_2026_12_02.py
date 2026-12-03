@@ -7,7 +7,7 @@ Run with --send to actually send; default is a dry run that prints the bodies.
 """
 import json, pathlib, subprocess, sys, time
 
-SITE = "https://marqab-orpin.vercel.app"
+SITE = "https://ayar-orpin.vercel.app"
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 DRY = "--send" not in sys.argv
 
@@ -54,7 +54,7 @@ TEMPLATE = """{greeting}
 
 {observation}
 
-I run Marqab (مرقب), an independent test bench for AI on real Saudi and Gulf Arabic — Najdi, Hijazi, Khaliji, Arabizi and code-switching. Most models that top MSA leaderboards still land in the 40–55% range on the Arabic customers actually speak.
+I run Ayar (عيار), an independent test bench for AI on real Saudi and Gulf Arabic — Najdi, Hijazi, Khaliji, Arabizi and code-switching. Most models that top MSA leaderboards still land in the 40–55% range on the Arabic customers actually speak.
 
 {question}
 
@@ -62,7 +62,7 @@ We are opening three founding sponsor slots at 40% off list for a three-month te
 
 If it is not relevant, reply "no" and I will not write again.
 
-— Raqeeb, Marqab
+— Raqeeb, Ayar
 {site}
 """
 

@@ -6,7 +6,7 @@ usage: snap.py <path> <label> [widths comma]
 import sys
 from playwright.sync_api import sync_playwright
 
-BASE = "https://marqab-orpin.vercel.app"
+BASE = "https://ayar-orpin.vercel.app"
 path = sys.argv[1]
 label = sys.argv[2]
 widths = [int(x) for x in (sys.argv[3].split(",") if len(sys.argv) > 3 else ["390", "768", "1440"])]

@@ -1,4 +1,4 @@
-/* Marqab design system v2 — editorial data product.
+/* Ayar design system v2 — editorial data product.
    Inter (tight display tracking) + Geist Mono (numbers/labels) + Noto Naskh Arabic.
    Depth from borders, not shadows. Green is signal, never decoration. */
 
@@ -220,7 +220,7 @@ footer.site strong{color:var(--fg)}
   @page{margin:16mm}
 }
 
-/* Marqab Explore: Arabic-first editorial identity, compact evidence feed. */
+/* Ayar Explore: Arabic-first editorial identity, compact evidence feed. */
 header.site{background:var(--bg);border-bottom:1px dashed var(--line-2)}
 header.site .wrap{height:68px}
 .brand .mark{width:34px;height:34px;border-radius:9px;background:#203b34;color:#e3f1e9}

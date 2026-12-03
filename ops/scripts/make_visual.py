@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Brand visuals for Marqab posts, with two backends.
+"""Brand visuals for Ayar posts, with two backends.
 
   1. the agent's own image tool — call `image_generate` (fal-backed, provisioned by the
      platform, no key to manage) and then save the result here with --from-url. That is the
      preferred path for illustrations and photos.
   2. fal.ai direct — only if FAL_KEY happens to be in the environment.
-  2. local   — PIL render of a typographic card in the Marqab palette, zero cost,
+  2. local   — PIL render of a typographic card in the Ayar palette, zero cost,
      deterministic, no network. Used whenever FAL_KEY is missing or the call fails.
 
   python3 ops/scripts/make_visual.py --from-url https://...png --out ops/state/hero.png
@@ -69,7 +69,7 @@ def render_card(kicker: str, title: str, sub: str, out: Path, source: str | None
         for line in textwrap.wrap(source, width=64)[:2]:
             d.text((84, H - 160), line, font=_font(24), fill=MUTED)
             y2 = H - 160 + 34
-    d.text((84, H - 96), "MARQAB", font=_font(34), fill=GREEN)
+    d.text((84, H - 96), "AYAR", font=_font(34), fill=GREEN)
     d.text((W - 84 - 260, H - 96), "independent · dated · sourced", font=_font(24), fill=MUTED)
     out.parent.mkdir(parents=True, exist_ok=True)
     img.save(out)
@@ -101,7 +101,7 @@ def main() -> int:
     ap.add_argument("--kicker", default="THE DIALECT GAP")
     ap.add_argument("--title", default="")
     ap.add_argument("--sub", default="")
-    ap.add_argument("--source", default="marqab-orpin.vercel.app · Dialect Gap v0.1, 1 Dec 2026")
+    ap.add_argument("--source", default="ayar-orpin.vercel.app · Dialect Gap v0.1, 1 Dec 2026")
     ap.add_argument("--out", default="ops/state/card.png")
     ap.add_argument("--mode", choices=["card", "fal"], default="card")
     ap.add_argument("--from-url", help="save an image produced elsewhere (e.g. the image_generate tool)")

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Publish one piece of content to every connected Marqab channel through Postiz.
+"""Publish one piece of content to every connected Ayar channel through Postiz.
 
 Founder's rule (2026-12-03): posts, reels and carousels go out on ALL four connected
 channels through Postiz. Articles, research, comments and learning stay on the
@@ -88,7 +88,7 @@ def settings_for(ident, story=False, carousel_name=None, image_count=0):
         s = {"__type": "linkedin"}
         if image_count >= 2:
             s["post_as_images_carousel"] = True
-            s["carousel_name"] = (carousel_name or "Marqab")[:64]
+            s["carousel_name"] = (carousel_name or "Ayar")[:64]
         return s
     return {}
 

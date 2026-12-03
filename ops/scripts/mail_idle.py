@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Marqab mail push — notifies the founder the second a reply lands.
+"""Ayar mail push — notifies the founder the second a reply lands.
 
 Proton has no inbound webhook, but the Bridge speaks IMAP and advertises IDLE
 (verified: AUTH=PLAIN, ID, IDLE, IMAP4REV1, MOVE, STARTTLS, UIDPLUS, UNSELECT).

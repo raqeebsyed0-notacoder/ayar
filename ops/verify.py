@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Marqab pre-publish QA gate. Fails loudly, exits non-zero on any error.
+"""Ayar pre-publish QA gate. Fails loudly, exits non-zero on any error.
 
 Checks:
   - every internal link resolves to a generated file
@@ -17,7 +17,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DIST = ROOT / "dist"
-BASE = "https://marqab-orpin.vercel.app"
+BASE = "https://ayar-orpin.vercel.app"
 
 errors: list[str] = []
 warnings: list[str] = []

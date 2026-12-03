@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Send the Founder one alert from Marqab's own bot (@Dialectaiksabot).
+"""Send the Founder one alert from Ayar's own bot (@Dialectaiksabot).
 
 Use when a run is blocked on something only he can decide or unblock:
 a credential, a refusal that is not ours to bypass, a channel that will not
@@ -64,7 +64,7 @@ def main() -> int:
     ap.add_argument("--dry-run", action="store_true", help="print the message, send nothing")
     a = ap.parse_args()
 
-    parts = [f"MARQAB BLOCKED: {a.title.strip()}"]
+    parts = [f"AYAR BLOCKED: {a.title.strip()}"]
     if a.detail.strip():
         parts.append(f"Tried: {a.detail.strip()}")
     if a.decision.strip():

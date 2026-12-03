@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Marqab one-command release: build -> QA gate -> commit -> deploy -> prove the live build.
+# Ayar one-command release: build -> QA gate -> commit -> deploy -> prove the live build.
 # Usage: ./ops/publish.sh [--no-deploy]
 #
 # Two deploy paths, in order: the Vercel CLI (needs a live token) and, when that token is
@@ -9,12 +9,12 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-URL="${MARQAB_URL:-https://marqab-orpin.vercel.app}"
+URL="${AYAR_URL:-https://ayar-orpin.vercel.app}"
 GH_HOSTS="$HOME/.config/gh/hosts.yml"
 
 echo "== build =="
 python3 site/build.py
-BUILD_ID=$(grep -o 'name="marqab-build" content="[^"]*"' dist/index.html | head -1 | sed 's/.*content="//;s/"$//')
+BUILD_ID=$(grep -o 'name="ayar-build" content="[^"]*"' dist/index.html | head -1 | sed 's/.*content="//;s/"$//')
 [[ -n "$BUILD_ID" ]] || { echo "no build marker in dist/index.html" >&2; exit 1; }
 echo "build id: $BUILD_ID"
 
@@ -27,7 +27,7 @@ if [[ "${1:-}" == "--no-deploy" ]]; then
 fi
 
 echo "== commit =="
-git add -A && git -c user.email=agent@marqab.ai -c user.name=Marqab \
+git add -A && git -c user.email=agent@euphoriaexperiences.com -c user.name=Ayar \
   commit -qm "publish $(date -u +%Y-%m-%dT%H:%MZ)" || echo "nothing to commit"
 
 echo "== deploy =="
@@ -62,7 +62,7 @@ fi
 echo "== prove the live build =="
 live=""
 for i in $(seq 1 18); do
-  live=$(curl -s --max-time 15 "$URL/" | grep -o 'name="marqab-build" content="[^"]*"' | head -1 | sed 's/.*content="//;s/"$//' || true)
+  live=$(curl -s --max-time 15 "$URL/" | grep -o 'name="ayar-build" content="[^"]*"' | head -1 | sed 's/.*content="//;s/"$//' || true)
   if [[ -n "$live" && ! "$live" < "$BUILD_ID" ]]; then
     echo "live build $live (local $BUILD_ID) after $((i*10))s"; break
   fi

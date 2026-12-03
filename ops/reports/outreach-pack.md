@@ -1,4 +1,4 @@
-# Marqab outreach pack — v1 (1 December 2026)
+# Ayar outreach pack — v1 (1 December 2026)
 
 Constraints this pack respects: **no spend**, no invented numbers, no paid score. Every claim traces to
 `/benchmark/` (v0.1, published sources) and every rate is the Early Sponsor card.
@@ -9,12 +9,12 @@ Tracking sheet: `ops/reports/sponsors.csv` (19 companies, 6 named decision-maker
 
 ## The one-page email (default: model/Arabic-NLP provider)
 
-**Subject:** `Marqab — the dialect column of your benchmark`
+**Subject:** `Ayar — the dialect column of your benchmark`
 **Alt subjects:** `Falcon-H1: 75.36% overall, low 50s on dialect` · `A dated Arabic dialect benchmark — and a slot for you`
 
 > Hi {first},
 >
-> I run Marqab (marqab-orpin.vercel.app), an independent test bench for AI in Saudi and Gulf Arabic. We publish one
+> I run Ayar (ayar-orpin.vercel.app), an independent test bench for AI in Saudi and Gulf Arabic. We publish one
 > number most Arabic benchmarks do not isolate: **dialect performance**.
 >
 > The finding: the leading Arabic model averages **75.36%** on the Open Arabic LLM Leaderboard and sits in the **low
@@ -25,12 +25,12 @@ Tracking sheet: `ops/reports/sponsors.csv` (19 companies, 6 named decision-maker
 >
 > We are opening **three Early Sponsor slots** at **SAR 500–750/month for three months** — featured listing, newsletter
 > block, or a context-guide placement. Labelled "Sponsored", excluded from the benchmark, and no score is for sale.
-> One-page summary: marqab-orpin.vercel.app/sponsor/one-pager/
+> One-page summary: ayar-orpin.vercel.app/sponsor/one-pager/
 >
 > Worth 15 minutes?
 >
 > {founder name}
-> Marqab · marqab-orpin.vercel.app
+> Ayar · ayar-orpin.vercel.app
 
 **Length discipline:** under 130 words of body. The hook line is the only thing that changes per company.
 
@@ -40,7 +40,7 @@ Tracking sheet: `ops/reports/sponsors.csv` (19 companies, 6 named decision-maker
 
 Hook axis: *you already sell Arabic quality; here is independent evidence for it.*
 
-> Your buyers ask one question in every RFP: does it actually handle Saudi Arabic, not just Arabic? Marqab measures
+> Your buyers ask one question in every RFP: does it actually handle Saudi Arabic, not just Arabic? Ayar measures
 > exactly that, dated and sourced. A featured listing puts you beside the number you are being asked to prove.
 
 ## Variant C — enterprise deployer / integrator (Accenture, solutions by stc, NorthBay, Unifonic)
@@ -48,7 +48,7 @@ Hook axis: *you already sell Arabic quality; here is independent evidence for it
 Hook axis: *you need a neutral reference to shorten vendor evaluation.*
 
 > When a client asks which Arabic model to run in a Najdi contact centre, the honest answer today is "test it on your
-> own transcripts". Marqab is the public starting point for that — dialect scores per tool, with the sources shown.
+> own transcripts". Ayar is the public starting point for that — dialect scores per tool, with the sources shown.
 
 ## Variant D — sovereign model lab (HUMAIN, Fanar, TII, Inception, Arabic.AI, SILMA)
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Marqab self-audit: why are we failing, and what does the evidence say to fix.
+"""Ayar self-audit: why are we failing, and what does the evidence say to fix.
 
 Measures output against target, not vibes. Prints markdown; the learning job reads it,
 acts on one finding, and writes the page to the vault.
@@ -121,7 +121,7 @@ def main() -> int:
         if val < target * 0.6:
             gaps.append((k, val, target))
 
-    print(f"# Marqab self-audit — last {a.days} days\n")
+    print(f"# Ayar self-audit — last {a.days} days\n")
     print(f"Generated {datetime.datetime.now():%Y-%m-%d %H:%M} Riyadh from files, not memory.\n")
     print("## Output against target\n")
     print("| What | Actual | Target | Attainment |")

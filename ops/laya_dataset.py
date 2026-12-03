@@ -2,7 +2,7 @@
 """Build the labelled decision set Laya would be fine-tuned on, and print honest counts.
 
 Laya is a decision model: it needs (state, question, answer) triples, not prose. This harvests
-every real decision Marqab has already made — published posts with their voice, replies with
+every real decision Ayar has already made — published posts with their voice, replies with
 their intent, sponsor-fit calls — and writes JSONL plus a stats table.
 
   python3 ops/laya_dataset.py --stats

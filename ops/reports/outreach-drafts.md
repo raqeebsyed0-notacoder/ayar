@@ -3,7 +3,7 @@
 All six use the template in `outreach-pack.md`. Only the hook line changes. **Nothing has been sent** — the send gate
 is documented at the bottom of the outreach pack. Founder address on file: raqeeb@euphoriaexperiences.com.
 
-Signature block for all: `Raqeeb · Marqab · marqab-orpin.vercel.app`
+Signature block for all: `Raqeeb · Ayar · ayar-orpin.vercel.app`
 
 ---
 
@@ -13,7 +13,7 @@ Signature block for all: `Raqeeb · Marqab · marqab-orpin.vercel.app`
 
 > Hi Tareq,
 >
-> I run Marqab, an independent test bench for AI in Saudi and Gulf Arabic. We publish the one number most Arabic
+> I run Ayar, an independent test bench for AI in Saudi and Gulf Arabic. We publish the one number most Arabic
 > benchmarks don't isolate: dialect performance.
 >
 > The finding: the leading Arabic model averages 75.36% on the Open Arabic LLM Leaderboard and sits in the low 50s on
@@ -25,11 +25,11 @@ Signature block for all: `Raqeeb · Marqab · marqab-orpin.vercel.app`
 > entry is useful rather than another press mention.
 >
 > We're opening three Early Sponsor slots at SAR 500–750/month for three months. Labelled "Sponsored", excluded from
-> the benchmark, and no score is for sale. One-pager: marqab-orpin.vercel.app/sponsor/one-pager/
+> the benchmark, and no score is for sale. One-pager: ayar-orpin.vercel.app/sponsor/one-pager/
 >
 > Worth 15 minutes?
 >
-> Raqeeb · Marqab · marqab-orpin.vercel.app
+> Raqeeb · Ayar · ayar-orpin.vercel.app
 
 ---
 
@@ -38,7 +38,7 @@ Signature block for all: `Raqeeb · Marqab · marqab-orpin.vercel.app`
 
 > Hi Mohammed,
 >
-> I run Marqab, an independent test bench for AI in Saudi and Gulf Arabic.
+> I run Ayar, an independent test bench for AI in Saudi and Gulf Arabic.
 >
 > Mozn sells Arabic NLU into exactly the buyers who ask "does it handle Saudi Arabic, or just Arabic?" — and today the
 > honest answer anyone can give them is a demo. We publish dated, sourced dialect scores instead: the leading Arabic
@@ -48,11 +48,11 @@ Signature block for all: `Raqeeb · Marqab · marqab-orpin.vercel.app`
 > A featured listing puts Mozn beside the number your buyers are being asked to prove — labelled as sponsored, and
 > explicitly excluded from the benchmark itself, so the credibility stays intact.
 >
-> Three Early Sponsor slots, SAR 500–750/month for three months. One-pager: marqab-orpin.vercel.app/sponsor/one-pager/
+> Three Early Sponsor slots, SAR 500–750/month for three months. One-pager: ayar-orpin.vercel.app/sponsor/one-pager/
 >
 > Worth a short call?
 >
-> Raqeeb · Marqab · marqab-orpin.vercel.app
+> Raqeeb · Ayar · ayar-orpin.vercel.app
 
 ---
 
@@ -61,7 +61,7 @@ Signature block for all: `Raqeeb · Marqab · marqab-orpin.vercel.app`
 
 > Hi Abdullah,
 >
-> Marqab is an independent test bench for AI in Saudi and Gulf Arabic. We score tools on the Arabic your customers
+> Ayar is an independent test bench for AI in Saudi and Gulf Arabic. We score tools on the Arabic your customers
 > actually write and speak — Najdi, Hijazi, Khaliji, Arabizi, code-switching — with a source and a date on every
 > number.
 >
@@ -69,11 +69,11 @@ Signature block for all: `Raqeeb · Marqab · marqab-orpin.vercel.app`
 > We'd rather test your stack and publish the result than guess at it — that run is free.
 >
 > If a featured listing is also useful: three Early Sponsor slots, SAR 500–750/month for three months, labelled and
-> excluded from the benchmark. One-pager: marqab-orpin.vercel.app/sponsor/one-pager/
+> excluded from the benchmark. One-pager: ayar-orpin.vercel.app/sponsor/one-pager/
 >
 > Reply "run it" and I'll add you to the queue this week.
 >
-> Raqeeb · Marqab · marqab-orpin.vercel.app
+> Raqeeb · Ayar · ayar-orpin.vercel.app
 
 ---
 
@@ -82,7 +82,7 @@ Signature block for all: `Raqeeb · Marqab · marqab-orpin.vercel.app`
 
 > Hi Karim,
 >
-> Marqab is an independent test bench for AI in Saudi and Gulf Arabic. SILMA 9B is already in our directory — the
+> Ayar is an independent test bench for AI in Saudi and Gulf Arabic. SILMA 9B is already in our directory — the
 > open-weights, single-GPU option is genuinely the best value-per-GPU answer for Saudi data residency, and we say so.
 >
 > The reason I'm writing: you publish the ABL leaderboard, and we measure the column it doesn't isolate — dialect, per
@@ -92,9 +92,9 @@ Signature block for all: `Raqeeb · Marqab · marqab-orpin.vercel.app`
 > Three Early Sponsor slots at SAR 500–750/month for three months if a listing is useful; independently, I'd like to
 > run SILMA through the seven-probe pack and publish it free.
 >
-> marqab-orpin.vercel.app/sponsor/one-pager/
+> ayar-orpin.vercel.app/sponsor/one-pager/
 >
-> Raqeeb · Marqab
+> Raqeeb · Ayar
 
 ---
 
@@ -103,7 +103,7 @@ Signature block for all: `Raqeeb · Marqab · marqab-orpin.vercel.app`
 
 > Hi Kinda,
 >
-> Marqab is an independent test bench for AI in Saudi and Gulf Arabic. Lableb is in our directory because Arabic-first
+> Ayar is an independent test bench for AI in Saudi and Gulf Arabic. Lableb is in our directory because Arabic-first
 > search is one of the few categories where the local player genuinely wins on the language, not just on price.
 >
 > What we publish that others don't: dated dialect scores per tool. The leading Arabic model averages 75.36% overall
@@ -111,9 +111,9 @@ Signature block for all: `Raqeeb · Marqab · marqab-orpin.vercel.app`
 >
 > If an independent reference point would help your enterprise conversations, three Early Sponsor slots are open at
 > SAR 500–750/month for three months — labelled, and excluded from the benchmark. One-pager:
-> marqab-orpin.vercel.app/sponsor/one-pager/
+> ayar-orpin.vercel.app/sponsor/one-pager/
 >
-> Raqeeb · Marqab
+> Raqeeb · Ayar
 
 ---
 
@@ -122,7 +122,7 @@ Signature block for all: `Raqeeb · Marqab · marqab-orpin.vercel.app`
 
 > Hi Nour,
 >
-> Marqab is an independent test bench for AI in Saudi and Gulf Arabic — dated, sourced verdicts on how tools handle
+> Ayar is an independent test bench for AI in Saudi and Gulf Arabic — dated, sourced verdicts on how tools handle
 > Najdi, Hijazi, Khaliji, Arabizi and code-switching.
 >
 > You're positioning Arabic-first, sovereign models at enterprise and government buyers. The problem every one of
@@ -130,9 +130,9 @@ Signature block for all: `Raqeeb · Marqab · marqab-orpin.vercel.app`
 > the gap we fill, and we fill it by publishing both the strong and the weak column.
 >
 > Three Early Sponsor slots: SAR 500–750/month for three months, labelled as sponsored, excluded from the benchmark,
-> no score for sale. One-pager: marqab-orpin.vercel.app/sponsor/one-pager/
+> no score for sale. One-pager: ayar-orpin.vercel.app/sponsor/one-pager/
 >
-> Raqeeb · Marqab
+> Raqeeb · Ayar
 
 ---
 

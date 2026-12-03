@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Cadence ramp for Marqab's social channels.
+"""Cadence ramp for Ayar's social channels.
 
 One source of truth for "how many posts per day am I allowed today".
 Limit = min(cap, base + floor(days_since_start / step_days)).

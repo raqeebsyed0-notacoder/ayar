@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Marqab Reddit operator — drives the logged-in Chrome on the bot screen (:20).
+"""Ayar Reddit operator — drives the logged-in Chrome on the bot screen (:20).
 
 The browser is a real Chrome instance with a persistent profile, started with
 --remote-debugging-port so this script can attach over CDP. Nothing here solves

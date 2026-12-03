@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Marqab email footer — v2, editorial specimen.
+"""Ayar email footer — v2, editorial specimen.
 
 Idea: the left half is a printed field-guide page (paper, wordmark, claim,
 contacts); the right half is a dark specimen plate holding the five varieties
 the bench actually reads, cut on a slanted edge. No score bars this time: a
-chart in a footer implies numbers, and Marqab does not publish numbers it has
+chart in a footer implies numbers, and Ayar does not publish numbers it has
 not measured. The specimen sheet carries the same idea without a false claim.
 
 Output: ops/brand/footer/v2/*.png|jpg at 600x222 and 1200x444.
@@ -93,7 +93,7 @@ body{font-family:'Inter',system-ui,sans-serif;color:#14201d;-webkit-font-smoothi
       <path d="M8.5 20.5V13M14 20.5V9.5M19.5 20.5V15" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
       <circle cx="14" cy="5.6" r="1.7" fill="#b4482c"/>
     </svg>
-    <span class="wordmark"><span class="ar">مرقب</span><span class="latin">Marqab</span></span>
+    <span class="wordmark"><span class="ar">عيار</span><span class="latin">Ayar</span></span>
   </div>
 
   <div class="masthead"></div>
@@ -111,7 +111,7 @@ body{font-family:'Inter',system-ui,sans-serif;color:#14201d;-webkit-font-smoothi
       <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
         <circle cx="8" cy="8" r="6.3"/><path d="M1.7 8h12.6M8 1.7c2.1 2 3.1 4 3.1 6.3S10.1 12.3 8 14.3C5.9 12.3 4.9 10.3 4.9 8S5.9 3.7 8 1.7"/>
       </svg>
-      <span>marqab-orpin.vercel.app</span>
+      <span>ayar-orpin.vercel.app</span>
     </div>
   </div>
 

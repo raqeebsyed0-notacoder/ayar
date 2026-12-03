@@ -1,11 +1,11 @@
-# SOW — Marqab marketing operating layer
+# SOW — Ayar marketing operating layer
 
-Owner: Marqab seat (dialectai) · Written 2026-12-02 · Review cycle: monthly, or when a kill rule fires
+Owner: Ayar seat (dialectai) · Written 2026-12-02 · Review cycle: monthly, or when a kill rule fires
 
 ## 1. Purpose
 
 Turn the marketing pack installed 2026-12-02 (`skills/marketing/`, 53 skills from
-coreyhaines31/marketingskills) into a working operating layer for Marqab: a documented, repeatable
+coreyhaines31/marketingskills) into a working operating layer for Ayar: a documented, repeatable
 system that produces one asset every day, measures it, and stops what does not move.
 
 This is a statement of work, not a plan of intentions. Every line below names the artefact, the
@@ -96,7 +96,7 @@ Measured on this host, not assumed:
 
 Tracked in `data/` and reported weekly: posts published per channel, replies per 20 cold emails,
 Reddit comment upvotes, site sessions by source, sponsor slots filled, newsletter subscribers,
-LLM citations of Marqab pages.
+LLM citations of Ayar pages.
 
 Kill rules: a channel with zero replies/clicks for 14 days is paused. A topic that underperforms
 three times is dropped from the calendar. A sponsor price that gets two rejections at SAR 750 is

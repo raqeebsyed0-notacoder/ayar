@@ -33,7 +33,7 @@ decision task, not an instruction-tuning task, and that changes the whole plan.
    already hold (they are hundreds of model answers to the same Saudi dialect prompts).
 2. **Label the bench runs.** `ops/bench/runs/` already contains model answers across Najdi, Hijazi,
    Khaliji and Saudi-context prompts. Labelling those gives thousands of rows for a
-   *dialect-quality* head — the task where a decision model is most valuable to Marqab.
+   *dialect-quality* head — the task where a decision model is most valuable to Ayar.
 3. **Fetch the upstream training code** and pin it to the same revision as the checkpoint
    (`44240c3b14f06c5559c20adeb61eb6aa89fa2007`, reported by `/health`).
 4. **Fine-tune on Kaggle** once 1–3 exist: dataset pushed, LoRA or head-only, small learning rate,
@@ -53,7 +53,7 @@ decision task, not an instruction-tuning task, and that changes the whole plan.
 
 ## Not doing
 
-- **Gemma 4.** Not used, not planned, not in any lane. It appears in Marqab only as a benchmark
+- **Gemma 4.** Not used, not planned, not in any lane. It appears in Ayar only as a benchmark
   subject in `data/tools.json` and in old run folders — i.e. as a thing we test, never as a model
   we run.
 
@@ -62,10 +62,10 @@ decision task, not an instruction-tuning task, and that changes the whole plan.
 | Surface | Port | Checkpoints | Owner |
 |---|---|---|---|
 | LeadJin / Euphoria instance | **8020** | `convaiinnovations/laya/typed-decisions` | leadgen lanes — do not touch |
-| **Marqab instance** | **8010** | `english` + `multilingual` (Jev `/v1/systemone`) | this repo, `ops/laya.py`, guarded by `laya_guard.sh` |
+| **Ayar instance** | **8010** | `english` + `multilingual` (Jev `/v1/systemone`) | this repo, `ops/laya.py`, guarded by `laya_guard.sh` |
 | CashFlowEngine approval screen | 8011 | not a model server | unrelated |
 
-Marqab's head is trained on its **own** dataset and never on LeadJin's:
+Ayar's head is trained on its **own** dataset and never on LeadJin's:
 
 | Artifact | Ref |
 |---|---|

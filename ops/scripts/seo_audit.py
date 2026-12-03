@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""SEO/AEO audit for the live Marqab site.
+"""SEO/AEO audit for the live Ayar site.
 
 Checks 12 key routes for: title length + uniqueness, meta description length,
 single h1, canonical, hreflang pair, JSON-LD validity. Also llms.txt / rss.xml.
@@ -13,7 +13,7 @@ import re
 import sys
 import urllib.request
 
-BASE = "https://marqab-orpin.vercel.app"
+BASE = "https://ayar-orpin.vercel.app"
 
 ROUTES = [
     "/",
@@ -37,7 +37,7 @@ DESC_MAX = 160
 
 
 def fetch(url, timeout=30):
-    req = urllib.request.Request(url, headers={"User-Agent": "MarqabSEOAudit/1.0"})
+    req = urllib.request.Request(url, headers={"User-Agent": "AyarSEOAudit/1.0"})
     with urllib.request.urlopen(req, timeout=timeout) as r:
         return r.status, r.read().decode("utf-8", "replace")
 

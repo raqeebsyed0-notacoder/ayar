@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Marqab email footer — v3, instrument sheet.
+"""Ayar email footer — v3, instrument sheet.
 
 The product is a test bench for AI, so the footer should look like what the bench
 does: a measured grid, monospace labels, hairline calibration marks. Light paper
@@ -98,16 +98,16 @@ body{font-family:'Inter',system-ui,sans-serif;color:#14201d;-webkit-font-smoothi
       <path d="M8.5 20.5V13M14 20.5V9.5M19.5 20.5V15" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
       <circle cx="14" cy="5.6" r="1.7" fill="#b4482c"/>
     </svg>
-    <span class="ar">مرقب</span>
+    <span class="ar">عيار</span>
   </div>
 
-  <div class="tag">MARQAB <i>·</i> ARABIC AI TEST BENCH</div>
+  <div class="tag">AYAR <i>·</i> ARABIC AI TEST BENCH</div>
 
   <p class="claim">نختبر الذكاء الاصطناعي على العربية كما تُقال في المكالمة والرسالة، وننشر ما يصمد فقط.</p>
 
   <div class="contacts">
     <div class="row"><span class="sq"></span><span>raqeeb@euphoriaexperiences.com</span></div>
-    <div class="row"><span class="sq g"></span><span>marqab-orpin.vercel.app</span></div>
+    <div class="row"><span class="sq g"></span><span>ayar-orpin.vercel.app</span></div>
   </div>
 
   <div class="stamp"><b>NO SCORE</b> WITHOUT A SOURCE · <b>NO RANK</b> FOR SALE</div>

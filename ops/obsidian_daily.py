@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate the Marqab daily page for the Euphoria knowledge vault.
+"""Generate the Ayar daily page for the Euphoria knowledge vault.
 
 Every line comes from a file or a command run in this session; nothing is estimated.
 Prints markdown to stdout; the cron pipes it into `ekv put marqab/daily/<date>.md`.
@@ -12,7 +12,7 @@ import argparse, csv, datetime, json, pathlib, subprocess, sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 TODAY = datetime.date.today().isoformat()
-SITE = "https://marqab-orpin.vercel.app"
+SITE = "https://ayar-orpin.vercel.app"
 
 
 def read_json(rel: str, default):
@@ -142,12 +142,12 @@ def page_daily() -> str:
 
     return f"""---
 date: {TODAY}
-product: marqab
+product: ayar
 type: daily
 status: auto-generated
 ---
 
-# Marqab — {TODAY}
+# Ayar — {TODAY}
 
 > [!summary] Where the business stands
 > **{p['contacted']}** companies contacted · **{p['invites']}** LinkedIn invitations · **{p['proton']}** messages from the founder address · **0** replies · **0** sponsors signed.
@@ -226,14 +226,14 @@ def page_dashboard() -> str:
     p = pipeline(); h = site_health(); c = cron_state()
     recent = sorted((ROOT / "ops/reports").glob("daily-*.md"))[-3:]
     return f"""---
-product: marqab
+product: ayar
 type: dashboard
 updated: {TODAY}
 ---
 
-# Marqab — dashboard
+# Ayar — dashboard
 
-Marqab (مرقب) is an independent test bench for AI on real Saudi and Gulf Arabic — Najdi, Hijazi,
+Ayar (عيار) is an independent test bench for AI on real Saudi and Gulf Arabic — Najdi, Hijazi,
 Khaliji, Arabizi and code-switching. It publishes what held up, with dates and sources, and marks
 everything else Queued. [[marqab/README|How this section works]]
 

@@ -1,13 +1,13 @@
-# Marqab — product marketing context
+# Ayar — product marketing context
 
 Read by every skill in the marketing pack before it writes anything. Keep it short, true and dated.
 
 ## What it is
-Marqab (مرقب, "the watchtower") is an independent test bench for AI on the Arabic people actually
+Ayar (عيار, "the watchtower") is an independent test bench for AI on the Arabic people actually
 speak — Najdi, Hijazi, Khaliji, Arabizi and code-switching. It publishes results only with a date and
 a source; an untested tool stays `queued` with no score.
 
-Live: https://marqab-orpin.vercel.app · Mail: raqeeb@euphoriaexperiences.com (Proton Bridge)
+Live: https://ayar-orpin.vercel.app · Mail: raqeeb@euphoriaexperiences.com (Proton Bridge)
 Part of Euphoria Experiences — same small team, a different product.
 
 ## Who it is for
@@ -16,7 +16,7 @@ Part of Euphoria Experiences — same small team, a different product.
 3. Tool vendors who want a credible third-party number.
 
 ## The wedge
-Leaderboards reward MSA. Customers speak dialect. Marqab measures the second, and every claim
+Leaderboards reward MSA. Customers speak dialect. Ayar measures the second, and every claim
 carries a source URL or it is not published.
 
 ## Proof rules — non-negotiable

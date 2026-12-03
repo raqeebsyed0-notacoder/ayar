@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Marqab sponsor pipeline — the answer to "where is the money".
+"""Ayar sponsor pipeline — the answer to "where is the money".
 
 Reads the three real sources and prints one funnel with next actions, so nobody has to
 guess whether the pipeline is moving:
@@ -122,7 +122,7 @@ def main() -> int:
         print(json.dumps(summary, indent=1, default=str))
         return 0
 
-    print("MARQAB SPONSOR PIPELINE")
+    print("AYAR SPONSOR PIPELINE")
     print("=" * 46)
     print(f"companies on the list        {len(rows):>4}")
     print(f"  with a verified address    {len(with_addr):>4}")

@@ -2,7 +2,7 @@
 
 ## The umbrella question (they mention Euphoria Experiences, hello@, or another product)
 
-> Marqab is part of Euphoria Experiences — same small team, a different product. We publish the
+> Ayar is part of Euphoria Experiences — same small team, a different product. We publish the
 > test bench because the Arabic AI market needed one, not because a client asked for it. If you
 > already know us from euphoriaexperiences.com, it is the same people; this is just the part of
 > the work that is public.
@@ -11,7 +11,7 @@ Never imply two companies, never imply a bigger team than exists.
 
 ## "How big are you?" / "Who funds this?"
 
-> Two people and a lot of published test runs. No funding, no investors. Marqab is built from
+> Two people and a lot of published test runs. No funding, no investors. Ayar is built from
 > scratch: every score on the site is a run we published with its prompt and date, or it stays
 > marked Queued with no number.
 

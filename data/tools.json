@@ -1,7 +1,7 @@
 {
   "meta": {
     "updated": "2026-12-02",
-    "note": "Every score is either Sourced (published evidence with URL/date), Lab-tested (Marqab run with raw outputs archived), or Untested. A Lab-tested status does not imply a numeric score: scores wait for native review. Untested means untested, not bad. Marqab does not invent numbers."
+    "note": "Every score is either Sourced (published evidence with URL/date), Lab-tested (Ayar run with raw outputs archived), or Untested. A Lab-tested status does not imply a numeric score: scores wait for native review. Untested means untested, not bad. Ayar does not invent numbers."
   },
   "tools": [
     {
@@ -504,7 +504,7 @@
       "status": "verified",
       "tested_on": "2026-12-01",
       "confidence": "low",
-      "summary": "The default assistant inside Google Workspace. Marqab ran the seven-probe pack in the signed-out web app (Auto model, 1 Dec 2026); exact prompts and raw outputs are published. No aggregate score is shown pending native review.",
+      "summary": "The default assistant inside Google Workspace. Ayar ran the seven-probe pack in the signed-out web app (Auto model, 1 Dec 2026); exact prompts and raw outputs are published. No aggregate score is shown pending native review.",
       "verdict": "Lab-tested on 1 Dec 2026 in the signed-out web app (Auto model; exact model undisclosed). The run included a refusal on a simple Hijazi rewrite and used a forbidden formal connector in the code-switching prompt. Raw prompts and outputs are published; no numeric score is shown until a native reviewer rates the dialect.",
       "verdict_ar": "اختُبر في ١ ديسمبر ٢٠٢٦ عبر الموقع العام (وضع Auto، دون إفصاح عن النموذج المحدد). شمل الاختبار رفضاً لإعادة صياغة بسيطة بالحجازي واستخدام عبارة رسمية ممنوعة في اختبار المزج اللغوي. نُشرت الأوامر والمخرجات كاملة، ولم ننشر درجة رقمية بانتظار مراجعة متحدث أصلي.",
       "best_for": "Workspace-integrated Arabic work, current-events and regulation questions.",
@@ -516,10 +516,10 @@
       },
       "evidence": [
         {
-          "claim": "Marqab seven-probe browser run (raw output; native rating pending)",
+          "claim": "Ayar seven-probe browser run (raw output; native rating pending)",
           "value": "7 prompts submitted; raw outputs archived; no aggregate score",
-          "source": "Marqab lab run",
-          "source_url": "https://marqab-orpin.vercel.app/lab/gemini-web-auto-2026-12-01/",
+          "source": "Ayar lab run",
+          "source_url": "https://ayar-orpin.vercel.app/lab/gemini-web-auto-2026-12-01/",
           "date": "2026-12-01"
         }
       ],
@@ -643,8 +643,8 @@
         {
           "claim": "Raw lab run: 7 dialect texts, Arabic to English",
           "value": "7/7 translated; Arabizi reduced to a generic greeting; date ambiguous",
-          "source": "Marqab lab run, DeepL public translator",
-          "source_url": "https://marqab-orpin.vercel.app/lab/deepl-web-2026-12-01/",
+          "source": "Ayar lab run, DeepL public translator",
+          "source_url": "https://ayar-orpin.vercel.app/lab/deepl-web-2026-12-01/",
           "date": "2026-12-01"
         }
       ],
@@ -724,8 +724,8 @@
         {
           "claim": "Raw dialect run: 7 texts x 3 voices",
           "value": "21/21 clips generated, durations 4.9-15.1 s",
-          "source": "Marqab lab run, free Edge TTS endpoint",
-          "source_url": "https://marqab-orpin.vercel.app/lab/edge-tts-2026-12-01/",
+          "source": "Ayar lab run, free Edge TTS endpoint",
+          "source_url": "https://ayar-orpin.vercel.app/lab/edge-tts-2026-12-01/",
           "date": "2026-12-01"
         },
         {

@@ -12,7 +12,7 @@ could reproduce.
 from __future__ import annotations
 import argparse, random
 
-# Marqab scenes: Gulf-specific, no faces, no text in frame — the card carries the words.
+# Ayar scenes: Gulf-specific, no faces, no text in frame — the card carries the words.
 SCENES = {
     "watchtower": (
         "A single square stone watchtower with a crenellated parapet standing on a low sand ridge",

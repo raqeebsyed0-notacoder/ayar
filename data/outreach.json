@@ -469,5 +469,110 @@
     "thread_id": null,
     "sent_at": "2026-12-02T19:36:31Z",
     "ok": true
+  },
+  {
+    "from": "raqeeb@euphoriaexperiences.com",
+    "to": [
+      "raqeeb@euphoriaexperiences.com"
+    ],
+    "cc": null,
+    "subject": "سؤال عن دقة اللهجة النجدية — a question on Najdi accuracy",
+    "chars": 1476,
+    "status": 250,
+    "provider": "proton",
+    "message_id": "<179625353164.1408715.10145508032879394453@euphoriaexperiences.com>",
+    "thread_id": null,
+    "sent_at": "2026-12-02T23:18:55Z",
+    "ok": true
+  },
+  {
+    "from": "raqeeb@euphoriaexperiences.com",
+    "to": [
+      "raqeeb@euphoriaexperiences.com"
+    ],
+    "cc": null,
+    "subject": "pacing test 1 — burst one",
+    "chars": 1476,
+    "status": 250,
+    "provider": "proton",
+    "message_id": "<179625359335.1410119.18292689611876401787@euphoriaexperiences.com>",
+    "thread_id": null,
+    "sent_at": "2026-12-02T23:19:56Z",
+    "ok": true
+  },
+  {
+    "from": "raqeeb@euphoriaexperiences.com",
+    "to": [
+      "raqeeb@euphoriaexperiences.com"
+    ],
+    "cc": null,
+    "subject": "pacing test 2 — burst one",
+    "chars": 1476,
+    "status": 250,
+    "provider": "proton",
+    "message_id": "<179625359654.1410193.15401675661605055455@euphoriaexperiences.com>",
+    "thread_id": null,
+    "sent_at": "2026-12-02T23:19:59Z",
+    "ok": true
+  },
+  {
+    "from": "raqeeb@euphoriaexperiences.com",
+    "to": [
+      "raqeeb@euphoriaexperiences.com"
+    ],
+    "cc": null,
+    "subject": "pacing test 3 — burst two",
+    "chars": 1476,
+    "status": 250,
+    "provider": "proton",
+    "message_id": "<179625360279.1410433.147035150681644375@euphoriaexperiences.com>",
+    "thread_id": null,
+    "sent_at": "2026-12-02T23:20:06Z",
+    "ok": true
+  },
+  {
+    "from": "raqeeb@euphoriaexperiences.com",
+    "to": [
+      "raqeeb@euphoriaexperiences.com"
+    ],
+    "cc": null,
+    "subject": "سؤال عن دقة اللهجة النجدية — a question on Najdi accuracy",
+    "chars": 1317,
+    "status": 250,
+    "provider": "proton",
+    "message_id": "<179625398505.1420059.12890330766334558911@euphoriaexperiences.com>",
+    "thread_id": null,
+    "sent_at": "2026-12-02T23:26:29Z",
+    "ok": true
+  },
+  {
+    "from": "raqeeb@euphoriaexperiences.com",
+    "to": [
+      "raqeeb@euphoriaexperiences.com"
+    ],
+    "cc": null,
+    "subject": "سؤال عن دقة اللهجة النجدية — a question on Najdi accuracy",
+    "chars": 1317,
+    "status": 250,
+    "provider": "proton",
+    "message_id": "<179625427206.1426312.12925503170378835534@euphoriaexperiences.com>",
+    "thread_id": null,
+    "sent_at": "2026-12-02T23:31:18Z",
+    "ok": true
+  },
+  {
+    "from": "raqeeb@euphoriaexperiences.com",
+    "to": [
+      "raqeeb@euphoriaexperiences.com"
+    ],
+    "cc": null,
+    "subject": "سؤال عن دقة اللهجة النجدية — a question on Najdi accuracy",
+    "chars": 1317,
+    "status": 250,
+    "provider": "proton",
+    "message_id": "<179625428641.1426694.10318894463914525068@euphoriaexperiences.com>",
+    "thread_id": null,
+    "sent_at": "2026-12-02T23:31:28Z",
+    "ok": true
   }
 ]

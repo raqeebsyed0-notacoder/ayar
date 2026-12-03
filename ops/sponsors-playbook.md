@@ -1,6 +1,6 @@
 # Sponsor prospecting on Apollo — free-credit playbook
 
-Owner: `dialectai` (Marqab) · Last verified: 2026-12-02 · Source of truth for the growth cron.
+Owner: `dialectai` (Ayar) · Last verified: 2026-12-02 · Source of truth for the growth cron.
 
 Apollo is connected to this seat through the hosted connector (`connectors__apollo__*`). The
 account is live and healthy. This file is the only allowed prospecting routine.
@@ -32,12 +32,12 @@ Rules, non-negotiable:
 4b. Do not use organization search to discover accounts: it costs a lead credit and a keyword like `enterprise AI` returned 17,479 rows that were mostly recruitment firms. Discover accounts by domain with people search instead (Pass A below), which is free.
 5. Never invent a name, email, or title. Apollo returns obfuscated last names and no email at search time — record exactly what comes back and mark the field empty until a recorded enrichment fills it.
 
-## Who a Marqab sponsor is
+## Who a Ayar sponsor is
 
 - Sells AI into Saudi Arabia or the Gulf: model providers, Arabic AI SaaS, local integrators, AI infrastructure with a GCC desk.
 - Has a marketing budget and a reason to be seen by practitioners choosing Arabic-capable models.
 - Fits one of the six ticker tiers in `data/sponsors.json`: directory 500, prompts 500, newsletter primary 750, newsletter secondary 500, context 600, benchmark 750 (SAR/month).
-- Never a company Marqab scores: sponsored placements are labelled and excluded from rankings.
+- Never a company Ayar scores: sponsored placements are labelled and excluded from rankings.
 
 ## The pass ladder (measured yields, 2026-12-02)
 
@@ -91,8 +91,8 @@ and never re-enrich a person already recorded in `data/apollo-prospects.json`.
 Never solicit, ever:
 
 - **SDAIA** — government authority, regulator-adjacent. Marked `do-not-solicit` in `ops/reports/sponsors.csv`.
-- Any ministry, government body, or state-owned entity that regulates or supervises Marqab's readers.
-- Any company Marqab already scores — a sponsor never touches its own ranking.
+- Any ministry, government body, or state-owned entity that regulates or supervises Ayar's readers.
+- Any company Ayar already scores — a sponsor never touches its own ranking.
 
 ## What routes to the Founder instead of acting
 

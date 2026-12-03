@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Marqab TTS dialect pack v1 — free Edge TTS (Microsoft), 7 items x 3 voices.
+"""Ayar TTS dialect pack v1 — free Edge TTS (Microsoft), 7 items x 3 voices.
 
 Edge TTS is a free public endpoint (no API key), so this pack can be re-run by
 anyone. It records what the engine produced; it does NOT score dialect
-authenticity — that needs a native reviewer, per Marqab's evidence rule.
+authenticity — that needs a native reviewer, per Ayar's evidence rule.
 
 Usage: python3 ops/tts_probe.py
 Output: ops/bench/runs/<date>/edge-tts/<voice>/<probe>.mp3 + meta.json

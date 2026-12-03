@@ -1,6 +1,6 @@
 {
   "version": "0.1",
-  "note": "The Marqab dialect pack. Seven probes, one per dimension. Raw outputs are archived for native review; a score is the percentage of probes a native reviewer rates 'acceptable' or 'indistinguishable'. No score is published from a model that cannot be reviewed by a human.",
+  "note": "The Ayar dialect pack. Seven probes, one per dimension. Raw outputs are archived for native review; a score is the percentage of probes a native reviewer rates 'acceptable' or 'indistinguishable'. No score is published from a model that cannot be reviewed by a human.",
   "probes": [
     {
       "id": "najdi-register",

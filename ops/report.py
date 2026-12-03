@@ -31,7 +31,7 @@ def main() -> None:
     pages = len(list((ROOT / "dist").rglob("index.html"))) if (ROOT / "dist").exists() else 0
 
     out = [
-        f"# Marqab — progress report {today}",
+        f"# Ayar — progress report {today}",
         "",
         "## Inventory",
         f"- tools indexed: **{len(tools)}** ({len(by_status['sourced'])} sourced, "
@@ -64,7 +64,7 @@ def main() -> None:
             "- [ ] check Search Console + AI referrer logs",
             "",
             "## Blockers needing the founder", "",
-            "- custom domain (marqab.ai / marqab.sa) — needs a registrar purchase",
+            "- custom domain — marqab.ai/.com/.net/.dev are taken by other parties; marqab.sa is free at SaudiNIC (needs an account); purchase is a Founder decision",
             "- newsletter provider account (Buttondown) + API key",
             "- payment rail for sponsor invoices",
             "",

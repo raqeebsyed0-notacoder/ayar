@@ -22,7 +22,7 @@ new = old.replace(
 
 new = new.replace(
     "Three: each message is 90 to 140 words with one specific observation, one question only they can answer, the founding line, the sponsor link and an opt out.",
-    "Three: the copy follows ops/reports/mail-ab-en-v1.md, the Founder-reviewed bilingual template. Arabic first, then the English mirror separated by a line, each version 90 to 140 words. Structure: greet by name, one factual observation about their own product from the hook column, then ONE question only they can answer — their accuracy in Najdi or Gulf dialect and which independent party measured it — then Marqab in one sentence with the live counts read from data/tools.json and data/prompts.json, then the founding offer and the sponsor link, then an opt-out. Never state a score or a percentage that is not in data/. Subject line: short, one question, no marketing adjectives.")
+    "Three: the copy follows ops/reports/mail-ab-en-v1.md, the Founder-reviewed bilingual template. Arabic first, then the English mirror separated by a line, each version 90 to 140 words. Structure: greet by name, one factual observation about their own product from the hook column, then ONE question only they can answer — their accuracy in Najdi or Gulf dialect and which independent party measured it — then Ayar in one sentence with the live counts read from data/tools.json and data/prompts.json, then the founding offer and the sponsor link, then an opt-out. Never state a score or a percentage that is not in data/. Subject line: short, one question, no marketing adjectives.")
 
 new = new.replace(
     "After every five sends, run python3 ops/pipeline.py and stop if the failure count moved",

@@ -125,8 +125,8 @@
         },
         "code": "outside_safe_zone",
         "severity": "warning",
-        "text": "مرقب",
-        "message": "<div> \"مرقب\" is outside the safe area: TikTok (right edge), YouTube Shorts (right edge).",
+        "text": "عيار",
+        "message": "<div> \"عيار\" is outside the safe area: TikTok (right edge), YouTube Shorts (right edge).",
         "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
         "firstSeen": 1,
         "lastSeen": 3,
@@ -619,8 +619,8 @@
         },
         "code": "outside_safe_zone",
         "severity": "warning",
-        "text": "marqab-orpin.vercel.app",
-        "message": "<div> \"marqab-orpin.vercel.app\" is outside the safe area: TikTok (right edge).",
+        "text": "ayar-orpin.vercel.app",
+        "message": "<div> \"ayar-orpin.vercel.app\" is outside the safe area: TikTok (right edge).",
         "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
         "firstSeen": 15,
         "lastSeen": 17,
@@ -783,14 +783,14 @@
           },
           {
             "selector": "div.mark",
-            "text": "MARQAB · مُختبر عربي",
+            "text": "AYAR · مُختبر عربي",
             "fontPx": 24,
             "time": 15.25,
             "seconds": 2.75
           },
           {
             "selector": "div.kicker",
-            "text": "منصة مرقب",
+            "text": "منصة عيار",
             "fontPx": 26,
             "time": 0.5,
             "seconds": 4.25

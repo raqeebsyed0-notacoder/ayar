@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Strict consistency audit for the Marqab build (counts, precision, dates,
+"""Strict consistency audit for the Ayar build (counts, precision, dates,
 lang/dir, switcher, links, endpoints, Arabic leakage).
 
 Exit 1 on any FAIL.
@@ -116,7 +116,7 @@ print("PASS  language switch resolves on every page")
 
 # ---------------------------------------------------------------- 6. Arabic leakage
 ALLOW = {
-    "Marqab", "MARQAB", "AI", "API", "JSON", "RSS", "SAR", "MSA", "LLM", "LLMs", "GPT", "GPT-5.6",
+    "Ayar", "AYAR", "AI", "API", "JSON", "RSS", "SAR", "MSA", "LLM", "LLMs", "GPT", "GPT-5.6",
     "Falcon-H1", "Falcon", "Arabic", "ALLam", "ALLaM", "Jais", "Claude", "Gemini", "DeepL", "Edge",
     "TTS", "ASR", "Hijazi", "Najdi", "Khaliji", "Arabizi", "SDAIA", "HUMAIN", "Mozn", "Unifonic",
     "Lucidya", "Core42", "G42", "Qwen", "AraDiCE", "Open", "Leaderboard", "Beehiiv", "Vercel",

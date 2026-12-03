@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run the Marqab dialect pack against configured models and archive raw outputs.
+"""Run the Ayar dialect pack against configured models and archive raw outputs.
 
 Keys are read from the environment; nothing is written to disk except outputs and metadata.
   OPENAI_API_KEY      -> gpt-4o / gpt-5 family

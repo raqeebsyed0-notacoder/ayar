@@ -14,7 +14,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 STAGE = ROOT / "data" / "laya" / "kaggle_marqab"
 BUILD = ROOT / "data" / "laya" / "build"
 STATE = ROOT / "data" / "laya" / "push_state.json"
-KAGGLE = pathlib.Path.home() / "marqab" / ".venv-kaggle" / "bin" / "kaggle"
+KAGGLE = pathlib.Path.home() / "ayar" / ".venv-kaggle" / "bin" / "kaggle"
 DATASET = "raqeebsyed/marqab-laya-decisions"
 KERNEL_DIR = ROOT / "data" / "laya" / "kernel_marqab"
 
@@ -49,8 +49,8 @@ def main() -> int:
     STAGE.mkdir(parents=True, exist_ok=True)
     (STAGE / "train.jsonl").write_text("\n".join(json.dumps(r, ensure_ascii=False) for r in train) + "\n")
     (STAGE / "val.jsonl").write_text("\n".join(json.dumps(r, ensure_ascii=False) for r in val) + "\n")
-    meta = {"title": "Marqab Laya Decisions", "id": DATASET, "licenses": [{"name": "CC0-1.0"}],
-            "description": "Labelled decision rows for Marqab's own Laya head: voice, reply intent, "
+    meta = {"title": "Ayar Laya Decisions", "id": DATASET, "licenses": [{"name": "CC0-1.0"}],
+            "description": "Labelled decision rows for Ayar's own Laya head: voice, reply intent, "
                            "click targets. Grown by ops/laya_feedback.py from confirmed outcomes."}
     (STAGE / "dataset-metadata.json").write_text(json.dumps(meta, indent=2))
 

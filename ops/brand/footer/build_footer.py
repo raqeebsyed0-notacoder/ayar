@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render the Marqab email footer banner.
+"""Render the Ayar email footer banner.
 
 Output (ops/brand/footer/):
   marqab-footer@2x.png   1200x444  — retina source, drop into email as @2x
@@ -87,8 +87,8 @@ body{background:var(--paper);font-family:'Inter',system-ui,sans-serif;color:var(
       <path d="M8.5 20.5V13M14 20.5V9.5M19.5 20.5V15" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/>
       <circle cx="14" cy="5.6" r="1.7" fill="#df7956"/>
     </svg>
-    <span class="ar">مرقب</span>
-    <span class="latin">Marqab</span>
+    <span class="ar">عيار</span>
+    <span class="latin">Ayar</span>
   </div>
 
   <div class="rule"></div>
@@ -108,7 +108,7 @@ body{background:var(--paper);font-family:'Inter',system-ui,sans-serif;color:var(
       <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4">
         <circle cx="8" cy="8" r="6.4"/><path d="M1.6 8h12.8M8 1.6c2.2 2 3.2 4.1 3.2 6.4S10.2 12.4 8 14.4C5.8 12.4 4.8 10.3 4.8 8S5.8 3.6 8 1.6"/>
       </svg>
-      <span class="val">marqab-orpin.vercel.app</span>
+      <span class="val">ayar-orpin.vercel.app</span>
     </div>
   </div>
 

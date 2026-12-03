@@ -2,7 +2,7 @@
 
 These extend `outreach-drafts.md` to the 15 named decision-makers in `sponsors.csv`. All are short first-touch drafts. **Not sent:** recipient email addresses are not yet verified and the Resend connector requires the founder to provide/confirm the sender address.
 
-Signature: `Raqeeb · Marqab · marqab-orpin.vercel.app`
+Signature: `Raqeeb · Ayar · ayar-orpin.vercel.app`
 
 ---
 
@@ -11,13 +11,13 @@ Signature: `Raqeeb · Marqab · marqab-orpin.vercel.app`
 
 > Hi Ashish,
 >
-> Marqab is an independent test bench for AI in Saudi and Gulf Arabic. We already list Jais 2 and cite its Qimma result; what we add is the column most broad Arabic boards don't break out: Najdi, Hijazi, Khaliji, Arabizi and Saudi context.
+> Ayar is an independent test bench for AI in Saudi and Gulf Arabic. We already list Jais 2 and cite its Qimma result; what we add is the column most broad Arabic boards don't break out: Najdi, Hijazi, Khaliji, Arabizi and Saudi context.
 >
 > I'd like to run Jais through our seven probes and publish the raw prompts and outputs, free. If you want a labelled featured listing too, our three-month Early Sponsor rate is SAR 500–750/month; sponsorship cannot affect a score.
 >
-> One-page details: marqab-orpin.vercel.app/sponsor/one-pager/
+> One-page details: ayar-orpin.vercel.app/sponsor/one-pager/
 >
-> Raqeeb · Marqab
+> Raqeeb · Ayar
 
 ---
 
@@ -26,13 +26,13 @@ Signature: `Raqeeb · Marqab · marqab-orpin.vercel.app`
 
 > Dear Dr Elmagarmid,
 >
-> Marqab is building a public, dated test bench for AI in Saudi and Gulf Arabic. We cite Fanar's multimodal work and QCRI's published estimate on Arabic web representation; the missing piece for our readers is how a model behaves in Najdi, Hijazi and Khaliji tasks.
+> Ayar is building a public, dated test bench for AI in Saudi and Gulf Arabic. We cite Fanar's multimodal work and QCRI's published estimate on Arabic web representation; the missing piece for our readers is how a model behaves in Najdi, Hijazi and Khaliji tasks.
 >
 > Would QCRI be open to sharing the appropriate Fanar access path for a seven-probe evaluation? We will publish the prompts, raw outputs and limitations; no numeric score without native review.
 >
-> Marqab: marqab-orpin.vercel.app/benchmark/
+> Ayar: ayar-orpin.vercel.app/benchmark/
 >
-> Raqeeb · Marqab
+> Raqeeb · Ayar
 
 ---
 
@@ -41,13 +41,13 @@ Signature: `Raqeeb · Marqab · marqab-orpin.vercel.app`
 
 > Dear Dr Aaraj,
 >
-> Falcon-H1 Arabic leads the open Arabic leaderboard average at 75.36%, while its published AraDiCE dialect figure sits in the low 50s. Marqab puts both in the same dated page because buyers need to see that gap, not hide it.
+> Falcon-H1 Arabic leads the open Arabic leaderboard average at 75.36%, while its published AraDiCE dialect figure sits in the low 50s. Ayar puts both in the same dated page because buyers need to see that gap, not hide it.
 >
 > We are opening three Early Sponsor placements at SAR 500–750/month for three months. Paid placement is labelled and excluded from the benchmark. Separately, we'd welcome a direct TII link to the exact dialect table so our citation stays current.
 >
-> marqab-orpin.vercel.app/benchmark/
+> ayar-orpin.vercel.app/benchmark/
 >
-> Raqeeb · Marqab
+> Raqeeb · Ayar
 
 ---
 
@@ -56,13 +56,13 @@ Signature: `Raqeeb · Marqab · marqab-orpin.vercel.app`
 
 > Hi Amin,
 >
-> I run Marqab, a public test bench for AI in Saudi Arabic. Our sourced literature review found Gulf-dialect speech recognition error ranges of 48–93% on one Saudi TV test set; we label that as a published-source finding, not our own test.
+> I run Ayar, a public test bench for AI in Saudi Arabic. Our sourced literature review found Gulf-dialect speech recognition error ranges of 48–93% on one Saudi TV test set; we label that as a published-source finding, not our own test.
 >
 > Nuxera works on clinical voice in Saudi Arabia, where a dialect error can change the clinical note. I'd like to run a small, consented dialect pack on a safe demo workflow and publish what the tool actually gets right. No patient data, no fabricated score.
 >
 > Interested in a free evaluation?
 >
-> Raqeeb · Marqab
+> Raqeeb · Ayar
 
 ---
 
@@ -71,13 +71,13 @@ Signature: `Raqeeb · Marqab · marqab-orpin.vercel.app`
 
 > Hi Mohammed,
 >
-> Marqab is an independent benchmark for AI used in Saudi and Gulf Arabic. RIME's physical-agent platform is exactly where local speech, mixed Arabic/English commands and cultural context affect whether an agent does the right thing.
+> Ayar is an independent benchmark for AI used in Saudi and Gulf Arabic. RIME's physical-agent platform is exactly where local speech, mixed Arabic/English commands and cultural context affect whether an agent does the right thing.
 >
 > We have seven probes covering Najdi, Hijazi, Khaliji, Arabizi, code-switching, Saudi context and refusal. Could we test a non-production demo and publish the prompts and raw results? No charge, no score without native review.
 >
-> Details: marqab-orpin.vercel.app/benchmark/
+> Details: ayar-orpin.vercel.app/benchmark/
 >
-> Raqeeb · Marqab
+> Raqeeb · Ayar
 
 ---
 
@@ -86,13 +86,13 @@ Signature: `Raqeeb · Marqab · marqab-orpin.vercel.app`
 
 > Hello Ayman,
 >
-> Marqab is a small independent test bench for AI in Saudi Arabic. Microsoft Saudi East addresses the residency question; our Dialect Gap page covers the other half that procurement teams ask about: whether a model handles the Arabic customers speak.
+> Ayar is a small independent test bench for AI in Saudi Arabic. Microsoft Saudi East addresses the residency question; our Dialect Gap page covers the other half that procurement teams ask about: whether a model handles the Arabic customers speak.
 >
 > We're opening three Early Sponsor slots at SAR 500–750/month for the first three months, clearly labelled and excluded from scores. If sponsorship isn't a fit, a link to the official Saudi region deployment guidance would improve our data-residency guide.
 >
-> marqab-orpin.vercel.app/sponsor/one-pager/
+> ayar-orpin.vercel.app/sponsor/one-pager/
 >
-> Raqeeb · Marqab
+> Raqeeb · Ayar
 
 ---
 
@@ -101,13 +101,13 @@ Signature: `Raqeeb · Marqab · marqab-orpin.vercel.app`
 
 > Hello Rachel,
 >
-> Marqab tracks AI tools on Saudi Arabic — Najdi, Hijazi, Khaliji, Arabizi and code-switching — with dated evidence rather than vendor claims.
+> Ayar tracks AI tools on Saudi Arabic — Najdi, Hijazi, Khaliji, Arabizi and code-switching — with dated evidence rather than vendor claims.
 >
 > Your Alsaif Gallery enterprise AI work is a concrete Saudi deployment where customer-facing Arabic matters. We would like to include the deployment pattern in our directory and test any Arabic-facing component you can share safely.
 >
 > Three Early Sponsor slots are open at SAR 500–750/month for three months; paid placements are labelled and cannot affect scores.
 >
-> Raqeeb · Marqab · marqab-orpin.vercel.app
+> Raqeeb · Ayar · ayar-orpin.vercel.app
 
 ---
 
@@ -116,13 +116,13 @@ Signature: `Raqeeb · Marqab · marqab-orpin.vercel.app`
 
 > Hello Eng. Omer,
 >
-> Marqab is an independent, dated test bench for AI used in Saudi and Gulf Arabic. We publish the exact question procurement teams keep asking: how does the tool behave on Najdi, Hijazi, Khaliji, Arabizi and Saudi workplace context?
+> Ayar is an independent, dated test bench for AI used in Saudi and Gulf Arabic. We publish the exact question procurement teams keep asking: how does the tool behave on Najdi, Hijazi, Khaliji, Arabizi and Saudi workplace context?
 >
 > For an integrator handling government and enterprise deployments, a neutral, source-linked starting point can make evaluation discussions faster. We have one-page context guides and a directory; the benchmark is never for sale.
 >
 > Early Sponsor placements are SAR 500–750/month for three months, labelled and excluded from scores.
 >
-> Raqeeb · Marqab
+> Raqeeb · Ayar
 
 ---
 
@@ -131,13 +131,13 @@ Signature: `Raqeeb · Marqab · marqab-orpin.vercel.app`
 
 > Hi Ahmed,
 >
-> Marqab is an independent test bench for AI in Saudi Arabic. Unifonic handles customer conversations at scale; our prompt library covers the tone-sensitive cases that make a WhatsApp response sound human rather than translated.
+> Ayar is an independent test bench for AI in Saudi Arabic. Unifonic handles customer conversations at scale; our prompt library covers the tone-sensitive cases that make a WhatsApp response sound human rather than translated.
 >
 > We'd like to run a seven-probe dialect evaluation on a safe demo workflow and publish the prompts and raw outputs. It is free, and a sponsor placement cannot affect any result.
 >
-> The public benchmark is here: marqab-orpin.vercel.app/benchmark/
+> The public benchmark is here: ayar-orpin.vercel.app/benchmark/
 >
-> Raqeeb · Marqab
+> Raqeeb · Ayar
 
 ---
 

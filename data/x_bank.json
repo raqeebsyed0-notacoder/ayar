@@ -1,5 +1,5 @@
 {
-  "note": "Spare X posts for the cadence ramp. Every claim here also appears on marqab-orpin.vercel.app; no number that is not published there.",
+  "note": "Spare X posts for the cadence ramp. Every claim here also appears on ayar-orpin.vercel.app; no number that is not published there.",
   "integration": "cmx4kvpl701y0n507h22ua4gp",
   "slots_riyadh": [
     "10:00",
@@ -10,7 +10,7 @@
   "posts": [
     {
       "id": "dialect-column",
-      "text": "Ask for the dialect column, not the average. If a vendor shows an Arabic benchmark, ask which varieties were in it and what the dialect breakdown was. An average is a marketing number until it is decomposed. https://marqab-orpin.vercel.app/benchmark/"
+      "text": "Ask for the dialect column, not the average. If a vendor shows an Arabic benchmark, ask which varieties were in it and what the dialect breakdown was. An average is a marketing number until it is decomposed. https://ayar-orpin.vercel.app/benchmark/"
     },
     {
       "id": "sample-honesty",
@@ -38,7 +38,7 @@
     },
     {
       "id": "no-score-for-sale",
-      "text": "No score, badge, rank or verdict is for sale on Marqab. Sponsored placements are labelled, and they are excluded from the benchmark and from llms.txt. A ranking that can be bought is not a ranking."
+      "text": "No score, badge, rank or verdict is for sale on Ayar. Sponsored placements are labelled, and they are excluded from the benchmark and from llms.txt. A ranking that can be bought is not a ranking."
     },
     {
       "id": "queued-means-nothing",
@@ -58,11 +58,11 @@
     },
     {
       "id": "newsletter-cta",
-      "text": "The Watch is Marqab's short newsletter: one number, one method note, one thing to change this week. No hype, no listicles. https://raqeebs-newsletter.beehiiv.com/subscribe"
+      "text": "The Watch is Ayar's short newsletter: one number, one method note, one thing to change this week. No hype, no listicles. https://raqeebs-newsletter.beehiiv.com/subscribe"
     },
     {
       "id": "prompt-library",
-      "text": "17 practical prompts for Arabic-first AI — dialect-aware, Saudi context, ready to reuse: WhatsApp replies, call-centre scripts, CV review, Arabizi cleanup. https://marqab-orpin.vercel.app/prompts/"
+      "text": "17 practical prompts for Arabic-first AI — dialect-aware, Saudi context, ready to reuse: WhatsApp replies, call-centre scripts, CV review, Arabizi cleanup. https://ayar-orpin.vercel.app/prompts/"
     },
     {
       "id": "gold-standard",
@@ -70,15 +70,15 @@
     },
     {
       "id": "date-and-source",
-      "text": "Every score on Marqab carries a date and a source URL or a raw run. If we cannot show where a number came from, it does not get published — it goes in the queue instead."
+      "text": "Every score on Ayar carries a date and a source URL or a raw run. If we cannot show where a number came from, it does not get published — it goes in the queue instead."
     },
     {
       "id": "no-paid-rank",
-      "text": "Sponsored placements on Marqab are labelled, capped at six, and excluded from the benchmark, the JSON API and llms.txt. Money buys a position on a page, never a verdict."
+      "text": "Sponsored placements on Ayar are labelled, capped at six, and excluded from the benchmark, the JSON API and llms.txt. Money buys a position on a page, never a verdict."
     },
     {
       "id": "what-we-dont-do",
-      "text": "What Marqab does not do: invented scores, paid rankings, vendor-written verdicts. 15 tools indexed, three queued with no number because their probes are not run yet."
+      "text": "What Ayar does not do: invented scores, paid rankings, vendor-written verdicts. 15 tools indexed, three queued with no number because their probes are not run yet."
     },
     {
       "id": "ar-dialect-test",
@@ -98,11 +98,11 @@
     },
     {
       "id": "ar-tools-list",
-      "text": "15 أداة عربية مفهرسة في مرقب: كل نتيجة لها مصدر وتاريخ، والأدوات اللي ما اختبرناها مكتوب عليها «قيد الانتظار» بدون أي رقم. https://marqab-orpin.vercel.app/tools/"
+      "text": "15 أداة عربية مفهرسة في عيار: كل نتيجة لها مصدر وتاريخ، والأدوات اللي ما اختبرناها مكتوب عليها «قيد الانتظار» بدون أي رقم. https://ayar-orpin.vercel.app/tools/"
     },
     {
       "id": "ar-newsletter",
-      "text": "المرصد: نشرة قصيرة من مرقب — رقم واحد، ملاحظة منهجية، وشي واحد تغيّره هذا الأسبوع. بدون حشو. https://raqeebs-newsletter.beehiiv.com/subscribe"
+      "text": "المرصد: نشرة قصيرة من عيار — رقم واحد، ملاحظة منهجية، وشي واحد تغيّره هذا الأسبوع. بدون حشو. https://raqeebs-newsletter.beehiiv.com/subscribe"
     },
     {
       "id": "en-eval-set",

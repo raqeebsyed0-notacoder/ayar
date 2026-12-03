@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Marqab operator for the founder's PERSONAL LinkedIn account (Ravoof Hussain Raqeeb Syed).
+"""Ayar operator for the founder's PERSONAL LinkedIn account (Ravoof Hussain Raqeeb Syed).
 
 Drives the real logged-in Chrome on the bot screen over CDP (127.0.0.1:9333) — the same
 persistent profile the guard keeps alive. No API keys, no scraping services.

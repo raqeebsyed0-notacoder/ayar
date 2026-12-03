@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Marqab X queue — tops up Postiz to the cadence limit for the next N days.
+"""Ayar X queue — tops up Postiz to the cadence limit for the next N days.
 
 Limit comes from ops/scripts/cadence.py (one extra post every other day, capped).
 Content comes from data/x_bank.json; a bank item is used at most once and never

@@ -12,7 +12,7 @@ from PIL import Image
 import io
 from collections import Counter
 
-BASE = "https://marqab-orpin.vercel.app"
+BASE = "https://ayar-orpin.vercel.app"
 
 PROBE = r"""
 (sel) => {

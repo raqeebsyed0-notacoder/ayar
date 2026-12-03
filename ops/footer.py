@@ -1,4 +1,4 @@
-"""Marqab email footer — one identity, both mailboxes.
+"""Ayar email footer — one identity, both mailboxes.
 
 Used by ops/mail.py for every outgoing message. Plain text and HTML share the same words.
 Two standing rules (Founder rulings, 2026-12-03):
@@ -12,18 +12,18 @@ Two standing rules (Founder rulings, 2026-12-03):
     line is fifteen words or fewer. A signature is a signature, not a manifesto.
 """
 
-SITE = "https://marqab-orpin.vercel.app"
+SITE = "https://ayar-orpin.vercel.app"
 BANNER = f"{SITE}/static/email/marqab-footer@2x.png"
-BANNER_ALT = ("مرقب Marqab — an independent test bench for AI on the Arabic people actually speak. "
-              "raqeeb@euphoriaexperiences.com · marqab-orpin.vercel.app")
+BANNER_ALT = ("عيار Ayar — an independent test bench for AI on the Arabic people actually speak. "
+              "raqeeb@euphoriaexperiences.com · ayar-orpin.vercel.app")
 FROM_NAME = "Raqeeb Syed"
-FROM_ROLE = "Founder, Marqab — مرقب"
+FROM_ROLE = "Founder, Ayar — عيار"
 FROM_EMAIL = "raqeeb@euphoriaexperiences.com"
 
 # One sentence, fifteen words. The old three-paragraph block is gone.
-IDENTITY = ("Marqab: independent Arabic dialect test bench. No score without a source. "
+IDENTITY = ("Ayar: independent Arabic dialect test bench. No score without a source. "
             "Part of Euphoria Experiences.")
-IDENTITY_AR = ("مرقب — منصة اختبار مستقلة للعربية. لا درجة بلا مصدر. "
+IDENTITY_AR = ("عيار — منصة اختبار مستقلة للعربية. لا درجة بلا مصدر. "
                "جزء من يوفوريا إكسبيرينسز.")
 
 TEXT = f"""
@@ -45,8 +45,8 @@ HTML = f"""<div style="font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial
   <p style="margin:0 0 14px"><a href="mailto:{FROM_EMAIL}" style="color:#14624f;text-decoration:none">{FROM_EMAIL}</a></p>
   <p dir="rtl" lang="ar" style="margin:0 0 6px;color:#394742;text-align:right">{IDENTITY_AR}</p>
   <p style="margin:0 0 10px;color:#394742">{IDENTITY}</p>
-  <p style="margin:14px 0 0;font-size:11px;color:#b7b5a8;letter-spacing:.08em">MARQAB ·
-    <span dir="rtl" lang="ar">مرقب</span></p>
+  <p style="margin:14px 0 0;font-size:11px;color:#b7b5a8;letter-spacing:.08em">AYAR ·
+    <span dir="rtl" lang="ar">عيار</span></p>
 </div>
 <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="560"
        style="width:100%;max-width:560px;border-collapse:collapse;margin:18px 0 0 0">

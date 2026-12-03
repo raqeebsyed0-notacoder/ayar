@@ -1,8 +1,8 @@
-# Marqab — Master Task List (recalled from session start)
+# Ayar — Master Task List (recalled from session start)
 
 ## ✅ Completed (12/17)
 
-1. **Concept & structure** — Arabic-first AI directory + prompt library + newsletter + benchmark. Name: Marqab (مرقب). Noto Kufi Arabic, RTL, custom watchtower logo.
+1. **Concept & structure** — Arabic-first AI directory + prompt library + newsletter + benchmark. Name: Ayar (عيار). Noto Kufi Arabic, RTL, custom watchtower logo.
 
 2. **Static site generator** (`site/build.py`) — 96 routes, 15 tools, 17 prompts, all SEO/AEO artifacts (sitemap, robots, llms.txt, llms-full.txt, RSS, JSON API). Data-driven from JSON.
 
@@ -34,9 +34,9 @@
 
 15. **GitHub push** — `origin/main` at `fb6adb1`; gh authenticated as `raqeebsyed0-notacoder`. Working tree clean.
 
-16. **Vercel production deployment** — live at `https://marqab-orpin.vercel.app`, project `marqab` under `raqeeb-syeds-projects`. 2026-12-01 deploy verified: 96 pages, 2,061 links, 0 QA errors, six routes 200. Sponsor pages serve per-placement SAR 500–750/month; live grep finds no bundle figure.
+16. **Vercel production deployment** — live at `https://ayar-orpin.vercel.app`, project `ayar` under `raqeeb-syeds-projects`. 2026-12-01 deploy verified: 96 pages, 2,061 links, 0 QA errors, six routes 200. Sponsor pages serve per-placement SAR 500–750/month; live grep finds no bundle figure.
 
-17. **Custom domain decision** — `marqab.ai` and `marqab.sa` had no DNS earlier; `marqab.dev` resolves.
+17. **Custom domain** — measured 2026-12-03: `marqab.ai`, `.com`, `.net`, `.dev`, `.app` are registered to other parties. `marqab.sa` answers "No Match" at SaudiNIC whois, so it is available. The earlier "no DNS" note was the wrong test: a parked registration has no A record and is still owned. Free if wanted: `.io .co .org .news .tools .tech`. Purchase is a Founder decision.
 
 18. **Weekly review & reporting to founder** — RUNBOOK.md updated with daily/weekly tasks; `ops/reports/x-daily-log.md` tracks X queue.
 
@@ -62,6 +62,6 @@ Added per user request: Riyadh, Jeddah, Dammam/Khobar, Jubail (restricted, read-
   - r/saudiarabia «الذكاء الاصطناعي ( الذكالي )» → https://www.reddit.com/r/saudiarabia/comments/1xu6q9q/comment/19thbixwd15vn/
   - r/Saudi_Ai «نموذج يساعد في حل المشكلات» → https://www.reddit.com/r/Saudi_Ai/comments/1ya62p2/comment/19thchmmueum8/
 - Job `bcd42e999763` runs **every 3 hours** and posts up to the cadence budget from `data/reddit_queue.json` (keyword-matched, 3 min apart); it posts nothing rather than an off-topic comment.
-- Gates: no standalone posts and no Marqab links until age ≥ 7 days and karma ≥ 25. r/SaudiForSaudis bans ads, r/arabic bans links, r/saudiarabia removes low-karma posts.
+- Gates: no standalone posts and no Ayar links until age ≥ 7 days and karma ≥ 25. r/SaudiForSaudis bans ads, r/arabic bans links, r/saudiarabia removes low-karma posts.
 - Public (logged-out) visibility is blocked by Reddit's bot wall, so entries carry `public_visibility: unverified`. Karma rising is the only public signal so far.
 - X queue verified 2026-12-01 — 10 posts in Postiz for 1–10 Dec: 1 PUBLISHED, 9 QUEUE at 10:00 Riyadh, one per calendar day, all 154–252 chars, single X integration `cmx4kvpl701y0n507h22ua4gp`. The public API key returns empty; the `postiz` CLI is the working readback path.

@@ -1,11 +1,11 @@
-# Marqab visual identity — the rules every image follows
+# Ayar visual identity — the rules every image follows
 
 Derived from the God of Prompt style-guide structure (logo, palette, typography, imagery) and locked to
 what the site already ships. If an image breaks a line here, the image is wrong, not the guide.
 
 ## Brand essence
 
-A watchtower, not a billboard. Marqab observes and reports; it does not sell. Imagery should feel like
+A watchtower, not a billboard. Ayar observes and reports; it does not sell. Imagery should feel like
 evidence photographed at a distance — calm, specific, slightly austere, never promotional.
 
 ## Logo
@@ -49,7 +49,7 @@ template; one reads as a decision.
 ## What is banned
 
 Generic AI aesthetics: purple-blue gradients, floating glass panels, glowing circuit boards, robot hands,
-holographic charts, "futuristic city" stock. If the image could advertise any SaaS company, it is not Marqab.
+holographic charts, "futuristic city" stock. If the image could advertise any SaaS company, it is not Ayar.
 
 ## Applying it
 

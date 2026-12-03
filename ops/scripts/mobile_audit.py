@@ -8,7 +8,7 @@ Playwright viewports are used because CDP device emulation is ignored in this en
 import json, sys
 from playwright.sync_api import sync_playwright
 
-BASE = "https://marqab-orpin.vercel.app"
+BASE = "https://ayar-orpin.vercel.app"
 PAGES = ["/", "/en/", "/tools/", "/ar/tools/", "/benchmark/", "/ar/benchmark/", "/prompts/", "/sponsor/"]
 WIDTHS = [360, 390, 414]
 

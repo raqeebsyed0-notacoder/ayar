@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Marqab daily scan: is every listed tool still alive, and has its page changed?
+"""Ayar daily scan: is every listed tool still alive, and has its page changed?
 
 Writes ops/reports/scan-<date>.json and .md. Change detection is a content hash, so a
 vendor quietly editing a price or a licence shows up as a diff prompt for the agent.
@@ -20,7 +20,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 STATE = ROOT / "ops" / "state" / "hashes.json"
 REPORTS = ROOT / "ops" / "reports"
-UA = "Mozilla/5.0 (compatible; MarqabBot/1.0; +https://marqab-orpin.vercel.app/methodology/)"
+UA = "Mozilla/5.0 (compatible; AyarBot/1.0; +https://ayar-orpin.vercel.app/methodology/)"
 
 
 def hf_fingerprint(url: str) -> str | None:

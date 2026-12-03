@@ -106,7 +106,7 @@ Until the reply is read and the row labelled, `compact` has nothing to emit and 
 
 `hermes plugins search jev` returns 45 community plugins; the ones that matter here:
 
-| Plugin | What it is | Fit for Marqab |
+| Plugin | What it is | Fit for Ayar |
 |---|---|---|
 | **`system-one`** (salismt) | Provider-neutral System One client: one `system_one` tool for noul / choice / score / extraction, per-model limits checked first, total/daily/per-call spend caps from a local ledger, bundled skill on writing questions. Explicitly supports **Laya in Ollama** and "any endpoint that implements the System One contract". | **Best fit.** Our Laya at `127.0.0.1:8010` is exactly that contract, so it becomes a typed tool with caps instead of the hand-rolled client, for every profile. Self-hosted = free. |
 | `nerve` (keeltrace) | Supervisory nervous system: Jev/Laya/OpenJev/SystemOne/D1 backends, kanban supervision, context governance. | Laya is a supported local backend, but the default sends every turn's prompt to **hosted** Jev on your key — spends credits per turn. Hold until revenue. |

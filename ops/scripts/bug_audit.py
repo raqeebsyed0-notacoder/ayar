@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Daily bug audit for the live Marqab site.
+"""Daily bug audit for the live Ayar site.
 
 Checks the things that break silently: dead links, language switches that point at
 themselves, wrong lang/dir, endpoints that 404, console errors, tables clipped on a
@@ -10,7 +10,7 @@ Exit 0 = clean. Exit 1 = findings (the cron fixes them, one class per run).
 from __future__ import annotations
 import json, re, sys, urllib.request
 
-BASE = "https://marqab-orpin.vercel.app"
+BASE = "https://ayar-orpin.vercel.app"
 PAGES = ["/", "/en/", "/tools/", "/ar/tools/", "/benchmark/", "/ar/benchmark/",
          "/prompts/", "/ar/prompts/", "/sponsor/", "/ar/sponsor/", "/methodology/", "/about/"]
 ENDPOINTS = ["/llms.txt", "/llms-full.txt", "/robots.txt", "/rss.xml", "/api/tools.json", "/api/benchmark.json"]
@@ -119,7 +119,7 @@ def check_browser() -> None:
 
 
 def main() -> int:
-    print("== marqab bug audit ==")
+    print("== ayar bug audit ==")
     for fn in (check_http, check_switches, check_lang_dir, check_counts, check_browser):
         before = len(problems)
         fn()
