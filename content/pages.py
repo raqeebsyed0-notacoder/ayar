@@ -57,9 +57,7 @@ card of SAR 900 to 1,500. All three now carry one card — six placements at SAR
 month, billed quarterly by default, no bundle — read from `data/sponsors.json`. The Arabic page's six-placement total
 is SAR 3,600, not SAR 3,300. No placement had been sold at either wording.
 
-**Issue 001 tool counts.** The issue says "three sourced, twelve queued". The directory it describes now holds 18
-tools: 11 sourced, 3 lab-tested by us and unscored, 4 queued. The issue stays as published; this note is the
-correction.
+**Issue 001 tool counts.** The issue says "three sourced, twelve queued". As of 2026-12-01 the directory held 18 tools: 11 sourced, 3 lab-tested by us and unscored, 4 queued; the live figures sit on the home page. The issue stays as published; this note is the correction.
 
 ## 2026-12-01
 

@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updated": "2026-12-02",
+    "updated": "2026-12-03",
     "note": "Every score is either Sourced (published evidence with URL/date), Lab-tested (Ayar run with raw outputs archived), or Untested. A Lab-tested status does not imply a numeric score: scores wait for native review. Untested means untested, not bad. Ayar does not invent numbers."
   },
   "tools": [
@@ -187,7 +187,7 @@
       "access": "Chat + API; some open weights",
       "price_sar": "Free chat; API on request",
       "status": "sourced",
-      "tested_on": "2026-12-01",
+      "tested_on": "2026-12-03",
       "confidence": "medium",
       "summary": "Qatar's sovereign model, now at 27B parameters with image, speech and audio handling added in 2.0. The QCRI team's own estimate that Arabic is roughly 0.5% of the web is the most useful number in the field for explaining why dialect work is hard.",
       "verdict": "The broadest modality coverage of the Gulf sovereign models, and a credible Arabic ASR path. Weaker than Falcon/Jais on published text leaderboards.",
@@ -383,7 +383,7 @@
       "access": "API",
       "price_sar": "Per token, USD pricing",
       "status": "sourced",
-      "tested_on": "2026-12-01",
+      "tested_on": "2026-12-03",
       "confidence": "low",
       "summary": "A 24B model tuned for Arabic and South Arabian languages, offered only as an API. Notable because it is one of very few Western vendors to name the region as a first-class target rather than a translation afterthought.",
       "verdict": "Interesting latency and cost profile for Arabic chat, but no weights means no in-Kingdom hosting. Fine for consumer apps, usually disqualified for government work.",
@@ -849,6 +849,104 @@
         "tts",
         "voice",
         "dialect",
+        "queued"
+      ]
+    },
+    {
+      "slug": "humain-m3",
+      "name": "humain-m3",
+      "name_ar": "هيوماين إم-٣",
+      "vendor": "HUMAIN (PIF)",
+      "country": "Saudi Arabia",
+      "category": "Sovereign frontier Arabic model",
+      "url": "https://www.humain.com/news/humain-unveils-humain-m3--a-frontier-arabic-language",
+      "licence": "Proprietary research preview; weights planned under the MiniMax Community License",
+      "access": "HUMAIN Node research preview (node.humain.com); weights not yet released",
+      "price_sar": "Not published (research preview)",
+      "status": "queued",
+      "tested_on": null,
+      "confidence": "none",
+      "summary": "HUMAIN's 428B mixture-of-experts Arabic model, commissioned from MiniMax and built on the MiniMax-M3 lineage, pre-trained on more than one trillion Arabic-native tokens. Available only as a research preview on HUMAIN Node; HUMAIN reports the highest average across seven public Arabic benchmarks, a vendor figure no independent bench has yet reproduced.",
+      "verdict": "Queued: the strongest Saudi claim to frontier Arabic so far, and still a vendor-reported benchmark result. No independent measurement, no score.",
+      "verdict_ar": "قيد الاختبار: أقوى ادعاء سعودي حتى الآن بالوصول إلى الحدود القصوى في العربية، لكن النتائج معلنة من الشركة وحدها ولا يوجد قياس مستقل بعد. لا درجة قبل الاختبار.",
+      "best_for": "Saudi sovereign deployments, Arabic reasoning at frontier scale, teams that can wait for open weights.",
+      "avoid_for": "Anyone who needs weights or a service commitment today; production reliance on an unreproduced vendor benchmark.",
+      "scores": {
+        "msa": null,
+        "gulf_dialect": null,
+        "saudi_context": null
+      },
+      "evidence": [
+        {
+          "claim": "Architecture, training data and availability",
+          "value": "428B MoE on the MiniMax-M3 lineage; >1T Arabic-native tokens; research preview on HUMAIN Node",
+          "source": "HUMAIN newsroom",
+          "source_url": "https://www.humain.com/news/humain-unveils-humain-m3--a-frontier-arabic-language",
+          "date": "2026-09-03"
+        },
+        {
+          "claim": "Benchmark claim and planned licence",
+          "value": "highest average across seven public Arabic benchmarks (vendor claim, not independently reproduced); weights planned under the MiniMax Community License",
+          "source": "HUMAIN newsroom",
+          "source_url": "https://www.humain.com/news/humain-unveils-humain-m3--a-frontier-arabic-language",
+          "date": "2026-09-03"
+        }
+      ],
+      "scan": "content",
+      "tags": [
+        "saudi",
+        "frontier",
+        "moe",
+        "sovereign",
+        "queued"
+      ]
+    },
+    {
+      "slug": "rawa-omani-asr",
+      "name": "RAWA (Omani dialect ASR)",
+      "name_ar": "روى — التعرف على الكلام العماني",
+      "vendor": "Rihal",
+      "country": "Oman",
+      "category": "Dialect speech recognition (ASR)",
+      "url": "https://huggingface.co/Rihal-om/rawa-omani-transcribe",
+      "licence": "Apache 2.0 (LoRA adapter over Cohere Transcribe Arabic)",
+      "access": "Open weights on Hugging Face; free public transcription page; Siraj platform for organisations",
+      "price_sar": "Free weights; free public web transcription; organisational pricing not published",
+      "status": "queued",
+      "tested_on": null,
+      "confidence": "none",
+      "summary": "A 66 MB LoRA adapter from Oman's Rihal that adapts Cohere's Arabic transcription model to conversational Omani Arabic. The model card reports word error rate falling from 37.0% to 26.1% on a held-out Omani blind test, smaller gains on public Gulf sets (1.9 and 3.1 points) and a 2.7-point regression on formal MSA.",
+      "verdict": "Queued, and the most dialect-honest model card we have read: it publishes its own losses. Whether the Omani gains carry to Najdi and Hijazi is exactly the open question.",
+      "verdict_ar": "قيد الاختبار، وبطاقة النموذج أصدق بطاقات اللهجات التي قرأناها: تنشر خسائرها كما تنشر مكاسبها. السؤال المفتوح: هل تنتقل مكاسب العماني إلى النجدي والحجازي؟",
+      "best_for": "Omani conversational transcription, dialect ASR research, cheap adaptation of a base ASR to a new dialect.",
+      "avoid_for": "Formal MSA transcription (the adapter is worse than its base model) and Omani speakers outside its 15-speaker training group, which is unmeasured.",
+      "scores": {
+        "msa": null,
+        "gulf_dialect": null,
+        "saudi_context": null
+      },
+      "evidence": [
+        {
+          "claim": "Omani blind-test word error rate",
+          "value": "37.0% to 26.1% (10.9 points, 29% relative) on 22 held-out files",
+          "source": "Rihal model card",
+          "source_url": "https://huggingface.co/Rihal-om/rawa-omani-transcribe",
+          "date": "2026-12-02"
+        },
+        {
+          "claim": "Launch and access channels",
+          "value": "open-source release; public web page, Hugging Face, Siraj platform; API planned",
+          "source": "Oman Observer",
+          "source_url": "https://www.omanobserver.om/article/1200589/oman/rihal-launches-omans-first-open-source-ai-model-for-omani-dialect",
+          "date": "2026-12-02"
+        }
+      ],
+      "scan": "hf",
+      "tags": [
+        "oman",
+        "asr",
+        "dialect",
+        "open-weights",
         "queued"
       ]
     }
