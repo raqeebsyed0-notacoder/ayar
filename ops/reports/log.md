@@ -163,3 +163,26 @@ score or sponsor change.
 
 **Needs the founder.** Nothing blocking. `vercel login` when convenient — until then every publish rides the git
 integration rather than our own credential.
+
+---
+
+## 2026-12-03 · 08:15 cold-email pass — transport cap fixed, 23 verified prospects queued
+
+**What changed.** `ops/mail.py` enforced a **1/day** cold cap from 2026-12-02 while `ops/RUNBOOK.md`
+("at least 50 new cold emails per day") and `ops/pipeline.py` (`COLD_PER_DAY = 50`, Founder ruling
+2026-12-03) both state 50. With the two halves disagreeing, the paced sender would have sent one
+message and stopped as a failure. The cap is now one constant, `COLD_PER_DAY` (default 50,
+`AYAR_COLD_PER_DAY` overrides), still enforced at the transport.
+
+**Address supply.** 62 companies, 13 already contacted, 23 rows with a verified uncontacted address.
+`ops/harvest_addresses.py` (new) reads only addresses the company publishes on its own site — 10
+found today (nuxera, fusionai, rime, masnood, northbaysolutions, gaia, revora, stamp, gabster, plus
+hbku/qcri which were already contacted and are excluded). 24 rows still publish no address.
+
+**Sent.** 23 bodies built by `ops/cold_queue.py` (new) from the approved `mail-ab-en-v1.md`, asserted
+substitutions, 102–108 Arabic words and 126–134 English words each, live counts 20 tools / 17 prompts.
+Queue `data/queue/2026-12-03.jsonl`, paced 5 per 20 minutes from 08:41.
+
+**Replies.** 0 prospect replies. Inbox: 5 messages, LinkedIn newsletters and the founder's own copy.
+Follow-ups: none due (every prior contact is under 3 days old).
+
