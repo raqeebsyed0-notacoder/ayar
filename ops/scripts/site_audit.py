@@ -110,7 +110,7 @@ with sync_playwright() as pw:
         page.goto(url, wait_until="networkidle")
         sel = 'article, .tool-row, .tool-card'
         before = page.evaluate(f"[...document.querySelectorAll('{sel}')].filter(e => e.offsetParent !== null).length")
-        inp = page.query_selector('input[type=search]')
+        inp = page.query_selector('#tool-search') or page.query_selector('.explore-controls input[type=search]')
         if inp:
             inp.fill(term)
             page.wait_for_timeout(700)
@@ -134,11 +134,10 @@ with sync_playwright() as pw:
 
     # 3. copy button on a prompt page
     page.goto(f'{BASE}/ar/prompts/', wait_until="networkidle")
-    first = page.query_selector('a[href*="/ar/prompts/"]')
-    if first:
-        href = first.get_attribute('href') or ''
-        if href.startswith('/'):
-            href = BASE + href
+    links = page.eval_on_selector_all('a[href*="/ar/prompts/"]', 'els => els.map(e => e.getAttribute("href"))')
+    deep = [h for h in links if h and h.count('/') >= 4 and h.rstrip('/') != '/ar/prompts']
+    if deep:
+        href = BASE + deep[0] if deep[0].startswith('/') else deep[0]
         page.goto(href, wait_until="networkidle")
         btn = page.query_selector('.copybtn')
         if btn:

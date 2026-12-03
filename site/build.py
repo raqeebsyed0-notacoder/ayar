@@ -225,6 +225,17 @@ def _wrap_tables(html_src: str, lang: str = "en") -> str:
     return "".join(out)
 
 
+def _dates_for(html: str, lang: str) -> str:
+    """Bidi-isolate Latin dates, and on Arabic pages render them as Arabic dates."""
+    html = _bdi_dates(_wrap_tables(html, lang))
+    if lang == "ar":
+        html = AR_ISO_BDI.sub(lambda m: f"<bdi>{ar_date(m.group(1))}</bdi>", html)
+    return html
+
+
+AR_ISO_BDI = re.compile(r'<bdi dir="ltr">(\d{4}-\d{2}-\d{2})</bdi>')
+
+
 def layout(title: str, desc: str, path: str, body: str, schema: list | None = None,
            lang: str = "en", extra_head: str = "", canonical_path: str | None = None) -> str:
     canonical = SITE_URL + (canonical_path if canonical_path is not None else path)
@@ -324,7 +335,7 @@ def layout(title: str, desc: str, path: str, body: str, schema: list | None = No
   </form>
 </div></header>
 <main>
-{_bdi_dates(_wrap_tables(body, lang))}
+{_dates_for(body, lang)}
 </main>
 <footer class="site">{footer_html}</footer>
 </body></html>"""
@@ -1166,7 +1177,7 @@ def build_ar_static_pages() -> dict[str,str]:
     'business-culture':("ثقافة الأعمال السعودية","في المراسلات السعودية، مستوى الرسمية واللقب والتمهيد تحدد النبرة. لقب واحد صحيح أفضل من تكديس الألقاب. اجعل الرفض مهذباً مع سبب وبديل، ولا تدع النموذج يختلق اقتباساً دينياً أو مرجعاً قبلياً. اللهجة مناسبة في المحادثة الداخلية، والفصحى للمخاطبات الرسمية."),
     }
     for slug,(title,txt) in entries.items():
-        body=f'''<div class="wrap"><div class="crumbs"><a href="/">الرئيسية</a> / <a href="/ar/context/">السياق السعودي</a> / {esc(title)}</div><h1>{esc(title)}</h1><p class="updated">تحديث {TODAY}</p><p class="answer">{esc(txt)}</p><div class="note"><strong>القاعدة:</strong> دع النموذج يصوغ ما قررته أنت؛ لا تدعه يقرر بدلاً منك.</div><p><a href="/ar/prompts/">مكتبة الأوامر العملية ↗</a></p></div>'''
+        body=f'''<div class="wrap"><div class="crumbs"><a href="/">الرئيسية</a> / <a href="/ar/context/">السياق السعودي</a> / {esc(title)}</div><h1>{esc(title)}</h1><p class="updated">تحديث {ar_date(TODAY)}</p><p class="answer">{esc(txt)}</p><div class="note"><strong>القاعدة:</strong> دع النموذج يصوغ ما قررته أنت؛ لا تدعه يقرر بدلاً منك.</div><p><a href="/ar/prompts/">مكتبة الأوامر العملية ↗</a></p></div>'''
         pages['context/'+slug]=layout(f"{title} | عيار",txt,f"/ar/context/{slug}/",body,lang="ar")
     sub_body=f"""<div class="wrap"><div class="crumbs"><a href="/">الرئيسية</a> / النشرة</div><h1>النشرة: نشرة عيار</h1>
 <p class="answer">رسالة قصيرة عن أدوات الذكاء الاصطناعي التي تعمل فعلاً بالعربية السعودية: ما تغيّر، وما اختبرناه، وما بقي بلا دليل.</p>
@@ -1544,7 +1555,7 @@ def build_ar_benchmark(tools) -> str:
     body = f"""<div class="wrap">
 <div class="crumbs"><a href="/">الرئيسية</a> / فجوة اللهجة</div>
 <h1>فجوة اللهجة في الذكاء الاصطناعي العربي</h1>
-<p class="updated">تجميع {TODAY} · الإصدار 0.1 · من مصادر منشورة فقط</p>
+<p class="updated">تجميع {ar_date(TODAY)} · الإصدار 0.1 · من مصادر منشورة فقط</p>
 <p class="answer" style="max-width:70ch">النتيجة الأساسية: أفضل نموذج عربي في المتوسط العام يسجّل ٧٥٫٤٪ على لوحة
 النماذج العربية المفتوحة، بينما يسجّل ما بين ٤٨ و٥٣٪ في مقياس اللهجة (AraDiCE). وأقوى مساعد محادثة عام لدينا رقم
 سعودي خاص به يسجّل ٥٢٫٦٪ في اختبار من ٣١ بنداً للهجة والثقافة السعودية، بينما يسجّل كلود أوبس ٥ ٤٢٫٧٪. لا يوجد

@@ -212,7 +212,7 @@ footer.site strong{color:var(--fg)}
 .crumbs{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:24px 0 6px}
 .crumbs a{color:var(--muted);border:0}
 .crumbs a:hover{color:var(--accent)}
-.hidden{display:none}
+.hidden{display:none!important}
 .center{text-align:center}
 
 /* ---------- print (rate card, one-pagers) ---------- */
