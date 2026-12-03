@@ -164,17 +164,22 @@ if missing:
     fail(f"{len(missing)} internal links dead: {missing[:6]}")
 print(f"PASS  {sum(hrefs.values())} internal links resolve")
 
-# ---------------------------------------------------------------- 9. header logo follows reading direction
-# The logo sits with the reading direction: right in Arabic, left in English.
-# It is placed by DOM order (brand is the first child of the header wrap) plus
-# the page's own dir, so nothing hardcodes a side. Mirroring is done with
-# logical properties, so a stray margin-left/right cannot pin it.
+# ---------------------------------------------------------------- 9. header logo pinned right, both locales
+# The wordmark must sit at the physical right on every page: Arabic gets it from
+# dir=rtl, English is pinned by an order override so the brand does not jump when
+# the reader switches language. Placement is CSS-only; the DOM keeps the brand
+# first (so RTL start-edge is the right edge) and the header mirrors nothing.
 css = (DIST / "static/style.css").read_text(encoding="utf-8")
-for unit in ("margin-inline-start:auto", "margin-inline-end"):
-    if unit not in css:
-        fail(f"style.css lost the logical property {unit} — header can no longer mirror")
+flat = re.sub(r"\s+", "", css)
+for needle, why in [
+    ('html[dir="ltr"]header.site.brand{order:3}', "no ltr override pinning the brand to the right edge"),
+    ('html[dir="ltr"]nav.main{order:2}', "no ltr order for the nav beside the brand"),
+    ('html[dir="ltr"].nav-search{order:1}', "no ltr order for the search field"),
+]:
+    if needle not in flat:
+        fail(f"style.css: {why} ({needle})")
 if re.search(r"\.nav-search\{[^}]*margin-(left|right):auto", css):
-    fail("style.css pins .nav-search with a physical margin — header would not mirror")
+    fail("style.css pins .nav-search with a physical margin — the header stops laying out predictably")
 
 hdr_bad, hdr_checked = [], 0
 for p in pages:
@@ -197,8 +202,8 @@ for p in pages:
         hdr_bad.append((str(p.relative_to(DIST)), "logo uses a dark-scheme source on a light-only page"))
         continue
     hdr_checked += 1
-print(f"{'PASS' if not hdr_bad else 'FAIL'}  header logo follows direction on {hdr_checked}/{len(pages)} pages "
-      f"(right in Arabic, left in English)")
+print(f"{'PASS' if not hdr_bad else 'FAIL'}  header logo pinned right on {hdr_checked}/{len(pages)} pages "
+      f"(Arabic and English)")
 for name, why in hdr_bad[:6]:
     print("   ", name, why)
     fail(f"{name}: {why}")

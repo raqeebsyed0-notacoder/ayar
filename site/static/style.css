@@ -756,6 +756,19 @@ html[dir="rtl"] .ticker-track{animation-name:ayar-ticker}
 }
 html,body{overflow-x:clip}
 
+/* v6.5 — the wordmark sits at the physical right in both locales.
+   Arabic gets that for free (dir=rtl starts at the right); English is pinned
+   by order so a bilingual reader finds the brand in the same place after the
+   language switch. Nav stays beside the wordmark, search takes the far edge. */
+html[dir="ltr"] .nav-search{order:1;margin-inline-start:0}
+html[dir="ltr"] nav.main{order:2}
+html[dir="ltr"] header.site .brand{order:3}
+@media(max-width:900px){
+  html[dir="ltr"] .nav-search{order:1}
+  html[dir="ltr"] header.site .brand{order:2}
+  html[dir="ltr"] nav.main{order:3}
+}
+
 /* v6.3 — desktop nav never needs a scrollbar */
 @media(min-width:901px) and (max-width:1560px){
   nav.main{font-size:13px;gap:2px}

@@ -88,11 +88,6 @@ def html() -> str:
   .edge i {{ display:block; width:11px; height:1px; background:#a9c6ba; }}
   .edge i:nth-child(4n) {{ width:22px; background:#14624f; opacity:.75; }}
 
-  header {{ display:flex; justify-content:space-between; align-items:baseline;
-            border-bottom:1px solid #d8d4c7; padding-bottom:24px; }}
-  .mono {{ font-family:'IBM Plex Mono','DejaVu Sans Mono',monospace; direction:ltr; unicode-bidi:isolate;
-           font-size:23px; letter-spacing:.2em; color:#5f6a64; text-transform:uppercase; }}
-  .mono b {{ color:#14624f; font-weight:600; }}
 
   main {{ flex:1; display:flex; flex-direction:column; justify-content:center; }}
 
@@ -102,8 +97,8 @@ def html() -> str:
 
   h1 {{ font-size:108px; font-weight:700; line-height:1.32; letter-spacing:-.012em; }}
 
-  .sub {{ margin-top:32px; font-size:45px; font-weight:400; line-height:1.6; color:#33403b;
-          max-width:1460px; }}
+  .sub {{ margin-top:32px; font-size:44px; font-weight:400; line-height:1.6; color:#33403b;
+          max-width:1660px; }}
 
   .rule {{ height:1px; background:#d8d4c7; margin:56px 0 46px; }}
 
@@ -118,21 +113,16 @@ def html() -> str:
   .note {{ margin-top:50px; font-size:30px; line-height:1.72; color:#33403b;
            border-right:3px solid #14624f; padding-right:28px; max-width:1520px; }}
 
-  .varieties {{ margin-top:52px; display:flex; align-items:center; flex-wrap:nowrap;
-                font-size:31px; color:#33403b; }}
-  .varieties span {{ padding:0 26px; white-space:nowrap; }}
-  .varieties span:first-child {{ padding-right:0; }}
-  .varieties i {{ width:5px; height:5px; background:#b4482c; border-radius:50%; display:block; flex:0 0 auto; }}
-  .varieties .lead {{ color:#5f6a64; font-size:28px; padding-right:0; padding-left:30px; }}
 
   footer {{ border-top:1px solid #d8d4c7; padding-top:28px; }}
   .ruler {{ display:flex; justify-content:space-between; align-items:flex-end; height:24px; margin-bottom:30px; }}
   .ruler i {{ display:block; width:1px; height:8px; background:#c8ded4; }}
   .ruler i:nth-child(6n) {{ height:22px; background:#14624f; opacity:.4; }}
-  .foot {{ display:flex; align-items:flex-end; justify-content:space-between; gap:54px; }}
-  .url {{ font-family:'IBM Plex Mono',monospace; direction:ltr;
-          unicode-bidi:isolate; font-size:23px; letter-spacing:.1em; color:#8a948e; padding-bottom:10px; }}
-  .src {{ margin-top:26px; font-size:26px; color:#5f6a64; line-height:1.66; direction:rtl; text-align:right; }}
+  .foot {{ display:flex; justify-content:flex-start; }}
+  .baseline {{ margin-top:22px; display:flex; align-items:flex-end; justify-content:space-between; gap:60px; }}
+  .url {{ flex:0 0 auto; font-family:'IBM Plex Mono',monospace; direction:ltr;
+          unicode-bidi:isolate; font-size:26.5px; letter-spacing:.1em; color:#8a948e; }}
+  .src {{ flex:0 1 auto; font-size:26px; color:#5f6a64; line-height:1.66; direction:rtl; text-align:right; }}
   .src b {{ color:#33403b; font-weight:600; }}
   .mark {{ width:300px; flex:0 0 auto; }}
   .mark svg {{ width:100%; height:auto; display:block; }}
@@ -142,11 +132,6 @@ def html() -> str:
     <span class="tick tl"></span><span class="tick tr"></span>
     <span class="tick bl"></span><span class="tick br"></span>
     <div class="edge">{''.join('<i></i>' for _ in range(24))}</div>
-
-    <header>
-      <div class="mono"><b>AYAR</b> / عيار &nbsp;·&nbsp; DIALECT GAP V0.1</div>
-      <div class="mono">BENCH NOTE 01 / 30</div>
-    </header>
 
     <main>
       <div class="eyebrow">النتيجة التي صنعت عيار</div>
@@ -168,20 +153,19 @@ def html() -> str:
 
       <p class="note">رقمان من اختبارين مختلفين، وليسا ترتيباً. الرقم العام لا يخبرك بما سيحدث في مكالمة من جدة.</p>
 
-      <div class="varieties">
-        <span class="lead">نقيس:</span><span>نجدي</span><i></i><span>حجازي</span><i></i><span>خليجي</span><i></i><span>عربيزي</span><i></i><span>مخلوط</span>
-      </div>
     </main>
 
     <footer>
       <div class="ruler">{ticks}</div>
       <div class="foot">
         <div class="mark">{logo}</div>
-        <div class="url">ayar-orpin.vercel.app</div>
       </div>
-      <div class="src">
-        <b>المصدر:</b> معيار عيار <bdi>v0.1</bdi> · ١ ديسمبر ٢٠٢٦<br>
-        أرقام منشورة، ليست تشغيلاً من عيار. لا درجة بدون مصدر وتاريخ.
+      <div class="baseline">
+        <div class="src">
+          <b>المصدر:</b> معيار عيار <bdi>v0.1</bdi> · ١ ديسمبر ٢٠٢٦<br>
+          أرقام منشورة، ليست تشغيلاً من عيار. لا درجة بدون مصدر وتاريخ.
+        </div>
+        <div class="url">ayar-orpin.vercel.app</div>
       </div>
     </footer>
   </div>
