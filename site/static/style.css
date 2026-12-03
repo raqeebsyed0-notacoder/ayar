@@ -625,8 +625,12 @@ html[dir="rtl"] .nav-search input{text-align:right}
     --bg:#f6f4ee; --bg-soft:#eeebe2; --card:#fffdf8;
     --fg:#14201d; --fg-2:#394742; --muted:#5f6a64;
     --line:#dfdcd1; --line-2:#b7b5a8;
-    --accent:#14624f; --accent-soft:#e4f0e9;
-    --coral:#b4482c; --amber:#8a5a12; --red:#a83f3f;
+    --accent:#14624f; --accent-soft:#e4f0e9; --accent-bright:#bfe3d3;
+    --coral:#b4482c; --coral-soft:#f7e8e2;
+    --amber:#8a5a12; --amber-soft:#f6ecd8;
+    --red:#a83f3f; --red-soft:#f7e6e4;
+    --shadow-1:0 1px 2px rgba(18,26,23,.05);
+    --shadow-2:0 10px 30px -20px rgba(18,26,23,.45);
   }
 }
 /* logo */
