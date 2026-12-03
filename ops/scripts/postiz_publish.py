@@ -18,6 +18,7 @@ Draft is the default type: nothing reaches a network until --type schedule is pa
 with a publish time. Exit 0 only when the readback shows one row per requested channel.
 """
 import argparse
+import hashlib
 import json
 import os
 import subprocess
@@ -25,6 +26,12 @@ import sys
 import tempfile
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+def _norm_text(s):
+    return " ".join((s or "").split())
 
 LEDGER = Path(__file__).resolve().parents[2] / "data" / "postiz_log.jsonl"
 
@@ -156,8 +163,31 @@ def _write_ledger(entry):
         fh.write(json.dumps(entry, ensure_ascii=False) + "\n")
 
 
+def _approval_ok(text: str) -> tuple[bool, str]:
+    """A creative post needs a recorded Founder approval. No approval, no publish (2026-12-03)."""
+    p = ROOT / "data/approvals.json"
+    if not p.exists():
+        return False, ("no data/approvals.json — every post needs an approval row "
+                       "{id, sha256, note, approved_by, at} written only after the Founder says yes")
+    try:
+        data = json.loads(p.read_text())
+    except Exception as e:
+        return False, f"approvals file unreadable: {e}"
+    want = hashlib.sha256(_norm_text(text).encode()).hexdigest()
+    for row in data.get("approved", []):
+        if row.get("sha256") == want and (row.get("approved_by") or "").lower() in ("founder", "raqeeb"):
+            return True, f"approved {row.get('at')} ({row.get('note','')[:60]})"
+    return False, ("this exact copy has no Founder approval on file — send it to the Founder, "
+                   "get a yes, then record it with ops/approve_post.py")
+
+
 def create(text, media_items, platforms, when, post_type, story, carousel_name, short_link=False,
            allow_duplicate=False):
+    ok, why = _approval_ok(text)
+    if not ok:
+        print("POSTIZ REFUSED: " + why)
+        return 2
+    print("approval: " + why)
     chans = live_channels()
     missing = [p for p in platforms if p not in chans]
     if missing:
