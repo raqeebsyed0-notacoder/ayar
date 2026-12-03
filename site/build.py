@@ -1301,7 +1301,7 @@ def build_ar_home_v2(tools, prompts, path="/") -> str:
 </section>
 
 <section class="gap-band"><div class="gap-copy"><span class="eyebrow">النتيجة التي صنعت عيار</span><h2>الفجوة ليست في العربية. في اللهجة.</h2><p>أفضل متوسط عام لا يعني أفضل محادثة مع عميلك. اقرأ المصدر والتاريخ قبل قرار الشراء.</p><a class="text-link" href="/ar/benchmark/">اقرأ المعيار والمصادر ↗</a></div>
-<div class="gap-number"><strong>٧٥٫٣٦٪</strong><span>فالكون H1 · متوسط عام</span><i></i><strong class="gap-low">٥١٪</strong><span>تقريباً · مقياس اللهجة المنشور</span></div></section>
+<div class="gap-number"><strong>٧٥٫٤٪</strong><span>فالكون H1 · متوسط عام</span><i></i><strong class="gap-low">٥١٪</strong><span>تقريباً · مقياس اللهجة المنشور</span></div></section>
 
 <section class="prompt-band"><div><span class="eyebrow">من المكتبة</span><h2>أوامر تنفع في شغلنا اليومي</h2><p>واتساب، أبشر، قوى، العربيزي، واجتماعات عربي/إنجليزي — مع اللهجة والمطبّات مكتوبة بوضوح.</p></div><a class="btn ghost" href="/ar/prompts/">تصفّح مكتبة الأوامر ↗</a></section>
 
@@ -1321,62 +1321,209 @@ document.addEventListener('keydown',e=>{{if((e.metaKey||e.ctrlKey)&&e.key.toLowe
                   "دليل مستقل واختبارات موثقة لأدوات الذكاء الاصطناعي على اللهجات السعودية والخليجية، مع مكتبة أوامر مجانية.",
                   path,body,schema,lang="ar")
 
-def build_ar_home(tools, path="/") -> str:
+CATEGORY_AR = {
+    "Open-weight Arabic LLM": "نموذج عربي مفتوح الأوزان",
+    "Open-weight Arabic LLM fleet": "مجموعة نماذج عربية مفتوحة",
+    "Open-weight Arabic-adapted LLM": "نموذج مفتوح معدّل للعربية",
+    "Sovereign Arabic LLM": "نموذج عربي سيادي",
+    "Sovereign multimodal Arabic model": "نموذج عربي سيادي متعدد الوسائط",
+    "Frontier chat assistant": "مساعد محادثة متقدم",
+    "Speech recognition": "تعرّف على الكلام",
+    "Text to speech": "تحويل النص إلى كلام",
+    "Arabic speech (ASR + TTS + voice agents)": "كلام عربي (تعرّف وتوليد ووكلاء صوت)",
+    "Translation": "ترجمة",
+    "Arabic RAG model": "بحث واسترجاع عربي",
+    "Regional API model": "نموذج إقليمي عبر واجهة برمجية",
+    "Saudi consumer assistant": "مساعد سعودي للمستهلك",
+}
+
+
+def cat_ar(s: str) -> str:
+    return CATEGORY_AR.get(s, s)
+
+
+def ar_num(v, dec: int = 0) -> str:
+    """Arabic-Indic number with the Arabic decimal separator (٧٥٫٤)."""
+    s = f"{v:.{dec}f}" if dec else f"{v:g}"
+    return ar_digits(s.replace(".", "٫"))
+
+
+def build_statgrid_ar(tools) -> str:
+    sourced = sum(1 for t in tools if t["status"] == "sourced")
+    queued = sum(1 for t in tools if t["status"] == "queued")
+    return f"""<div class="statgrid">
+  <div class="stat"><span class="n good">{ar_num(sourced)}</span><span class="l">أداة لها مصدر منشور</span>
+    <span class="src">رابط المصدر في كل صفحة</span></div>
+  <div class="stat"><span class="n warn">{ar_num(queued)}</span><span class="l">قيد الاختبار، بلا درجة عن قصد</span>
+    <span class="src">غير المختبر ليس صفراً</span></div>
+  <div class="stat"><span class="n bad">{ar_num(52.6, 1)}٪</span><span class="l">أفضل نتيجة لهجة سعودية لأي مساعد عام</span>
+    <span class="src">RLE-SA، ٣١ بنداً، GPT-5.6</span></div>
+  <div class="stat"><span class="n bad">{ar_num(48)}–{ar_num(93)}٪</span><span class="l">من كلمات الخليجي خاطئة في التعرّف على الكلام المفتوح</span>
+    <span class="src">مجموعة اختبار تلفزيون سعودي، قنطرة ٢٠٢٦</span></div>
+</div>"""
+
+
+def build_gap_viz_ar(tools) -> str:
     rows = ""
     for t in tools:
         msa, dia = t["scores"]["msa"], t["scores"]["gulf_dialect"]
         if msa is None and dia is None:
             continue
-        msa_s = "—" if msa is None else f"{msa:g}%"
-        dia_s = "—" if dia is None else f"{dia:g}%"
-        rows += (f'<tr><td><a href="/ar/tools/{t["slug"]}/">{esc(t["name_ar"])}</a></td>'
-                 f'<td class="num">{msa_s}</td><td class="num">{dia_s}</td></tr>')
-    body = f"""<div class="wrap">
-<div class="hero">
-  <div class="kicker"><span class="nb">المملكة العربية السعودية والخليج</span> · <span class="nb">تحديث {TODAY}</span></div>
-  <h1>أي أدوات الذكاء الاصطناعي تنجح فعلاً في العربية السعودية؟</h1>
-  <p class="answer" style="max-width:70ch">الجواب المختصر: ليست الأدوات التي تتصدّر لوحات التقييم. أفضل نموذج عربي
-  على اللوحة المفتوحة يسجّل ٧٥٫٤٪ في المتوسط العام ونحو ٥١٪ في اللهجة. وأقوى مساعد محادثة يسجّل ٥٢٫٦٪ في اختبار
-  اللهجة والثقافة السعودية. الطلاقة في الفصحى ليست هي المهارة المطلوبة للعمل بالعربية التي يتحدثها عملاؤك.</p>
-  <p class="lede">«عيار» يختبر الأدوات على المهام السعودية الحقيقية: خطابات أحكام، أسئلة عقود قوى، ردود واتساب
-  بالنجدي، العربيزي، الاجتماعات المختلطة عربي/إنجليزي. كل رقم منشور بمصدر وتاريخ، وما لم نختبره نكتب عنه «قيد
-  الاختبار» ولا نخمّنه.</p>
-  <div class="hero-actions">
-    <a class="btn" href="/ar/benchmark/">لوحة الفجوة اللغوية</a>
-    <a class="btn ghost" href="/ar/prompts/">مكتبة الأوامر</a>
-    <a class="btn ghost" href="/en/">English</a>
+        name = esc(t.get("name_ar") or t["name"])
+        if msa is not None:
+            val = ar_num(msa, 1) if isinstance(msa, float) and msa % 1 else ar_num(int(msa))
+            rows += (f'<div class="gaprow"><div class="top"><span class="who">{name} · عام / فصحى</span>'
+                     f'<span class="val">{val}٪</span></div>'
+                     f'<div class="track"><i style="width:{msa}%"></i></div></div>')
+        if dia is not None:
+            val = ar_num(dia, 1) if isinstance(dia, float) and dia % 1 else ar_num(int(dia))
+            rows += (f'<div class="gaprow"><div class="top"><span class="who">{name} · لهجة</span>'
+                     f'<span class="val">{val}٪</span></div>'
+                     f'<div class="track dim"><i style="width:{dia}%"></i></div></div>')
+    return f"""<div class="gapviz">
+  <div class="head"><h3>فجوة اللهجة</h3>
+    <span class="updated">أرقام منشورة · {ar_date("2026-12-01")}</span></div>
+  {rows}
+  <div class="gaplegend"><strong>الصلب</strong> = معيار عام / فصحى. <strong>المخطط</strong> = جدارة باللهجة
+  السعودية أو الخليجية. هذه الأرقام من أدوات قياس مختلفة، فالفرق <em>داخل</em> الأداة هو الإشارة — وليس الترتيب
+  <em>بين</em> الأدوات. <a href="/ar/benchmark/">المصادر والحدود ←</a></div>
+</div>"""
+
+
+def build_prompt_strip_ar(prompts) -> str:
+    out = '<div class="grid">'
+    for p in prompts[:3]:
+        out += f"""<div class="card"><div class="meta" style="margin:0 0 8px">{esc(p.get("context") or "")} · {esc(p.get("difficulty") or "")}</div>
+        <h3><a href="/ar/prompts/{p["slug"]}/">{esc(p.get("title_ar") or p["title"])}</a></h3>
+        <p>{esc((p.get("why_ar") or p.get("why") or "")[:150])}…</p></div>"""
+    return out + "</div>"
+
+
+def build_ar_home(tools, prompts, path="/") -> str:
+    sourced = [t for t in tools if t["status"] == "sourced"]
+    verified = [t for t in tools if t["status"] == "verified"]
+    queued = [t for t in tools if t["status"] == "queued"]
+
+    cards = ""
+    for t in tools[:2]:
+        dia = t["scores"]["gulf_dialect"]
+        ver = ("لم تُمنح درجة بعد — في قائمة اختبار اللهجة" if dia is None
+               else f"درجة اللهجة {ar_num(dia, 1) if dia % 1 else ar_num(int(dia))}٪ (منشورة)")
+        cards += f"""<article class="card"><div class="meta" style="margin:0 0 10px">{badge_ar(t["status"])}<span>{esc(cat_ar(t["category"]))}</span></div>
+        <h3><a href="/ar/tools/{t["slug"]}/">{esc(t["name_ar"])}</a></h3>
+        <p>{esc(t["verdict_ar"][:170])}…</p><div class="meta"><span>{ver}</span></div></article>"""
+
+    faqs = [
+        ("أي أدوات الذكاء الاصطناعي تفهم اللهجة السعودية؟",
+         "حتى ١ ديسمبر ٢٠٢٦، لا أداة نستطيع تقييمها تتجاوز ٦٠٪ في اختبار اللهجة والثقافة السعودية. "
+         "GPT-5.6 يتصدّر مساعدي المحادثة العامة بـ٥٢٫٦٪، وكلود أوبس ٥ يسجّل ٤٢٫٧٪. وبين النماذج العربية "
+         "المفتوحة يتصدّر فالكون-H1 المتوسط العام بـ٧٥٫٤٪ بينما يسجّل ما بين ٤٨ و٥٣٪ في اللهجة. "
+         "التفصيل الكامل على صفحة المعيار."),
+        ("ما الفرق بين الفصحى والنجدي والحجازي والخليجي؟",
+         "الفصحى هي المعيار المكتوب في المستندات والأخبار والمراسلات الرسمية. والنجدي والحجازي والخليجي هي "
+         "المتغيّرات المنطوقة في الرياض وجدة وساحل الخليج. الأدوات القوية في الفصحى تفشل عادةً في المنطوق، "
+         "وهذه هي الفجوة التي يقيسها عيار."),
+        ("هل يمكن للذكاء الاصطناعي كتابة خطابات أبشر أو قوى لي؟",
+         "يمكنه صياغة الخطاب ونبرته، وهذا معظم العمل. لكنه لا يستطيع تسجيل الدخول أو التقديم أو التحقق من "
+         "هويتك، ولا يجوز أن تعطيه رمز التحقق أو رقم الهوية. أي شيء يقوله عن الإجراءات أو المهل يجب التحقق "
+         "منه على البوابة الرسمية."),
+        ("كيف تقررون ما يُمنح درجة؟",
+         "نمنح الدرجة فقط عندما نملك دليلاً منشوراً برابط، أو تشغيلاً من حزمة اختبارنا. كل ما عدا ذلك يبقى "
+         "«قيد الاختبار». لا نقدّر درجات لملء جدول."),
+    ]
+    faq_html = "".join(
+        f'<details style="border-bottom:1px solid var(--line);padding:14px 0">'
+        f'<summary style="cursor:pointer;font-weight:650">{esc(q)}</summary>'
+        f'<p style="margin:10px 0 0;color:var(--muted)">{esc(a)}</p></details>'
+        for q, a in faqs
+    )
+    faq_schema = {"@context": "https://schema.org", "@type": "FAQPage",
+                  "mainEntity": [{"@type": "Question", "name": q,
+                                  "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faqs]}
+
+    body = f"""
+{sponsor_ticker("ar")}
+<div class="wrap">
+  <div class="hero">
+    <div class="kicker"><span class="nb">السعودية والخليج</span> · <span class="nb">آخر تحديث {ar_date(TODAY)}</span></div>
+    <h1>أي أدوات الذكاء الاصطناعي تنجح فعلاً في العربية السعودية؟</h1>
+    <p class="answer" style="max-width:70ch">الجواب المختصر: ليست التي تتصدّر لوحات التقييم. أفضل نموذج عربي على
+    اللوحة المفتوحة يسجّل ٧٥٫٤٪ في المتوسط العام ونحو ٥١٪ في اللهجة. وأقوى مساعد محادثة يسجّل ٥٢٫٦٪ في اللهجة
+    والثقافة السعودية. الطلاقة في الفصحى ليست نفس المهارة المطلوبة للعمل بالعربية التي يتحدثها عملاؤك.</p>
+    {build_statgrid_ar(tools)}
+    <p class="lede">«عيار» يختبر الأدوات على المهام التي يؤديها السعوديون فعلاً — خطابات أبشر، أسئلة عقود قوى،
+    ردود واتساب بالنجدي، العربيزي، الاجتماعات المختلطة — وينشر ما صمد، بتاريخه ومصدره.
+    {ar_num(len(sourced))} أداة لها مصدر منشور فقط (رقم منشور، لا تشغيلنا)، و{ar_num(len(verified))} مختبرة عندنا
+    وما زالت بلا درجة، و{ar_num(len(queued))} قيد الاختبار بلا درجة إطلاقاً — {ar_num(len(tools))} أداة إجمالاً.</p>
+    <div class="hero-actions">
+      <a class="btn" href="/ar/benchmark/">اقرأ المعيار</a>
+      <a class="btn ghost" href="/ar/prompts/">تصفّح {ar_num(len(prompts))} أمراً</a>
+      <a class="btn ghost" href="/newsletter/">اقرأ المرصد</a>
+    </div>
   </div>
 </div>
 
-<section>
-  <h2>فجوة اللهجة في رقم واحد</h2>
-  <p>الفرق بين الأداء العام وأداء اللهجة، من مصادر منشورة. هذا الفرق هو المشكلة التي بُني الموقع لأجلها.</p>
-  <table><thead><tr><th>الأداة</th><th>عام / فصحى</th><th>لهجة</th></tr></thead><tbody>{rows}</tbody></table>
-</section>
+<div class="wrap">
+  <section>
+    <h2>المخطط الوحيد المهم</h2>
+    <p class="lede">متوسط لوحة التقييم مقابل أداء اللهجة، من مصادر منشورة. هذه الفجوة هي مشكلة العمل —
+    وهي سبب وجود هذا الموقع.</p>
+    {build_gap_viz_ar(tools)}
+    <p class="small">المصادر والتواريخ على <a href="/ar/benchmark/">صفحة المعيار</a>. الدرجات غير قابلة للمقارنة
+    بين اختبارات مختلفة؛ نعرضها لإظهار الفجوة، لا لترتيب المورّدين ضد بعضهم.</p>
+  </section>
 
-<section>
-  <h2>لماذا هذا مهم لعملك</h2>
-  <ul>
-    <li><strong>خدمة العملاء:</strong> ردود بالنجدي أو الخليجي تُقرأ كردود بشر إذا كانت اللهجة صحيحة، وكإعلان آلي إذا كانت فصحى.</li>
-    <li><strong>القطاع الحكومي:</strong> الخطاب الرسمي يحتاج فصحى وهيكلاً محدداً، وهذا ما تنجح فيه النماذج أكثر.</li>
-    <li><strong>الصوت:</strong> أضعف حلقة. نسبة الخطأ في الكلام الخليجي تتجاوز ضعف الفصحى في الاختبارات المنشورة.</li>
-    <li><strong>سيادة البيانات:</strong> الوزن المفتوح يعني استضافة داخل المملكة. الـ API يعني خروج البيانات.</li>
-  </ul>
-</section>
+  <section>
+    <h2>أحدث الأحكام</h2>
+    <div class="grid">{cards}</div>
+    <p style="margin-top:22px"><a href="/ar/tools/">كل الأدوات الـ{ar_num(len(tools))} في الدليل ←</a></p>
+  </section>
 
-<section>
-  <h2>كيف نقيّم</h2>
-  <p>لا نبيع درجات. كل رقم في الموقع إما من مصدر منشور برابط وتاريخ، أو من تشغيل خاص بنا لحزمة اختبار اللهجة،
-  أو مكتوب عنه «قيد الاختبار». الاشتراكات المدفوعة تُعلَّم بوضوح ولا تدخل لوحة التقييم.</p>
-  <p><a href="/ar/methodology/">المنهجية الكاملة</a></p>
-</section>
-</div>"""
-    schema = [{"@context": "https://schema.org", "@type": "WebPage", "name": "عيار — اختبار أدوات الذكاء الاصطناعي للعربية السعودية",
-               "inLanguage": "ar", "url": SITE_URL + path, "isPartOf": {"@type": "WebSite", "name": SITE_NAME, "url": SITE_URL}}]
+  <section>
+    <h2>أوامر تصمد أمام عميل سعودي</h2>
+    <p class="lede">كل أمر مكتوب لمهمة حقيقية، مع متغيّرات اللهجة وأشكال الفشل موضّحة — لأن التعليم نفسه ينتج
+    فصحى متصلّبة في أداة ومصرية مصطنعة في أخرى.</p>
+    {build_prompt_strip_ar(prompts)}
+    <p style="margin-top:18px"><a href="/ar/prompts/">كل الأوامر الـ{ar_num(len(prompts))} ←</a></p>
+  </section>
+
+  <section>
+    <h2>تشغيلات مخبرية يمكنك فحصها</h2>
+    <p class="small">كل تشغيل يُنشر بأوامره أو نصوصه الحرفية وحدوده. لا يحمل أياً منها درجة بعد — الدرجة تحتاج
+    مراجعاً أصلياً، لا رقماً يبدو معقولاً.</p>
+    <div class="grid">
+      <div class="card"><div class="meta" style="margin:0 0 8px">١ ديسمبر ٢٠٢٦ · ٧ أوامر</div>
+        <h3><a href="/lab/gemini-web-auto-2026-12-01/">جيميناي على الويب — تشغيل بسبعة أوامر لهجية</a></h3>
+        <p>تطبيق عام بدون تسجيل. مخرجات خام، بينها رفض وعبارة رسمية ممنوعة. بلا درجة.</p></div>
+      <div class="card"><div class="meta" style="margin:0 0 8px">١ ديسمبر ٢٠٢٦ · ٢١ مقطعاً صوتياً</div>
+        <h3><a href="/lab/edge-tts-2026-12-01/">صوت عربي مجاني — سبعة نصوص وثلاثة أصوات</a></h3>
+        <p>نجدي، حجازي، خليجي، عربيزي، مزج لغوي، بند قانوني وسطر أرقام، قابلة للتشغيل.</p></div>
+      <div class="card"><div class="meta" style="margin:0 0 8px">١ ديسمبر ٢٠٢٦ · ٧ ترجمات</div>
+        <h3><a href="/lab/deepl-web-2026-12-01/">ديب إل — سبعة نصوص لهجية إلى الإنجليزية</a></h3>
+        <p>المصدر والمخرج جنباً إلى جنب، بما فقده العربيزي وتاريخ غامض.</p></div>
+    </div>
+    <p class="small"><a href="/lab/">كل التشغيلات ←</a></p>
+
+    <h2>أسئلة يطرحها الناس</h2>
+    {faq_html}
+  </section>
+
+  <section>
+    <div class="note"><strong>كيف نبقى صادقين.</strong> لا مورّد يدفع مقابل درجة. كل رقم يحمل رابط مصدر وتاريخاً،
+    أو يُكتب عنه «قيد الاختبار». المواضع المدفوعة موسومة، ولا تنقل أداة إلى المعيار.
+    <a href="/ar/methodology/">اقرأ المنهجية</a>.</div>
+  </section>
+</div>
+"""
+    schema = [org_schema(), {"@context": "https://schema.org", "@type": "WebSite", "name": "عيار",
+                             "url": SITE_URL, "inLanguage": "ar"}, faq_schema,
+              {"@context": "https://schema.org", "@type": "WebPage",
+               "name": "عيار — اختبار أدوات الذكاء الاصطناعي للعربية السعودية",
+               "inLanguage": "ar", "url": SITE_URL + path}]
     return layout("عيار — اختبار أدوات الذكاء الاصطناعي للعربية السعودية والخليجية",
-                  "اختبار مستقل ومؤرّخ لأدوات الذكاء الاصطناعي على اللهجات السعودية (نجدي، حجازي، خليجي) والعربيزي "
-                  "والسياق السعودي. كل رقم بمصدر، وما لم يُختبر مكتوب عنه قيد الاختبار.",
-                  path, body, [org_schema()] + schema, lang="ar")
+                  "اختبار مستقل ومؤرّخ لأدوات الذكاء الاصطناعي على اللهجات السعودية (نجدي، حجازي، خليجي) "
+                  "والعربيزي والسياق السعودي. كل رقم بمصدر، وما لم يُختبر مكتوب عنه قيد الاختبار.",
+                  path, body, schema, lang="ar")
 
 
 def build_ar_benchmark(tools) -> str:
@@ -1393,7 +1540,7 @@ def build_ar_benchmark(tools) -> str:
 <div class="crumbs"><a href="/">الرئيسية</a> / فجوة اللهجة</div>
 <h1>فجوة اللهجة في الذكاء الاصطناعي العربي</h1>
 <p class="updated">تجميع {TODAY} · الإصدار 0.1 · من مصادر منشورة فقط</p>
-<p class="answer" style="max-width:70ch">النتيجة الأساسية: أفضل نموذج عربي في المتوسط العام يسجّل ٧٥٫٣٦٪ على لوحة
+<p class="answer" style="max-width:70ch">النتيجة الأساسية: أفضل نموذج عربي في المتوسط العام يسجّل ٧٥٫٤٪ على لوحة
 النماذج العربية المفتوحة، بينما يسجّل ما بين ٤٨ و٥٣٪ في مقياس اللهجة (AraDiCE). وأقوى مساعد محادثة عام لدينا رقم
 سعودي خاص به يسجّل ٥٢٫٦٪ في اختبار من ٣١ بنداً للهجة والثقافة السعودية، بينما يسجّل كلود أوبس ٥ ٤٢٫٧٪. لا يوجد
 نموذج يتجاوز ٦٠٪ في العربية التي يتحدثها العميل فعلاً.</p>
@@ -1424,7 +1571,7 @@ def build_ar_benchmark(tools) -> str:
 
 <h2>كيف تستشهد بهذا</h2>
 <div class="note">«فجوة اللهجة» من عيار (الإصدار 0.1، ١ ديسمبر ٢٠٢٦): النماذج العربية الرائدة تتصدر اللوحات العامة
-بينما تسجّل ٤٠–٥٥٪ في كفاءة اللهجة السعودية والخليجية، استناداً إلى فالكون H1 (٧٥٫٣٦٪ متوسط اللوحة المفتوحة،
+بينما تسجّل ٤٠–٥٥٪ في كفاءة اللهجة السعودية والخليجية، استناداً إلى فالكون H1 (٧٥٫٤٪ متوسط اللوحة المفتوحة،
 والخمسينات المنخفضة في AraDiCE)، وشات جي بي تي 5.6 (٥٢٫٦٪ في RLE-SA)، وكلود أوبس 5 (٤٢٫٧٪ في RLE-SA).<br><br>
 الرابط: <code>{SITE_URL}/ar/benchmark/</code> · البيانات: <code>{SITE_URL}/api/benchmark.json</code></div>
 
@@ -1854,7 +2001,7 @@ def main() -> None:
     DIST.mkdir(parents=True)
 
     routes = ["/"]
-    write("index.html", build_ar_home_v2(tools, prompts, "/"))
+    write("index.html", build_ar_home(tools, prompts, "/"))
     write("en/index.html", build_home(tools, prompts, "/en/"))
     routes.append("/en/")
 
@@ -1885,7 +2032,7 @@ def main() -> None:
         write(f"{slug}/index.html", build_page(slug))
         routes.append(f"/{slug}/")
 
-    write("ar/index.html", build_ar_home_v2(tools, prompts, "/"))
+    write("ar/index.html", build_ar_home(tools, prompts, "/"))
     routes.append("/ar/")
     write("ar/benchmark/index.html", build_ar_benchmark(tools))
     routes.append("/ar/benchmark/")
