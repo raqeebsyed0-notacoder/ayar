@@ -28,7 +28,7 @@
   .bl { bottom:-1px; right:-1px; }.bl::before { right:0; bottom:0; }.bl::after { right:0; bottom:0; }
   .br { bottom:-1px; left:-1px; } .br::before { left:0; bottom:0; } .br::after { left:0; bottom:0; }
 
-  /* vertical calibration ruler on the left edge */
+  /* vertical calibration ruler on the inline-start edge */
   .edge { position:absolute; left:30px; top:170px; bottom:170px; width:22px;
            display:flex; flex-direction:column; justify-content:space-between; align-items:flex-start; }
   .edge i { display:block; width:11px; height:1px; background:#a9c6ba; }
@@ -37,21 +37,24 @@
 
   main { flex:1; display:flex; flex-direction:column; justify-content:center; }
 
-  .eyebrow { font-size:26px; letter-spacing:.02em; color:#b4482c; margin-bottom:30px;
-              display:flex; align-items:center; gap:16px; }
+  .eyebrow { font-size:26px; letter-spacing:.02em; color:#b4482c;
+              margin-bottom:30px; display:flex; align-items:center; gap:16px;
+               }
   .eyebrow::before { content:''; width:54px; height:2px; background:#b4482c; display:block; }
 
-  h1 { font-size:108px; font-weight:700; line-height:1.32; letter-spacing:-.012em; }
+  h1 { font-size:108px; font-weight:700; line-height:1.32;
+        letter-spacing:-.012em; }
 
-  .sub { margin-top:32px; font-size:44px; font-weight:400; line-height:1.6; color:#33403b;
-          max-width:1660px; }
+  .sub { margin-top:32px; font-size:44px; font-weight:400;
+          line-height:1.6; color:#33403b; max-width:1660px; }
 
   .rule { height:1px; background:#d8d4c7; margin:56px 0 46px; }
 
   .stats { display:flex; align-items:stretch; }
   .stat { flex:1 1 0; }
   .stat + .stat { border-right:1px solid #d8d4c7; margin-right:70px; padding-right:70px; }
-  .num { font-size:198px; font-weight:700; line-height:1; letter-spacing:-.025em; }
+  .num { font-size:198px; font-weight:700; line-height:1;
+          letter-spacing:-.025em; }
   .num.low { color:#b4482c; }
   .lab { margin-top:20px; font-size:27px; line-height:1.55; color:#5f6a64; }
   .lab strong { display:block; font-weight:600; color:#33403b; font-size:30px; margin-bottom:8px; }
@@ -60,18 +63,32 @@
            border-right:3px solid #14624f; padding-right:28px; max-width:1520px; }
 
 
-  footer { border-top:1px solid #d8d4c7; padding-top:28px; }
+  footer { border-top:1px solid #d8d4c7; padding-top:28px; margin-bottom:384px; }
   .ruler { display:flex; justify-content:space-between; align-items:flex-end; height:24px; margin-bottom:30px; }
   .ruler i { display:block; width:1px; height:8px; background:#c8ded4; }
   .ruler i:nth-child(6n) { height:22px; background:#14624f; opacity:.4; }
-  .foot { display:flex; justify-content:flex-start; }
-  .baseline { margin-top:22px; display:flex; align-items:flex-end; justify-content:space-between; gap:60px; }
-  .url { flex:0 0 auto; font-family:'IBM Plex Mono',monospace; direction:ltr;
-          unicode-bidi:isolate; font-size:26.5px; letter-spacing:.1em; color:#8a948e; }
-  .src { flex:0 1 auto; font-size:26px; color:#5f6a64; line-height:1.66; direction:rtl; text-align:right; }
-  .src b { color:#33403b; font-weight:600; }
-  .mark { width:300px; flex:0 0 auto; }
-  .mark svg { width:100%; height:auto; display:block; }
+
+  /* direction:rtl pins the band: the mark stays bottom-right and the url bottom-left
+     even on an LTR (English) page. The band never mirrors. */
+  .ayar-sig { position:absolute; right:136px; left:136px; bottom:115px;
+              display:flex; flex-direction:column; align-items:flex-start; gap:22px; z-index:9;
+              direction:rtl; }
+  .ayar-sig .sig-mark { width:300px; }
+  .ayar-sig .sig-mark svg { width:100%; height:auto; display:block; }
+  .ayar-sig .sig-row { width:100%; display:flex; justify-content:space-between;
+              align-items:flex-end; gap:40px; }
+  .ayar-sig .sig-src { font-size:26px; line-height:43px; text-align:right; }
+  .ayar-sig .sig-src b { font-weight:600; }
+  .ayar-sig .sig-url { font-family:'IBM Plex Mono','DejaVu Sans Mono',monospace;
+              direction:ltr; unicode-bidi:isolate; font-size:26.5px;
+              letter-spacing:.09em; white-space:nowrap; }
+  .ayar-sig.sig-light .sig-src { color:#5f6a64; }
+  .ayar-sig.sig-light .sig-src b { color:#33403b; }
+  .ayar-sig.sig-light .sig-url { color:#8a948e; }
+  .ayar-sig.sig-dark .sig-src { color:rgba(244,241,232,.72); }
+  .ayar-sig.sig-dark .sig-src b { color:rgba(244,241,232,.94); }
+  .ayar-sig.sig-dark .sig-url { color:rgba(244,241,232,.70); }
+
 </style></head>
 <body>
   <div class="frame">
@@ -103,8 +120,9 @@
 
     <footer>
       <div class="ruler"><i style="height:22px"></i><i style="height:14px"></i><i style="height:14px"></i><i style="height:14px"></i><i style="height:14px"></i><i style="height:22px"></i><i style="height:14px"></i><i style="height:14px"></i><i style="height:14px"></i><i style="height:14px"></i><i style="height:22px"></i><i style="height:14px"></i><i style="height:14px"></i><i style="height:14px"></i><i style="height:14px"></i><i style="height:22px"></i><i style="height:14px"></i><i style="height:14px"></i><i style="height:14px"></i><i style="height:14px"></i><i style="height:22px"></i><i style="height:14px"></i><i style="height:14px"></i><i style="height:14px"></i><i style="height:14px"></i><i style="height:22px"></i><i style="height:14px"></i><i style="height:14px"></i><i style="height:14px"></i><i style="height:14px"></i><i style="height:22px"></i><i style="height:14px"></i><i style="height:14px"></i><i style="height:14px"></i><i style="height:14px"></i><i style="height:22px"></i><i style="height:14px"></i><i style="height:14px"></i><i style="height:14px"></i><i style="height:14px"></i><i style="height:22px"></i><i style="height:14px"></i><i style="height:14px"></i><i style="height:14px"></i><i style="height:14px"></i><i style="height:22px"></i><i style="height:14px"></i><i style="height:14px"></i><i style="height:14px"></i><i style="height:14px"></i><i style="height:22px"></i><i style="height:14px"></i><i style="height:14px"></i><i style="height:14px"></i><i style="height:14px"></i><i style="height:22px"></i><i style="height:14px"></i><i style="height:14px"></i><i style="height:14px"></i><i style="height:14px"></i><i style="height:22px"></i><i style="height:14px"></i><i style="height:14px"></i><i style="height:14px"></i><i style="height:14px"></i><i style="height:22px"></i><i style="height:14px"></i><i style="height:14px"></i><i style="height:14px"></i><i style="height:14px"></i><i style="height:22px"></i><i style="height:14px"></i><i style="height:14px"></i><i style="height:14px"></i><i style="height:14px"></i><i style="height:22px"></i><i style="height:14px"></i><i style="height:14px"></i><i style="height:14px"></i><i style="height:14px"></i><i style="height:22px"></i><i style="height:14px"></i><i style="height:14px"></i><i style="height:14px"></i><i style="height:14px"></i><i style="height:22px"></i><i style="height:14px"></i><i style="height:14px"></i><i style="height:14px"></i><i style="height:14px"></i><i style="height:22px"></i><i style="height:14px"></i><i style="height:14px"></i><i style="height:14px"></i><i style="height:14px"></i><i style="height:22px"></i></div>
-      <div class="foot">
-        <div class="mark"><svg fill="#18211f" id="Layer_1" xmlns="http://www.w3.org/2000/svg" version="1.1" xmlns:i="http://ns.adobe.com/AdobeIllustrator/10.0/" viewBox="0 0 458.1 289.2">
+    </footer>
+  </div>
+  <div class="ayar-sig sig-light"><div class="sig-mark"><svg fill="#18211f" id="Layer_1" xmlns="http://www.w3.org/2000/svg" version="1.1" xmlns:i="http://ns.adobe.com/AdobeIllustrator/10.0/" viewBox="0 0 458.1 289.2">
   <!-- Generator: Adobe Illustrator 29.1.0, SVG Export Plug-In . SVG Version: 2.1.0 Build 142)  -->
   <path d="M109.8,149.8c-.4-2.6-.9-4.6-1.7-6.2-1.2-2.7-2.6-4.7-4-5.9-1.5-1.2-2.8-1.9-4-2-1.5,0-2.8,1.1-3.8,3.6-1,2.5-2,5.8-2.8,9.9-.4,1.9-.8,4-1.3,6.1-.4,2.2-.9,4.4-1.4,6.7-.5,2.3-1.1,4.6-1.8,7-.7,2.4-1.4,4.7-2.3,6.9-3,7.9-6.6,14.7-10.8,20.5-4.2,5.8-8.6,10.9-13.2,15.1-4.6,4.3-9.2,8-13.9,11s-9.1,5.8-13.1,8.2c-.6.4-1.4.8-2.2,1.3-.9.5-1.6.9-2.4,1.3-.7.4-1.3.8-1.8,1.2-.5.4-.7.6-.7.8,0,.4.3.6,1,.7.3,0,1-.2,2.2-.7,1.2-.5,2.6-.8,4.2-1,3-.5,6.4-1,10.1-1.6,3.7-.6,7.5-1.5,11.3-2.6,3.8-1.1,7.5-2.5,11-4.1s6.8-3.8,9.6-6.3c2.4-2.2,4.6-4.7,6.7-7.5,2.1-2.8,4-6.2,5.8-10.2,1.7-4,3.3-8.7,4.7-14.1,1.4-5.4,2.6-11.8,3.6-19.3,0-.7.2-1.4.3-2.3.1-.8.3-1.6.4-2.3.2-.7.4-1.3.6-1.7.3-.5.6-.7,1-.7,1.1,0,2.3,1,3.7,2.8,1.4,1.8,2.6,4.4,3.6,7.6.1.5.4.8.9.8.3,0,.5,0,.7-.3.2-.2.3-.5.3-.8,0-1.5.2-3.5.2-6.1s0-5.2,0-7.9c-.1-2.7-.4-5.4-.8-8Z"/>
   <path d="M209.5,239.6c-1.5-1.2-2.9-2.4-4.2-3.6-1.3-1.2-2.3-2.3-3.1-3.3-.5.3-1.2,1.1-2.1,2.6-.9,1.4-1.8,3-2.7,4.7-.9,1.7-1.6,3.3-2.3,4.7-.7,1.5-1,2.3-1,2.7.2.6.6,1.4,1.3,2.3.7.9,1.6,1.8,2.7,2.8s2.2,1.9,3.4,2.9c1.2.9,2.5,1.8,3.7,2.6,1.2.8,2.3,1.4,3.4,1.9,1,.5,1.9.8,2.5.8.2,0,.6-.5,1.3-1.6.7-1,1.4-2.3,2.2-3.9.8-1.6,1.6-3.2,2.3-4.9s1.3-3.3,1.6-4.7c-1.4-.6-2.9-1.4-4.5-2.5-1.6-1.1-3.2-2.2-4.7-3.4Z"/>
@@ -2338,15 +2356,5 @@ xVDa4yy0pmb9sQP6bvdc31vtzga4ovHtnkz/ARs4EoyPXTQgCA6vCxhGpHd+D3CjT2Mpjet5Plzj
 ]]>
     </i:aipgf>
   </metadata>
-</svg></div>
-      </div>
-      <div class="baseline">
-        <div class="src">
-          <b>المصدر:</b> معيار عيار <bdi>v0.1</bdi> · ١ ديسمبر ٢٠٢٦<br>
-          أرقام منشورة، ليست تشغيلاً من عيار. لا درجة بدون مصدر وتاريخ.
-        </div>
-        <div class="url">ayar-orpin.vercel.app</div>
-      </div>
-    </footer>
-  </div>
+</svg></div><div class="sig-row"><div class="sig-src"><b>المصدر:</b> معيار عيار <bdi>v0.1</bdi> · ١ ديسمبر ٢٠٢٦<br>أرقام منشورة، ليست تشغيلاً من عيار. لا درجة بدون مصدر وتاريخ.</div><div class="sig-url">ayar-orpin.vercel.app</div></div></div>
 </body></html>
