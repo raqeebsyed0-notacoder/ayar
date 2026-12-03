@@ -167,7 +167,7 @@ Reconcile before re-running anything:
 
 ## How a reply reaches the founder — push, not polling
 
-`marqab-mailwatch.service` (user unit, enabled, `Restart=always`, lingering on) runs
+`ayar-mailwatch.service` (user unit, enabled, `Restart=always`, lingering on) runs
 `ops/scripts/mail_idle.py`: it holds an IMAP IDLE connection on the Bridge inbox and pushes to the
 founder's Telegram the moment the server reports a new message. Measured: a message sent to the
 mailbox produced `* 1553 EXISTS` at 16 s and the notification followed; the Bridge sync is the floor,
