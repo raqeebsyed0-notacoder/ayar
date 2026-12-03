@@ -301,9 +301,9 @@ header.site .wrap{height:68px}
 .ticker-label{display:flex;align-items:center;gap:7px;flex:0 0 auto;padding:0 14px;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);background:var(--bg);border-inline-end:1px solid var(--line);z-index:2}
 .ticker-dot{width:6px;height:6px;border-radius:50%;background:var(--coral);box-shadow:0 0 0 3px color-mix(in srgb,var(--coral) 22%,transparent)}
 .ticker-view{overflow:hidden;flex:1;min-width:0;-webkit-mask-image:linear-gradient(to right,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(to right,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
-.ticker-track{display:flex;width:max-content;animation:marqab-ticker 54s linear infinite;will-change:transform}
+.ticker-track{display:flex;width:max-content;animation:ayar-ticker 54s linear infinite;will-change:transform}
 .ticker:hover .ticker-track,.ticker:focus-within .ticker-track{animation-play-state:paused}
-@keyframes marqab-ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes ayar-ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 .tk{display:inline-flex;align-items:center;gap:9px;padding:9px 16px;border:0;border-inline-end:1px solid var(--line);background:transparent;color:var(--fg-2);font-family:inherit;font-size:12.5px;line-height:1.25;text-decoration:none;cursor:pointer;white-space:nowrap;transition:background .15s,color .15s}
 html[dir="rtl"] .tk{font-family:var(--ar);font-size:12px}
 .tk:hover{background:var(--card);color:var(--fg)}
@@ -718,9 +718,9 @@ html[dir="rtl"] .ar-masthead h1{font-size:clamp(1.75rem,3.1vw,2.35rem);line-heig
   -webkit-mask-image:linear-gradient(to right,transparent 0,#000 26px,#000 calc(100% - 26px),transparent 100%);
   mask-image:linear-gradient(to right,transparent 0,#000 26px,#000 calc(100% - 26px),transparent 100%)}
 .ticker-track{flex:0 0 auto;min-width:max-content;width:max-content;
-  -webkit-mask-image:none;mask-image:none;animation:marqab-ticker 54s linear infinite}
-html[dir="rtl"] .ticker-track{animation-name:marqab-ticker-rtl}
-@keyframes marqab-ticker-rtl{from{transform:translateX(0)}to{transform:translateX(50%)}}
+  -webkit-mask-image:none;mask-image:none;animation:ayar-ticker 54s linear infinite}
+html[dir="rtl"] .ticker-track{animation-name:ayar-ticker-rtl}
+@keyframes ayar-ticker-rtl{from{transform:translateX(0)}to{transform:translateX(50%)}}
 html[dir="rtl"] .ticker-view{-webkit-mask-image:linear-gradient(to left,transparent 0,#000 26px,#000 calc(100% - 26px),transparent 100%);mask-image:linear-gradient(to left,transparent 0,#000 26px,#000 calc(100% - 26px),transparent 100%)}
 @media (prefers-reduced-motion:reduce){html[dir="rtl"] .ticker-track{animation:none}}
 
@@ -732,7 +732,7 @@ nav.main{margin-inline-end:4px}
 
 /* v6.1 — one scroll direction (content flows left, enters from the right) for both
    locales: reversing translateX in RTL pushed item #1 straight under the label. */
-html[dir="rtl"] .ticker-track{animation-name:marqab-ticker}
+html[dir="rtl"] .ticker-track{animation-name:ayar-ticker}
 .ticker-label{background:var(--card);z-index:3}
 
 /* v6.2 — mobile header: brand + search on row one, nav scrolls on row two.

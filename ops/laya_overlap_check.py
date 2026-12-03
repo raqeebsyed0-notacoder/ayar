@@ -1,6 +1,6 @@
 import json, glob, pathlib
 
-base = pathlib.Path("/home/euphoria/marqab/data/laya/taste")
+base = pathlib.Path("/home/euphoria/ayar/data/laya/taste")
 tr = []
 for f in ("train_sub367.jsonl", "train.jsonl"):
     p = base / f

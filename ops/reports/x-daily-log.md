@@ -1,4 +1,4 @@
-# X daily posting log — Marqab
+# X daily posting log — Ayar
 
 **Cadence:** one post every calendar day, scheduled for 10:00 Asia/Riyadh.  
 **X account:** `@zombie_1810` via Postiz integration `cmx4kvpl701y0n507h22ua4gp`.  
@@ -15,4 +15,4 @@
 
 ## Operations rule
 
-Before each daily post, check `postiz integrations:list` and `postiz posts:list`; never duplicate an already covered date. Keep the final text within X's 280-character limit, include a relevant Marqab page, avoid unverified comparisons and legal advice, and verify the created post by reading the queue back. If access or verification fails, report the blocker rather than claiming a post was scheduled.
+Before each daily post, check `postiz integrations:list` and `postiz posts:list`; never duplicate an already covered date. Keep the final text within X's 280-character limit, include a relevant Ayar page, avoid unverified comparisons and legal advice, and verify the created post by reading the queue back. If access or verification fails, report the blocker rather than claiming a post was scheduled.

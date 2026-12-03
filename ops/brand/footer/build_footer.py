@@ -2,9 +2,9 @@
 """Render the Ayar email footer banner.
 
 Output (ops/brand/footer/):
-  marqab-footer@2x.png   1200x444  — retina source, drop into email as @2x
-  marqab-footer.png       600x222  — the delivered size
-  marqab-footer.jpg       600x222  — JPEG for clients that block PNG-on-CID
+  ayar-footer@2x.png   1200x444  — retina source, drop into email as @2x
+  ayar-footer.png       600x222  — the delivered size
+  ayar-footer.jpg       600x222  — JPEG for clients that block PNG-on-CID
 
 The banner is drawn, not generated: every glyph is real type (Noto Kufi Arabic +
 Inter), so the wordmark, the Arabic and the address cannot come out misspelled
@@ -142,7 +142,7 @@ def main() -> None:
     src.write_text(HTML, encoding="utf-8")
     with sync_playwright() as p:
         b = p.chromium.launch()
-        for scale, name in ((2, "marqab-footer@2x.png"), (1, "marqab-footer.png")):
+        for scale, name in ((2, "ayar-footer@2x.png"), (1, "ayar-footer.png")):
             pg = b.new_page(viewport={"width": W, "height": H}, device_scale_factor=scale)
             pg.goto(src.as_uri())
             pg.wait_for_timeout(350)
@@ -151,9 +151,9 @@ def main() -> None:
         b.close()
     # a JPEG copy for clients that inline PNG badly
     from PIL import Image
-    im = Image.open(HERE / "marqab-footer@2x.png").convert("RGB")
-    im.resize((W, H), Image.LANCZOS).save(HERE / "marqab-footer.jpg", quality=94, subsampling=0, optimize=True)
-    print("wrote", *(p.name for p in sorted(HERE.glob("marqab-footer*"))))
+    im = Image.open(HERE / "ayar-footer@2x.png").convert("RGB")
+    im.resize((W, H), Image.LANCZOS).save(HERE / "ayar-footer.jpg", quality=94, subsampling=0, optimize=True)
+    print("wrote", *(p.name for p in sorted(HERE.glob("ayar-footer*"))))
 
 
 if __name__ == "__main__":

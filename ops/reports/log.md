@@ -1,4 +1,4 @@
-# Marqab daily log
+# Ayar daily log
 
 ## 2026-12-02 — SEO/AEO pass (cron)
 
@@ -11,7 +11,7 @@ hreflang, JSON-LD validity, llms.txt/rss.xml) and `ops/scripts/link_graph.py`
 - `/decide/call-centre/` was **orphaned**: in the sitemap, zero inbound internal links anywhere.
 - hreflang: every page emits only the *other* locale alternate — no self-reference, no `x-default`.
 - Title defects: `/en/` 75 chars, `/prompts/whatsapp-customer-reply-najdi/` 80, `/tools/falcon-h1-arabic/` 69, `/benchmark/` 66,
-  `/methodology/` 20 ("Methodology | Marqab"), `/context/` 29; two titles double-escaped (`&amp;amp;` renders as `&amp;`).
+  `/methodology/` 20 ("Methodology | Ayar"), `/context/` 29; two titles double-escaped (`&amp;amp;` renders as `&amp;`).
 - Meta description out of range on 6 routes (`/en/` 173, `/context/` 100, `/context/absher/` 86, `/` and `/ar/` 105, `/methodology/` 108).
 - `/ar/` canonicalises to `/` yet is itself listed in the sitemap.
 - Internal linking otherwise sound: 16/16 tool pages linked from `/tools/`, benchmark linked from home, 0 dead internal targets.
@@ -70,7 +70,7 @@ date is derived from `TODAY` instead of being typed.
 **Fixed — deploy was broken and now proves itself.** The Vercel CLI token expired 2026-12-01T21:21Z
 (`invalidToken: true`, refresh needs the CLI's own OAuth client). `ops/publish.sh` now: builds, runs verify and
 the consistency audit (the audit was missing from the publish path), commits, tries the CLI, and falls back to a
-git push that lets the project's git integration build from source. It then reads a new `<meta name="marqab-build">`
+git push that lets the project's git integration build from source. It then reads a new `<meta name="ayar-build">`
 marker back from the live site and fails if the live build is older than the local one — the host's
 "deployed" line is not evidence.
 
@@ -85,7 +85,7 @@ integration is the Vercel GitHub App, which does not need a per-repo webhook. Th
 by the repo; it was blocked by the token only.
 
 **Deliberately skipped:** prices for the geo-gated consumer tools; promoting anything out of `queued` (that is the
-weekly pass, and neither new entry has a Marqab run behind it).
+weekly pass, and neither new entry has a Ayar run behind it).
 
 **Needs the founder:** `vercel login` (or `export VERCEL_TOKEN=...`) when convenient — until then publishes go
 through the git path, which works but is a dependency on the host integration rather than on our own credential.

@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Rename the Marqab brand to Ayar across live source, content and docs.
+"""Rename the Ayar brand to Ayar across live source, content and docs.
 
 Ordered, guarded replacements:
   - the Vercel host (old -> new project alias)
-  - display names (Marqab, MARQAB)
-  - Arabic wordmark (مرقب -> عيار)
+  - display names (Ayar, AYAR)
+  - Arabic wordmark (عيار -> عيار)
   - standalone lowercase token only (so paths, filenames and skill ids survive)
 
 Records of what was actually sent or published are excluded on purpose: rewriting them
@@ -41,13 +41,13 @@ SKIP_REPORT_RE = re.compile(
 )
 
 ORDERED = [
-    ("https://marqab-orpin.vercel.app", "https://ayar-orpin.vercel.app"),
-    ("marqab-orpin.vercel.app", "ayar-orpin.vercel.app"),
-    ("Marqab", "Ayar"),
-    ("MARQAB", "AYAR"),
-    ("مرقب", "عيار"),
+    ("https://ayar-orpin.vercel.app", "https://ayar-orpin.vercel.app"),
+    ("ayar-orpin.vercel.app", "ayar-orpin.vercel.app"),
+    ("Ayar", "Ayar"),
+    ("AYAR", "AYAR"),
+    ("عيار", "عيار"),
 ]
-STANDALONE = re.compile(r"(?<![A-Za-z0-9_/.\-])marqab(?![A-Za-z0-9_/.\-])")
+STANDALONE = re.compile(r"(?<![A-Za-z0-9_/.\-])ayar(?![A-Za-z0-9_/.\-])")
 
 
 def wanted(p: Path) -> bool:
@@ -94,7 +94,7 @@ def main() -> int:
                 new = new.replace(old, rep)
         n = len(STANDALONE.findall(new))
         if n:
-            per_pattern["marqab (standalone)"] = per_pattern.get("marqab (standalone)", 0) + n
+            per_pattern["ayar (standalone)"] = per_pattern.get("ayar (standalone)", 0) + n
             hits += n
             new = STANDALONE.sub("ayar", new)
 

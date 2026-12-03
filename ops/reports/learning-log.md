@@ -1,4 +1,4 @@
-# Marqab learning log
+# Ayar learning log
 
 One entry per pass: date, operator, source URL, the tactic, what changed, the metric.
 
@@ -18,14 +18,14 @@ posts: named sponsor slots (Riverside, Granola on the Snowflake episode) and his
 products (Principles of Product Management, Odyssey). The asset is the same one; the
 machine-readable layer is what makes it citable.
 
-**Tactic taken:** make Marqab's measurements machine-readable, not just readable. Every tool
-page's JSON-LD now carries what Marqab actually measured: each published score as a
+**Tactic taken:** make Ayar's measurements machine-readable, not just readable. Every tool
+page's JSON-LD now carries what Ayar actually measured: each published score as a
 `PropertyValue` (MSA, Gulf dialect, Saudi context) with its unit, `dateModified` set to the
 date the tool was checked, `citation` listing the evidence source URLs, and the vendor's own
 price wording as text. Removed the `offers {"price": "0", "priceCurrency": "SAR"}` node that
 told every crawler ChatGPT and Claude were free in Saudi riyals.
 
-Files: `site/build.py` — new `marqab_measurement_schema()` helper, wired into the English and
+Files: `site/build.py` — new `ayar_measurement_schema()` helper, wired into the English and
 Arabic tool page builders. Rebuilt and gated:
 `python3 site/build.py` → 106 routes, 18 tools; `python3 ops/verify.py` → pages=107,
 links_checked=2451, errors=0.

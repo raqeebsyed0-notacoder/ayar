@@ -11,12 +11,12 @@ from __future__ import annotations
 import argparse, json, os, pathlib, shutil, subprocess, sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-STAGE = ROOT / "data" / "laya" / "kaggle_marqab"
+STAGE = ROOT / "data" / "laya" / "kaggle_ayar"
 BUILD = ROOT / "data" / "laya" / "build"
 STATE = ROOT / "data" / "laya" / "push_state.json"
 KAGGLE = pathlib.Path.home() / "ayar" / ".venv-kaggle" / "bin" / "kaggle"
-DATASET = "raqeebsyed/marqab-laya-decisions"
-KERNEL_DIR = ROOT / "data" / "laya" / "kernel_marqab"
+DATASET = "raqeebsyed/ayar-laya-decisions"
+KERNEL_DIR = ROOT / "data" / "laya" / "kernel_ayar"
 
 
 def env() -> dict:

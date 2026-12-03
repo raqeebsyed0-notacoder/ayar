@@ -2,7 +2,7 @@
 """Record the Founder's approval of the bilingual cold-mail copy (2026-12-03)."""
 import json, pathlib, shutil, datetime, os, sys
 
-tpl = pathlib.Path("/home/euphoria/marqab/ops/reports/mail-ab-en-v1.md")
+tpl = pathlib.Path("/home/euphoria/ayar/ops/reports/mail-ab-en-v1.md")
 body = tpl.read_text()
 stamp = ("<!-- APPROVED by the Founder, 2026-12-03. Arabic first, then the English mirror. Use verbatim:\n"
          "     substitute only the person's name, the company and its one factual hook. Arabic is RTL — it is\n"

@@ -284,7 +284,7 @@
         {
           "id": "5211f3d7-0af6-4d8a-a8c3-0d2e9d053ebb",
           "scope": "project",
-          "report": "/home/euphoria/marqab/ops/brand/reel/.hyperframes/artifacts/checks/5211f3d7-0af6-4d8a-a8c3-0d2e9d053ebb.json",
+          "report": "/home/euphoria/ayar/ops/brand/reel/.hyperframes/artifacts/checks/5211f3d7-0af6-4d8a-a8c3-0d2e9d053ebb.json",
           "metadata": {
             "ok": true,
             "browserSkipped": false,
@@ -320,7 +320,7 @@
       {
         "id": "399bf819-ab05-41a9-9208-f23e492d7a7b",
         "scope": "project",
-        "report": "/home/euphoria/marqab/ops/brand/reel/.hyperframes/artifacts/checks/399bf819-ab05-41a9-9208-f23e492d7a7b.json",
+        "report": "/home/euphoria/ayar/ops/brand/reel/.hyperframes/artifacts/checks/399bf819-ab05-41a9-9208-f23e492d7a7b.json",
         "metadata": {
           "ok": false,
           "browserSkipped": true,
@@ -355,7 +355,7 @@
       {
         "id": "2e1bea52-e331-4ea7-9fa3-e49318561b0d",
         "scope": "project",
-        "report": "/home/euphoria/marqab/ops/brand/reel/.hyperframes/artifacts/checks/2e1bea52-e331-4ea7-9fa3-e49318561b0d.json",
+        "report": "/home/euphoria/ayar/ops/brand/reel/.hyperframes/artifacts/checks/2e1bea52-e331-4ea7-9fa3-e49318561b0d.json",
         "metadata": {
           "ok": true,
           "browserSkipped": false,
@@ -399,7 +399,7 @@
       {
         "id": "2e1bea52-e331-4ea7-9fa3-e49318561b0d-0",
         "scope": "full",
-        "image": "/home/euphoria/marqab/ops/brand/reel/.hyperframes/artifacts/snapshots/f67da23f-4c10-46d8-87a9-d597f6f1a10d/frame-00-at-1.0s.png",
+        "image": "/home/euphoria/ayar/ops/brand/reel/.hyperframes/artifacts/snapshots/f67da23f-4c10-46d8-87a9-d597f6f1a10d/frame-00-at-1.0s.png",
         "time": 1,
         "metadata": {
           "checkId": "2e1bea52-e331-4ea7-9fa3-e49318561b0d",
@@ -416,7 +416,7 @@
       {
         "id": "2e1bea52-e331-4ea7-9fa3-e49318561b0d-1",
         "scope": "full",
-        "image": "/home/euphoria/marqab/ops/brand/reel/.hyperframes/artifacts/snapshots/f67da23f-4c10-46d8-87a9-d597f6f1a10d/frame-01-at-5.0s.png",
+        "image": "/home/euphoria/ayar/ops/brand/reel/.hyperframes/artifacts/snapshots/f67da23f-4c10-46d8-87a9-d597f6f1a10d/frame-01-at-5.0s.png",
         "time": 5,
         "metadata": {
           "checkId": "2e1bea52-e331-4ea7-9fa3-e49318561b0d",
@@ -433,7 +433,7 @@
       {
         "id": "2e1bea52-e331-4ea7-9fa3-e49318561b0d-2",
         "scope": "full",
-        "image": "/home/euphoria/marqab/ops/brand/reel/.hyperframes/artifacts/snapshots/f67da23f-4c10-46d8-87a9-d597f6f1a10d/frame-02-at-9.0s.png",
+        "image": "/home/euphoria/ayar/ops/brand/reel/.hyperframes/artifacts/snapshots/f67da23f-4c10-46d8-87a9-d597f6f1a10d/frame-02-at-9.0s.png",
         "time": 9,
         "metadata": {
           "checkId": "2e1bea52-e331-4ea7-9fa3-e49318561b0d",
@@ -450,7 +450,7 @@
       {
         "id": "2e1bea52-e331-4ea7-9fa3-e49318561b0d-3",
         "scope": "full",
-        "image": "/home/euphoria/marqab/ops/brand/reel/.hyperframes/artifacts/snapshots/f67da23f-4c10-46d8-87a9-d597f6f1a10d/frame-03-at-13.0s.png",
+        "image": "/home/euphoria/ayar/ops/brand/reel/.hyperframes/artifacts/snapshots/f67da23f-4c10-46d8-87a9-d597f6f1a10d/frame-03-at-13.0s.png",
         "time": 13,
         "metadata": {
           "checkId": "2e1bea52-e331-4ea7-9fa3-e49318561b0d",
@@ -467,7 +467,7 @@
       {
         "id": "2e1bea52-e331-4ea7-9fa3-e49318561b0d-4",
         "scope": "full",
-        "image": "/home/euphoria/marqab/ops/brand/reel/.hyperframes/artifacts/snapshots/f67da23f-4c10-46d8-87a9-d597f6f1a10d/frame-04-at-17.0s.png",
+        "image": "/home/euphoria/ayar/ops/brand/reel/.hyperframes/artifacts/snapshots/f67da23f-4c10-46d8-87a9-d597f6f1a10d/frame-04-at-17.0s.png",
         "time": 17,
         "metadata": {
           "checkId": "2e1bea52-e331-4ea7-9fa3-e49318561b0d",
@@ -487,7 +487,7 @@
     "latest": {
       "id": "a822b89f-03ef-4b1d-9ce2-30726403c69d",
       "completedAt": 1796242312345,
-      "output": "/home/euphoria/marqab/ops/brand/reel/out/marqab-reel-2026-12-02.mp4",
+      "output": "/home/euphoria/ayar/ops/brand/reel/out/ayar-reel-2026-12-02.mp4",
       "status": "completed",
       "revision": "8355962b-24f2-4829-bea9-dd03ee869781"
     },

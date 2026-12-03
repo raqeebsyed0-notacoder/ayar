@@ -19,7 +19,7 @@ with sync_playwright() as pw:
         assert pg.evaluate("innerWidth") == w, f"viewport ignored at {w}"
         pg.evaluate("window.scrollTo(0, 0)")
         slug = "root" if path == "/" else path.strip("/").replace("/", "-")
-        out = f"/home/euphoria/marqab/ops/state/{label}_{slug}_{w}.png"
+        out = f"/home/euphoria/ayar/ops/state/{label}_{slug}_{w}.png"
         pg.screenshot(path=out, full_page=False)
         print("wrote", out, "scrollHeight", pg.evaluate("document.documentElement.scrollHeight"))
         pg.close()

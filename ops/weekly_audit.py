@@ -148,7 +148,7 @@ def main() -> int:
     if c["linkedin_comments"] == 0:
         print("- No comments means no borrowed reach: the reply-guy play from the Alex Finn tier-0 playbook is unused.")
     print("\n## The one change this window\n")
-    print("- pick from the diagnosis above, implement it, and record it in marqab/learning/<date>.md")
+    print("- pick from the diagnosis above, implement it, and record it in ayar/learning/<date>.md")
     return 0
 
 

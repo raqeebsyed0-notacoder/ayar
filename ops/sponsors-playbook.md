@@ -70,7 +70,7 @@ real, from this account — do not re-learn them at the cost of credits.
 1. **Qualify** — keep a company only if it sells AI into KSA/GCC and a sponsored listing reaches its buyer. Drop agencies, recruiters, and anything already in `ops/reports/sponsors.csv`.
 2. **Enrich sparingly** — `connectors__apollo__PEOPLE_ENRICHMENT` for at most 5 kept contacts, using the Apollo person id. Only a successful enrichment may fill `contact_email`.
 3. **Draft** — 60-word email per qualified contact using the template in `ops/RUNBOOK.md`. No send without a recorded sender.
-4. **Record** — append to `ops/reports/sponsors.csv` with: company, domain (from enrichment, else blank), segment, country, why_marqab_matters_to_them, hook, target_role, name, role, `source_url: https://app.apollo.io/#/people/<id>`, status `apollo-sourced`, contact_email (blank unless enriched), send_status `not sent`.
+4. **Record** — append to `ops/reports/sponsors.csv` with: company, domain (from enrichment, else blank), segment, country, why_ayar_matters_to_them, hook, target_role, name, role, `source_url: https://app.apollo.io/#/people/<id>`, status `apollo-sourced`, contact_email (blank unless enriched), send_status `not sent`.
 5. **Report** — companies found, contacts qualified, credits spent this run, credits left, next action. Eight lines maximum.
 
 ## Enrichment yield and the never-solicit list (measured 2026-12-02)

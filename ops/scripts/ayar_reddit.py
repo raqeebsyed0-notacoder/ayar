@@ -7,10 +7,10 @@ It must not be described as an active posting pipeline until real credentials an
 verified post exist.
 
 Usage:
-  python3 ops/scripts/marqab_reddit.py schedule   # print cron lines
-  python3 ops/scripts/marqab_reddit.py post       # draft one topic, render HTML+comment
-  python3 ops/scripts/marqab_reddit.py sync       # print current draft state
-  python3 ops/scripts/marqab_reddit.py log        # print draft log
+  python3 ops/scripts/ayar_reddit.py schedule   # print cron lines
+  python3 ops/scripts/ayar_reddit.py post       # draft one topic, render HTML+comment
+  python3 ops/scripts/ayar_reddit.py sync       # print current draft state
+  python3 ops/scripts/ayar_reddit.py log        # print draft log
 """
 import json, os, sys, html, random
 from datetime import date
@@ -18,7 +18,7 @@ from datetime import date
 BASE = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 DATA = os.path.join(BASE, "data")
 OUT  = os.path.join(DATA, "reddit.json")
-LOG  = os.path.join(BASE, "ops", "logs", "marqab_reddit.log")
+LOG  = os.path.join(BASE, "ops", "logs", "ayar_reddit.log")
 SITE = "https://ayar-orpin.vercel.app"
 
 TOPICS = {
@@ -72,7 +72,7 @@ def pick():
 def main():
     mode = sys.argv[1] if len(sys.argv) > 1 else "post"
     if mode == "schedule":
-        print(open(os.path.join(BASE,"ops/cron/marqab_reddit.toml")).read().strip())
+        print(open(os.path.join(BASE,"ops/cron/ayar_reddit.toml")).read().strip())
     elif mode == "post":
         t, b = pick()
         print("TITLE:", t)

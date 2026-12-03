@@ -1,7 +1,7 @@
 # Session audit — 2026-12-01/02
 
 An honest list of what went wrong in this run, and the rule that now prevents it. The rules live in
-skills (`marqab-ceo`, `marqab-web`, `marqab-social-operator`), not in this file.
+skills (`ayar-ceo`, `ayar-web`, `ayar-social-operator`), not in this file.
 
 | # | Mistake | Cost | Rule now in force |
 |---|---|---|---|

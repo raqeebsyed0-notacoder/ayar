@@ -13,7 +13,7 @@ Two standing rules (Founder rulings, 2026-12-03):
 """
 
 SITE = "https://ayar-orpin.vercel.app"
-BANNER = f"{SITE}/static/email/marqab-footer@2x.png"
+BANNER = f"{SITE}/static/email/ayar-footer@2x.png"
 BANNER_ALT = ("عيار Ayar — an independent test bench for AI on the Arabic people actually speak. "
               "raqeeb@euphoriaexperiences.com · ayar-orpin.vercel.app")
 FROM_NAME = "Raqeeb Syed"

@@ -69,8 +69,8 @@ Ayar's head is trained on its **own** dataset and never on LeadJin's:
 
 | Artifact | Ref |
 |---|---|
-| Training data | `raqeebsyed/marqab-laya-decisions` (built by `ops/laya_dataset.py`) |
-| Kernel | `raqeebsyed/marqab-laya-head` (GPU, private) |
+| Training data | `raqeebsyed/ayar-laya-decisions` (built by `ops/laya_dataset.py`) |
+| Kernel | `raqeebsyed/ayar-laya-head` (GPU, private) |
 | Training code | `laya-train` from the `NandhaKishorM/laya` fork — the published wheel is inference-only |
 | Gate | held-out accuracy must rise **and** calibration temperature must land inside (0.5, 5) |
 
@@ -81,7 +81,7 @@ leaving the gauge broken is not shippable.
 ## Adopting a head into the live server
 
 1. Publish the checkpoint as a Kaggle dataset (never as a kernel output only — kernel outputs vanish).
-2. Pull it to `~/marqab/models/<name>/`.
+2. Pull it to `~/ayar/models/<name>/`.
 3. Point the 8010 server at it (`LAYA_CHECKPOINT` / the serve flag for a local path) and restart.
 4. Re-run `ops/laya_eval.py` **locally**; adopt only if accuracy beats the base's 0.62 by more than
    run noise, and write the new number into `ops/laya.md`.

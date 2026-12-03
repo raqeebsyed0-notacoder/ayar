@@ -2,7 +2,7 @@
 """Generate the Ayar daily page for the Euphoria knowledge vault.
 
 Every line comes from a file or a command run in this session; nothing is estimated.
-Prints markdown to stdout; the cron pipes it into `ekv put marqab/daily/<date>.md`.
+Prints markdown to stdout; the cron pipes it into `ekv put ayar/daily/<date>.md`.
 
   python3 ops/obsidian_daily.py            # today's page
   python3 ops/obsidian_daily.py --dashboard  # the rolling dashboard page
@@ -235,7 +235,7 @@ updated: {TODAY}
 
 Ayar (عيار) is an independent test bench for AI on real Saudi and Gulf Arabic — Najdi, Hijazi,
 Khaliji, Arabizi and code-switching. It publishes what held up, with dates and sources, and marks
-everything else Queued. [[marqab/README|How this section works]]
+everything else Queued. [[ayar/README|How this section works]]
 
 > [!tip] The one rule
 > A missing number is information. A made-up number is a liability. No score without a source;
@@ -253,7 +253,7 @@ everything else Queued. [[marqab/README|How this section works]]
 
 ## Latest daily pages
 
-{chr(10).join(f"- [[marqab/daily/{d.stem.replace('daily-','')}]]" for d in recent) if recent else '- none yet'}
+{chr(10).join(f"- [[ayar/daily/{d.stem.replace('daily-','')}]]" for d in recent) if recent else '- none yet'}
 
 ## What runs every day (Asia/Riyadh)
 

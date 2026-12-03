@@ -1,4 +1,4 @@
-# Rename plan — Marqab → Ayar (2026-12-03)
+# Rename plan — Ayar → Ayar (2026-12-03)
 
 Founder order: the brand is Ayar everywhere; the Vercel project and URL are already
 `https://ayar-orpin.vercel.app`. No logo is to be created — the Founder supplies one.
@@ -11,9 +11,9 @@ Founder order: the brand is Ayar everywhere; the Vercel project and URL are alre
 | 2 | Rename live brand strings in source, content, docs, data that renders the site | dry run reviewed |
 | 3 | Rebuild with `SITE_URL=https://ayar-orpin.vercel.app` | build exit 0 |
 | 4 | Verify + consistency audit | `ops/verify.py` and `ops/audit_consistency.py` both 0 |
-| 5 | Deploy | live page holds 0 "Marqab" |
+| 5 | Deploy | live page holds 0 "Ayar" |
 | 6 | Profile side: AGENTS.md, SOUL.md, skills, scripts, cron prompts | next scheduled run still points at a live path |
-| 7 | One line to the six vendors already emailed as Marqab | sent same day as the switch |
+| 7 | One line to the six vendors already emailed as Ayar | sent same day as the switch |
 
 ## What is renamed
 
@@ -34,7 +34,7 @@ it is the evidence for why the name changed.
 
 ## Paths
 
-The local worktree stays at `/home/euphoria/marqab` for this pass. Renaming the directory
+The local worktree stays at `/home/euphoria/ayar` for this pass. Renaming the directory
 would break every absolute path in the cron registry and the systemd unit in the same
 breath as the brand change; the folder name is internal, and it moves in phase 6 with the
 registry path updates in the same commit.

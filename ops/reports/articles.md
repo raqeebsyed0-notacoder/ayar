@@ -1,4 +1,4 @@
-# Marqab long-form articles — LinkedIn (personal account, Raqeeb Syed)
+# Ayar long-form articles — LinkedIn (personal account, Raqeeb Syed)
 
 Cadence: Monday, Wednesday, Friday. One thesis per article; no repeat of a thesis used in the previous three.
 
@@ -10,4 +10,4 @@ Cadence: Monday, Wednesday, Friday. One thesis per article; no repeat of a thesi
 
 - Thesis already used: the Dialect Gap launch post (2026-12-02, feed post) argued "nothing clears 60% on the Arabic customers actually speak".
 - This article used: licence + hosting + dialect as one purchasing question.
-- Unused shapes: what a dialect test actually measures (seven-probe pack, why no score until native review); why Absher-style paperwork breaks a model (Saudi-context probes); what Marqab has not tested and why that matters (18 tools: 11 sourced, 3 lab-tested unscored, 4 queued).
+- Unused shapes: what a dialect test actually measures (seven-probe pack, why no score until native review); why Absher-style paperwork breaks a model (Saudi-context probes); what Ayar has not tested and why that matters (18 tools: 11 sourced, 3 lab-tested unscored, 4 queued).

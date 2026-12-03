@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Weekly deterministic pulse for the Ayar cron job.
 set -uo pipefail
-cd /home/euphoria/marqab
+cd /home/euphoria/ayar
 echo "### WEEKLY REPORT"
 python3 ops/report.py 2>&1 | head -60
 echo

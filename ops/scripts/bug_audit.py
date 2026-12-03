@@ -19,7 +19,7 @@ problems: list[str] = []
 
 
 def get(path: str) -> tuple[int, str]:
-    req = urllib.request.Request(BASE + path, headers={"User-Agent": "marqab-bug-audit/1"})
+    req = urllib.request.Request(BASE + path, headers={"User-Agent": "ayar-bug-audit/1"})
     try:
         with urllib.request.urlopen(req, timeout=25) as r:
             return r.status, r.read().decode("utf-8", "ignore")

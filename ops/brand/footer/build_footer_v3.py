@@ -6,7 +6,7 @@ does: a measured grid, monospace labels, hairline calibration marks. Light paper
 keeps it professional rather than a dark tech banner; the matrix is a motif, not
 a result — no numbers, no axes, no legend, so nothing here claims a score.
 
-Out: ops/brand/footer/v3/marqab-footer{,@2x}.png|jpg
+Out: ops/brand/footer/v3/ayar-footer{,@2x}.png|jpg
 """
 from pathlib import Path
 from playwright.sync_api import sync_playwright
@@ -148,7 +148,7 @@ def main() -> None:
     src.write_text(HTML, encoding="utf-8")
     with sync_playwright() as p:
         b = p.chromium.launch()
-        for scale, name in ((2, "marqab-footer@2x.png"), (1, "marqab-footer.png")):
+        for scale, name in ((2, "ayar-footer@2x.png"), (1, "ayar-footer.png")):
             pg = b.new_page(viewport={"width": W, "height": H}, device_scale_factor=scale)
             pg.goto(src.as_uri())
             pg.wait_for_timeout(350)
@@ -156,9 +156,9 @@ def main() -> None:
             pg.close()
         b.close()
     from PIL import Image
-    im = Image.open(HERE / "marqab-footer@2x.png").convert("RGB")
-    im.resize((W, H), Image.LANCZOS).save(HERE / "marqab-footer.jpg", quality=94, subsampling=0, optimize=True)
-    print("wrote v3:", *(p.name for p in sorted(HERE.glob("marqab-footer*"))))
+    im = Image.open(HERE / "ayar-footer@2x.png").convert("RGB")
+    im.resize((W, H), Image.LANCZOS).save(HERE / "ayar-footer.jpg", quality=94, subsampling=0, optimize=True)
+    print("wrote v3:", *(p.name for p in sorted(HERE.glob("ayar-footer*"))))
 
 
 if __name__ == "__main__":

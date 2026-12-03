@@ -16,9 +16,9 @@ No post published by this run. The account's two-post daily cap was already spen
   display". X20 existed only as a stale socket; Xvfb itself was dead.
 - 16:59:58 +03 — guard launch attempt died: `Missing X server or $DISPLAY` (launch.log).
 - Repaired: `Xvfb :20 -screen 0 1600x1000x24 -auth …/bot-desktop/Xauthority` then
-  `~/.local/bin/marqab-chrome`. Verified: CDP answers `Chrome/158.0.8127.88`; `session_check.py` reports
+  `~/.local/bin/ayar-chrome`. Verified: CDP answers `Chrome/158.0.8127.88`; `session_check.py` reports
   5/5 signed in (google, linkedin, x, reddit, beehiiv).
-- `scripts/marqab_chrome_guard.sh` (the 10-minute guard) now checks the display with `xdpyinfo` before
+- `scripts/ayar_chrome_guard.sh` (the 10-minute guard) now checks the display with `xdpyinfo` before
   launching Chrome, and restarts Xvfb itself. Syntax checked with `bash -n` → ok.
 
 ## Open for the Founder

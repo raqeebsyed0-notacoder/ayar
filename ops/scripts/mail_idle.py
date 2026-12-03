@@ -19,7 +19,7 @@ Env:   MAILWATCH_DRY=1 prints instead of sending; MAILWATCH_TEST=1 releases the
 import email, email.utils, imaplib, json, os, re, socket, subprocess, sys, time, tomllib
 from pathlib import Path
 
-BASE = Path("/home/euphoria/marqab")
+BASE = Path("/home/euphoria/ayar")
 STATE = BASE / "ops/state/mail_seen.json"
 OUTREACH = BASE / "data/outreach.json"
 LOG = BASE / "ops/logs/mail_idle.log"

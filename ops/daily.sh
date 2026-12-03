@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Daily deterministic pulse for the Ayar cron job. Prints a compact brief.
 set -uo pipefail
-cd /home/euphoria/marqab
+cd /home/euphoria/ayar
 echo "### DATE: $(date -u +%F) $(date +%H:%M) Riyadh"
 echo
 echo "### VENDOR SCAN"

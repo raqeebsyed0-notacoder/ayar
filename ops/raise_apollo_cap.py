@@ -2,7 +2,7 @@
 """Founder ruling: Apollo enrichment up to 40 a day, spent only on qualified, unsent targets."""
 import json, pathlib, shutil, datetime, os, sys, re
 
-PB = pathlib.Path("/home/euphoria/marqab/ops/sponsors-playbook.md")
+PB = pathlib.Path("/home/euphoria/ayar/ops/sponsors-playbook.md")
 s = PB.read_text()
 
 s = s.replace("2. Search is free; enrichment is not. **Maximum 5 enrichments per run**, and only for companies that pass the fit test.",

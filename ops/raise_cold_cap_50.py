@@ -37,7 +37,7 @@ print("template named:", "mail-ab-en-v1.md" in rb)
 print("len:", len(old), "->", len(rb))
 
 # code cap
-p = pathlib.Path("/home/euphoria/marqab/ops/pipeline.py")
+p = pathlib.Path("/home/euphoria/ayar/ops/pipeline.py")
 s = p.read_text().replace(
     "COLD_PER_DAY = 15        # Founder ruling 2026-12-03: 15 new cold emails a day; one sender, always verified",
     "COLD_PER_DAY = 50        # Founder ruling 2026-12-03: 50 new cold emails a day (a year-old Proton account); one sender, always verified")

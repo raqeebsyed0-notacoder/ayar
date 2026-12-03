@@ -7,7 +7,7 @@ in one write instead of being labelled by hand later.
 """
 import json, subprocess, sys, pathlib
 
-repo = pathlib.Path("/home/euphoria/marqab")
+repo = pathlib.Path("/home/euphoria/ayar")
 sys.path.insert(0, str(repo / "ops"))
 import laya  # noqa: E402
 

@@ -10,7 +10,7 @@ so accuracy and escalation rate are reported next to the timing.
 from __future__ import annotations
 import json, sys, time
 
-sys.path.insert(0, "/home/euphoria/marqab/ops")
+sys.path.insert(0, "/home/euphoria/ayar/ops")
 from cua_laya import decide_verify, grab_state  # noqa: E402
 
 CASES = [
@@ -53,7 +53,7 @@ def main() -> int:
     logger("")
     logger(f"accuracy {correct}/{n} = {correct / n:.2f}   escalation {esc}/{n}   "
            f"latency p50 {p50:.0f} ms (page load excluded)")
-    open("/home/euphoria/marqab/ops/state/cua_eval.json", "w").write(json.dumps(
+    open("/home/euphoria/ayar/ops/state/cua_eval.json", "w").write(json.dumps(
         {"n": n, "correct": correct, "accuracy": round(correct / n, 3),
          "escalations": esc, "p50_ms": round(p50, 1), "rows": rows}, indent=2))
     logger("written: ops/state/cua_eval.json")

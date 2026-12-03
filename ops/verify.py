@@ -110,7 +110,7 @@ def main() -> int:
     if not llms.exists():
         errors.append("llms.txt missing")
     else:
-        for href in re.findall(r"\((https://marqab-orpin\.vercel\.app[^)]*)\)", llms.read_text()):
+        for href in re.findall(r"\((https://ayar-orpin\.vercel\.app[^)]*)\)", llms.read_text()):
             t = DIST / href.replace(BASE, "").lstrip("/")
             if not (t.exists() or (t / "index.html").exists()):
                 errors.append(f"llms.txt dead link: {href}")

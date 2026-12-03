@@ -14,7 +14,7 @@
         "message": "This HTML file has 4 timed elements. Smaller sub-compositions keep timelines easier to read, iterate on, and diff.",
         "selector": "[data-composition-id]",
         "dataAttributes": {},
-        "sourceFile": "/home/euphoria/marqab/ops/brand/reel/index.html",
+        "sourceFile": "/home/euphoria/ayar/ops/brand/reel/index.html",
         "bbox": {
           "x": 0,
           "y": 0,
@@ -30,7 +30,7 @@
         "message": "<div id=\"s1\"> is a timeline element that contains nested <div>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
         "selector": "#s1",
         "dataAttributes": {},
-        "sourceFile": "/home/euphoria/marqab/ops/brand/reel/index.html",
+        "sourceFile": "/home/euphoria/ayar/ops/brand/reel/index.html",
         "bbox": {
           "x": 0,
           "y": 0,
@@ -46,7 +46,7 @@
         "message": "<div id=\"s2\"> is a timeline element that contains nested <div>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
         "selector": "#s2",
         "dataAttributes": {},
-        "sourceFile": "/home/euphoria/marqab/ops/brand/reel/index.html",
+        "sourceFile": "/home/euphoria/ayar/ops/brand/reel/index.html",
         "bbox": {
           "x": 0,
           "y": 0,
@@ -62,7 +62,7 @@
         "message": "<div id=\"s3\"> is a timeline element that contains nested <div>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
         "selector": "#s3",
         "dataAttributes": {},
-        "sourceFile": "/home/euphoria/marqab/ops/brand/reel/index.html",
+        "sourceFile": "/home/euphoria/ayar/ops/brand/reel/index.html",
         "bbox": {
           "x": 0,
           "y": 0,
@@ -78,7 +78,7 @@
         "message": "<div id=\"s4\"> is a timeline element that contains nested <div>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
         "selector": "#s4",
         "dataAttributes": {},
-        "sourceFile": "/home/euphoria/marqab/ops/brand/reel/index.html",
+        "sourceFile": "/home/euphoria/ayar/ops/brand/reel/index.html",
         "bbox": {
           "x": 0,
           "y": 0,

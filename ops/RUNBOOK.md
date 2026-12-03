@@ -3,7 +3,7 @@
 The business is: a dated, sourced test bench for AI in Saudi Arabic; a directory that links from it; a
 prompt library that earns the links; and a weekly letter that converts readers into sponsors.
 
-Repo: `~/marqab` · Live: https://ayar-orpin.vercel.app · Data: `data/*.json` · Build: `python3 site/build.py`
+Repo: `~/ayar` · Live: https://ayar-orpin.vercel.app · Data: `data/*.json` · Build: `python3 site/build.py`
 
 **The one rule that keeps this credible: never publish a number without a source URL or a recorded run.
 `status: queued` is a feature, not a gap.**
@@ -13,7 +13,7 @@ Repo: `~/marqab` · Live: https://ayar-orpin.vercel.app · Data: `data/*.json` �
 ## Daily (07:00 Riyadh) — 20 minutes
 
 ```bash
-cd ~/marqab
+cd ~/ayar
 python3 ops/scan.py             # vendor pages alive? prices changed?
 python3 ops/verify.py           # site integrity
 ```
@@ -131,7 +131,7 @@ Deliberately **not** doing: display ads (destroys the reading experience and the
 - Beehiiv is live: Issue 001 was published to Email + Web on 2026-12-01 23:48 Riyadh and delivered to **1 active subscriber**. Hosted edition: https://raqeebs-newsletter.beehiiv.com/p/the-dialect-column-is-the-only-column-that-matters . The bot-screen Chrome profile holds the session; exported cookies do not replay (the app answers 401), so operate the browser directly.
 - Beehiiv MCP is connected: `hermes mcp add beehiiv --url https://mcp.beehiiv.com/mcp --auth oauth`, OAuth consented by Raqeeb on the bot screen, 258 tools enabled. See `hermes mcp test beehiiv`. CX note: a new session/process is needed before those tools appear in an already-running agent session.
 - Issue 001 was shared on X: https://twitter.com/zombie_1810/status/2127868793468694775 and on LinkedIn (Euphoria Experiences page, approved by Raqeeb on 2026-12-01): https://www.linkedin.com/feed/update/urn:li:share:7533635254021029890 . The page is a different brand — future Ayar posts there need per-post approval unless a Ayar LinkedIn account is connected.
-- `submit@marqab.vercel.app` is not a real mailbox yet; submissions and corrections should use the public founder contact until this is replaced.
+- `submit@ayar.vercel.app` is not a real mailbox yet; submissions and corrections should use the public founder contact until this is replaced.
 - Deploy path: the Vercel project `ayar` builds with `buildCommand=python3 site/build.py`, `outputDirectory=dist`, no install step, and **deployment protection is disabled** (2026-12-01 outage: protection + missing build config made every git-triggered deploy answer `x-vercel-error: NOT_FOUND`). `ops/publish.sh` now reads the token from `~/.local/share/com.vercel.cli/auth.json` (or `$VERCEL_TOKEN`) because the CLI session expires, deploys from the repo root, and fails loudly on a non-200 live check. Watchdog job `1ab76a51317d` probes nine routes every 3 hours and stays silent when healthy.
 - Vercel CLI is authenticated as `raqeebsyed0-notacoder` under team `raqeeb-syeds-projects`; `./ops/publish.sh` deploys project `ayar` and live-verifies six routes. Latest verified production deploy: 2026-12-01, serving per-placement sponsor rates (SAR 500–750/month, no bundle) on `/sponsor/` and `/sponsor/one-pager/`.
 - GitHub CLI is authenticated as `raqeebsyed0-notacoder`; `origin/main` is current. Push before deploying so the deployed tree matches the remote.
@@ -255,9 +255,9 @@ Two different browsers were in play, and both discarded cookies:
 2. `~/.config/autostart/townhouse-kiosk.*` launched Chromium with **`--incognito`** — by definition nothing persists.
 3. The only real Chrome profile sat in `~/.cache/google-chrome-bot`, and `~/.cache` is subject to cleaners.
 
-Now: one persistent Chrome, `~/.local/share/marqab-chrome`, launched by `~/.local/bin/marqab-chrome`
+Now: one persistent Chrome, `~/.local/share/ayar-chrome`, launched by `~/.local/bin/ayar-chrome`
 with `--password-store=basic` (there is no keyring on this headless display, so cookie encryption must not
-depend on one) and CDP on 9333. `scripts/marqab_chrome_guard.sh` runs every 10 minutes to restart it if it dies.
+depend on one) and CDP on 9333. `scripts/ayar_chrome_guard.sh` runs every 10 minutes to restart it if it dies.
 The kiosk autostart no longer uses `--incognito` and has its own profile.
 
 - **The bot screen has two layers, and the guard must check both (fixed 2026-12-02 17:05 +03).** Xvfb `:20`
@@ -265,7 +265,7 @@ The kiosk autostart no longer uses `--incognito` and has its own profile.
   existed, so every tick relaunched Chrome against a dead display (`Missing X server or $DISPLAY`) while the
   Reddit/LinkedIn/X jobs all failed with `Chrome CDP did not come up on 9333`. The guard now proves the display
   answers with `xdpyinfo` and restarts `Xvfb :20 -screen 0 1600x1000x24 -auth <profile>/bot-desktop/Xauthority`
-  before it touches Chrome; it logs to `~/.local/share/marqab-chrome/guard.log` and stays silent when healthy.
+  before it touches Chrome; it logs to `~/.local/share/ayar-chrome/guard.log` and stays silent when healthy.
   A socket file is not a display.
 
 Check who is signed in with `python3 ops/scripts/session_check.py` — it tests for the auth cookie itself
@@ -307,13 +307,13 @@ the wordmark clipped in Arabic, a 26px logo mark that read as a hamburger, and 1
 | 08:15 | revenue operator | ops/mail.py, sponsors.csv |
 | 09:15 | LinkedIn post | linkedin_bot.py, image_prompt.py |
 | 09:30 | Apollo sponsors | Apollo connectors, mail.py |
-| 10:00 | inbox check | marqab_mail_check.sh |
+| 10:00 | inbox check | ayar_mail_check.sh |
 | 10:00 Mon/Wed/Fri | LinkedIn article | linkedin_bot.py |
 | 11:00 Mon/Wed/Fri | LinkedIn reach pass | linkedin_bot.py comment-search |
 | 11:30 | X post | x_bot.py |
 | 13:30 | leads + engagement | x_bot.py, data/leads.json |
 | Every 3h | Reddit + watchdog | reddit_bot.py, live_check |
-| Every 10m | Chrome guard | marqab-chrome |
+| Every 10m | Chrome guard | ayar-chrome |
 | Sun 08:00 | weekly report | ops/report.py |
 
 Paused: **X queue ramp** (paused while the profile pointed at the empty self-hosted Postiz; the live
@@ -397,7 +397,7 @@ channel; every line here cost a diagnosis once.
   dialectai profile `.env` now carries that same credential as `POSTIZ_API_URL` +
   `POSTIZ_API_KEY`. **Do not trust a frozen channel list — read it live** (`postiz integrations:list`, or
   `scripts/postiz_guard.py --check`). The Founder sets the channel list himself (2026-12-03: X
-  `zombie_1810`, Instagram `marqab.ksa`, Facebook `Ayar`, LinkedIn
+  `zombie_1810`, Instagram `ayar.ksa`, Facebook `Ayar`, LinkedIn
   `ravoof-hussain-raqeeb-syed-0104931b2`) — when a channel changes, ask him what he wants rather than
   writing a cause. Public API reads need `startDate`/`endDate` ISO strings; `postiz posts:list` is the
   readback path. Guard: cron `a4e0098d8ec6` (`scripts/postiz_guard.py`, every 6h) re-reads the
@@ -406,12 +406,12 @@ channel; every line here cost a diagnosis once.
   through Postiz: `python3 ops/scripts/postiz_publish.py --text "..." --media <file|url>`, which reads the
   live channels, creates one grouped post, and proves it by reading the queue back (draft by default;
   `--type schedule --when <ISO>` to publish). Articles, research, comments and learning stay on the
-  bot-screen lane for X and LinkedIn. Full rule: skill `marqab-publishing-lanes`.
+  bot-screen lane for X and LinkedIn. Full rule: skill `ayar-publishing-lanes`.
 - **Reddit** — comments work (two landed 2026-12-02). Standalone posts are gated by design: the account
   must be 7+ days old and 25+ karma, so the "draft … (not posted)" lines in the log are the gate, not a bug.
 - **Newsletter** — issue 001 is live at `/newsletter/issue-001/`. The email send is pending a Beehiiv draft.
 - **Bot desktop** — Xvfb `:20` and Chrome on CDP 9333 are guarded every 10 minutes by
-  `marqab_botdesktop_guard.sh`. After a crash, clear `~/.local/share/marqab-chrome/Singleton{Lock,Socket,Cookie}`
+  `ayar_botdesktop_guard.sh`. After a crash, clear `~/.local/share/ayar-chrome/Singleton{Lock,Socket,Cookie}`
   before relaunching, or the launcher exits on the stale lock.
 
 ## Arabic direction — non-negotiable

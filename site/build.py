@@ -712,7 +712,7 @@ SCORE_LABELS_AR = {
 }
 
 
-def marqab_measurement_schema(t, lang="en") -> dict:
+def ayar_measurement_schema(t, lang="en") -> dict:
     """The measurement itself, in structured form.
 
     An assistant answering "which AI handles Najdi Arabic" should be able to read the
@@ -728,7 +728,7 @@ def marqab_measurement_schema(t, lang="en") -> dict:
             continue
         props.append({
             "@type": "PropertyValue",
-            "propertyID": "marqab-" + key.replace("_", "-"),
+            "propertyID": "ayar-" + key.replace("_", "-"),
             "name": labels[key],
             "value": v,
             "unitText": "%",
@@ -776,7 +776,7 @@ def build_tool_page(t) -> str:
         "operatingSystem": "Web / API", "inLanguage": ["ar", "en"],
         "url": t["url"], "description": t["summary"],
         "author": {"@type": "Organization", "name": t["vendor"]},
-        **marqab_measurement_schema(t, "en"),
+        **ayar_measurement_schema(t, "en"),
     }
     body = f"""<div class="wrap">
 <div class="crumbs"><a href="/">Home</a> / <a href="/tools/">Tools</a> / {esc(t['name'])}</div>
@@ -1109,7 +1109,7 @@ def build_ar_tool_page(t) -> str:
     schema={"@context":"https://schema.org","@type":"SoftwareApplication","name":t["name_ar"],"inLanguage":"ar",
             "url":SITE_URL+f"/ar/tools/{t['slug']}/","description":t["verdict_ar"],
             "applicationCategory":"AIApplication","author":{"@type":"Organization","name":t["vendor"]},
-            **marqab_measurement_schema(t, "ar")}
+            **ayar_measurement_schema(t, "ar")}
     return layout(f"{t['name_ar']} — تقييم الأداة | عيار",t["verdict_ar"],f"/ar/tools/{t['slug']}/",body,
                   [crumbs([("الرئيسية","/"),("الأدوات","/ar/tools/"),(t["name_ar"],f"/ar/tools/{t['slug']}/")]),schema],lang="ar")
 
@@ -1836,7 +1836,7 @@ def og_svg() -> str:
 <text x="64" y="386" font-family="Georgia,serif" font-size="74" fill="#fbfaf7">Saudi Arabic?</text>
 <text x="64" y="470" font-family="Helvetica,Arial" font-size="30" fill="#a8d8c4">Najdi · Hijazi · Khaliji · Arabizi · code-switching</text>
 <rect x="64" y="520" width="420" height="6" fill="#fbfaf7" opacity=".7"/>
-<text x="64" y="575" font-family="Helvetica,Arial" font-size="24" fill="#a8d8c4">marqab.vercel.app — independent, dated, sourced</text>
+<text x="64" y="575" font-family="Helvetica,Arial" font-size="24" fill="#a8d8c4">ayar.vercel.app — independent, dated, sourced</text>
 </svg>"""
 
 

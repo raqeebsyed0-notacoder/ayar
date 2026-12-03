@@ -64,7 +64,7 @@ def main() -> None:
             "- [ ] check Search Console + AI referrer logs",
             "",
             "## Blockers needing the founder", "",
-            "- custom domain — marqab.ai/.com/.net/.dev are taken by other parties; marqab.sa is free at SaudiNIC (needs an account); purchase is a Founder decision",
+            "- custom domain — ayar.com.sa/.com/.net/.dev are taken by other parties; ayar.sa is free at SaudiNIC (needs an account); purchase is a Founder decision",
             "- newsletter provider account (Buttondown) + API key",
             "- payment rail for sponsor invoices",
             "",

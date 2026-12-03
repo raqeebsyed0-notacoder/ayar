@@ -36,7 +36,7 @@
 
 16. **Vercel production deployment** — live at `https://ayar-orpin.vercel.app`, project `ayar` under `raqeeb-syeds-projects`. 2026-12-01 deploy verified: 96 pages, 2,061 links, 0 QA errors, six routes 200. Sponsor pages serve per-placement SAR 500–750/month; live grep finds no bundle figure.
 
-17. **Custom domain** — measured 2026-12-03: `marqab.ai`, `.com`, `.net`, `.dev`, `.app` are registered to other parties. `marqab.sa` answers "No Match" at SaudiNIC whois, so it is available. The earlier "no DNS" note was the wrong test: a parked registration has no A record and is still owned. Free if wanted: `.io .co .org .news .tools .tech`. Purchase is a Founder decision.
+17. **Custom domain** — measured 2026-12-03: `ayar.com.sa`, `.com`, `.net`, `.dev`, `.app` are registered to other parties. `ayar.sa` answers "No Match" at SaudiNIC whois, so it is available. The earlier "no DNS" note was the wrong test: a parked registration has no A record and is still owned. Free if wanted: `.io .co .org .news .tools .tech`. Purchase is a Founder decision.
 
 18. **Weekly review & reporting to founder** — RUNBOOK.md updated with daily/weekly tasks; `ops/reports/x-daily-log.md` tracks X queue.
 

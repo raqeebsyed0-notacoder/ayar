@@ -2,7 +2,7 @@
 """Prove the Laya logging fix: HTML in, plain state logged, Laya's answer recorded."""
 import json, subprocess, sys, pathlib
 
-repo = pathlib.Path("/home/euphoria/marqab")
+repo = pathlib.Path("/home/euphoria/ayar")
 log = repo / "data/laya/feedback.jsonl"
 before = [json.loads(l) for l in log.read_text().splitlines() if l.strip()]
 print(f"before: rows={len(before)} html_states={sum(1 for r in before if str(r.get('state','')).lstrip().startswith(('<!DOCTYPE','<html','<HTML')))}")

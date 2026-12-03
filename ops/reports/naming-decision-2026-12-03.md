@@ -9,7 +9,7 @@ Founder chose **Ayar / عيار**. This file is the record of what was checked b
 - **Selected over:** Basma (highest memory score, no domain available at any level), Qabban
   (free domains, but q/k spelling breaks recall), Kashf (one syllable, perfect fit, all domains
   taken), Isnad (best story, all clean domains taken), Kilter (English, meaningless in Arabic,
-  collides with a climbing product and an agri-robot), Marqab (Arabic term owned in search by an
+  collides with a climbing product and an agri-robot), Ayar (Arabic term owned in search by an
   unrelated Saudi security platform).
 
 ## Why it scores on the literature
@@ -56,7 +56,7 @@ as the company, not a placeholder. Fallback: `ayar.io`.
 
 ## Rename surface
 
-428 mentions of `Marqab|مرقب` across 109 files, including `site/build.py` (80), `content/pages.py`
+428 mentions of `Ayar|عيار` across 109 files, including `site/build.py` (80), `content/pages.py`
 (21), `data/tools.json` (6), the footers, the mail templates, `ops/reports/sponsors.csv` and the
 SOW documents.
 
@@ -65,4 +65,4 @@ SOW documents.
 1. Founder buys `ayar.com.sa`.
 2. One-pass rename with `SITE_URL=ayar.com.sa`, then rebuild, verify and audit.
 3. 301 from the Vercel host; Search Console change of address.
-4. One line to the six vendors already emailed as Marqab: same bench, new name, nothing else changed.
+4. One line to the six vendors already emailed as Ayar: same bench, new name, nothing else changed.

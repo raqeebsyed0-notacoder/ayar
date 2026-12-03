@@ -179,7 +179,7 @@ if __name__ == "__main__":
     widths = [int(x) for x in (sys.argv[-1].split(",") if sys.argv[-1].count(",") else [])] or WIDTHS
     res = measure(paths)
     summarise(res)
-    out = f"/home/euphoria/marqab/ops/state/daily_measure_{'-'.join(p.strip('/').replace('/', '_') or 'root' for p in paths)}.json"
+    out = f"/home/euphoria/ayar/ops/state/daily_measure_{'-'.join(p.strip('/').replace('/', '_') or 'root' for p in paths)}.json"
     with open(out, "w") as f:
         json.dump(res, f, ensure_ascii=False, indent=2)
     print("\nwrote", out)

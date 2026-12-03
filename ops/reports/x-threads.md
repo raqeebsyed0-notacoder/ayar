@@ -1,4 +1,4 @@
-# X threads — Marqab launch set (drafted 2026-12-01)
+# X threads — Ayar launch set (drafted 2026-12-01)
 
 Rules: every number traced to `/benchmark/` (v0.1, published sources). No hype adjectives. Link in the last post
 only, plus one mid-thread where it earns it. Under 280 chars per post.
@@ -35,7 +35,7 @@ You cannot scale your way out of a data problem by adding parameters. That's why
 three and none of them fixes dialect.
 
 **5/**
-So we started Marqab: a dated, sourced test bench for AI in Saudi Arabic.
+So we started Ayar: a dated, sourced test bench for AI in Saudi Arabic.
 
 15 tools indexed. Every score carries a source URL and a date. Untested tools are labelled "Queued" and get no number.
 
@@ -43,7 +43,7 @@ No estimates. Ever.
 
 **6/**
 The Dialect Gap, v0.1 — with sources, method and limitations stated:
-marqab-orpin.vercel.app/benchmark/
+ayar-orpin.vercel.app/benchmark/
 
 If you're buying Arabic AI this quarter, read the dialect column, not the average.
 
@@ -81,7 +81,7 @@ If the vendor won't do this, that's your answer.
 **5/**
 We built the free version of that test as a prompt pack — seven probes across Najdi, Hijazi, Khaliji, Arabizi,
 code-switching, Saudi context and instruction fidelity:
-marqab-orpin.vercel.app/prompts/
+ayar-orpin.vercel.app/prompts/
 
 ---
 
@@ -121,7 +121,7 @@ translated from English, it's measuring English assumptions in Arabic letters.
 
 Public benchmarks rank vendors. Your transcripts decide your purchase. Those are different questions.
 
-We publish the questions, the method and the numbers: marqab-orpin.vercel.app
+We publish the questions, the method and the numbers: ayar-orpin.vercel.app
 
 ---
 
@@ -139,11 +139,11 @@ The duplicate Thread 1 slot previously scheduled for 2 Dec was deleted after the
 
 Each thread's posts are within X's 280-character limit. The publish state and release URL were confirmed with `postiz posts:list` after the immediate post.
 
-Postiz OAuth2 is active with four integrations, including X account `@zombie_1810`. The Postiz skill is installed under `~/marqab/.agents/skills/postiz`; the installer reported two security alerts / Critical Risk and skipped Hermes Agent installation. It has not been enabled in the active Hermes profile pending review.
+Postiz OAuth2 is active with four integrations, including X account `@zombie_1810`. The Postiz skill is installed under `~/ayar/.agents/skills/postiz`; the installer reported two security alerts / Critical Risk and skipped Hermes Agent installation. It has not been enabled in the active Hermes profile pending review.
 
 ## Daily posting cadence (verified 2026-12-01)
 
-The X requirement is **one Marqab post on every calendar day**. The 1 Dec root post is published; the daily queue now has exactly one X root post per day from 2–10 Dec at 10:00 Riyadh. Threads 2 and 3 count for 4 and 7 Dec. Postiz `posts:list` was read back and confirmed each date has one item, all on the `x` integration; 1 Dec is `PUBLISHED`, 2–10 Dec are `QUEUE`.
+The X requirement is **one Ayar post on every calendar day**. The 1 Dec root post is published; the daily queue now has exactly one X root post per day from 2–10 Dec at 10:00 Riyadh. Threads 2 and 3 count for 4 and 7 Dec. Postiz `posts:list` was read back and confirmed each date has one item, all on the `x` integration; 1 Dec is `PUBLISHED`, 2–10 Dec are `QUEUE`.
 
 | Date (Riyadh) | Postiz ID | State | Content chars |
 |---|---|---|---:|
@@ -157,5 +157,5 @@ The X requirement is **one Marqab post on every calendar day**. The 1 Dec root p
 | 9 Dec | `cmx4ox7d9018mp906aizhhsof` | QUEUE | 234 |
 | 10 Dec | `cmx4oykxy017pmd07au2bd0bu` | QUEUE | 268 |
 
-A recurring Hermes cron job `1fa7ce08639e` (“Marqab daily X posting”) runs daily at 09:00 Riyadh, checks the next seven calendar days, fills uncovered dates with evidence-grounded posts, verifies the queue, and reports status. The existing daily site-health job remains separate. Postiz `posts:list` omits URLs from its returned `content` field, so link attachment is not claimed until a published post confirms it; the queued text itself now ends as a complete sentence.
+A recurring Hermes cron job `1fa7ce08639e` (“Ayar daily X posting”) runs daily at 09:00 Riyadh, checks the next seven calendar days, fills uncovered dates with evidence-grounded posts, verifies the queue, and reports status. The existing daily site-health job remains separate. Postiz `posts:list` omits URLs from its returned `content` field, so link attachment is not claimed until a published post confirms it; the queued text itself now ends as a complete sentence.
 

@@ -322,7 +322,7 @@ a figure on this site is wrong, tell us — corrections are published with a dat
 
 ## Send it
 
-Email **submit@marqab.vercel.app** with the subject line `TOOL: <name>` or `FIX: <page url>`. Plain text is fine.
+Email **submit@ayar.vercel.app** with the subject line `TOOL: <name>` or `FIX: <page url>`. Plain text is fine.
 For sponsorship, use `SPONSOR:` and see [advertise](/sponsor/) first.
 """,
     },
