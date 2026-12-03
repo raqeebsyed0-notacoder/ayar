@@ -1179,8 +1179,8 @@ def build_ar_static_pages() -> dict[str,str]:
     sponsor_body=f"""<div class="wrap"><div class="crumbs"><a href="/">الرئيسية</a> / الرعاية</div><h1>رعاية عيار — الأسعار التأسيسية</h1>
 <p class="answer">ثلاثة رعاة أوائل، لمدة ثلاثة أشهر. لا تشتري الرعاية درجة أو ترتيباً أو رأياً إيجابياً؛ وتظهر بوضوح بوسم «إعلان».</p>
 <div class="tablewrap"><table><thead><tr><th>الموضع</th><th>ريال/شهر لأول ٣ رعاة</th></tr></thead><tbody>
-<tr><td>ظهور مميز في دليل الأدوات</td><td>٥٠٠</td></tr><tr><td>راعي النشرة — الموضع الرئيسي</td><td>٧٥٠</td></tr><tr><td>راعي دليل سياقي</td><td>٦٠٠</td></tr><tr><td>مساحة جانبية في المعيار</td><td>٧٥٠</td></tr><tr><td>تذييل صفحة أمر</td><td>٤٠٠</td></tr><tr><td>النشرة — موضع ثانوي</td><td>٣٠٠</td></tr></tbody></table></div>
-<p><strong>جميع المواضع الستة: ٣٬٣٠٠ ريال شهرياً</strong> لأول ثلاثة أشهر (الحساب الكامل ظاهر في الجدول).</p>
+<tr><td>ظهور مميز في دليل الأدوات</td><td>٥٠٠</td></tr><tr><td>راعي النشرة — الموضع الرئيسي</td><td>٧٥٠</td></tr><tr><td>راعي دليل سياقي</td><td>٦٠٠</td></tr><tr><td>مساحة جانبية في المعيار</td><td>٧٥٠</td></tr><tr><td>تذييل صفحة أمر</td><td>٥٠٠</td></tr><tr><td>النشرة — موضع ثانوي</td><td>٥٠٠</td></tr></tbody></table></div>
+<p><strong>جميع المواضع الستة: ٣٬٦٠٠ ريال شهرياً</strong> لأول ثلاثة أشهر (الحساب الكامل ظاهر في الجدول).</p>
 <div id="inquire" class="note"><h2 style="margin:0 0 8px">احجز موضع الرعاية</h2><p style="margin:0 0 10px">اختر الموضع الذي تريده من الجدول واذكره في الرسالة؛ نرد بتوفر الموضع، وصفحة الموضع نفسها، والفاتورة، وسطر الإفصاح الذي سيظهر معه.</p><p style="margin:0">للتواصل: <a class="btn accent" href="mailto:raqeeb@euphoriaexperiences.com?subject=SPONSOR">راسلنا عن الرعاية</a> <a class="btn ghost" href="/sponsor/one-pager/">الملخص بالإنجليزية</a></p></div></div>"""
     pages['sponsor']=layout("رعاية عيار — الأسعار التأسيسية","أسعار الرعاية التأسيسية لنشرة ودليل عيار، مع فصل الإعلان عن التقييم.","/ar/sponsor/",sponsor_body,lang="ar")
     return pages
