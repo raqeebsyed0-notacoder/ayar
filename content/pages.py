@@ -211,19 +211,19 @@ dialect competence. That gap is Ayar's core published result ("The Dialect Gap",
 **Who reads it.** Product and innovation leads in Saudi organisations, government digitisation staff, and founders
 building Arabic-first products — people within a week of a purchasing decision.
 
-**Founding rates — first three sponsors only, 40% off list, three-month commitment:**
+**Rates — SAR 500 to 750 per placement per month, billed quarterly (three months up front):**
 
-| Placement | List (SAR/month) | Founding (SAR/month) |
+| Placement | SAR/month | Per quarter |
 |---|---|---|
-| Directory featured listing | 1,500 | 900 |
-| Prompt page footer | 900 | 540 |
-| Newsletter primary | 2,200 | 1,320 |
-| Newsletter secondary | 750 | 450 |
-| Context guide sponsor | 1,800 | 1,080 |
-| Benchmark sidebar | 2,500 | 1,500 |
+| Directory featured listing | 500 | 1,500 |
+| Prompt page footer | 500 | 1,500 |
+| Newsletter primary | 750 | 2,250 |
+| Newsletter secondary | 500 | 1,500 |
+| Context guide sponsor | 600 | 1,800 |
+| Benchmark sidebar | 750 | 2,250 |
 
-Founding rate is **40% off list** for the first three sponsors on a three-month commitment. Each placement is bought
-separately — no bundle, no minimum — and the list price applies from the fourth sponsor.
+Each placement is bought separately — no bundle, no minimum. Quarterly is the default term; a monthly term is
+available on request at the same monthly rate, with no discount for prepaying the quarter.
 
 **What money cannot buy.** No score, no badge, no rank, no favourable verdict, no place in the benchmark. Sponsored
 content is labelled and excluded from `llms.txt` and the JSON API.
@@ -241,22 +241,22 @@ The audience is narrow on purpose: people in Saudi and Gulf organisations choosi
 product leads, innovation teams, government digitisation staff, and founders building for the region. They arrive with
 intent, usually within a week of a purchasing decision.
 
-## Early Sponsor rate (first three sponsors only)
+## Rates
 
-Ayar launched on 1 Dec 2026. The first three sponsors get 40% off list for three months, in exchange for a
-three-month commitment and permission to be named.
+Six placements, SAR 500 to 750 per month. The founding rate is the rate: there is no list price above it while the
+bench is new, and the first three sponsors are named as founding sponsors.
 
-| Format | Placement | Founding (SAR/month) | List (SAR/month) |
+| Format | Placement | SAR/month | Per quarter |
 |---|---|---|---|
-| Directory featured listing | Top of one category in `/tools/` | 900 | 1,500 |
-| Prompt library sponsor | One prompt page, footer block | 540 | 900 |
-| Newsletter primary | The Watch, top block | 1,320 | 2,200 |
-| Newsletter secondary | The Watch, footer block | 450 | 750 |
-| Context guide sponsor | One `/context/` guide (Absher, Qiwa, ZATCA, culture) | 1,080 | 1,800 |
-| Benchmark sidebar | `/benchmark/` aside | 1,500 | 2,500 |
+| Directory featured listing | Top of one category in `/tools/` | 500 | 1,500 |
+| Prompt library sponsor | One prompt page, footer block | 500 | 1,500 |
+| Newsletter primary | The Watch, top block | 750 | 2,250 |
+| Newsletter secondary | The Watch, footer block | 500 | 1,500 |
+| Context guide sponsor | One `/context/` guide (Absher, Qiwa, ZATCA, culture) | 600 | 1,800 |
+| Benchmark sidebar | `/benchmark/` aside | 750 | 2,250 |
 
-Founding rate is **40% off list** for the first three sponsors, on a three-month commitment and permission to be named.
-Each placement is bought separately: no bundle, no minimum. The list price applies from the fourth sponsor.
+Quarterly is the default term, billed three months up front; a monthly term is available on request at the same
+monthly rate. Each placement is bought separately: no bundle, no minimum.
 
 No payment is due before the placement is live and you have seen the impression page. First month is invoice-on-sight,
 not prepaid.
