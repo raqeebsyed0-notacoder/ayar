@@ -45,9 +45,21 @@ None of these carries a numeric score yet. That is deliberate: a score needs a n
         "title": "Corrections",
         "h1": "Corrections",
         "desc": "Every correction Ayar has published, with the date and what changed. Nothing is edited silently.",
-        "updated": "2026-12-01",
+        "updated": "2026-12-03",
         "body": """
 We publish corrections here with the date and what changed. Silent edits are how review sites lose the right to be trusted.
+
+## 2026-12-03
+
+**Sponsor rate card, for real this time.** The 2026-12-01 note below said both sponsor pages had been rewritten to
+SAR 500–750 per month. They had not: the English page, the Arabic page and the header ticker kept the older founding
+card of SAR 900 to 1,500. All three now carry one card — six placements at SAR 500, 500, 600, 750, 750 and 500 per
+month, billed quarterly by default, no bundle — read from `data/sponsors.json`. The Arabic page's six-placement total
+is SAR 3,600, not SAR 3,300. No placement had been sold at either wording.
+
+**Issue 001 tool counts.** The issue says "three sourced, twelve queued". The directory it describes now holds 18
+tools: 11 sourced, 3 lab-tested by us and unscored, 4 queued. The issue stays as published; this note is the
+correction.
 
 ## 2026-12-01
 

@@ -18,6 +18,9 @@ with sync_playwright() as p:
     ctx = browser.contexts[0]
     page = ctx.new_page()
     page.set_viewport_size({"width": width, "height": height})
+    cdp = ctx.new_cdp_session(page)
+    cdp.send("Network.enable")
+    cdp.send("Network.clearBrowserCache")
     if dark:
         page.emulate_media(color_scheme="dark")
     page.goto(url, wait_until="networkidle", timeout=45000)
