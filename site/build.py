@@ -1925,6 +1925,8 @@ def main() -> None:
     write("static/style.css", (STATIC / "style.css").read_text(encoding="utf-8"))
     write("static/og.svg", (STATIC / "og.svg").read_text(encoding="utf-8"))
     write("static/favicon.svg", (STATIC / "favicon.svg").read_text(encoding="utf-8"))
+    for logo in ("ayar-logo.svg", "ayar-logo-light.svg"):
+        write(f"static/{logo}", (STATIC / logo).read_text(encoding="utf-8"))
     shutil.copyfile(STATIC / "og.png", DIST / "static" / "og.png")
     # lab audio (TTS runs) — copied wholesale so new clips need no build change
     audio_src = STATIC / "audio"
