@@ -26,7 +26,12 @@ import tempfile
 from datetime import datetime, timedelta, timezone
 
 RIYADH = timezone(timedelta(hours=3))
-DEFAULT_PLATFORMS = ["x", "instagram-standalone", "facebook", "linkedin"]
+# Founder ruling 2026-12-03: X and LinkedIn are shared with Marqab and stay; Instagram
+# and Facebook are Ayar's own accounts and are NOT connected yet. Posting to the shared
+# Instagram/Facebook would publish Ayar copy under Marqab's name, so they stay out of the
+# default set until the Founder hands over the new accounts. Pass --platforms explicitly to
+# override for a one-off test.
+DEFAULT_PLATFORMS = ["x", "linkedin"]
 LABEL = {"x": "X", "instagram-standalone": "Instagram", "facebook": "Facebook", "linkedin": "LinkedIn"}
 ALIASES = {
     "x": "x", "twitter": "x",
@@ -104,7 +109,8 @@ def check():
         print("POSTIZ REFUSED: missing " + ", ".join(LABEL[m] for m in missing)
               + " — reconnect in the Postiz dashboard before posting.")
         return 1
-    print("POSTIZ READY: 4/4 channels live")
+    print(f"POSTIZ READY: {len(DEFAULT_PLATFORMS)}/{len(DEFAULT_PLATFORMS)} channels live "
+          f"({', '.join(LABEL[p] for p in DEFAULT_PLATFORMS)})")
     return 0
 
 
@@ -124,7 +130,7 @@ def resolve_platforms(raw):
     return wanted
 
 
-def create(text, media_items, platforms, when, post_type, story, carousel_name):
+def create(text, media_items, platforms, when, post_type, story, carousel_name, short_link=False):
     chans = live_channels()
     missing = [p for p in platforms if p not in chans]
     if missing:
@@ -156,7 +162,7 @@ def create(text, media_items, platforms, when, post_type, story, carousel_name):
         when = (datetime.now(RIYADH) + timedelta(days=1)).replace(
             hour=10, minute=0, second=0, microsecond=0).astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
-    body = {"type": post_type, "shortLink": False, "date": when, "tags": [], "posts": []}
+    body = {"type": post_type, "shortLink": short_link, "date": when, "tags": [], "posts": []}
     for ident in targets:
         value = {"content": text, "image": media}
         body["posts"].append({
@@ -179,15 +185,25 @@ def create(text, media_items, platforms, when, post_type, story, carousel_name):
     created = {r["integration"]: r["postId"] for r in _json_from(out, "[")}
 
     # Readback: not done until the queue shows one row per requested channel.
+    # Compare on a normalised prefix, not exact equality: a provider may rewrite the
+    # tail (X strips a trailing URL line out of the stored body), and exact-match then
+    # reports a false "NOT FOUND" for a row that was created. Compare the head, and
+    # say when the tail differs so the rewrite is visible instead of silent.
+    def _norm(s):
+        return " ".join((s or "").split())
+
     day = when[:10]
-    rows = [p for p in all_posts() if p.get("publishDate", "").startswith(day)
-            and p.get("content", "").strip() == text.strip()]
+    key = _norm(text)[:80]
+    rows = [p for p in all_posts() if str(p.get("publishDate", "")).startswith(day)
+            and _norm(p.get("content", "")).startswith(key)]
     got = {p["integration"]["id"]: p for p in rows if p.get("integration")}
     absent = []
     for ident in targets:
         row = got.get(chans[ident]["id"])
         if row:
             print(f"  {LABEL[ident]:10} {row['state']:8} id={row['id']}")
+            if _norm(row.get("content", "")) != _norm(text):
+                print(f"  NOTE       {LABEL[ident]} stored {len(row.get('content') or '')} of {len(text)} chars — provider rewrote the tail")
         else:
             print(f"  {LABEL[ident]:10} NOT FOUND")
             absent.append(LABEL[ident])
@@ -228,6 +244,8 @@ def main():
     ap.add_argument("--type", default="draft", choices=["draft", "schedule"])
     ap.add_argument("--story", action="store_true", help="Instagram story instead of a feed post")
     ap.add_argument("--carousel-name", help="LinkedIn carousel title")
+    ap.add_argument("--short-link", action="store_true",
+                    help="let Postiz shorten URLs in the copy (X strips a bare URL out of the body)")
     ap.add_argument("--delete")
     args = ap.parse_args()
 
@@ -242,7 +260,7 @@ def main():
         ap.error("--text or --text-file is required unless --check or --delete")
     media = [m.strip() for m in (args.media or "").split(",") if m.strip()]
     return create(args.text, media, resolve_platforms(args.platforms), args.when, args.type,
-                  args.story, args.carousel_name)
+                  args.story, args.carousel_name, short_link=args.short_link)
 
 
 if __name__ == "__main__":
