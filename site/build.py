@@ -1030,7 +1030,7 @@ def build_page(slug: str) -> str:
 {md(p['body'].replace('{{CHANGELOG_LATEST}}', _changelog_latest()))}
 {_cite_methodology() if slug == 'methodology' else ''}
 </div>"""
-    return layout(f"{p['title']} | {SITE_NAME}", p["desc"], f"/{slug}/", body,
+    return layout(p.get("seo_title") or f"{p['title']} | {SITE_NAME}", p["desc"], f"/{slug}/", body,
                   [crumbs([("Home", "/"), (p["title"], f"/{slug}/")])])
 
 

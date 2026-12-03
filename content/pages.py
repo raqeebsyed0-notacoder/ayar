@@ -81,8 +81,9 @@ Open a correction from any tool page, or email the founder. If you are right, th
 
     "methodology": {
         "title": "Methodology",
+        "seo_title": "How Ayar tests AI on Saudi and Gulf Arabic dialect | Ayar",
         "h1": "How Ayar scores a tool",
-        "desc": "How Ayar tests AI tools for Saudi Arabic, what counts as evidence, and why an untested tool gets no score.",
+        "desc": "How Ayar tests AI tools for Saudi Arabic: what counts as evidence, how a dialect score is set, and why an untested tool gets no score.",
         "updated": "2026-12-01",
         "body": """
 Ayar exists because the standard advice about Arabic AI is wrong in a specific, expensive way. Leaderboards reward
