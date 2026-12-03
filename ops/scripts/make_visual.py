@@ -70,7 +70,10 @@ def render_card(kicker: str, title: str, sub: str, out: Path, source: str | None
             d.text((84, H - 160), line, font=_font(24), fill=MUTED)
             y2 = H - 160 + 34
     d.text((84, H - 96), "AYAR", font=_font(34), fill=GREEN)
-    d.text((W - 84 - 260, H - 96), "independent · dated · sourced", font=_font(24), fill=MUTED)
+    tag = "independent · dated · sourced"
+    tag_font = _font(24)
+    tw = d.textlength(tag, font=tag_font)
+    d.text((W - 84 - tw, H - 96), tag, font=tag_font, fill=MUTED)
     out.parent.mkdir(parents=True, exist_ok=True)
     img.save(out)
     return out

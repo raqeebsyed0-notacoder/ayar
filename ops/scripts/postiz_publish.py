@@ -24,6 +24,9 @@ import subprocess
 import sys
 import tempfile
 from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+LEDGER = Path(__file__).resolve().parents[2] / "data" / "postiz_log.jsonl"
 
 RIYADH = timezone(timedelta(hours=3))
 # Founder ruling 2026-12-03: X and LinkedIn are shared with Marqab and stay; Instagram
@@ -130,7 +133,31 @@ def resolve_platforms(raw):
     return wanted
 
 
-def create(text, media_items, platforms, when, post_type, story, carousel_name, short_link=False):
+def _read_ledger():
+    """Every successful create this script made, newest last. Absent file = empty."""
+    path = LEDGER
+    if not path.exists():
+        return []
+    out = []
+    for line in path.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line:
+            continue
+        try:
+            out.append(json.loads(line))
+        except json.JSONDecodeError:
+            continue
+    return out
+
+
+def _write_ledger(entry):
+    LEDGER.parent.mkdir(parents=True, exist_ok=True)
+    with LEDGER.open("a", encoding="utf-8") as fh:
+        fh.write(json.dumps(entry, ensure_ascii=False) + "\n")
+
+
+def create(text, media_items, platforms, when, post_type, story, carousel_name, short_link=False,
+           allow_duplicate=False):
     chans = live_channels()
     missing = [p for p in platforms if p not in chans]
     if missing:
@@ -138,12 +165,11 @@ def create(text, media_items, platforms, when, post_type, story, carousel_name, 
               + " — reconnect in the Postiz dashboard before posting.")
         return 1
 
-    media = [upload(m) for m in media_items] if media_items else []
     is_video = bool(media_items) and media_items[0].lower().endswith(VIDEO_EXT)
 
     targets, skipped = [], []
     for ident in platforms:
-        if ident == "instagram-standalone" and not media:
+        if ident == "instagram-standalone" and not media_items:
             skipped.append("Instagram (needs a photo or video)")
             continue
         if ident == "x" and len(text) > MAXLEN["x"]:
@@ -161,6 +187,23 @@ def create(text, media_items, platforms, when, post_type, story, carousel_name, 
     if not when:
         when = (datetime.now(RIYADH) + timedelta(days=1)).replace(
             hour=10, minute=0, second=0, microsecond=0).astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+    # One post a day, proven from this script's own ledger — not from the job status.
+    # A second run of the daily job during the same day is how the same post reaches the
+    # audience twice; the ledger records every successful create, the guard reads it back.
+    day = when[:10]
+    if not allow_duplicate:
+        prior = [e for e in _read_ledger()
+                 if str(e.get("when", "")).startswith(day)
+                 and set(e.get("rows", {})) & set(targets)]
+        if prior:
+            print(f"POSTIZ REFUSED: already posted today ({day}) on "
+                  + ", ".join(LABEL[p] for p in sorted(set(prior[0].get('rows', {})) & set(targets)))
+                  + f" — id(s) {', '.join(prior[0].get('rows', {}).values())}. "
+                  "Pass --allow-duplicate for a deliberate second post.")
+            return 1
+
+    media = [upload(m) for m in media_items] if media_items else []
 
     body = {"type": post_type, "shortLink": short_link, "date": when, "tags": [], "posts": []}
     for ident in targets:
@@ -214,6 +257,16 @@ def create(text, media_items, platforms, when, post_type, story, carousel_name, 
         return 1
     print(f"POSTIZ {post_type.upper()} {day}: {', '.join(LABEL[t] for t in targets)} — readback matched {len(targets)}/{len(targets)}"
           + (f" (created via {len(created)} ids)" if created else ""))
+    # The ledger is what stops a second run of the daily job from posting the same day twice.
+    _write_ledger({
+        "at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "when": when,
+        "type": post_type,
+        "chars": len(text),
+        "media": media_items,
+        "rows": {ident: got[chans[ident]["id"]]["id"] for ident in targets},
+        "skipped": skipped,
+    })
     return 0
 
 
@@ -246,6 +299,8 @@ def main():
     ap.add_argument("--carousel-name", help="LinkedIn carousel title")
     ap.add_argument("--short-link", action="store_true",
                     help="let Postiz shorten URLs in the copy (X strips a bare URL out of the body)")
+    ap.add_argument("--allow-duplicate", action="store_true",
+                    help="post a second time in a day the ledger already records")
     ap.add_argument("--delete")
     args = ap.parse_args()
 
@@ -260,7 +315,8 @@ def main():
         ap.error("--text or --text-file is required unless --check or --delete")
     media = [m.strip() for m in (args.media or "").split(",") if m.strip()]
     return create(args.text, media, resolve_platforms(args.platforms), args.when, args.type,
-                  args.story, args.carousel_name, short_link=args.short_link)
+                  args.story, args.carousel_name, short_link=args.short_link,
+                  allow_duplicate=args.allow_duplicate)
 
 
 if __name__ == "__main__":
