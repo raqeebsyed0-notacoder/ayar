@@ -21,6 +21,7 @@ import re
 import sys
 import urllib.error
 import urllib.request
+import uuid
 from pathlib import Path
 
 FOUNDER_CHAT_ID = 7264571310
@@ -56,15 +57,53 @@ def send(text: str) -> int:
     return payload["result"]["message_id"]
 
 
+def send_photo(path: Path, caption: str) -> int:
+    """Post the rendered artifact, not a description of it."""
+    if not path.is_file():
+        raise SystemExit(f"FAILED no such file: {path}")
+    boundary = uuid.uuid4().hex
+    body = bytearray()
+
+    def field(name: str, value: str) -> None:
+        body.extend(f'--{boundary}\r\nContent-Disposition: form-data; name="{name}"\r\n\r\n{value}\r\n'.encode())
+
+    field("chat_id", str(FOUNDER_CHAT_ID))
+    field("caption", caption[:1000])
+    body.extend(
+        f'--{boundary}\r\nContent-Disposition: form-data; name="photo"; filename="{path.name}"\r\n'
+        "Content-Type: image/png\r\n\r\n".encode()
+    )
+    body.extend(path.read_bytes())
+    body.extend(b"\r\n")
+    body.extend(f"--{boundary}--\r\n".encode())
+
+    req = urllib.request.Request(
+        f"https://api.telegram.org/bot{bot_token()}/sendPhoto",
+        data=bytes(body),
+        headers={"Content-Type": f"multipart/form-data; boundary={boundary}"},
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            payload = json.load(r)
+    except urllib.error.HTTPError as e:
+        raise SystemExit(f"FAILED telegram HTTP {e.code}: {e.read()[:200].decode(errors='replace')}")
+    except urllib.error.URLError as e:
+        raise SystemExit(f"FAILED telegram unreachable: {e.reason}")
+    if not payload.get("ok"):
+        raise SystemExit(f"FAILED telegram refused: {str(payload)[:200]}")
+    return payload["result"]["message_id"]
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--title", required=True, help="what broke, one line")
     ap.add_argument("--detail", default="", help="what was tried and what it returned")
     ap.add_argument("--decision", default="", help="the one thing only the Founder can do")
+    ap.add_argument("--photo", default="", help="absolute path to a PNG/JPEG to send as the caption image")
     ap.add_argument("--dry-run", action="store_true", help="print the message, send nothing")
     a = ap.parse_args()
 
-    parts = [f"AYAR BLOCKED: {a.title.strip()}"]
+    parts = [f"AYAR: {a.title.strip()}"]
     if a.detail.strip():
         parts.append(f"Tried: {a.detail.strip()}")
     if a.decision.strip():
@@ -73,6 +112,9 @@ def main() -> int:
 
     if a.dry_run:
         print("DRY RUN message:\n" + text)
+        return 0
+    if a.photo:
+        print(f"SENT {send_photo(Path(a.photo), text)}")
         return 0
     print(f"SENT {send(text)}")
     return 0

@@ -799,5 +799,80 @@
     "thread_id": null,
     "sent_at": "2026-12-03T06:05:34Z",
     "ok": true
+  },
+  {
+    "from": "raqeeb@euphoriaexperiences.com",
+    "to": [
+      "andrey@amwali.ai"
+    ],
+    "cc": null,
+    "subject": "Amwali AI: a question on Najdi accuracy",
+    "chars": 1436,
+    "status": 250,
+    "provider": "proton",
+    "message_id": "<179627913416.2007242.17581766044055149406@euphoriaexperiences.com>",
+    "thread_id": null,
+    "sent_at": "2026-12-03T06:25:37Z",
+    "ok": true
+  },
+  {
+    "from": "raqeeb@euphoriaexperiences.com",
+    "to": [
+      "azzam@sandrock.ai"
+    ],
+    "cc": null,
+    "subject": "SandRock AI: a question on Najdi accuracy",
+    "chars": 1443,
+    "status": 250,
+    "provider": "proton",
+    "message_id": "<179627913787.2007452.1211107107157332519@euphoriaexperiences.com>",
+    "thread_id": null,
+    "sent_at": "2026-12-03T06:25:40Z",
+    "ok": true
+  },
+  {
+    "from": "raqeeb@euphoriaexperiences.com",
+    "to": [
+      "muhammad@centrox.ai"
+    ],
+    "cc": null,
+    "subject": "Centrox AI: a question on Najdi accuracy",
+    "chars": 1406,
+    "status": 250,
+    "provider": "proton",
+    "message_id": "<179627914064.2007503.6559348418855837586@euphoriaexperiences.com>",
+    "thread_id": null,
+    "sent_at": "2026-12-03T06:25:43Z",
+    "ok": true
+  },
+  {
+    "from": "raqeeb@euphoriaexperiences.com",
+    "to": [
+      "brian.hall@mistral.ai"
+    ],
+    "cc": null,
+    "subject": "Mistral AI: a question on Najdi accuracy",
+    "chars": 1389,
+    "status": 250,
+    "provider": "proton",
+    "message_id": "<179627914382.2007588.2899474204363983150@euphoriaexperiences.com>",
+    "thread_id": null,
+    "sent_at": "2026-12-03T06:25:47Z",
+    "ok": true
+  },
+  {
+    "from": "raqeeb@euphoriaexperiences.com",
+    "to": [
+      "scott.ivell@deepl.com"
+    ],
+    "cc": null,
+    "subject": "DeepL: a question on Najdi accuracy",
+    "chars": 1416,
+    "status": 250,
+    "provider": "proton",
+    "message_id": "<179627914724.2007665.13232157460498418795@euphoriaexperiences.com>",
+    "thread_id": null,
+    "sent_at": "2026-12-03T06:25:49Z",
+    "ok": true
   }
 ]

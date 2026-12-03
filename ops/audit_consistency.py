@@ -164,6 +164,45 @@ if missing:
     fail(f"{len(missing)} internal links dead: {missing[:6]}")
 print(f"PASS  {sum(hrefs.values())} internal links resolve")
 
+# ---------------------------------------------------------------- 9. header logo follows reading direction
+# The logo sits with the reading direction: right in Arabic, left in English.
+# It is placed by DOM order (brand is the first child of the header wrap) plus
+# the page's own dir, so nothing hardcodes a side. Mirroring is done with
+# logical properties, so a stray margin-left/right cannot pin it.
+css = (DIST / "static/style.css").read_text(encoding="utf-8")
+for unit in ("margin-inline-start:auto", "margin-inline-end"):
+    if unit not in css:
+        fail(f"style.css lost the logical property {unit} — header can no longer mirror")
+if re.search(r"\.nav-search\{[^}]*margin-(left|right):auto", css):
+    fail("style.css pins .nav-search with a physical margin — header would not mirror")
+
+hdr_bad, hdr_checked = [], 0
+for p in pages:
+    t = p.read_text(encoding="utf-8", errors="ignore")
+    m = re.search(r'<header class="site"><div class="wrap">(.*?)</div></header>', t, re.S)
+    if not m:
+        hdr_bad.append((str(p.relative_to(DIST)), "no header block"))
+        continue
+    inner = m.group(1)
+    pos = [inner.find('class="brand"'), inner.find('class="main"'), inner.find('class="nav-search"')]
+    if min(pos) < 0 or pos != sorted(pos):
+        hdr_bad.append((str(p.relative_to(DIST)), "brand is not the first element of the header wrap"))
+        continue
+    head = t.split("</head>")[0]
+    rtl = 'dir="rtl"' in head
+    if rtl != is_ar(p):
+        hdr_bad.append((str(p.relative_to(DIST)), f"dir/lang mismatch: rtl={rtl}"))
+        continue
+    if "<picture>" in inner or "ayar-logo-light" in inner:
+        hdr_bad.append((str(p.relative_to(DIST)), "logo uses a dark-scheme source on a light-only page"))
+        continue
+    hdr_checked += 1
+print(f"{'PASS' if not hdr_bad else 'FAIL'}  header logo follows direction on {hdr_checked}/{len(pages)} pages "
+      f"(right in Arabic, left in English)")
+for name, why in hdr_bad[:6]:
+    print("   ", name, why)
+    fail(f"{name}: {why}")
+
 print(f"\n== {len(fails)} failures ==")
 for f in fails[:30]:
     print("  ", f)

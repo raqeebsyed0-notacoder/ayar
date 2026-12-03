@@ -2,10 +2,10 @@
  "started_at": "2026-12-03T09:05:15+03:00",
  "queue": "/home/euphoria/ayar/data/queue/2026-12-03.jsonl",
  "total": 13,
- "sent": 5,
+ "sent": 10,
  "failed": 0,
  "status": "running",
- "updated_at": "2026-12-03T09:05:34+03:00",
- "last_sent_to": "help@stamp.sa",
+ "updated_at": "2026-12-03T09:25:49+03:00",
+ "last_sent_to": "scott.ivell@deepl.com",
  "finished_at": "2026-12-03T02:20:06+03:00"
 }
