@@ -327,7 +327,7 @@ def layout(title: str, desc: str, path: str, body: str, schema: list | None = No
 </head>
 <body>
 <header class="site"><div class="wrap">
-  <a class="brand" href="/" aria-label="عيار"><img class="brand-logo" src="/static/ayar-logo.svg" alt="عيار" height="30"></a>
+  <a class="brand" href="/" aria-label="عيار"><img class="brand-logo" src="/static/ayar-logo.svg" alt="عيار" height="46"></a>
   <nav class="main">{nav_html}</nav>
   <form class="nav-search" role="search" action="{"/ar/tools/" if lang == "ar" else "/tools/"}" method="get">
     <input type="search" name="q" placeholder="{"ابحث عن أداة أو نموذج…" if lang == "ar" else "Search tools, models, prompts…"}" aria-label="{"ابحث في الدليل" if lang == "ar" else "Search the directory"}" autocomplete="off">
