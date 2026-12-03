@@ -44,6 +44,13 @@ def env(key):
 
 FROM = env("AYAR_MAIL_FROM") or DEFAULT_FROM
 
+# Founder ruling 2026-12-03: at least 50 new cold emails a day from the year-old Proton
+# account; ops/RUNBOOK.md line "Sending policy" and ops/pipeline.py COLD_PER_DAY carry the
+# same figure. This guard stays at the transport so no batch script can exceed the day's cap,
+# and it is the same number everywhere — a cap of 1 here made the paced sender stop after
+# the first message while the pipeline reported 50 still open.
+COLD_PER_DAY = int(env("AYAR_COLD_PER_DAY") or "50")
+
 
 def proton_credentials() -> tuple[str, str]:
     """Read the Bridge login from himalaya's config. Never printed, never logged."""
@@ -233,11 +240,11 @@ def main():
         print("DRY RUN →", ", ".join(a.to), "|", a.subject, "|", len(body), "chars", "| from", FROM)
         return
 
-    # One new cold email per day, enforced at the transport so no batch script can exceed it.
+    # Cold-email cap for the day, enforced at the transport so no batch script can exceed it.
     if not a.subject.strip().lower().startswith("re:"):
         used = cold_sends_today()
-        if used >= 1:
-            sys.exit(f"REFUSED — {used} new cold email(s) already sent today; cap is 1/day. Replies (Re:) still allowed.")
+        if used >= COLD_PER_DAY:
+            sys.exit(f"REFUSED — {used} new cold email(s) already sent today; cap is {COLD_PER_DAY}/day. Replies (Re:) still allowed.")
 
     ok, meta = send_mail(a.to, a.subject, body, a.cc)
     entry = {"from": meta.get("from", FROM), "to": a.to, "cc": a.cc, "subject": a.subject,

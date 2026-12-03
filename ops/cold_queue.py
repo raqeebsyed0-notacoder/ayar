@@ -1,0 +1,206 @@
+#!/usr/bin/env python3
+"""Build today's cold-email queue from the Founder-approved bilingual template.
+
+Copy comes from ops/reports/mail-ab-en-v1.md and is used verbatim: the only edits are
+the greeting name, the company name, the live tool/prompt counts, and one short factual
+observation taken from the prospect's own row (segment + hook). Every substitution is
+asserted, so a template edit can never silently ship the wrong words.
+
+  python3 ops/cold_queue.py [--date YYYY-MM-DD] [--limit N] [--dry-run]
+
+Reads:  ops/reports/sponsors.csv, data/outreach.json, data/tools.json, data/prompts.json
+Writes: ops/reports/mail-<date>/<slug>.md (one body per prospect)
+        data/queue/<date>.jsonl  (to, subject, body_file, company)
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import datetime
+import json
+import pathlib
+import re
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+CSV_PATH = ROOT / "ops/reports/sponsors.csv"
+TEMPLATE = ROOT / "ops/reports/mail-ab-en-v1.md"
+
+# One factual observation per company, taken from that company's own segment/hook row.
+# No numbers, no claims: only what their row already states.
+OBS = {
+    "Lucidya": ("أنتم تقرؤون صوت العميل السعودي كل يوم.",
+                "Your models read Saudi customer voice all day."),
+    "Nuxera AI": ("النسخ الطبي بالعربية هو منتجكم الأساسي.",
+                  "Arabic clinical transcription is your core product."),
+    "FusionAI": ("تبنون ذكاءً اصطناعيًا سياديًا وقدرة حوسبة للمنشآت السعودية.",
+                 "You build sovereign AI and GPU capacity for Saudi enterprises."),
+    "RIME": ("نشرتم موجزًا تقنيًا عن مساعدات الذكاء الاصطناعي.",
+             "You published a technical brief for AI assistants."),
+    "MASNOOD": ("تعملون على طبقة بيانات عربية.",
+                "You are building an Arabic data layer."),
+    "NorthBay Solutions": ("أدخلتم وكلاء ذكاء اصطناعي في تجزئة سعودية.",
+                           "You shipped agentic AI into a Saudi retailer."),
+    "AI71": ("تبنون مساعدين للشركات في الإمارات.",
+             "You build enterprise AI assistants."),
+    "AILA": ("تبنون مساعدين يعملون بالعربية.",
+             "You build Arabic-language AI assistants."),
+    "Rekaz": ("تعملون على الذكاء الاصطناعي للتجارة الإلكترونية.",
+              "You build AI for commerce."),
+    "Elm": ("منصاتكم تمر عبرها معاملات السعوديين اليومية.",
+            "Your platforms carry most Saudi paperwork."),
+    "Orbii": ("تعملون على الصوت العربي، واللهجة هي التجربة كلها.",
+              "You work on Arabic voice, where dialect is the whole experience."),
+    "SAAL": ("تبنون منصات ذكاء اصطناعي لمنشآت المنطقة.",
+             "You build AI platforms for regional enterprises."),
+    "Gaia": ("تبنون أدوات ذكاء اصطناعي عربية أولًا.",
+             "You build Arabic-first AI tooling."),
+    "Revora": ("تبنون منتجات ذكاء اصطناعي للمستخدم المحلي.",
+               "You build Arabic AI products for local users."),
+    "STAMP": ("تبنون ذكاءً اصطناعيًا لسير العمل المحلي.",
+              "You build Arabic AI for local workflows."),
+    "Amwali AI": ("تحلّلون كشوف الحسابات العربية المختلطة باللهجات.",
+                  "You parse Arabic bank statements that arrive dialect-mixed."),
+    "SandRock AI": ("توحّدون بيانات المنشآت، والمدخل العربي هو أصعب جزء.",
+                    "You unify enterprise data, and Arabic input is the hard part."),
+    "Centrox AI": ("تبنون نماذج مخصّصة لعملاء الخليج.",
+                   "You build custom LLMs for GCC clients."),
+    "Mistral AI": ("تطلقون Saba لمنشآت الخليج.",
+                   "You ship Saba to Gulf enterprises."),
+    "DeepL": ("مخرجاتكم العربية يحكم عليها نص العميل الخليجي.",
+              "Your Arabic output is judged on Gulf customer text."),
+    "CNTXT AI": ("تستضيفون نماذج لمنشآت الخليج.",
+                 "You host models for Gulf enterprises."),
+    "Magna AI": ("عملاؤكم في الشرق الأوسط يختارون نماذج تدعم العربية.",
+                 "Your MEA buyers choose Arabic-capable models."),
+    "Harmattan AI": ("تسوّقون في الخليج لمنشآت تختار النماذج العربية.",
+                     "You market into the Gulf, where buyers pick Arabic-capable models."),
+}
+
+SUBJECT = "{company}: a question on Najdi accuracy"
+
+
+def slug(s: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
+
+
+def live_counts() -> tuple[int, int]:
+    t = json.loads((ROOT / "data/tools.json").read_text())
+    p = json.loads((ROOT / "data/prompts.json").read_text())
+    tools = t["tools"] if isinstance(t, dict) else t
+    prompts = p["prompts"] if isinstance(p, dict) else p
+    return len(tools), len(prompts)
+
+
+def template_text() -> str:
+    raw = TEMPLATE.read_text(encoding="utf-8")
+    return re.sub(r"^<!--.*?-->\s*", "", raw, flags=re.S).strip()
+
+
+def build_body(company: str, first_name: str, tools: int, prompts: int) -> str:
+    txt = template_text()
+    obs_ar, obs_en = OBS[company]
+
+    subs = [
+        ("مرحباً كارل،", f"مرحباً {first_name}،" if first_name else "مرحباً،"),
+        ("دقة موزن", f"دقة {company}"),
+        ("Hello Carl,", f"Hello {first_name}," if first_name else "Hello,"),
+        ("Mozn's accuracy", f"{company}'s accuracy"),
+        ("18 أداة", f"{tools} أداة"),
+        ("18 tools", f"{tools} tools"),
+        ("و17 سؤالًا", f"و{prompts} سؤالًا"),
+        ("17 prompts", f"{prompts} prompts"),
+    ]
+    for old, new in subs:
+        assert old in txt, f"template no longer carries {old!r}"
+        txt = txt.replace(old, new, 1)
+
+    # one factual observation right after each greeting
+    for anchor, obs in ((f"مرحباً {first_name}،" if first_name else "مرحباً،", obs_ar),
+                        (f"Hello {first_name}," if first_name else "Hello,", obs_en)):
+        assert anchor in txt, f"greeting anchor missing: {anchor!r}"
+        txt = txt.replace(anchor, f"{anchor}\n\n{obs}", 1)
+    return txt.strip() + "\n"
+
+
+def contact_sets(rows):
+    log = json.loads((ROOT / "data/outreach.json").read_text())
+    addrs = set()
+    for e in log:
+        if not e.get("ok"):
+            continue
+        to = e["to"][0] if isinstance(e.get("to"), list) and e["to"] else e.get("to")
+        if to and "euphoriaexperiences.com" not in str(to).lower():
+            addrs.add(str(to).lower())
+    sent_cos = {r["company"] for r in rows if (r.get("send_status") or "").lower().startswith("sent")}
+    return addrs, sent_cos
+
+
+def candidates(rows):
+    addrs, sent_cos = contact_sets(rows)
+    out = []
+    for r in rows:
+        em = (r.get("contact_email") or "").strip()
+        if "@" not in em:
+            continue
+        if (r.get("send_status") or "").lower().startswith("sent"):
+            continue
+        if (r.get("status") or "").lower() == "do-not-solicit":
+            continue
+        if em.lower() in addrs:
+            continue
+        if r["company"] in sent_cos:
+            continue
+        if any(x in em.lower() for x in ("gov.sa", "gov.qa", "hbku.edu.qa")):
+            continue
+        if r["company"] not in OBS:
+            print(f"  skip {r['company']}: no authored observation")
+            continue
+        out.append(r)
+    return out
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--date", default=datetime.date.today().isoformat())
+    ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--dry-run", action="store_true")
+    a = ap.parse_args()
+
+    rows = list(csv.DictReader(open(CSV_PATH, encoding="utf-8")))
+    tools, prompts = live_counts()
+    cand = candidates(rows)
+    if a.limit:
+        cand = cand[: a.limit]
+
+    body_dir = ROOT / "ops/reports" / f"mail-{a.date}"
+    queue_path = ROOT / "data/queue" / f"{a.date}.jsonl"
+
+    print(f"live counts: {tools} tools, {prompts} prompts · candidates: {len(cand)}")
+    queue = []
+    for r in cand:
+        first = (r.get("name") or "").split(" ")[0].strip()
+        body = build_body(r["company"], first, tools, prompts)
+        ar, _, en = body.partition("\n\nHello")
+        words_ar = len(ar.split())
+        words_en = len(("Hello" + en).split())
+        status = "ok" if (90 <= words_ar <= 140 and 90 <= words_en <= 140) else "OUT OF RANGE"
+        print(f"  {r['company']:<22} ar={words_ar:>3} en={words_en:>3} {status}")
+        rel = f"ops/reports/mail-{a.date}/{slug(r['company'])}.md"
+        queue.append({"to": r["contact_email"].strip(),
+                      "subject": SUBJECT.format(company=r["company"]),
+                      "body_file": rel,
+                      "company": r["company"]})
+        if not a.dry_run:
+            body_dir.mkdir(parents=True, exist_ok=True)
+            (ROOT / rel).write_text(body, encoding="utf-8")
+
+    if not a.dry_run:
+        queue_path.parent.mkdir(parents=True, exist_ok=True)
+        queue_path.write_text("".join(json.dumps(q, ensure_ascii=False) + "\n" for q in queue),
+                              encoding="utf-8")
+        print(f"wrote {queue_path} ({len(queue)} rows) and {body_dir}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
