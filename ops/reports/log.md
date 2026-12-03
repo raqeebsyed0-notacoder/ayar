@@ -123,3 +123,43 @@ The sent-invitations page held eleven pending invites to people who are not on a
 Withdrawn and verified gone one by one (Withdraw link → confirm panel → reload, `gone=True` for each). Left in place: the three real targets sent today (Sarah AlHumoud, Yara Alzemaia, Ibrahem Ali) and seven pending invites from earlier passes (Abdullah Asiri, Abdullah Alshalan, Mohammed Hashmi, Naeem Shahzad, Karim Selim, Amal Dokhan, Majed Alsaif) — two of those are named in `data/linkedin.json`, five are unrecorded, and removing a possible deliberate relationship invite is worse than leaving it. They are recorded here for review.
 
 Guard added in the same commit: `connect` now reads the invitee name out of the dialog ("invitation to X by adding a note") and refuses to send unless the profile's own name matches. Verified by a dry run that typed the note and escaped.
+
+## 2026-12-03 07:00 — daily scan + two additions
+
+**Scan.** 18/18 reachable, 0 failing. Claude's 403 is the documented bot wall (`ops/scan.py` counts 401/403/429 as
+alive and escalates to a browser); nothing to fix.
+
+**CHANGED, all three opened.** Fanar 2.0 (chat UI churn on chat.fanar.qa), Mistral Saba (the Feb-2025 launch page,
+unchanged in substance), ElevenLabs (homepage now lists Eleven v4, Scribe v3, Music v2, Dubbing v2). None of the three
+published a price, licence or access change we could read, so no field was rewritten from a guess: Fanar and Saba keep
+their terms and their `tested_on` moved to 2026-12-03 (the vendor page was re-read today); ElevenLabs stays `queued`
+with `tested_on: null` because it has not been run.
+
+**Two additions, both `queued` with sources.**
+- `humain-m3` — HUMAIN's 428B MoE Arabic model on the MiniMax-M3 lineage, >1T Arabic-native tokens, research preview on
+  HUMAIN Node, weights planned under the MiniMax Community License. HUMAIN claims the highest average across seven
+  public Arabic benchmarks; that is a vendor figure and the entry says so. The newsroom page is dated 3 Sep 2026 and
+  local press (Al Eqt) ran it today; the entry carries each source's own printed date and asserts no launch date.
+- `rawa-omani-asr` — Rihal's (Oman) 66 MB LoRA adapter over Cohere Transcribe Arabic for conversational Omani Arabic.
+  Apache 2.0. Model card: WER 37.0% → 26.1% on a 22-file held-out Omani blind test, 1.9 and 3.1 points on public Gulf
+  sets, +2.7 points worse on formal MSA. The card publishes its own losses, which is why it went in without argument.
+
+**Rejected.** A Dubai Times piece reported "Falcon 3.0" as new; TII's own pages show Falcon 3 shipped December 2024 and
+the family has since been superseded by Falcon-H1 Arabic, which we already list. Not added — an aggregator's date is
+not a release.
+
+**Fixed in the same pass.** Adding tools took the queued bucket from 4 to 6 and the consistency audit failed on the
+corrections page, which said "now holds 18 tools … 4 queued". That paragraph was rewritten as an explicit 2026-12-01
+snapshot that points at the live counts, so it cannot go stale again.
+
+**Gates and deploy.** build 110 routes / 20 tools / 17 prompts; verify 111 pages, 2,485 links, 0 errors; audit 0
+failures. Commit `083c018` pushed (Vercel CLI token still expired, so the git integration built it); live build
+`2026-12-03T04:02:51Z` vs local `04:02:38Z`; 7 core routes plus `/tools/humain-m3/`, `/ar/tools/humain-m3/`,
+`/tools/rawa-omani-asr/`, `/ar/tools/rawa-omani-asr/` and `/corrections/` all 200; `/api/tools.json` serves 20 tools,
+6 queued; AR tool pages emit `<html lang="ar" dir="rtl">`.
+
+**Skipped.** No promotion out of `queued` (weekly pass, and neither addition has an Ayar run behind it). No price,
+score or sponsor change.
+
+**Needs the founder.** Nothing blocking. `vercel login` when convenient — until then every publish rides the git
+integration rather than our own credential.
