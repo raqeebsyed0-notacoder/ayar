@@ -1080,16 +1080,21 @@ def build_ar_tools_index(tools) -> str:
                   "/ar/tools/", body, [crumbs([("الرئيسية","/"),("الأدوات","/ar/tools/")]),schema], lang="ar")
 
 
+def ar_date_safe(v: str) -> str:
+    """Arabic date for an ISO string; leaves anything else alone."""
+    return ar_date(v) if re.fullmatch(r"\d{4}-\d{2}-\d{2}", v or "") else (v or "")
+
+
 def build_ar_tool_page(t) -> str:
     scores = (score_bar("الفصحى / العام",t["scores"]["msa"])
               + score_bar("اللهجة الخليجية",t["scores"]["gulf_dialect"])
               + score_bar("السياق السعودي",t["scores"]["saudi_context"]))
-    ev = "".join(f'<tr><td>{esc(e["claim"])}</td><td>{esc(e["value"])}</td><td><a href="{esc(e["source_url"])}">{esc(e["source"])}</a> · {esc(e["date"])}</td></tr>' for e in t["evidence"])
+    ev = "".join(f'<tr><td>{esc(e["claim"])}</td><td>{esc(e["value"])}</td><td><a href="{esc(e["source_url"])}">{esc(e["source"])}</a> · {ar_date_safe(e.get("date") or "")}</td></tr>' for e in t["evidence"])
     evidence = f'<div class="tablewrap"><table><thead><tr><th>الادعاء</th><th>القيمة</th><th>المصدر</th></tr></thead><tbody>{ev}</tbody></table></div>' if ev else '<p>لا يوجد مصدر منشور مسجل بعد.</p>'
     body = f"""<div class="wrap">
 <div class="crumbs"><a href="/">الرئيسية</a> / <a href="/ar/tools/">الأدوات</a> / {esc(t['name_ar'])}</div>
 <h1>{esc(t['name_ar'])}</h1>
-<p class="updated">{esc(t['country'])} · آخر تحقق: {esc(t['tested_on'] or 'لم يُختبر')} {badge(t['status'])}</p>
+<p class="updated">{esc(t['country'])} · آخر تحقق: {ar_date_safe(t['tested_on']) or 'لم يُختبر'} {badge(t['status'])}</p>
 <p class="answer">{esc(t['verdict_ar'])}</p>
 <h2>الدرجات المتاحة</h2>
 {scores}
