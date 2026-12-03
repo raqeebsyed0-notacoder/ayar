@@ -3,7 +3,7 @@
 An Arabic-first, independently sourced field guide to AI tools in Saudi and Gulf Arabic. Marqab combines a searchable tool directory, dialect and context benchmark, practical prompt library, Saudi-context guides, and a weekly newsletter. The visual language is an editorial field notebook: a custom watchtower mark, paper-and-ink palette, evidence-first rows, and Noto Kufi Arabic.
 
 **Live site:** <https://marqab-orpin.vercel.app>  
-**GitHub:** <https://github.com/raqeebsyed0-notacoder/marqab>  
+**GitHub:** <https://github.com/raqeebsyed0-notacoder/ayar>  
 **Newsletter signup:** <https://raqeebs-newsletter.beehiiv.com/subscribe>
 
 ## Trust rules
