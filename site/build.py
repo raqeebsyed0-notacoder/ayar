@@ -29,7 +29,7 @@ NEWSLETTER_URL = os.environ.get("NEWSLETTER_URL", "https://raqeebs-newsletter.be
 NEWSLETTER_PROVIDER = os.environ.get("NEWSLETTER_PROVIDER", "beehiiv")
 FOUNDER_EMAIL = os.environ.get("AYAR_EMAIL", "raqeeb@euphoriaexperiences.com")
 TAGLINE = "Tested AI that works in real Saudi Arabic"
-TODAY = "2026-12-02"
+TODAY = "2026-12-03"
 # Deploy marker: publish.sh reads this back from the live site to prove the build it sees
 # is the build it just made. Without it a "deployed" claim rests on the host's word.
 BUILD_ID = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -1042,7 +1042,7 @@ def build_ar_tools_index_v2(tools) -> str:
 <div class="row-main"><span class="row-status {t['status']}">{st}</span><a class="row-title" href="/ar/tools/{t['slug']}/">{esc(t['name_ar'])}</a><span class="row-sub">{esc(t['vendor'])} · {esc(t['country'])}</span></div>
 <div class="row-verdict">{esc(t['verdict_ar'])}</div><div class="row-score"><span class="score-num">{score}</span><span>درجة اللهجة</span></div><a class="row-open" aria-label="التفاصيل" href="/ar/tools/{t['slug']}/">↗</a></article>"""
     body=f"""<div class="wrap explore"><div class="crumbs"><a href="/">الرئيسية</a> / الأدوات</div>
-<div class="section-head"><div><span class="eyebrow">الدليل الحي · {TODAY}</span><h1>أدوات الذكاء الاصطناعي على أرض الواقع</h1></div><a class="text-link" href="/ar/benchmark/">المعيار ↗</a></div>
+<div class="section-head"><div><span class="eyebrow">الدليل الحي · {ar_date(TODAY)}</span><h1>أدوات الذكاء الاصطناعي على أرض الواقع</h1></div><a class="text-link" href="/ar/benchmark/">المعيار ↗</a></div>
 <p class="answer">{len(tools)} أداة ونموذجاً مع معلومات عن الترخيص والوصول والسعر، ودرجة اللهجة إذا وُجدت. «موثّق» يعني وجود مصدر منشور؛ «مختبر» يعني تشغيل حزمة عيار مع نشر المخرجات؛ «قيد الاختبار» يعني أنه لا توجد درجة بعد.</p>
 <p class="section-intro">لا نخلط بين الفصحى واللهجة. افتح أي نتيجة لمعرفة ما نعرفه، وما لا نعرفه بعد.</p>
 <div class="explore-controls"><label class="searchbox"><span>⌕</span><input id="tool-search" type="search" placeholder="ابحث عن أداة، شركة، أو فئة…" aria-label="ابحث في الأدوات"><kbd>⌘ K</kbd></label><div class="filter-tabs"><button class="active" data-filter="all">الكل</button><button data-filter="sourced">موثّق</button><button data-filter="verified">مختبر</button><button data-filter="queued">قيد الاختبار</button></div></div>
@@ -1131,7 +1131,7 @@ def build_ar_prompts_index(prompts) -> str:
 def build_ar_prompt_page(p) -> str:
     variants="".join(f'<h3>{esc(k)}</h3><div class="ar" style="background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 20px">{esc(v)}</div>' for k,v in p["variants"].items())
     body=f"""<div class="wrap"><div class="crumbs"><a href="/">الرئيسية</a> / <a href="/ar/prompts/">مكتبة الأوامر</a></div>
-<h1>{esc(p['title_ar'])}</h1><p class="updated">{esc(ar_meta(p))} · {TODAY}</p>
+<h1>{esc(p['title_ar'])}</h1><p class="updated">{esc(ar_meta(p))} · {ar_date(TODAY)}</p>
 <p class="answer">انسخ نص الأمر الأصلي باللغة الإنجليزية كما هو، ثم راجع النتيجة باللهجة المناسبة قبل استخدامها.</p>
 <h2>الأمر الأصلي</h2><button class="copybtn" onclick="navigator.clipboard.writeText(document.getElementById('p').innerText);this.innerText='تم النسخ'">نسخ</button>
 <pre id="p" dir="ltr">{esc(p['prompt'])}</pre>
@@ -1292,7 +1292,7 @@ def build_ar_home_v2(tools, prompts, path="/") -> str:
 </section>
 
 <section class="explore-section">
-  <div class="section-head"><div><span class="eyebrow">الدليل الحي · {TODAY}</span><h2>الأدوات على أرض الواقع</h2></div><a class="text-link" href="/ar/tools/">كل الأدوات ↗</a></div>
+  <div class="section-head"><div><span class="eyebrow">الدليل الحي · {ar_date(TODAY)}</span><h2>الأدوات على أرض الواقع</h2></div><a class="text-link" href="/ar/tools/">كل الأدوات ↗</a></div>
   <p class="section-intro">لا ترتيب مدفوعاً ولا درجة تخمينية. افتح أي أداة لترى المصادر، وحدود الدليل، وما نعرفه فعلاً.</p>
   <div class="explore-controls"><label class="searchbox"><span>⌕</span><input id="tool-search" type="search" placeholder="ابحث عن أداة، شركة، أو فئة…" aria-label="ابحث في الأدوات"><kbd>⌘ K</kbd></label>
     <div class="filter-tabs"><button class="active" data-filter="all">الكل</button><button data-filter="sourced">موثّق</button><button data-filter="verified">مختبر</button><button data-filter="queued">قيد الاختبار</button></div></div>
