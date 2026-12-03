@@ -22,6 +22,7 @@ import argparse, json, os, pathlib, subprocess, sys, time, datetime
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 STATE = ROOT / "data/paced_send_state.json"
 LOCK = ROOT / "data/paced_send.lock"
+DEAD: set[str] = set()   # filled from data/bounces.json before the first burst
 MAIL = ROOT / "ops/mail.py"
 
 
@@ -86,7 +87,22 @@ def save_state(**kw) -> None:
     STATE.write_text(json.dumps(data, indent=1, ensure_ascii=False))
 
 
+def dead_addresses() -> set[str]:
+    """Every address a mail server has already refused. Sending to one again burns the quota."""
+    p = ROOT / "data/bounces.json"
+    if not p.exists():
+        return set()
+    try:
+        data = json.loads(p.read_text())
+    except Exception:
+        return set()
+    return {b["recipient"].strip().lower() for b in data.get("bounces", []) if b.get("recipient")}
+
+
 def send(row: dict) -> tuple[bool, str]:
+    to = str(row.get("to", "")).strip().lower()
+    if to and to in DEAD:
+        return False, f"{to} is a known dead address (data/bounces.json) — refusing to send"
     cmd = [sys.executable, str(MAIL), "send", "--to", row["to"], "--subject", row["subject"]]
     if row.get("body_file"):
         cmd += ["--body-file", str((ROOT / row["body_file"]) if not str(row["body_file"]).startswith("/") else row["body_file"])]
@@ -128,6 +144,10 @@ def main() -> int:
 
     if not acquire_lock():
         return 2
+    global DEAD
+    DEAD = dead_addresses()
+    if DEAD:
+        log(f"{len(DEAD)} known dead address(es) will be refused, not retried")
     sent = failed = 0
     try:
         save_state(started_at=now(), queue=str(q), total=total, sent=0, failed=0, status="running")
