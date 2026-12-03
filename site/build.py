@@ -562,7 +562,7 @@ def build_home(tools, prompts, path="/") -> str:
 </div>
 """
     return layout(
-        "Ayar — Tested AI for Saudi &amp; Gulf Arabic (Najdi, Hijazi, Khaliji)",
+        "Ayar — Tested AI for Saudi & Gulf Arabic (Najdi, Hijazi, Khaliji)",
         "Independent, dated testing of AI tools on real Saudi Arabic: Najdi, Hijazi, Khaliji, Arabizi and code-switching. "
         "Benchmark, directory and prompt library. Updated 1 Dec 2026.",
         path, body, [org_schema(), website, faq_schema],
