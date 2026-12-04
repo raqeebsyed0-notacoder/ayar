@@ -27,6 +27,87 @@
    "note": "operator trim of the approved 4 Dec copy to fit X's 280 limit; same numbers, same claim (Founder: trimming needs no approval, 2026-12-04)",
    "approved_by": "founder",
    "at": "2026-12-04T15:46:52+03:00"
+  },
+  {
+   "id": "4b8e8eae1eb0dbd2",
+   "sha256": "4b8e8eae1eb0dbd23bb25d651ad0df468abf24f70d9d70c40e9462245818610a",
+   "chars": 209,
+   "head": "A trustworthy AI ranking shows its method. Ayar labels tools sourced, lab-run, o",
+   "note": "Founder approved reword + re-queue 2026-12-04 ('Yes on both'); retired name Marqab -> Ayar, same slot; hashtags added under the 2026-12-04 hashtag ruling",
+   "approved_by": "founder",
+   "at": "2026-12-04T20:38:01+03:00"
+  },
+  {
+   "id": "5cf043414d592d6c",
+   "sha256": "5cf043414d592d6c9137c06ac3608af23817d7dc3416c9ea54c8d6fd5bd34f82",
+   "chars": 260,
+   "head": "AI can parse, not replace official sources or qualified advice. For Saudi employ",
+   "note": "Founder approved reword + re-queue 2026-12-04 ('Yes on both'); retired name Marqab -> Ayar, same slot; hashtags added under the 2026-12-04 hashtag ruling",
+   "approved_by": "founder",
+   "at": "2026-12-04T20:38:03+03:00"
+  },
+  {
+   "id": "19bf0f985b040593",
+   "sha256": "19bf0f985b040593ce5c4e92f36058ca69d066ec87a70628b3bda6e62927f498",
+   "chars": 263,
+   "head": "Comparing Arabic AI? Start with your task: a dialect reply, Arabizi normalizatio",
+   "note": "Founder approved reword + re-queue 2026-12-04 ('Yes on both'); retired name Marqab -> Ayar, same slot; hashtags added under the 2026-12-04 hashtag ruling",
+   "approved_by": "founder",
+   "at": "2026-12-04T20:38:06+03:00"
+  },
+  {
+   "id": "af603f9213b321db",
+   "sha256": "af603f9213b321db1597f69e996a7b3ac2c68caa200cf7ba3c3e831af994f0d4",
+   "chars": 217,
+   "head": "What Ayar does not do: invented scores, paid rankings, vendor-written verdicts. ",
+   "note": "Founder approved reword + re-queue 2026-12-04 ('Yes on both'); retired name Marqab -> Ayar, same slot; hashtags added under the 2026-12-04 hashtag ruling",
+   "approved_by": "founder",
+   "at": "2026-12-04T20:38:09+03:00"
+  },
+  {
+   "id": "a1fb107c5ca5a7ac",
+   "sha256": "a1fb107c5ca5a7ac82ef7263ef4172ba84df987c0116cb1e5174b38334d526d2",
+   "chars": 214,
+   "head": "No score, badge, rank or verdict is for sale on Ayar. Sponsored placements are l",
+   "note": "Founder approved reword + re-queue 2026-12-04 ('Yes on both'); retired name Marqab -> Ayar, same slot; hashtags added under the 2026-12-04 hashtag ruling",
+   "approved_by": "founder",
+   "at": "2026-12-04T20:38:10+03:00"
+  },
+  {
+   "id": "2d6d73175e8a3e5c",
+   "sha256": "2d6d73175e8a3e5c95dcc6c97d21743b3cfa188adc2d08fb9373c912abf6ad96",
+   "chars": 141,
+   "head": "The Watch is Ayar's short newsletter: one number, one method note, one thing to ",
+   "note": "Founder approved reword + re-queue 2026-12-04 ('Yes on both'); retired name Marqab -> Ayar, same slot; hashtags added under the 2026-12-04 hashtag ruling",
+   "approved_by": "founder",
+   "at": "2026-12-04T20:38:12+03:00"
+  },
+  {
+   "id": "b9c9f2c1a2934758",
+   "sha256": "b9c9f2c1a2934758ea09cd2cd978e7e98406873dc82d6022217a637cd117456b",
+   "chars": 191,
+   "head": "Every score on Ayar carries a date and a source URL or a raw run. If we cannot s",
+   "note": "Founder approved reword + re-queue 2026-12-04 ('Yes on both'); retired name Marqab -> Ayar, same slot; hashtags added under the 2026-12-04 hashtag ruling",
+   "approved_by": "founder",
+   "at": "2026-12-04T20:38:15+03:00"
+  },
+  {
+   "id": "07eb9f56547b3b80",
+   "sha256": "07eb9f56547b3b80cfc79d348b205d8c72b0b6d647d780af4cb34843492f5aea",
+   "chars": 191,
+   "head": "Sponsored placements on Ayar are labelled, capped at six, and excluded from the ",
+   "note": "Founder approved reword + re-queue 2026-12-04 ('Yes on both'); retired name Marqab -> Ayar, same slot; hashtags added under the 2026-12-04 hashtag ruling",
+   "approved_by": "founder",
+   "at": "2026-12-04T20:38:17+03:00"
+  },
+  {
+   "id": "9f5db31f94ea6259",
+   "sha256": "9f5db31f94ea62592b68a11e66f27b730a0b8ae7aa33db86e7b86be002d7aaaa",
+   "chars": 483,
+   "head": "4 Dec 2026: on one Saudi TV test set, open Arabic speech models got 48 to 93% of",
+   "note": "Founder approved 2026-12-04 ('Yes on both') — LinkedIn repurpose of the 4 Dec X post, 82 words, from ops/scripts/linkedin_repurpose.py",
+   "approved_by": "founder",
+   "at": "2026-12-04T20:38:49+03:00"
   }
  ]
 }
