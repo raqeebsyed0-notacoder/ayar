@@ -494,6 +494,19 @@ def _card_author(preview: str) -> str:
     return re.sub(r"\s+\d+[smhdw]$", "", body).strip()[:80]
 
 
+_CARDS_JS = r"""() => {
+  const cands = [...document.querySelectorAll('div')].filter(el => {
+    const t = (el.innerText || '');
+    if (!t.startsWith('Feed post') || t.length < 300) return false;
+    if (!el.querySelector('button[aria-label*="Comment" i]')) return false;
+    // keep the deepest container so we do not pick a wrapper of all results
+    return ![...el.querySelectorAll('div')].some(c => (c.innerText || '').startsWith('Feed post')
+      && c.innerText.length > 300 && c.querySelector('button[aria-label*="Comment" i]'));
+  });
+  return cands.map(c => (c.innerText || '').replace(/\s+/g, ' ').slice(0, 900));
+}"""
+
+
 def cmd_comment_search(query: str, index: int, text: str, dry: bool, match: str | None = None) -> int:
     """Comment on the Nth post of a LinkedIn search, without needing its permalink.
 
@@ -505,26 +518,22 @@ def cmd_comment_search(query: str, index: int, text: str, dry: bool, match: str 
     """
     import urllib.parse
     pw, browser, page = connect()
-    # An isolated context with the same cookies: the bot-screen tab is shared with the sponsor
-    # pass, whose connect() grabs "the first linkedin.com page" and navigates it out from under us.
-    ctx = browser.new_context()
-    ctx.add_cookies([{k: c[k] for k in ("name", "value", "domain", "path")} for c in browser.contexts[0].cookies("https://www.linkedin.com")])
+    # Reuse the signed-in context with a NEW TAB. A fresh context reseeded from cookies was
+    # measured on 2026-12-04 answering the sign-in page or rendering zero cards on most loads,
+    # while a tab in the existing context loaded the same search every time. The sponsor pass
+    # navigates the first linkedin.com page it finds, so never hand it our tab.
+    ctx = browser.contexts[0]
     page = ctx.new_page()
     try:
-        page.goto("https://www.linkedin.com/search/results/content/?keywords=" + urllib.parse.quote(query)
-                  + "&datePosted=%22past-week%22", wait_until="domcontentloaded")
-        time.sleep(6)
-        posts = page.evaluate(r"""() => {
-          const cands = [...document.querySelectorAll('div')].filter(el => {
-            const t = (el.innerText || '');
-            if (!t.startsWith('Feed post') || t.length < 300) return false;
-            if (!el.querySelector('button[aria-label*="Comment" i]')) return false;
-            // keep the deepest container so we do not pick a wrapper of all results
-            return ![...el.querySelectorAll('div')].some(c => (c.innerText || '').startsWith('Feed post')
-              && c.innerText.length > 300 && c.querySelector('button[aria-label*="Comment" i]'));
-          });
-          return cands.map(c => (c.innerText || '').replace(/\s+/g, ' ').slice(0, 900));
-        }""")
+        posts = []
+        for attempt in range(3):
+            page.goto("https://www.linkedin.com/search/results/content/?keywords=" + urllib.parse.quote(query)
+                      + "&datePosted=%22past-week%22", wait_until="domcontentloaded")
+            time.sleep(6 + 2 * attempt)
+            posts = page.evaluate(_CARDS_JS)
+            if posts:
+                break
+            print(f"  no cards on attempt {attempt + 1}, reloading search")
         print(f"posts found: {len(posts)}")
         for i, preview in enumerate(posts[:5]):
             print(f"  [{i}] {preview[:700]}")
@@ -603,22 +612,35 @@ def cmd_comment_search(query: str, index: int, text: str, dry: bool, match: str 
           return eds.some(e => (e.innerText || '').includes(t));
         }""", text[:40])
         landed = (not stuck) and bool(page.evaluate("(t) => document.body.innerText.includes(t)", text[:40]))
+        author = _card_author(posts[index])
         if stuck:
             print("UNVERIFIED — text still sitting in the comment box (submit did not take)")
-            d = load(); d.setdefault("comments", []).append(
-                {"at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-                 "query": query, "index": index,
-                 "author": _card_author(posts[index]), "text": text, "via": "search",
-                 "post_head": posts[index][:120]})
-            save(d)
+        elif landed:
             print("COMMENTED — visible in the result card")
         else:
-            print("UNVERIFIED — not found on the page")
+            # The result card renders comments collapsed, so an absent string is not proof of a
+            # failed submit (2026-12-04: this branch reported UNVERIFIED for a comment that had
+            # landed). Read the founder's own comments activity before declaring anything.
+            page.goto("https://www.linkedin.com/in/ravoof-hussain-raqeeb-syed-0104931b2/recent-activity/comments/",
+                      wait_until="domcontentloaded")
+            time.sleep(7)
+            landed = bool(page.evaluate("(t) => (document.body.innerText || '').includes(t)", text.strip()[:40]))
+            print("COMMENTED — confirmed in the profile's comments activity" if landed
+                  else "UNVERIFIED — not in the card and not in the comments activity; do not retry blind")
+        entry = {"at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                 "query": query, "index": index, "author": author, "text": text, "via": "search",
+                 "post_head": posts[index][:120],
+                 "result": "COMMENTED" if landed else "UNVERIFIED"}
+        d = load()
+        if landed:
+            d.setdefault("comments", []).append(entry)
+        else:
+            d.setdefault("comment_attempts", []).append(entry)
+        save(d)
         return 0 if landed else 7
     finally:
         try:
             page.close()
-            ctx.close()
         except Exception:
             pass
         browser.close(); pw.stop()

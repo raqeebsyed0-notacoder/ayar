@@ -376,14 +376,21 @@ Run it on every submit. Exit 8 means the order moved and nothing was posted.
 Two collisions have already cost a run each:
 
 - **The bot-screen tab is shared.** The sponsor pass (`find-people`) takes "the first linkedin.com page" and
-  navigates it, which destroyed the page context mid-search twice. `comment-search` therefore works in its
-  own browser context seeded with the `li_at` cookies; the sponsor pass cannot see or navigate it.
+  navigates it, which destroyed the page context mid-search twice. `comment-search` therefore opens its own
+  new tab inside the signed-in context. A fresh context reseeded from the `li_at` cookies was measured
+  2026-12-04 answering the sign-in page or rendering zero cards on most loads, so the isolated-context
+  version was replaced; the sponsor pass still cannot see or navigate a tab it did not open.
 - **A submit that leaves the text in the box is not a comment.** `body.innerText.includes(text)` is true
   while the text is still sitting in the composer, so the old check reported COMMENTED for a submit that
   never took. The script now requires the composer to be empty *and* the text to be on the page, and prints
   `UNVERIFIED — text still sitting in the comment box` otherwise. Independent readback is the post's own
   thread: open the company posts page, click the post's Comment button, and read the comment with its
   timestamp (that is how the 2026-12-02 pass was confirmed).
+- **Collapsed comments make the card check a false negative.** On 2026-12-04 a comment published while the
+  search card still showed no comment text, and the run printed UNVERIFIED. `comment-search` now falls back
+  to `linkedin.com/in/<founder>/recent-activity/comments/` and only prints COMMENTED when that page carries
+  the text. An UNVERIFIED result is still a "check before retrying" signal: open the comments activity tab
+  first, or the retry double-posts.
 
 ## Channel status — measured 2026-12-02 (late)
 
