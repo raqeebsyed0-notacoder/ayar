@@ -762,7 +762,47 @@ def ayar_measurement_schema(t, lang="en") -> dict:
     return out
 
 
-def build_tool_page(t) -> str:
+def _protocol_prompts(t, prompts, n: int = 3) -> list:
+    """Three library prompts per tool, picked deterministically from the slug so every
+    tool page offers a different starting set and a rebuild never reshuffles the page."""
+    if not prompts:
+        return []
+    start = sum(ord(c) for c in t["slug"]) % len(prompts)
+    return [prompts[(start + i) % len(prompts)] for i in range(min(n, len(prompts)))]
+
+
+def tool_test_protocol_en(t, prompts) -> str:
+    links = ", ".join(f'<a href="/prompts/{p["slug"]}/">{esc(p["title"])}</a>'
+                      for p in _protocol_prompts(t, prompts))
+    return f"""<h2>Test it yourself, in ten minutes</h2>
+<p>Every vendor shows the answer that works. Run this on your own workflow before you sign anything.</p>
+<ol>
+<li>Open {esc(t['name'])} and start a new chat. Change no settings, and use no system prompt you would not use in production.</li>
+<li>Paste one of the prompts below exactly as written. Then ask the same question again with the dialect constraint removed. Two answers, and the difference between them is what you are buying.</li>
+<li>Save both answers verbatim, with the date and the model name the product shows you.</li>
+<li>Send the pair to <a href="/submit/">/submit/</a>. Put <code>TEST: {esc(t['name'])}</code> in the subject line. We re-run it ourselves before anything is published under Ayar's name.</li>
+</ol>
+<p>Three prompts from the library to start with: {links}.</p>
+<p class="small">The unconstrained answer is the useful one. A tool that keeps the dialect only when you force it is translating. The tool that keeps it when you do not ask is the one worth the licence.</p>"""
+
+
+def tool_test_protocol_ar(t, prompts) -> str:
+    links = "، ".join(f'<a href="/ar/prompts/{p["slug"]}/">{esc(p.get("title_ar") or p["title"])}</a>'
+                      for p in _protocol_prompts(t, prompts))
+    return f"""<h2>اختبرها بنفسك في عشر دقائق</h2>
+<p>كل مزوّد يعرض الإجابة التي تنجح. جرّب هذا على عملك قبل أن توقّع عقداً.</p>
+<ol>
+<li>افتح {esc(t['name_ar'])} وابدأ محادثة جديدة. لا تغيّر أي إعداد، ولا تستخدم تعليمات نظام لا تستخدمها في العمل الفعلي.</li>
+<li>الصق أحد الأوامر أدناه كما هو مكتوب. ثم اسأل السؤال نفسه مرة أخرى بعد حذف شرط اللهجة. إجابتان، والفرق بينهما هو ما تدفع مقابله.</li>
+<li>احفظ الإجابتين كما وردتا، مع التاريخ واسم النموذج الذي يعرضه المنتج.</li>
+<li>أرسل الزوج إلى صفحة الإرسال، واكتب في العنوان <code dir="ltr">TEST: {esc(t['name'])}</code> وحده. نعيد تشغيله بأنفسنا قبل أن يُنشر أي شيء باسم عيار.</li>
+</ol>
+<p>ثلاثة أوامر من المكتبة للبدء: {links}.</p>
+<p class="small">الإجابة غير المقيّدة هي المفيدة. الأداة التي تحفظ اللهجة فقط عندما تُجبرها تترجم. والأداة التي تحفظها دون أن تطلبها هي التي تستحق الاشتراك.</p>"""
+
+
+def build_tool_page(t, prompts=None) -> str:
+    prompts = prompts or []
     scores = (score_bar("MSA / general", t["scores"]["msa"])
               + score_bar("Gulf dialect", t["scores"]["gulf_dialect"])
               + score_bar("Saudi context", t["scores"]["saudi_context"]))
@@ -819,6 +859,7 @@ def build_tool_page(t) -> str:
     otherwise.</p>
   </aside>
 </div>
+{tool_test_protocol_en(t, prompts)}
 <h2>Cite this</h2>
 <div class="note"><em>“{esc(t['verdict'])}”</em><br><br>
 Ayar, “{esc(t['name'])}” tool page · last checked {esc(t['tested_on'] or 'not yet')} · status: {esc(t['status'])}<br>
@@ -1097,7 +1138,8 @@ def ar_date_safe(v: str) -> str:
     return ar_date(v) if re.fullmatch(r"\d{4}-\d{2}-\d{2}", v or "") else (v or "")
 
 
-def build_ar_tool_page(t) -> str:
+def build_ar_tool_page(t, prompts=None) -> str:
+    prompts = prompts or []
     scores = (score_bar("الفصحى / العام",t["scores"]["msa"])
               + score_bar("اللهجة الخليجية",t["scores"]["gulf_dialect"])
               + score_bar("السياق السعودي",t["scores"]["saudi_context"]))
@@ -1120,6 +1162,7 @@ def build_ar_tool_page(t) -> str:
 </tbody></table></div>
 <h2>المصادر</h2>
 {evidence}
+{tool_test_protocol_ar(t, prompts)}
 <p style="margin-top:20px"><a class="btn ghost" href="{esc(t['url'])}" target="_blank" rel="noopener">زيارة الموقع الرسمي ↗</a></p>
 <p class="small"><a href="/tools/{t['slug']}/">English review ↗</a></p>
 </div>"""
@@ -2025,7 +2068,7 @@ def main() -> None:
     write("tools/index.html", build_tools_index(tools))
     routes.append("/tools/")
     for t in tools:
-        write(f"tools/{t['slug']}/index.html", build_tool_page(t))
+        write(f"tools/{t['slug']}/index.html", build_tool_page(t, prompts))
         routes.append(f"/tools/{t['slug']}/")
 
     write("prompts/index.html", build_prompts_index(prompts))
@@ -2056,7 +2099,7 @@ def main() -> None:
     write("ar/tools/index.html", build_ar_tools_index_v2(tools))
     routes.append("/ar/tools/")
     for t in tools:
-        write(f"ar/tools/{t['slug']}/index.html", build_ar_tool_page(t))
+        write(f"ar/tools/{t['slug']}/index.html", build_ar_tool_page(t, prompts))
         routes.append(f"/ar/tools/{t['slug']}/")
     write("ar/prompts/index.html", build_ar_prompts_index(prompts))
     routes.append("/ar/prompts/")

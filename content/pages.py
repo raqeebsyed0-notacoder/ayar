@@ -339,6 +339,8 @@ a figure on this site is wrong, tell us — corrections are published with a dat
 ## Send it
 
 Email **submit@ayar.vercel.app** with the subject line `TOOL: <name>` or `FIX: <page url>`. Plain text is fine.
+If you ran the ten-minute test on a tool page, use `TEST: <tool>` and include both answers, the date, and the
+model name the product showed you. We re-run it ourselves before anything is published under Ayar's name.
 For sponsorship, use `SPONSOR:` and see [advertise](/sponsor/) first.
 """,
     },
