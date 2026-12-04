@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updated": "2026-12-03",
+    "updated": "2026-12-04",
     "note": "Every score is either Sourced (published evidence with URL/date), Lab-tested (Ayar run with raw outputs archived), or Untested. A Lab-tested status does not imply a numeric score: scores wait for native review. Untested means untested, not bad. Ayar does not invent numbers."
   },
   "tools": [
@@ -187,7 +187,7 @@
       "access": "Chat + API; some open weights",
       "price_sar": "Free chat; API on request",
       "status": "sourced",
-      "tested_on": "2026-12-03",
+      "tested_on": "2026-12-04",
       "confidence": "medium",
       "summary": "Qatar's sovereign model, now at 27B parameters with image, speech and audio handling added in 2.0. The QCRI team's own estimate that Arabic is roughly 0.5% of the web is the most useful number in the field for explaining why dialect work is hard.",
       "verdict": "The broadest modality coverage of the Gulf sovereign models, and a credible Arabic ASR path. Weaker than Falcon/Jais on published text leaderboards.",
@@ -379,17 +379,17 @@
       "country": "France",
       "category": "Regional API model",
       "url": "https://mistral.ai/news/mistral-saba",
-      "licence": "Proprietary (API only)",
-      "access": "API",
+      "licence": "Proprietary (commercial licence; no open weights)",
+      "access": "API; local deployment inside a customer's premises",
       "price_sar": "Per token, USD pricing",
       "status": "sourced",
-      "tested_on": "2026-12-03",
-      "confidence": "low",
-      "summary": "A 24B model tuned for Arabic and South Arabian languages, offered only as an API. Notable because it is one of very few Western vendors to name the region as a first-class target rather than a translation afterthought.",
-      "verdict": "Interesting latency and cost profile for Arabic chat, but no weights means no in-Kingdom hosting. Fine for consumer apps, usually disqualified for government work.",
-      "verdict_ar": "سريع ورخيص نسبياً للدردشة العربية، لكنه API فقط بلا أوزان، أي لا يمكن استضافته داخل المملكة.",
+      "tested_on": "2026-12-04",
+      "confidence": "medium",
+      "summary": "A 24B model tuned for Arabic and South Asian languages, sold as an API and offered for deployment inside a customer's own premises under a commercial agreement. Notable because it is one of very few Western vendors to name the region as a first-class target rather than a translation afterthought.",
+      "verdict": "Interesting latency and cost profile for Arabic chat. This page corrects a reading we published earlier: the vendor states the model can run locally inside a customer's premises, so residency is a commercial and contractual question, not a technical dead end. The weights stay closed.",
+      "verdict_ar": "سريع واقتصادي نسبياً للدردشة العربية، ويذكر المزوّد إمكانية نشره داخل مرافق العميل. الأوزان غير مفتوحة، فالاستضافة داخل المملكة مسألة تعاقدية لا تقنية.",
       "best_for": "Consumer apps with no data-residency requirement, Arabic chat at low latency.",
-      "avoid_for": "Government, health, or financial workloads with residency rules.",
+      "avoid_for": "Government workloads that require open weights or a published local accreditation.",
       "scores": {
         "msa": null,
         "gulf_dialect": null,
@@ -402,6 +402,13 @@
           "source": "SILMA model index",
           "source_url": "https://silma.ai/arabic-large-language-models",
           "date": "2026-11-01"
+        },
+        {
+          "claim": "Deployment options",
+          "value": "API, or local deployment inside customer premises",
+          "source": "Mistral AI",
+          "source_url": "https://mistral.ai/news/mistral-saba",
+          "date": "2025-02-17"
         }
       ],
       "tags": [
@@ -947,6 +954,46 @@
         "asr",
         "dialect",
         "open-weights",
+        "queued"
+      ]
+    },
+    {
+      "slug": "falcon-emirati",
+      "name": "Falcon-Emirati",
+      "name_ar": "فالكون الإماراتي",
+      "vendor": "Technology Innovation Institute (TII)",
+      "country": "UAE",
+      "category": "Dialect-tuned language model",
+      "url": "https://falconllm.tii.ae/tii-launches-falcon-emirati-alongside-new-arabic-ai-models-for-speech-and-visual-text-understanding.html",
+      "licence": "Not recorded yet (Falcon family licences vary)",
+      "access": "Falcon Chat platform; weights to be confirmed",
+      "price_sar": "Not recorded",
+      "status": "queued",
+      "tested_on": null,
+      "confidence": "none",
+      "summary": "A 7B model built for Emirati vocabulary, idioms and cultural context, announced by TII in October 2026. The vendor reports 84.83% on Alyah, its own native Emirati benchmark.",
+      "verdict": "Queued for testing. The Emirati dialect angle is exactly what this bench measures, but the headline number is the vendor's own benchmark and no independent check exists yet.",
+      "verdict_ar": "قيد الاختبار. التركيز على اللهجة الإماراتية يقع في صميم عملنا، لكن الرقم المنشور من معيار المزوّد نفسه ولا يوجد تحقق مستقل بعد.",
+      "best_for": "Emirati customer-facing text and heritage content.",
+      "avoid_for": "Any claim of accuracy until we run it.",
+      "scores": {
+        "msa": null,
+        "gulf_dialect": null,
+        "saudi_context": null
+      },
+      "evidence": [
+        {
+          "claim": "Size and Emirati benchmark",
+          "value": "7B, 84.83% on Alyah (vendor benchmark)",
+          "source": "TII",
+          "source_url": "https://falconllm.tii.ae/tii-launches-falcon-emirati-alongside-new-arabic-ai-models-for-speech-and-visual-text-understanding.html",
+          "date": "2026-10-06"
+        }
+      ],
+      "tags": [
+        "emirati",
+        "dialect",
+        "uae",
         "queued"
       ]
     }

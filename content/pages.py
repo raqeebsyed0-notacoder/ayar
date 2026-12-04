@@ -45,9 +45,13 @@ None of these carries a numeric score yet. That is deliberate: a score needs a n
         "title": "Corrections",
         "h1": "Corrections",
         "desc": "Every correction Ayar has published, with the date and what changed. Nothing is edited silently.",
-        "updated": "2026-12-03",
+        "updated": "2026-12-04",
         "body": """
 We publish corrections here with the date and what changed. Silent edits are how review sites lose the right to be trusted.
+
+## 2026-12-04
+
+**Mistral Saba access.** The entry said the model was API only, and the verdict treated hosting inside the Kingdom as technically closed. The vendor's own launch page states it can also be deployed locally within a customer's premises under a commercial agreement. The entry now records that, and the verdict treats residency as a contractual question rather than an impossible one. The weights remain closed. No score changed, because there was none to change.
 
 ## 2026-12-03
 
