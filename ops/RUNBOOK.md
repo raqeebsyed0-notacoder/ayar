@@ -428,3 +428,27 @@ channel; every line here cost a diagnosis once.
 ## Arabic direction — non-negotiable
 
 Every Arabic paragraph is `dir="rtl" lang="ar"`, right-aligned, in mail, posts, articles and pages. `ops/footer.py::para_html` sets it per paragraph; `footer.is_arabic()` decides by letter ratio, never by guessing. A bilingual mail carries both directions in one message — the English mirror is LTR, the Arabic is RTL, and neither is retyped.
+
+## LinkedIn cadence: the recycled post lane (`ops/scripts/linkedin_repurpose.py`)
+
+The 3-day audit of 2026-12-04 read LinkedIn at 1 published post against a target of 7, while Postiz
+showed 8 X posts in the same window. The cause was cadence ownership, not copy: X is fed by a
+pre-built scheduled queue, and every LinkedIn post waited on the single approval-gated daily job.
+
+The recycled-post lane closes that gap without a new cron and without touching the approval gate:
+one already-published X post becomes a LinkedIn-native draft (hook on its own first line, short
+paragraphs, the site link on its own line, the channel hashtag set), written to `ops/state/` and
+recorded in `data/linkedin_repurposed.json` so the same post is never recycled twice.
+It publishes nothing: it prints the `approve_post.py` and `postiz_publish.py` commands and stops.
+
+```
+python3 ops/scripts/linkedin_repurpose.py --list
+python3 ops/scripts/linkedin_repurpose.py --pick latest --topic benchmark
+```
+
+- Source is the live Postiz PUBLISHED X rows plus `data/x.json`, deduped on a normalised prefix.
+- A source carrying the retired brand name (Marqab) is refused: recycling it would republish the
+  dead name on a second platform, and rewording is a copy decision, not a transform.
+- The body is restructured, never extended with new numbers. Under 80 words it takes Ayar's own
+  identity line (no figures, no dates) so the post does not land thin.
+- No dash punctuation; hashtags are applied through `ops/scripts/hashtags.py` before the approval ask.

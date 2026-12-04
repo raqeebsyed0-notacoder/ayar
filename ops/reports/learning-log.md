@@ -89,3 +89,52 @@ sessions on tool pages referred from /submit/.
 
 Operators read this pass: Alex Finn (@AlexFinnX), Andrew Warner (The Next New Thing), Rowan Cheung
 (@rowancheung).
+
+---
+
+## 2026-12-04 · Kevin Indig (Growth Memo) and Aleyda Solis (Orainti) · SEO/AEO rotation
+
+Audit (`python3 ops/weekly_audit.py --days 3`, generated 2026-12-04 20:30 Riyadh):
+
+| What | Actual | Target | Attainment |
+|---|---|---|---|
+| linkedin posts | 1 | 7 | 14% |
+| linkedin articles | 3 | 3 | 100% |
+| linkedin comments | 4 | 7 | 57% |
+| x posts | 2 | 12 | 17% |
+| reddit | 20 | 7 | 286% |
+| emails | 67 | 15 | 447% |
+| site commits | 175 | 5 | 3500% |
+
+Worst gap by percentage: **LinkedIn posts, 1 of 7, 14%.** Root cause from the live surface, not opinion:
+`postiz posts:list` showed 8 PUBLISHED X rows and exactly 1 PUBLISHED LinkedIn row in the same window.
+X is fed by a pre-built scheduled queue; LinkedIn had no cadence of its own, so every LinkedIn post
+depended on the one approval-gated daily job firing, and it fired once. The X figure (17%) is partly a
+logging artefact (`data/x.json` holds 2 of the 8 published posts), the LinkedIn figure is real.
+
+Sources read this pass:
+- Kevin Indig, one newsletter into a week of posts, distribution as a repeatable step, publishing
+  history read to decide what to publish next:
+  https://vibevo.io/blog/repurpozing-i-unikalizatsiya-en/content-repurposing-how-kevin-indig-turns-one-newsletter-into-a-week-of-posts/
+  and https://www.linkedin.com/posts/kevinindig_going-broad-with-your-content-strategy-does-activity-7490447716708155392-d2w_
+- Aleyda Solis, AI Search Optimization framework and checklist, stable tagged core prompts kept
+  separate from experimental ones: https://www.aleydasolis.com/en/category/ai-search/
+- Google at Search Central Live Zurich, 4 Dec 2026, "good SEO is also good GEO", reported by Barry
+  Schwartz: https://novarteai.com/news
+
+**Tactic taken:** the recycled post. `ops/scripts/linkedin_repurpose.py` turns one already-published X
+post into a LinkedIn-native draft: hook alone on the first line, short paragraphs, the site link on its
+own line, the channel hashtag set applied before the approval ask. It writes the draft, records it in
+`data/linkedin_repurposed.json`, and prints the approve and publish commands. It never publishes.
+Guard proven: a source carrying the retired brand name returns `REFUSED`.
+
+First draft: `ops/state/linkedin_draft_2026-12-04.txt`, 82 words, 488 chars, built from the approved
+4 Dec X post (48 to 93% of Gulf dialect words wrong against 19 to 66% on MSA), awaiting the Founder's yes.
+
+**Metric for the next window:** LinkedIn PUBLISHED rows in `postiz posts:list`, not the local log.
+Baseline 1 in 3 days. Target 3 in 7 days from the recycled lane. Second number: QUEUE rows carrying the
+retired brand string, 8 of 22 today, target 0.
+
+**Open defect, named:** 22 QUEUE rows sit scheduled 5 to 10 Dec; 8 of them carry "Marqab" and will post
+the retired brand on a live account. `postiz` has no `posts:update`, so the fix is delete and re-create
+at the same slots, which needs his yes on the reworded copy. One decision, not a silent rewrite.
