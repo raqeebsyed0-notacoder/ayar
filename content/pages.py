@@ -245,7 +245,8 @@ content is labelled and excluded from `llms.txt` and the JSON API.
     "sponsor": {
         "title": "Advertise",
         "h1": "Sponsor Ayar",
-        "desc": "Reach Saudi and Gulf teams choosing Arabic AI. Rates, formats and the disclosure policy.",
+        "seo_title": "Sponsor Ayar: Saudi Arabic AI placements and rates",
+        "desc": "Reach Saudi and Gulf teams choosing Arabic AI. Six labelled placements at SAR 500 to 750 a month, the founding rate. No score, rank or verdict is for sale.",
         "updated": "2026-12-01",
         "body": """
 The audience is narrow on purpose: people in Saudi and Gulf organisations choosing, buying or deploying Arabic AI —
