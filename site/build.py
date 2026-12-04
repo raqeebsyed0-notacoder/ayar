@@ -667,6 +667,7 @@ status: Sourced (published evidence), Lab-tested (our own run), or Queued (not t
 <input id="tool-search" type="search" placeholder="Search tools, models, vendors…" aria-label="Search the directory" autocomplete="off">
 <kbd>⌘K</kbd></label></div>
 <div class="filters"><button class="on" data-f="all">All</button>{chips}</div>
+<h2 class="sr-only">All tools in the directory</h2>
 <div class="grid">{cards}</div>
 <h2>How to read this directory</h2>
 {md('''
