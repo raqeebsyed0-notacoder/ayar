@@ -1,0 +1,1062 @@
+{
+  "ok": false,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": false,
+    "errorCount": 1,
+    "warningCount": 9,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "invalid_parent_traversal_in_asset_path",
+        "severity": "error",
+        "message": "Found 7 asset path(s) traversing above the project root with \"../\" (../../assets/ (7)), resolved from the folder of the file that holds them. Render and preview clamp them to the project root or resolve them outside it, so they load a different file than written, or none.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "/home/euphoria/ayar/ops/brand/reels/hf/reels/cinema/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Point the path at a file inside the project: from compositions/scene.html, \"../assets/x.png\" and \"assets/x.png\" both reach the project's assets folder."
+      },
+      {
+        "code": "composition_file_too_large",
+        "severity": "warning",
+        "message": "This HTML composition file has 2365 lines. Smaller sub-compositions are easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "/home/euphoria/ayar/ops/brand/reels/hf/reels/cinema/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Split coherent scenes or layers into separate .html files under compositions/, then mount them from the parent with data-composition-src so each file stays small enough to inspect, revise, and validate independently."
+      },
+      {
+        "code": "timeline_track_too_dense",
+        "severity": "warning",
+        "message": "This HTML file has 7 timed elements. Smaller sub-compositions keep timelines easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "/home/euphoria/ayar/ops/brand/reels/hf/reels/cinema/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move coherent scene groups into separate .html files under compositions/ and mount them from the parent with data-composition-src so the timeline stays easier to inspect, revise, and validate."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"c-film\"> is a timeline element that contains nested <div id=\"film-inner\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#c-film",
+        "dataAttributes": {},
+        "sourceFile": "/home/euphoria/ayar/ops/brand/reels/hf/reels/cinema/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"c-film\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"c-grain\"> is a timeline element that contains nested <div id=\"grain\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#c-grain",
+        "dataAttributes": {},
+        "sourceFile": "/home/euphoria/ayar/ops/brand/reels/hf/reels/cinema/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"c-grain\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"c-frame\"> is a timeline element that contains nested <div>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#c-frame",
+        "dataAttributes": {},
+        "sourceFile": "/home/euphoria/ayar/ops/brand/reels/hf/reels/cinema/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"c-frame\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"c-b1\"> is a timeline element that contains nested <div id=\"b1\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#c-b1",
+        "dataAttributes": {},
+        "sourceFile": "/home/euphoria/ayar/ops/brand/reels/hf/reels/cinema/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"c-b1\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"c-b2\"> is a timeline element that contains nested <div id=\"b2\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#c-b2",
+        "dataAttributes": {},
+        "sourceFile": "/home/euphoria/ayar/ops/brand/reels/hf/reels/cinema/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"c-b2\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"c-b3\"> is a timeline element that contains nested <div id=\"b3\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#c-b3",
+        "dataAttributes": {},
+        "sourceFile": "/home/euphoria/ayar/ops/brand/reels/hf/reels/cinema/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"c-b3\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"c-b4\"> is a timeline element that contains nested <div id=\"b4\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#c-b4",
+        "dataAttributes": {},
+        "sourceFile": "/home/euphoria/ayar/ops/brand/reels/hf/reels/cinema/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"c-b4\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      }
+    ],
+    "filesScanned": 1
+  },
+  "runtime": {
+    "ok": false,
+    "errorCount": 16,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "http_error",
+        "severity": "error",
+        "message": "404 loading assets/gsap.min.js",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "cinema",
+          "data-start": "0",
+          "data-duration": "21.63",
+          "data-width": "1080",
+          "data-height": "1920"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:40215/assets/gsap.min.js"
+      },
+      {
+        "code": "console_error",
+        "severity": "error",
+        "message": "Refused to execute script from 'http://127.0.0.1:40215/assets/gsap.min.js' because its MIME type ('') is not executable, and strict MIME type checking is enabled.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "cinema",
+          "data-start": "0",
+          "data-duration": "21.63",
+          "data-width": "1080",
+          "data-height": "1920"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:40215/"
+      },
+      {
+        "code": "request_failed",
+        "severity": "error",
+        "message": "Failed to load assets/gsap.min.js: net::ERR_ABORTED",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "cinema",
+          "data-start": "0",
+          "data-duration": "21.63",
+          "data-width": "1080",
+          "data-height": "1920"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:40215/assets/gsap.min.js"
+      },
+      {
+        "code": "http_error",
+        "severity": "error",
+        "message": "404 loading assets/fonts/NotoKufiArabic-SemiBold.ttf",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "cinema",
+          "data-start": "0",
+          "data-duration": "21.63",
+          "data-width": "1080",
+          "data-height": "1920"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:40215/assets/fonts/NotoKufiArabic-SemiBold.ttf"
+      },
+      {
+        "code": "request_failed",
+        "severity": "error",
+        "message": "Failed to load assets/fonts/NotoKufiArabic-SemiBold.ttf: net::ERR_ABORTED",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "cinema",
+          "data-start": "0",
+          "data-duration": "21.63",
+          "data-width": "1080",
+          "data-height": "1920"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:40215/assets/fonts/NotoKufiArabic-SemiBold.ttf"
+      },
+      {
+        "code": "http_error",
+        "severity": "error",
+        "message": "404 loading assets/fonts/NotoKufiArabic-Regular.ttf",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "cinema",
+          "data-start": "0",
+          "data-duration": "21.63",
+          "data-width": "1080",
+          "data-height": "1920"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:40215/assets/fonts/NotoKufiArabic-Regular.ttf"
+      },
+      {
+        "code": "request_failed",
+        "severity": "error",
+        "message": "Failed to load assets/fonts/NotoKufiArabic-Regular.ttf: net::ERR_ABORTED",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "cinema",
+          "data-start": "0",
+          "data-duration": "21.63",
+          "data-width": "1080",
+          "data-height": "1920"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:40215/assets/fonts/NotoKufiArabic-Regular.ttf"
+      },
+      {
+        "code": "http_error",
+        "severity": "error",
+        "message": "404 loading assets/fonts/Questrial-Regular.ttf",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "cinema",
+          "data-start": "0",
+          "data-duration": "21.63",
+          "data-width": "1080",
+          "data-height": "1920"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:40215/assets/fonts/Questrial-Regular.ttf"
+      },
+      {
+        "code": "request_failed",
+        "severity": "error",
+        "message": "Failed to load assets/fonts/Questrial-Regular.ttf: net::ERR_ABORTED",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "cinema",
+          "data-start": "0",
+          "data-duration": "21.63",
+          "data-width": "1080",
+          "data-height": "1920"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:40215/assets/fonts/Questrial-Regular.ttf"
+      },
+      {
+        "code": "http_error",
+        "severity": "error",
+        "message": "404 loading assets/fonts/NotoKufiArabic-Bold.ttf",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "cinema",
+          "data-start": "0",
+          "data-duration": "21.63",
+          "data-width": "1080",
+          "data-height": "1920"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:40215/assets/fonts/NotoKufiArabic-Bold.ttf"
+      },
+      {
+        "code": "request_failed",
+        "severity": "error",
+        "message": "Failed to load assets/fonts/NotoKufiArabic-Bold.ttf: net::ERR_ABORTED",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "cinema",
+          "data-start": "0",
+          "data-duration": "21.63",
+          "data-width": "1080",
+          "data-height": "1920"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:40215/assets/fonts/NotoKufiArabic-Bold.ttf"
+      },
+      {
+        "code": "http_error",
+        "severity": "error",
+        "message": "404 loading assets/fonts/NotoKufiArabic-Medium.ttf",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "cinema",
+          "data-start": "0",
+          "data-duration": "21.63",
+          "data-width": "1080",
+          "data-height": "1920"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:40215/assets/fonts/NotoKufiArabic-Medium.ttf"
+      },
+      {
+        "code": "request_failed",
+        "severity": "error",
+        "message": "Failed to load assets/fonts/NotoKufiArabic-Medium.ttf: net::ERR_ABORTED",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "cinema",
+          "data-start": "0",
+          "data-duration": "21.63",
+          "data-width": "1080",
+          "data-height": "1920"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:40215/assets/fonts/NotoKufiArabic-Medium.ttf"
+      },
+      {
+        "code": "http_error",
+        "severity": "error",
+        "message": "404 loading assets/fonts/PlayfairDisplay-Black.ttf",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "cinema",
+          "data-start": "0",
+          "data-duration": "21.63",
+          "data-width": "1080",
+          "data-height": "1920"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:40215/assets/fonts/PlayfairDisplay-Black.ttf"
+      },
+      {
+        "code": "request_failed",
+        "severity": "error",
+        "message": "Failed to load assets/fonts/PlayfairDisplay-Black.ttf: net::ERR_ABORTED",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "cinema",
+          "data-start": "0",
+          "data-duration": "21.63",
+          "data-width": "1080",
+          "data-height": "1920"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:40215/assets/fonts/PlayfairDisplay-Black.ttf"
+      },
+      {
+        "code": "page_error",
+        "severity": "error",
+        "message": "Cannot read properties of undefined (reading 'timeline')",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "cinema",
+          "data-start": "0",
+          "data-duration": "21.63",
+          "data-width": "1080",
+          "data-height": "1920"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0
+      }
+    ]
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 10,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "container_overflow",
+        "severity": "warning",
+        "time": 1.202,
+        "selector": "#film-img",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 0,
+          "top": 420,
+          "right": 1080,
+          "bottom": 2340,
+          "width": 1080,
+          "height": 1920
+        },
+        "containerSelector": "#film-inner",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "bottom": 420
+        },
+        "dataAttributes": {
+          "data-hf-render-id": "film-img",
+          "data-hf-authored-opacity": ""
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 420,
+          "width": 1080,
+          "height": 1920
+        },
+        "firstSeen": 1.202,
+        "lastSeen": 20.428,
+        "occurrences": 9,
+        "heldMs": 0,
+        "times": [
+          1.202,
+          3.605,
+          6.008,
+          8.412,
+          10.815,
+          13.218,
+          15.622,
+          18.025,
+          20.428
+        ]
+      },
+      {
+        "selector": "#rec",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 674.34,
+          "y": 232,
+          "width": 213.66,
+          "height": 29
+        },
+        "time": 1.202,
+        "rect": {
+          "left": 674.34,
+          "top": 232,
+          "right": 888,
+          "bottom": 261,
+          "width": 213.66,
+          "height": 29
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "AYAR / FIELD",
+        "message": "<div> \"AYAR / FIELD\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 1.202,
+        "lastSeen": 20.428,
+        "occurrences": 9,
+        "heldMs": 0,
+        "times": [
+          1.202,
+          3.605,
+          6.008,
+          8.412,
+          10.815,
+          13.218,
+          15.622,
+          18.025,
+          20.428
+        ]
+      },
+      {
+        "selector": "#b1 > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 191.5,
+          "y": 913.97,
+          "width": 696.5,
+          "height": 126
+        },
+        "time": 1.202,
+        "rect": {
+          "left": 191.5,
+          "top": 913.97,
+          "right": 888,
+          "bottom": 1039.97,
+          "width": 696.5,
+          "height": 126
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "اللوحة تقيس الفصحى.",
+        "message": "<div> \"اللوحة تقيس الفصحى.\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 1.202,
+        "lastSeen": 1.202,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          1.202
+        ]
+      },
+      {
+        "selector": "#b1 > div:nth-of-type(3)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 488.3,
+          "y": 1043,
+          "width": 399.7,
+          "height": 29
+        },
+        "time": 1.202,
+        "rect": {
+          "left": 488.3,
+          "top": 1043,
+          "right": 888,
+          "bottom": 1072,
+          "width": 399.7,
+          "height": 29
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "THE BOARD SCORES MSA.",
+        "message": "<div> \"THE BOARD SCORES MSA.\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 1.202,
+        "lastSeen": 1.202,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          1.202
+        ]
+      },
+      {
+        "selector": "#b2 > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 167.75,
+          "y": 902.89,
+          "width": 720.25,
+          "height": 141
+        },
+        "time": 3.605,
+        "rect": {
+          "left": 167.75,
+          "top": 902.89,
+          "right": 888,
+          "bottom": 1043.89,
+          "width": 720.25,
+          "height": 141
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "عميلك يكتب بلهجته.",
+        "message": "<div> \"عميلك يكتب بلهجته.\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 3.605,
+        "lastSeen": 6.008,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          3.605,
+          6.008
+        ]
+      },
+      {
+        "selector": "#b2 > div:nth-of-type(3)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 302.31,
+          "y": 1043,
+          "width": 585.69,
+          "height": 29
+        },
+        "time": 3.605,
+        "rect": {
+          "left": 302.31,
+          "top": 1043,
+          "right": 888,
+          "bottom": 1072,
+          "width": 585.69,
+          "height": 29
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "YOUR CUSTOMER WRITES IN DIALECT.",
+        "message": "<div> \"YOUR CUSTOMER WRITES IN DIALECT.\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 3.605,
+        "lastSeen": 6.008,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          3.605,
+          6.008
+        ]
+      },
+      {
+        "selector": "#n1",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 748.55,
+          "y": 715.28,
+          "width": 102.45,
+          "height": 167
+        },
+        "time": 8.412,
+        "rect": {
+          "left": 748.55,
+          "top": 715.28,
+          "right": 851,
+          "bottom": 882.28,
+          "width": 102.45,
+          "height": 167
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "٠٪",
+        "message": "<div> \"٠٪\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 8.412,
+        "lastSeen": 13.218,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          8.412,
+          10.815,
+          13.218
+        ]
+      },
+      {
+        "selector": "#exhibit > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 672.3,
+          "y": 847.28,
+          "width": 178.7,
+          "height": 53
+        },
+        "time": 8.412,
+        "rect": {
+          "left": 672.3,
+          "top": 847.28,
+          "right": 851,
+          "bottom": 900.28,
+          "width": 178.7,
+          "height": 53
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "المتوسط العام",
+        "message": "<div> \"المتوسط العام\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 8.412,
+        "lastSeen": 13.218,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          8.412,
+          10.815,
+          13.218
+        ]
+      },
+      {
+        "selector": "#exhibit > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 768.17,
+          "y": 889.28,
+          "width": 82.83,
+          "height": 53
+        },
+        "time": 8.412,
+        "rect": {
+          "left": 768.17,
+          "top": 889.28,
+          "right": 851,
+          "bottom": 942.28,
+          "width": 82.83,
+          "height": 53
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "فصحى",
+        "message": "<span> \"فصحى\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 8.412,
+        "lastSeen": 13.218,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          8.412,
+          10.815,
+          13.218
+        ]
+      },
+      {
+        "selector": "#exhibit > div:nth-of-type(3)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 241.66,
+          "y": 972.28,
+          "width": 609.34,
+          "height": 98.36
+        },
+        "time": 8.412,
+        "rect": {
+          "left": 241.66,
+          "top": 972.28,
+          "right": 851,
+          "bottom": 1070.64,
+          "width": 609.34,
+          "height": 98.36
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "أفضل نموذج عربي في المتوسط العام، وأداؤه في الله",
+        "message": "<div> \"أفضل نموذج عربي في المتوسط العام، وأداؤه في الله\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 8.412,
+        "lastSeen": 13.218,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          8.412,
+          10.815,
+          13.218
+        ]
+      }
+    ],
+    "duration": 21.63,
+    "samples": [
+      1.202,
+      3.605,
+      6.008,
+      8.412,
+      10.815,
+      13.218,
+      15.622,
+      18.025,
+      20.428
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 10,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      1.202,
+      6.008,
+      10.815,
+      15.622,
+      20.428
+    ],
+    "checked": 20,
+    "passed": 20
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 4,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "dead_stretch",
+        "severity": "warning",
+        "message": "Nothing on screen changes for 3.11 s (0.00–3.11 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "seconds": 3.108,
+        "floorSeconds": 3,
+        "until": 3.108
+      },
+      {
+        "code": "film_silent",
+        "severity": "warning",
+        "message": "This 22 s film has no sound source (no <audio>, no <video> with sound): add a music bed and sounds on the visible actions unless the person asked for silence; see references/sound.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0
+      },
+      {
+        "code": "dead_stretch",
+        "severity": "warning",
+        "message": "Nothing on screen changes for 3.23 s (3.36–6.59 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 3.356,
+        "seconds": 3.232,
+        "floorSeconds": 3,
+        "until": 6.588
+      },
+      {
+        "code": "dead_stretch",
+        "severity": "warning",
+        "message": "Nothing on screen changes for 7.83 s (7.09–14.92 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 7.086,
+        "seconds": 7.831,
+        "floorSeconds": 3,
+        "until": 14.917
+      }
+    ],
+    "enabled": true,
+    "step": 0.12400000000000055,
+    "samples": 174
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 1,
+    "findings": [
+      {
+        "code": "audio_none",
+        "severity": "info",
+        "message": "The film has no sound: no clip in it plays audio.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0
+      }
+    ]
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

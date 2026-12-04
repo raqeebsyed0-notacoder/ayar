@@ -1,0 +1,37 @@
+[
+ {
+  "voice": "ar-SA-ZariyahNeural",
+  "label": "Saudi · Zariyah",
+  "file": "/home/euphoria/ayar/ops/brand/reels/out/voice-samples/ar-SA-ZariyahNeural.mp3",
+  "seconds": 12.7,
+  "mean_volume": "-21.8 dB"
+ },
+ {
+  "voice": "ar-AE-FatimaNeural",
+  "label": "Emirati · Fatima",
+  "file": "/home/euphoria/ayar/ops/brand/reels/out/voice-samples/ar-AE-FatimaNeural.mp3",
+  "seconds": 13.37,
+  "mean_volume": "-21.8 dB"
+ },
+ {
+  "voice": "ar-KW-NouraNeural",
+  "label": "Kuwaiti · Noura",
+  "file": "/home/euphoria/ayar/ops/brand/reels/out/voice-samples/ar-KW-NouraNeural.mp3",
+  "seconds": 12.1,
+  "mean_volume": "-21.8 dB"
+ },
+ {
+  "voice": "ar-QA-AmalNeural",
+  "label": "Qatari · Amal",
+  "file": "/home/euphoria/ayar/ops/brand/reels/out/voice-samples/ar-QA-AmalNeural.mp3",
+  "seconds": 11.71,
+  "mean_volume": "-22.4 dB"
+ },
+ {
+  "voice": "ar-BH-LailaNeural",
+  "label": "Bahraini · Laila",
+  "file": "/home/euphoria/ayar/ops/brand/reels/out/voice-samples/ar-BH-LailaNeural.mp3",
+  "seconds": 12.26,
+  "mean_volume": "-22.5 dB"
+ }
+]

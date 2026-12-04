@@ -1,0 +1,24 @@
+{
+  "built_on": "2026-12-03",
+  "seed": 20261203,
+  "inputs": {
+    "train_sub367.jsonl": 367,
+    "train.jsonl": 447,
+    "heldout80.jsonl": 80,
+    "eval.jsonl": 112
+  },
+  "duplicates_removed_in_pool": 448,
+  "pool_rows": 558,
+  "train_rows": 446,
+  "heldout_rows": 112,
+  "state_overlap_heldout_in_train": 0,
+  "train_label_distribution": {
+    "new": 372,
+    "old": 74
+  },
+  "heldout_label_distribution": {
+    "new": 93,
+    "old": 19
+  },
+  "note": "Local artifact only. No Kaggle dataset was pushed and no training was started."
+}

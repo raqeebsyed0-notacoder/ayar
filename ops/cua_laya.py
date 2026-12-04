@@ -14,7 +14,7 @@ No screenshots, no vision tokens: a compact numbered list of what is actually cl
 from __future__ import annotations
 import argparse, json, os, time, urllib.request
 
-LAYA = os.environ.get("LAYA_URL", "http://127.0.0.1:8010")
+LAYA = os.environ.get("LAYA_URL", "http://127.0.0.1:8020")
 CDP = os.environ.get("CDP_URL", "http://127.0.0.1:9333")
 
 # Compact, role-first extraction. Text is clipped because Laya's value is short decisions, and a

@@ -874,5 +874,50 @@
     "thread_id": null,
     "sent_at": "2026-12-03T06:25:49Z",
     "ok": true
+  },
+  {
+    "from": "raqeeb@euphoriaexperiences.com",
+    "to": [
+      "rym.bachouche@cntxt.tech"
+    ],
+    "cc": null,
+    "subject": "CNTXT AI: a question on Najdi accuracy",
+    "chars": 1387,
+    "status": 250,
+    "provider": "proton",
+    "message_id": "<179628034974.2056320.17574569143917055861@euphoriaexperiences.com>",
+    "thread_id": null,
+    "sent_at": "2026-12-03T06:45:52Z",
+    "ok": true
+  },
+  {
+    "from": "raqeeb@euphoriaexperiences.com",
+    "to": [
+      "lisiane_lenz@magnaai.com"
+    ],
+    "cc": null,
+    "subject": "Magna AI: a question on Najdi accuracy",
+    "chars": 1425,
+    "status": 250,
+    "provider": "proton",
+    "message_id": "<179628035237.2056364.15353634352419960909@euphoriaexperiences.com>",
+    "thread_id": null,
+    "sent_at": "2026-12-03T06:45:54Z",
+    "ok": true
+  },
+  {
+    "from": "raqeeb@euphoriaexperiences.com",
+    "to": [
+      "yasmin.alahmad@harmattan.ai"
+    ],
+    "cc": null,
+    "subject": "Harmattan AI: a question on Najdi accuracy",
+    "chars": 1448,
+    "status": 250,
+    "provider": "proton",
+    "message_id": "<179628035427.2056426.2417000058174394264@euphoriaexperiences.com>",
+    "thread_id": null,
+    "sent_at": "2026-12-03T06:45:56Z",
+    "ok": true
   }
 ]

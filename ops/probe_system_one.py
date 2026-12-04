@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Prove system-one (the marketplace plugin) talks to our own Laya on 127.0.0.1:8010."""
+"""Prove system-one (the marketplace plugin) talks to our own Laya on 127.0.0.1:8020."""
 import json, os, sys, pathlib
 plug = pathlib.Path("/home/euphoria/euphoria-v2/.hermes/profiles/dialectai/plugins/system-one")
 sys.path.insert(0, str(plug))

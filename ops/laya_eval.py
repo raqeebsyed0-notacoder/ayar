@@ -9,7 +9,7 @@ phrasings and prints accuracy + mean confidence, so the better prompt is chosen 
 from __future__ import annotations
 import json, sys, urllib.request
 
-BASE = "http://127.0.0.1:8010"
+BASE = "http://127.0.0.1:8020"
 
 REPLIES = [
     ("Thanks, this is interesting. Can you send the rate card and a call slot next week?", "asks a question"),

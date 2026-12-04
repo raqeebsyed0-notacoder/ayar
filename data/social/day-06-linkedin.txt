@@ -1,0 +1,8 @@
+سمعت الصوت المجاني يقرأ نجدي. هل يبان سعودي؟
+
+شغّلنا ٢١ مقطعاً بثلاثة أصوات مجانية على نصوص نجدية وحجازية وخليجية وعربيزي.
+
+تسمعه وتقول: سعودي، أو ما ينفع؟
+
+المصدر: معيار عيار v0.1 · ١ ديسمبر ٢٠٢٦
+https://ayar-orpin.vercel.app/ar/benchmark/?utm_source=linkedin&utm_medium=social&utm_campaign=dec26&utm_content=day06

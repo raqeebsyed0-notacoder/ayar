@@ -1,0 +1,8 @@
+خمس نتائج عن الذكاء الاصطناعي العربي في ٢٠٢٦.
+
+فجوة اللهجة، سقف تحت الستين في اللهجة، أخطاء صوت خليجي، اختبارات مترجمة، وشحّ بيانات.
+
+أي نتيجة منها غيّرت قرارك؟
+
+المصدر: معيار عيار v0.1 · ١ ديسمبر ٢٠٢٦
+https://ayar-orpin.vercel.app/ar/benchmark/?utm_source=linkedin&utm_medium=social&utm_campaign=dec26&utm_content=day26

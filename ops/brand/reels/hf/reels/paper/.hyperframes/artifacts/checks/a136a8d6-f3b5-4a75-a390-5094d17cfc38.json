@@ -1,0 +1,540 @@
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 8,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "composition_file_too_large",
+        "severity": "warning",
+        "message": "This HTML composition file has 2338 lines. Smaller sub-compositions are easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "/home/euphoria/ayar/ops/brand/reels/hf/reels/paper/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Split coherent scenes or layers into separate .html files under compositions/, then mount them from the parent with data-composition-src so each file stays small enough to inspect, revise, and validate independently."
+      },
+      {
+        "code": "timeline_track_too_dense",
+        "severity": "warning",
+        "message": "This HTML file has 6 timed elements. Smaller sub-compositions keep timelines easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "/home/euphoria/ayar/ops/brand/reels/hf/reels/paper/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move coherent scene groups into separate .html files under compositions/ and mount them from the parent with data-composition-src so the timeline stays easier to inspect, revise, and validate."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"c-ground\"> is a timeline element that contains nested <div id=\"paper\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#c-ground",
+        "dataAttributes": {},
+        "sourceFile": "/home/euphoria/ayar/ops/brand/reels/hf/reels/paper/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"c-ground\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"c-frame\"> is a timeline element that contains nested <div>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#c-frame",
+        "dataAttributes": {},
+        "sourceFile": "/home/euphoria/ayar/ops/brand/reels/hf/reels/paper/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"c-frame\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"c-b1\"> is a timeline element that contains nested <div id=\"b1\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#c-b1",
+        "dataAttributes": {},
+        "sourceFile": "/home/euphoria/ayar/ops/brand/reels/hf/reels/paper/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"c-b1\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"c-b2\"> is a timeline element that contains nested <div id=\"b2\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#c-b2",
+        "dataAttributes": {},
+        "sourceFile": "/home/euphoria/ayar/ops/brand/reels/hf/reels/paper/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"c-b2\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"c-b3\"> is a timeline element that contains nested <div id=\"b3\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#c-b3",
+        "dataAttributes": {},
+        "sourceFile": "/home/euphoria/ayar/ops/brand/reels/hf/reels/paper/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"c-b3\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"c-b4\"> is a timeline element that contains nested <div id=\"b4\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#c-b4",
+        "dataAttributes": {},
+        "sourceFile": "/home/euphoria/ayar/ops/brand/reels/hf/reels/paper/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"c-b4\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      }
+    ],
+    "filesScanned": 1
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "duration": 16,
+    "samples": [
+      0.889,
+      2.667,
+      4.444,
+      6.222,
+      8,
+      9.778,
+      11.556,
+      13.333,
+      15.111
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 0,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 8,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 2.73:1; WCAG AA requires 3:1.",
+        "text": "عميلك يكتب",
+        "fg": "rgb(232,131,106)",
+        "bg": "rgb(20,98,79)",
+        "ratio": 2.73,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(234,143,120)",
+        "large": true,
+        "selector": "div > div:nth-of-type(4) > div > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 120,
+          "y": 588.5625,
+          "width": 660,
+          "height": 53
+        },
+        "time": 4.444,
+        "times": [
+          4.444
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.08:1; WCAG AA requires 3:1.",
+        "text": "نفس النموذج · عمودان مختلفان",
+        "fg": "rgb(95,106,100)",
+        "bg": "rgb(54,120,103)",
+        "ratio": 1.08,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(194,198,195)",
+        "large": true,
+        "selector": "div > div:nth-of-type(5) > div > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 120,
+          "y": 582.796875,
+          "width": 660,
+          "height": 53
+        },
+        "time": 11.556,
+        "times": [
+          11.556
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 2.09:1; WCAG AA requires 3:1.",
+        "text": "متوسط الدقةفصحى",
+        "fg": "rgb(51,64,59)",
+        "bg": "rgb(54,120,103)",
+        "ratio": 2.09,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(194,198,197)",
+        "large": true,
+        "selector": "div > div:nth-of-type(5) > div > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 476.5,
+          "y": 775.390625,
+          "width": 303.5,
+          "height": 84
+        },
+        "time": 11.556,
+        "times": [
+          11.556
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.08:1; WCAG AA requires 3:1.",
+        "text": "فصحى",
+        "fg": "rgb(95,106,100)",
+        "bg": "rgb(54,120,103)",
+        "ratio": 1.08,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(194,198,195)",
+        "large": true,
+        "selector": "div > div:nth-of-type(5) > div > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > span",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 476.5,
+          "y": 817.390625,
+          "width": 303.5,
+          "height": 42
+        },
+        "time": 11.556,
+        "times": [
+          11.556
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.03:1; WCAG AA requires 3:1.",
+        "text": "٥١٫٠٪",
+        "fg": "rgb(180,72,44)",
+        "bg": "rgb(54,120,103)",
+        "ratio": 1.03,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(228,188,178)",
+        "large": true,
+        "selector": "div > div:nth-of-type(5) > div > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(1) > span",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 191.953125,
+          "y": 626.796875,
+          "width": 231.546875,
+          "height": 167
+        },
+        "time": 11.556,
+        "times": [
+          11.556
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 2.09:1; WCAG AA requires 3:1.",
+        "text": "اللهجة الخليجيةتقريباً · مقياس اللهجة",
+        "fg": "rgb(51,64,59)",
+        "bg": "rgb(54,120,103)",
+        "ratio": 2.09,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(194,198,197)",
+        "large": true,
+        "selector": "div > div:nth-of-type(5) > div > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 120,
+          "y": 775.390625,
+          "width": 303.5,
+          "height": 84
+        },
+        "time": 11.556,
+        "times": [
+          11.556
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.08:1; WCAG AA requires 3:1.",
+        "text": "تقريباً · مقياس اللهجة",
+        "fg": "rgb(95,106,100)",
+        "bg": "rgb(54,120,103)",
+        "ratio": 1.08,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(194,198,195)",
+        "large": true,
+        "selector": "div > div:nth-of-type(5) > div > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(2) > span",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 120,
+          "y": 817.390625,
+          "width": 303.5,
+          "height": 42
+        },
+        "time": 11.556,
+        "times": [
+          11.556
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 2.09:1; WCAG AA requires 3:1.",
+        "text": "الفارق −٢٤٫٤ نقطة بين العمودين.",
+        "fg": "rgb(51,64,59)",
+        "bg": "rgb(54,120,103)",
+        "ratio": 2.09,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(194,198,197)",
+        "large": true,
+        "selector": "div > div:nth-of-type(5) > div > div:nth-of-type(3)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 120,
+          "y": 887.390625,
+          "width": 660,
+          "height": 65.796875
+        },
+        "time": 11.556,
+        "times": [
+          11.556
+        ]
+      }
+    ],
+    "enabled": true,
+    "samples": [
+      0.889,
+      4.444,
+      8,
+      11.556,
+      15.111
+    ],
+    "checked": 27,
+    "passed": 19
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 2,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "film_silent",
+        "severity": "warning",
+        "message": "This 16 s film has no sound source (no <audio>, no <video> with sound): add a music bed and sounds on the visible actions unless the person asked for silence; see references/sound.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "The film's last line \"المصدر: معيار عيار v0.1 · ١ ديسمبر ٢٠٢٦\" (7 words) is on screen 1.73 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+        "text": "المصدر: معيار عيار v0.1 · ١ ديسمبر ٢٠٢٦",
+        "selector": "div.sig-src",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 281.81,
+          "y": 1121.93,
+          "width": 498.19,
+          "height": 53
+        },
+        "time": 14.273,
+        "words": 7,
+        "seconds": 1.73,
+        "floorSeconds": 2,
+        "measured": [
+          {
+            "time": 14,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 14.125,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 14.25,
+            "opacity": 0.39,
+            "heightPx": 53
+          },
+          {
+            "time": 14.375,
+            "opacity": 0.78,
+            "heightPx": 53
+          },
+          {
+            "time": 14.5,
+            "opacity": 0.95,
+            "heightPx": 53
+          },
+          {
+            "time": 14.625,
+            "opacity": 0.99,
+            "heightPx": 53
+          },
+          {
+            "time": 14.75,
+            "opacity": 1,
+            "heightPx": 53
+          },
+          {
+            "time": 15.5,
+            "opacity": 1,
+            "heightPx": 53
+          },
+          {
+            "time": 15.625,
+            "opacity": 1,
+            "heightPx": 53
+          },
+          {
+            "time": 15.75,
+            "opacity": 1,
+            "heightPx": 53
+          },
+          {
+            "time": 15.875,
+            "opacity": 1,
+            "heightPx": 53
+          }
+        ]
+      }
+    ],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 128
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 1,
+    "findings": [
+      {
+        "code": "audio_none",
+        "severity": "info",
+        "message": "The film has no sound: no clip in it plays audio.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0
+      }
+    ]
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

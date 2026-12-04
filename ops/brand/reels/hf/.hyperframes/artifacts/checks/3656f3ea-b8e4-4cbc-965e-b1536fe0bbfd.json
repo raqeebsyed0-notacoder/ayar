@@ -1,0 +1,1158 @@
+{
+  "ok": false,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": false,
+    "errorCount": 1,
+    "warningCount": 9,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "composition_file_too_large",
+        "severity": "warning",
+        "message": "This HTML composition file has 2380 lines. Smaller sub-compositions are easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "/home/euphoria/ayar/ops/brand/reels/hf/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Split coherent scenes or layers into separate .html files under compositions/, then mount them from the parent with data-composition-src so each file stays small enough to inspect, revise, and validate independently."
+      },
+      {
+        "code": "timeline_track_too_dense",
+        "severity": "warning",
+        "message": "This HTML file has 7 timed elements. Smaller sub-compositions keep timelines easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "/home/euphoria/ayar/ops/brand/reels/hf/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move coherent scene groups into separate .html files under compositions/ and mount them from the parent with data-composition-src so the timeline stays easier to inspect, revise, and validate."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"c-film\"> is a timeline element that contains nested <div id=\"film-inner\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#c-film",
+        "dataAttributes": {},
+        "sourceFile": "/home/euphoria/ayar/ops/brand/reels/hf/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"c-film\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"c-grain\"> is a timeline element that contains nested <div id=\"grain\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#c-grain",
+        "dataAttributes": {},
+        "sourceFile": "/home/euphoria/ayar/ops/brand/reels/hf/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"c-grain\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"c-frame\"> is a timeline element that contains nested <div id=\"frame\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#c-frame",
+        "dataAttributes": {},
+        "sourceFile": "/home/euphoria/ayar/ops/brand/reels/hf/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"c-frame\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"c-b1\"> is a timeline element that contains nested <div id=\"b1\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#c-b1",
+        "dataAttributes": {},
+        "sourceFile": "/home/euphoria/ayar/ops/brand/reels/hf/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"c-b1\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"c-b2\"> is a timeline element that contains nested <div id=\"b2\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#c-b2",
+        "dataAttributes": {},
+        "sourceFile": "/home/euphoria/ayar/ops/brand/reels/hf/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"c-b2\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"c-b3\"> is a timeline element that contains nested <div id=\"b3\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#c-b3",
+        "dataAttributes": {},
+        "sourceFile": "/home/euphoria/ayar/ops/brand/reels/hf/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"c-b3\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"c-b4\"> is a timeline element that contains nested <div id=\"b4\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#c-b4",
+        "dataAttributes": {},
+        "sourceFile": "/home/euphoria/ayar/ops/brand/reels/hf/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"c-b4\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "multiple_root_compositions",
+        "severity": "error",
+        "message": "Multiple root-level HTML files with data-composition-id: cinema.html, index.html, instrument.html, kinetic.html. The runtime may discover both as entry points, causing duplicate audio playback.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "A project should have exactly one root index.html with data-composition-id. Remove or rename extra files."
+      }
+    ],
+    "filesScanned": 1
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "Invalid property text set to  Missing plugin? gsap.registerPlugin()",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "cinema",
+          "data-start": "0",
+          "data-duration": "21.63",
+          "data-width": "1080",
+          "data-height": "1920"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:33559/",
+        "line": 50
+      }
+    ]
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 18,
+    "infoCount": 1,
+    "findings": [
+      {
+        "selector": "#rec",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 91,
+          "y": 64,
+          "width": 146.03,
+          "height": 18
+        },
+        "time": 1.202,
+        "rect": {
+          "left": 91,
+          "top": 64,
+          "right": 237.03,
+          "bottom": 82,
+          "width": 146.03,
+          "height": 18
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "AYAR / FIELD",
+        "message": "<div> \"AYAR / FIELD\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 1.202,
+        "lastSeen": 20.428,
+        "occurrences": 9,
+        "heldMs": 0,
+        "times": [
+          1.202,
+          3.605,
+          6.008,
+          8.412,
+          10.815,
+          13.218,
+          15.622,
+          18.025,
+          20.428
+        ]
+      },
+      {
+        "selector": "#tc",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 895.41,
+          "y": 64,
+          "width": 114.59,
+          "height": 18
+        },
+        "time": 1.202,
+        "rect": {
+          "left": 895.41,
+          "top": 64,
+          "right": 1010,
+          "bottom": 82,
+          "width": 114.59,
+          "height": 18
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "09:16 · 30P",
+        "message": "<div> \"09:16 · 30P\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 1.202,
+        "lastSeen": 20.428,
+        "occurrences": 9,
+        "heldMs": 0,
+        "times": [
+          1.202,
+          3.605,
+          6.008,
+          8.412,
+          10.815,
+          13.218,
+          15.622,
+          18.025,
+          20.428
+        ]
+      },
+      {
+        "selector": "#b1 > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 229.08,
+          "y": 1320.92,
+          "width": 780.92,
+          "height": 141
+        },
+        "time": 1.202,
+        "rect": {
+          "left": 229.08,
+          "top": 1320.92,
+          "right": 1010,
+          "bottom": 1461.92,
+          "width": 780.92,
+          "height": 141
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "اللوحة تقيس الفصحى.",
+        "message": "<div> \"اللوحة تقيس الفصحى.\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 1.202,
+        "lastSeen": 1.202,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          1.202
+        ]
+      },
+      {
+        "selector": "#b1 > div:nth-of-type(3)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 652.69,
+          "y": 1466,
+          "width": 357.31,
+          "height": 24
+        },
+        "time": 1.202,
+        "rect": {
+          "left": 652.69,
+          "top": 1466,
+          "right": 1010,
+          "bottom": 1490,
+          "width": 357.31,
+          "height": 24
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "THE BOARD SCORES MSA.",
+        "message": "<div> \"THE BOARD SCORES MSA.\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 1.202,
+        "lastSeen": 1.202,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          1.202
+        ]
+      },
+      {
+        "selector": "#b2 > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 172.95,
+          "y": 1306.23,
+          "width": 837.05,
+          "height": 163
+        },
+        "time": 3.605,
+        "rect": {
+          "left": 172.95,
+          "top": 1306.23,
+          "right": 1010,
+          "bottom": 1469.23,
+          "width": 837.05,
+          "height": 163
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "عميلك يكتب بلهجته.",
+        "message": "<div> \"عميلك يكتب بلهجته.\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 3.605,
+        "lastSeen": 6.008,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          3.605,
+          6.008
+        ]
+      },
+      {
+        "selector": "#b2 > div:nth-of-type(3)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 484.73,
+          "y": 1469.9,
+          "width": 525.27,
+          "height": 24
+        },
+        "time": 3.605,
+        "rect": {
+          "left": 484.73,
+          "top": 1469.9,
+          "right": 1010,
+          "bottom": 1493.9,
+          "width": 525.27,
+          "height": 24
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "YOUR CUSTOMER WRITES IN DIALECT.",
+        "message": "<div> \"YOUR CUSTOMER WRITES IN DIALECT.\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 3.605,
+        "lastSeen": 6.008,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          3.605,
+          6.008
+        ]
+      },
+      {
+        "selector": "#exhibit > div:nth-of-type(1) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 859.05,
+          "y": 1028.53,
+          "width": 103.95,
+          "height": 18
+        },
+        "time": 8.412,
+        "rect": {
+          "left": 859.05,
+          "top": 1028.53,
+          "right": 963,
+          "bottom": 1046.53,
+          "width": 103.95,
+          "height": 18
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "من قياس عيار",
+        "message": "<div> \"من قياس عيار\" is outside the safe area: TikTok (right edge), YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 8.412,
+        "lastSeen": 13.218,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          8.412,
+          10.815,
+          13.218
+        ]
+      },
+      {
+        "selector": "#exhibit > div:nth-of-type(1) > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 117,
+          "y": 1030.03,
+          "width": 93.09,
+          "height": 15
+        },
+        "time": 8.412,
+        "rect": {
+          "left": 117,
+          "top": 1030.03,
+          "right": 210.09,
+          "bottom": 1045.03,
+          "width": 93.09,
+          "height": 15
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "2026.12.01",
+        "message": "<div> \"2026.12.01\" is outside the safe area: TikTok (left edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 8.412,
+        "lastSeen": 13.218,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          8.412,
+          10.815,
+          13.218
+        ]
+      },
+      {
+        "selector": "#n1",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 668.31,
+          "y": 1049.53,
+          "width": 294.69,
+          "height": 213
+        },
+        "time": 8.412,
+        "rect": {
+          "left": 668.31,
+          "top": 1049.53,
+          "right": 963,
+          "bottom": 1262.53,
+          "width": 294.69,
+          "height": 213
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "٦٨٫٩٪",
+        "message": "<div> \"٦٨٫٩٪\" is outside the safe area: TikTok (right and bottom edges), Instagram Reels (bottom edge), YouTube Shorts (right and bottom edges).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 8.412,
+        "lastSeen": 13.218,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          8.412,
+          10.815,
+          13.218
+        ]
+      },
+      {
+        "selector": "#exhibit > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 803.44,
+          "y": 1221.53,
+          "width": 159.56,
+          "height": 47
+        },
+        "time": 8.412,
+        "rect": {
+          "left": 803.44,
+          "top": 1221.53,
+          "right": 963,
+          "bottom": 1268.53,
+          "width": 159.56,
+          "height": 47
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "المتوسط العام",
+        "message": "<div> \"المتوسط العام\" is outside the safe area: TikTok (right and bottom edges), Instagram Reels (bottom edge), YouTube Shorts (right and bottom edges).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 8.412,
+        "lastSeen": 13.218,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          8.412,
+          10.815,
+          13.218
+        ]
+      },
+      {
+        "selector": "#exhibit > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 889.05,
+          "y": 1259.03,
+          "width": 73.95,
+          "height": 47
+        },
+        "time": 8.412,
+        "rect": {
+          "left": 889.05,
+          "top": 1259.03,
+          "right": 963,
+          "bottom": 1306.03,
+          "width": 73.95,
+          "height": 47
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "فصحى",
+        "message": "<span> \"فصحى\" is outside the safe area: TikTok (right and bottom edges), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 8.412,
+        "lastSeen": 13.218,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          8.412,
+          10.815,
+          13.218
+        ]
+      },
+      {
+        "selector": "#n2",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 200.81,
+          "y": 1049.53,
+          "width": 294.69,
+          "height": 213
+        },
+        "time": 8.412,
+        "rect": {
+          "left": 200.81,
+          "top": 1049.53,
+          "right": 495.5,
+          "bottom": 1262.53,
+          "width": 294.69,
+          "height": 213
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "٣٥٫١٪",
+        "message": "<div> \"٣٥٫١٪\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 8.412,
+        "lastSeen": 13.218,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          8.412,
+          10.815,
+          13.218
+        ]
+      },
+      {
+        "selector": "#exhibit > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 326.73,
+          "y": 1221.53,
+          "width": 168.77,
+          "height": 47
+        },
+        "time": 8.412,
+        "rect": {
+          "left": 326.73,
+          "top": 1221.53,
+          "right": 495.5,
+          "bottom": 1268.53,
+          "width": 168.77,
+          "height": 47
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "اللهجة الخليجية",
+        "message": "<div> \"اللهجة الخليجية\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 8.412,
+        "lastSeen": 13.218,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          8.412,
+          10.815,
+          13.218
+        ]
+      },
+      {
+        "selector": "#exhibit > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(2) > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 335.52,
+          "y": 1259.03,
+          "width": 159.98,
+          "height": 47
+        },
+        "time": 8.412,
+        "rect": {
+          "left": 335.52,
+          "top": 1259.03,
+          "right": 495.5,
+          "bottom": 1306.03,
+          "width": 159.98,
+          "height": 47
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "مقياس اللهجة",
+        "message": "<span> \"مقياس اللهجة\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 8.412,
+        "lastSeen": 13.218,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          8.412,
+          10.815,
+          13.218
+        ]
+      },
+      {
+        "selector": "#exhibit > div:nth-of-type(3)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 176.7,
+          "y": 1351.53,
+          "width": 786.3,
+          "height": 95.74
+        },
+        "time": 8.412,
+        "rect": {
+          "left": 176.7,
+          "top": 1351.53,
+          "right": 963,
+          "bottom": 1447.27,
+          "width": 786.3,
+          "height": 95.74
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "أفضل نموذج عربي في المتوسط العام، وأداؤه في الله",
+        "message": "<div> \"أفضل نموذج عربي في المتوسط العام، وأداؤه في الله\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 8.412,
+        "lastSeen": 13.218,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          8.412,
+          10.815,
+          13.218
+        ]
+      },
+      {
+        "selector": "#exhibit > div:nth-of-type(4)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 386.3,
+          "y": 1460,
+          "width": 576.7,
+          "height": 19
+        },
+        "time": 8.412,
+        "rect": {
+          "left": 386.3,
+          "top": 1460,
+          "right": 963,
+          "bottom": 1479,
+          "width": 576.7,
+          "height": 19
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "BEST OVERALL AVERAGE. IN DIALECT, CLOSE TO A GUE",
+        "message": "<div> \"BEST OVERALL AVERAGE. IN DIALECT, CLOSE TO A GUE\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 8.412,
+        "lastSeen": 13.218,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          8.412,
+          10.815,
+          13.218
+        ]
+      },
+      {
+        "selector": "#b4 > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 175.58,
+          "y": 791,
+          "width": 728.83,
+          "height": 269.8
+        },
+        "time": 18.025,
+        "rect": {
+          "left": 175.58,
+          "top": 791,
+          "right": 904.41,
+          "bottom": 1060.8,
+          "width": 728.83,
+          "height": 269.8
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "أي لهجة تكتب بها رسائل عملائك؟",
+        "message": "<div> \"أي لهجة تكتب بها رسائل عملائك؟\" is outside the safe area: TikTok (right edge), YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 18.025,
+        "lastSeen": 20.428,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          18.025,
+          20.428
+        ]
+      },
+      {
+        "selector": "#b4 > div:nth-of-type(3)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 178.88,
+          "y": 1067.59,
+          "width": 722.25,
+          "height": 23
+        },
+        "time": 18.025,
+        "rect": {
+          "left": 178.88,
+          "top": 1067.59,
+          "right": 901.13,
+          "bottom": 1090.59,
+          "width": 722.25,
+          "height": 23
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "WHICH DIALECT DO YOUR CUSTOMER MESSAGES USE?",
+        "message": "<div> \"WHICH DIALECT DO YOUR CUSTOMER MESSAGES USE?\" is outside the safe area: TikTok (right edge), YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 18.025,
+        "lastSeen": 20.428,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          18.025,
+          20.428
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 1.202,
+        "selector": "#film-img",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -6.76,
+          "top": 414.68,
+          "right": 1081.66,
+          "bottom": 2349.65,
+          "width": 1088.42,
+          "height": 1934.98
+        },
+        "containerSelector": "#film-inner",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": -6.76,
+          "top": -8.6,
+          "right": 1081.66,
+          "bottom": 1926.38,
+          "width": 1088.42,
+          "height": 1934.98
+        },
+        "overflow": {
+          "bottom": 423.27
+        },
+        "dataAttributes": {
+          "data-hf-render-id": "film-img",
+          "data-hf-authored-opacity": ""
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -6.76,
+          "y": 414.68,
+          "width": 1088.42,
+          "height": 1934.98
+        },
+        "firstSeen": 1.202,
+        "lastSeen": 20.428,
+        "occurrences": 9,
+        "heldMs": 0,
+        "times": [
+          1.202,
+          3.605,
+          6.008,
+          8.412,
+          10.815,
+          13.218,
+          15.622,
+          18.025,
+          20.428
+        ]
+      }
+    ],
+    "duration": 21.63,
+    "samples": [
+      1.202,
+      3.605,
+      6.008,
+      8.412,
+      10.815,
+      13.218,
+      15.622,
+      18.025,
+      20.428
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 19,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 4.07:1; WCAG AA requires 4.5:1.",
+        "text": "2026.12.01",
+        "fg": "rgb(113,118,110)",
+        "bg": "rgb(8,19,15)",
+        "ratio": 4.07,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(121,126,118)",
+        "large": false,
+        "selector": "div > div:nth-of-type(6) > div > div > div:nth-of-type(1) > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 117,
+          "y": 1030.03125,
+          "width": 93.09375,
+          "height": 15
+        },
+        "time": 10.815,
+        "times": [
+          10.815
+        ]
+      }
+    ],
+    "enabled": true,
+    "samples": [
+      1.202,
+      6.008,
+      10.815,
+      15.622,
+      20.428
+    ],
+    "checked": 24,
+    "passed": 23
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 3,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "first_frame_empty",
+        "severity": "warning",
+        "message": "Frame 0 is covered by #c-film: an opaque element over the canvas hides every other clip, and the first frame is the thumbnail on social players. Move it below the content; see canvas_covered.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0
+      },
+      {
+        "code": "film_silent",
+        "severity": "warning",
+        "message": "This 22 s film has no sound source (no <audio>, no <video> with sound): add a music bed and sounds on the visible actions unless the person asked for silence; see references/sound.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 13 text elements stay under it for 0.5 s or more, the smallest \"2026.12.01\" at 15 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "2026.12.01",
+        "selector": "#exhibit > div:nth-of-type(1) > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 117,
+          "y": 1035.66,
+          "width": 93.09,
+          "height": 15
+        },
+        "time": 7.334,
+        "times": [
+          0.373,
+          0.497,
+          0.497,
+          3.481,
+          7.334,
+          7.334,
+          7.334,
+          7.334,
+          7.334,
+          7.334,
+          7.334,
+          7.334,
+          15.912
+        ],
+        "fontPx": 15,
+        "floorPx": 28,
+        "seconds": 7.459,
+        "elements": [
+          {
+            "selector": "#exhibit > div:nth-of-type(1) > div:nth-of-type(2)",
+            "text": "2026.12.01",
+            "fontPx": 15,
+            "time": 7.334,
+            "seconds": 7.459
+          },
+          {
+            "selector": "#rec",
+            "text": "AYAR / FIELD",
+            "fontPx": 17,
+            "time": 0.497,
+            "seconds": 21.133
+          },
+          {
+            "selector": "#tc",
+            "text": "09:16 · 30P",
+            "fontPx": 17,
+            "time": 0.497,
+            "seconds": 21.133
+          },
+          {
+            "selector": "#exhibit > div:nth-of-type(1) > div:nth-of-type(1)",
+            "text": "من قياس عيار",
+            "fontPx": 17,
+            "time": 7.334,
+            "seconds": 7.459
+          },
+          {
+            "selector": "#exhibit > div:nth-of-type(4)",
+            "text": "BEST OVERALL AVERAGE. IN DIALECT, CLOSE TO A GUESS.",
+            "fontPx": 18,
+            "time": 7.334,
+            "seconds": 7.459
+          },
+          {
+            "selector": "#b4 > div:nth-of-type(3)",
+            "text": "WHICH DIALECT DO YOUR CUSTOMER MESSAGES USE?",
+            "fontPx": 21.84,
+            "time": 15.912,
+            "seconds": 5.593
+          },
+          {
+            "selector": "#b1 > div:nth-of-type(3)",
+            "text": "THE BOARD SCORES MSA.",
+            "fontPx": 23,
+            "time": 0.373,
+            "seconds": 2.734
+          },
+          {
+            "selector": "#b2 > div:nth-of-type(3)",
+            "text": "YOUR CUSTOMER WRITES IN DIALECT.",
+            "fontPx": 23,
+            "time": 3.481,
+            "seconds": 3.231
+          },
+          {
+            "selector": "#exhibit > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2)",
+            "text": "المتوسط العام",
+            "fontPx": 25,
+            "time": 7.334,
+            "seconds": 7.459
+          },
+          {
+            "selector": "#exhibit > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > span:nth-of-type(1)",
+            "text": "فصحى",
+            "fontPx": 25,
+            "time": 7.334,
+            "seconds": 7.459
+          },
+          {
+            "selector": "#exhibit > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(2)",
+            "text": "اللهجة الخليجية",
+            "fontPx": 25,
+            "time": 7.334,
+            "seconds": 7.459
+          },
+          {
+            "selector": "#exhibit > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(2) > span:nth-of-type(1)",
+            "text": "مقياس اللهجة",
+            "fontPx": 25,
+            "time": 7.334,
+            "seconds": 7.459
+          },
+          {
+            "selector": "#exhibit > div:nth-of-type(3)",
+            "text": "أفضل نموذج عربي في المتوسط العام، وأداؤه في اللهجة قريب من التخمين.",
+            "fontPx": 27,
+            "time": 7.334,
+            "seconds": 7.459
+          }
+        ]
+      }
+    ],
+    "enabled": true,
+    "step": 0.12400000000000055,
+    "samples": 174
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 1,
+    "findings": [
+      {
+        "code": "audio_none",
+        "severity": "info",
+        "message": "The film has no sound: no clip in it plays audio.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0
+      }
+    ]
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

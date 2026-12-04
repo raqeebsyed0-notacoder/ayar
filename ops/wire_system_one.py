@@ -16,7 +16,7 @@ entry = entries.setdefault("system-one", {})
 entry.setdefault("settings", {})
 entry["settings"].update({
     "provider": "local",                    # self-hosted System One server, not Ollama's port
-    "base_url": "http://127.0.0.1:8010",    # our Laya (Jev /v1/systemone contract)
+    "base_url": "http://127.0.0.1:8020",    # our Laya (Jev /v1/systemone contract)
     "model_name": "laya",
     "usd_per_mtok": 0,                      # free: it runs on this host
     "total_cap_usd": 0,                     # 0 = refuse every call ... so keep a real cap instead

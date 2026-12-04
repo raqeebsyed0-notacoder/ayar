@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Laya client — the local decision model that answers choice / score / noul.
 
-Laya (convaiinnovations/laya) runs on this host at 127.0.0.1:8010 and speaks the TypeSafe Jev
+Laya (convaiinnovations/laya) runs on this host at 127.0.0.1:8020 and speaks the TypeSafe Jev
 ``/v1/systemone`` wire protocol, so anything written for Jev works unchanged. It is not a chat
 model: it does not write prose. It decides. That is what makes it cheap enough to call on every
 message, every draft and every classification.
@@ -16,7 +16,7 @@ message, every draft and every classification.
 from __future__ import annotations
 import argparse, json, os, pathlib, sys, urllib.error, urllib.request
 
-BASE = os.environ.get("LAYA_URL", "http://127.0.0.1:8010")
+BASE = os.environ.get("LAYA_URL", "http://127.0.0.1:8020")
 KEY = os.environ.get("LAYA_API_KEY", "")
 
 

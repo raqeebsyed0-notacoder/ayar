@@ -8,7 +8,7 @@ works unchanged — Jev and Laya share the same decision contract, which is why 
 
 | | |
 |---|---|
-| Endpoint | `http://127.0.0.1:8010` (`LAYA_PORT`, `LAYA_HOST`) |
+| Endpoint | `http://127.0.0.1:8020` (`LAYA_PORT`, `LAYA_HOST`) |
 | Health | `GET /health` → status, loaded checkpoints, **device** |
 | Decide | `POST /v1/systemone` with `{state, questions}` |
 | Batch | `POST /v1/systemone/batch` |
@@ -108,7 +108,7 @@ Until the reply is read and the row labelled, `compact` has nothing to emit and 
 
 | Plugin | What it is | Fit for Ayar |
 |---|---|---|
-| **`system-one`** (salismt) | Provider-neutral System One client: one `system_one` tool for noul / choice / score / extraction, per-model limits checked first, total/daily/per-call spend caps from a local ledger, bundled skill on writing questions. Explicitly supports **Laya in Ollama** and "any endpoint that implements the System One contract". | **Best fit.** Our Laya at `127.0.0.1:8010` is exactly that contract, so it becomes a typed tool with caps instead of the hand-rolled client, for every profile. Self-hosted = free. |
+| **`system-one`** (salismt) | Provider-neutral System One client: one `system_one` tool for noul / choice / score / extraction, per-model limits checked first, total/daily/per-call spend caps from a local ledger, bundled skill on writing questions. Explicitly supports **Laya in Ollama** and "any endpoint that implements the System One contract". | **Best fit.** Our Laya at `127.0.0.1:8020` is exactly that contract, so it becomes a typed tool with caps instead of the hand-rolled client, for every profile. Self-hosted = free. |
 | `nerve` (keeltrace) | Supervisory nervous system: Jev/Laya/OpenJev/SystemOne/D1 backends, kanban supervision, context governance. | Laya is a supported local backend, but the default sends every turn's prompt to **hosted** Jev on your key — spends credits per turn. Hold until revenue. |
 | `jev-judge` (DoGMaTiiC) | Pre-tool gate on terminal/write_file/patch, shadow by default. | Sends redacted tool args to TypeSafe/OpenRouter → a cloud call per judged tool use. Not under zero-spend. |
 | `rails` (grimmjoww) | Local d1-3B guardrail on 127.0.0.1, holds money/email actions until authorized. | Local-only and no third-party calls, but wants its own 3B server on a card already shared. Optional later. |
@@ -129,7 +129,7 @@ Settings (written through `atomic_config_write`, `ops/wire_system_one.py`):
 | key | value | why |
 |---|---|---|
 | `provider` | `local` | a self-hosted System One server, not Ollama's 11434 |
-| `base_url` | `http://127.0.0.1:8010` | our Laya |
+| `base_url` | `http://127.0.0.1:8020` | our Laya |
 | `model_name` | `laya` | |
 | `usd_per_mtok` | `0` | it runs on this host |
 | `total/daily/per_call_cap_usd` | `-1` | the plugin reads **0 as "block every call"**; local calls cost nothing so there is nothing to cap |

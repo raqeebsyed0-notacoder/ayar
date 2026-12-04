@@ -12,7 +12,10 @@ decision task, not an instruction-tuning task, and that changes the whole plan.
 | Base accuracy, 3-way voice | 0.50 | same |
 | Labelled decisions in our possession | **68** | `python3 ops/laya_dataset.py --stats` |
 | Training code in the installed package | **none** | `.venv-laya/lib/python3.12/site-packages/laya/` has no `train`, `sft`, `finetune` module and no `laya-train` entry point |
-| Kaggle CLI / token on this host | **absent** | `command -v kaggle` → nothing, `~/.kaggle/kaggle.json` → nothing |
+| Kaggle CLI | **installed, not on PATH** | `/home/euphoria/.venv-ops/bin/kaggle` (2.2.4) |
+| Kaggle credential | **present since 2026-12-02** | `/home/euphoria/.kaggle/access_token` (mode 600) |
+| Kaggle kernel | **live, private, GPU** | `raqeebsyed/laya-finetune-euphoria-ops`, T4, datasets `euphoria-laya-rung1` + `euphoria-ops-taste-pairs` |
+| Last run | **ran, result invalid** | `data/laya/out/rung2b`, before 0.675, after 1.0, ECE 0.045, but 42.2% train/held-out overlap |
 
 ## The three real blockers
 
@@ -22,8 +25,10 @@ decision task, not an instruction-tuning task, and that changes the whole plan.
 2. **68 rows is not a dataset.** At 0.62 accuracy on 8 samples, the honest read is that the model
    is guessing well rather than reasoning. A fine-tune needs ~200+ rows per task with ≥30 per class,
    or the result will be a model that memorises 68 answers and generalises worse than the base.
-3. **Kaggle is not wired.** No CLI, no API token. A Kaggle GPU run also needs the dataset pushed
-   there and the trained artifact pulled back.
+3. **The lane is wired and already ran; the result was contaminated.** The kernel, the credential and
+   the artifact pull all exist (see the table above). What failed was the data: 42.2% of the held-out
+   rows were also in training, so the reported 1.0 is memorisation. The blocker is label quality and
+   leakage, not access.
 
 ## The order that actually works
 
@@ -46,10 +51,12 @@ decision task, not an instruction-tuning task, and that changes the whole plan.
 
 ## What I need from the founder
 
-- A Kaggle API token (`~/.kaggle/kaggle.json`) or permission to create one, and confirmation the
-  Kaggle account may host the training data (it contains prospect and reply text).
-- A ruling on whether we may label and use the bench runs as training data — they are model outputs
-  we already publish, so the answer is probably yes, but it is a data decision, not mine.
+- **Nothing on credentials.** The Kaggle token has been held since 2026-12-02 at
+  `/home/euphoria/.kaggle/access_token`, and the CLI is installed. Any future session that reports
+  Kaggle as unavailable has checked PATH instead of the disk.
+- A ruling on whether we may label and use the bench runs as training data. They are model outputs we
+  already publish, and labelling them is the difference between 68 rows and thousands, but it is a
+  data decision, not mine.
 
 ## Not doing
 
@@ -61,8 +68,7 @@ decision task, not an instruction-tuning task, and that changes the whole plan.
 
 | Surface | Port | Checkpoints | Owner |
 |---|---|---|---|
-| LeadJin / Euphoria instance | **8020** | `convaiinnovations/laya/typed-decisions` | leadgen lanes — do not touch |
-| **Ayar instance** | **8010** | `english` + `multilingual` (Jev `/v1/systemone`) | this repo, `ops/laya.py`, guarded by `laya_guard.sh` |
+| **The one Laya server** | **8020** | `typed-decisions` + `english` + `multilingual` — one process, serves both `/decide` (LeadJin) and `/v1/systemone` (Ayar) | `laya-decide.service` → `laya_unified.py`; restarted by `laya_guard.sh`, never launched twice |
 | CashFlowEngine approval screen | 8011 | not a model server | unrelated |
 
 Ayar's head is trained on its **own** dataset and never on LeadJin's:
@@ -82,7 +88,7 @@ leaving the gauge broken is not shippable.
 
 1. Publish the checkpoint as a Kaggle dataset (never as a kernel output only — kernel outputs vanish).
 2. Pull it to `~/ayar/models/<name>/`.
-3. Point the 8010 server at it (`LAYA_CHECKPOINT` / the serve flag for a local path) and restart.
+3. Point the 8020 server at it (`LAYA_CHECKPOINT` / the serve flag for a local path) and restart.
 4. Re-run `ops/laya_eval.py` **locally**; adopt only if accuracy beats the base's 0.62 by more than
    run noise, and write the new number into `ops/laya.md`.
 
@@ -107,3 +113,21 @@ number looks.
 **Rule:** a checkpoint is accepted only when (1) zero content overlap between train and held-out,
 (2) accuracy beats the majority baseline by a real margin, and (3) the calibration temperature lands
 inside (0.5, 5). Two out of three is a rejection.
+
+## Leak-free split artifact (built 2026-12-03)
+
+`python3 ops/laya_dedup_split.py` pools the four taste files (367 + 447 + 80 + 112 = 1,006 rows),
+drops exact duplicate states (448 removed), then splits the remaining 558 at a fixed seed,
+stratified by the expected pick.
+
+| Output | Value |
+|---|---|
+| `data/laya/split_v2/train.jsonl` | 446 rows, new 372 / old 74 |
+| `data/laya/split_v2/heldout.jsonl` | 112 rows, new 93 / old 19 |
+| held-out states also in train | **0** |
+| report | `data/laya/split_v2/split_report.json` |
+
+This is a local artifact. No Kaggle dataset was pushed and no training was started: the dataset push
+and the labelling of bench runs still need the Founder's data ruling. Producing a calibration on the
+held-out set is offline and zero spend; adopting a head is not, and stays behind the gate above.
+

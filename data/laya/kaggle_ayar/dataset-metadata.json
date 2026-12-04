@@ -1,0 +1,10 @@
+{
+  "title": "Ayar Laya Decisions",
+  "id": "raqeebsyed/ayar-laya-decisions",
+  "licenses": [
+    {
+      "name": "CC0-1.0"
+    }
+  ],
+  "description": "Labelled decision rows for Ayar's own Laya head: voice, reply intent, click targets. Grown by ops/laya_feedback.py from confirmed outcomes."
+}

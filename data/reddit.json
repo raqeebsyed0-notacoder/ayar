@@ -128,6 +128,50 @@
       "author": "PlaneMiserable9632",
       "text": "نقطة مهمة عن السياق: كثير نماذج ممتازة بالإنجليزي تنكسر على تفاصيل محلية (جهة، منصة، إجراء). اختبر الأداة بسؤال محلي بحت قبل ما تعتمد عليها في شغل، لأن الفرق يظهر في التفاصيل مو في الكلام العام.",
       "posted_at": "2026-12-02T23:26:01Z"
+    },
+    {
+      "platform": "reddit",
+      "kind": "comment",
+      "entry_id": "biz-ai-ar",
+      "thread": "https://www.reddit.com/r/Saudi_Ai/comments/1ybnkdk/بكم_ممكن_تبيع_هذا_الإعلان_وهل_تدعم_هذا_النوع_من/",
+      "permalink": "https://www.reddit.com/r/Saudi_Ai/comments/1ybnkdk/comment/19tk2513r9jfk/",
+      "id": "t1_19tk2513r9jfk",
+      "author": "PlaneMiserable9632",
+      "text": "نصيحة للمشاريع الصغيرة: لا تشتر أداة ذكاء اصطناعي قبل ما تجربها على شغلك الحقيقي. خذ ٢٠ رسالة عميل فعلية، وجرب الأداة عليها: هل تفهم اللهجة؟ هل تلتزم بالسياسة؟ هل تحتاج مراجعة كل رد؟ الأداة اللي توفر وقتك فعليًا هي اللي تستاهل الاشتراك، مو اللي شكلها حلو في العرض التجريبي.",
+      "posted_at": "2026-12-03T08:31:57Z"
+    },
+    {
+      "platform": "reddit",
+      "kind": "comment",
+      "entry_id": "build-tool-ar",
+      "thread": "https://www.reddit.com/r/SaudiForSaudis/comments/1ybp4lw/الي_الان_ما_فهمت_فكرة_الذكاء/",
+      "permalink": "https://www.reddit.com/r/SaudiForSaudis/comments/1ybp4lw/comment/19tka9ppcqq4j/",
+      "id": "t1_19tka9ppcqq4j",
+      "author": "PlaneMiserable9632",
+      "text": "إذا بتتحقق من فكرة أداة AI قبل ما تبنيها: خذ ١٠ مستخدمين محتملين وسوّلهم عن آخر مرة احتاجوا فيها هالشي ووش سوّوا بدونه. إذا الجواب «سويتها يدويًا» متكرر، الفكرة قابلة للبناء. وإذا كان «ما احتجتها» فالأداة تحل مشكلة ما موجودة. أسرع من أي دراسة سوق.",
+      "posted_at": "2026-12-03T11:34:13Z"
+    },
+    {
+      "platform": "reddit",
+      "kind": "comment",
+      "entry_id": "prompt-en",
+      "thread": "https://www.reddit.com/r/ChatGPT/comments/1yc2zlz/which_design_hits_the_best_per_model_full_prompt/",
+      "permalink": "https://www.reddit.com/r/ChatGPT/comments/1yc2zlz/comment/19tkyo7r2l934/",
+      "id": "t1_19tkyo7r2l934",
+      "author": "PlaneMiserable9632",
+      "text": "For Arabic prompts, specify three things or the model silently defaults to MSA: (1) variety — Najdi, Hijazi, Khaliji, (2) audience and channel — WhatsApp reply, call-centre script, formal email, (3) length. Then ask it to keep your phrasing. Most \"the Arabic sounds wrong\" complaints are under-specified prompts, not weak models.",
+      "posted_at": "2026-12-03T20:41:20Z"
+    },
+    {
+      "platform": "reddit",
+      "kind": "comment",
+      "entry_id": "jobs-ai",
+      "thread": "https://www.reddit.com/r/Saudi_Ai/comments/1yc1q5r/اترك_الحاسب_و_احول_تمريض_او_اي_تخصص_صحي/",
+      "permalink": "https://www.reddit.com/r/Saudi_Ai/comments/1yc1q5r/comment/19tkytiinxp5x/",
+      "id": "t1_19tkytiinxp5x",
+      "author": "PlaneMiserable9632",
+      "text": "اللي أشوفه إن الخطر مو إن الأداة تاخذ وظيفتك، إنها تاخذ المهام المتكررة قبل غيرها. اللي يفرق فعليًا: معرفة حدود الأداة، ومراجعة ناتجها، وصياغة الطلب صح. هذي مهارات تنكتب في السيرة أكثر من اسم الأداة نفسها.",
+      "posted_at": "2026-12-03T20:44:38Z"
     }
   ]
 }

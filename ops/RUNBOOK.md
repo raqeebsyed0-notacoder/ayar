@@ -200,9 +200,11 @@ nothing, so its report never reached him.
 - CLI: `python3 ops/mail.py whoami|inbox|send|log`; every send is appended to `data/outreach.json`
   with `provider: proton`, a `status: 250` and its message id. A send without an id there did not happen.
 - Sending policy: **at least 50 new cold emails per day**
-- Pacing (Founder ruling 2026-12-03, second): **never one burst.** `python3 ops/paced_send.py --queue data/queue/<date>.jsonl --batch 5 --gap-min 20` sends five, sleeps twenty minutes, repeats; it rewrites the queue after every send so a restart resumes, holds a pid lock so two senders cannot run, and stops the day on the first bounce or refusal. Launch it detached (`setsid nohup ... >> ops/logs/paced_send.log 2>&1 &`) and let the agent exit. (Founder ruling 2026-12-03, raised from 1 so the 41 ready companies can be asked inside December). Stop the day the moment Proton returns a bounce or a refusal, and queue the rest for tomorrow; never retry in a loop., always personalised, always with an opt-out line,
-  never a bulk template. A delivery error means stop and queue, never retry in a loop. Replies are
-  read by the daily inbox job, which only reports; no auto-replies.
+- Pacing (Founder ruling 2026-12-03, second): **never one burst.** `python3 ops/paced_send.py --queue data/queue/<date>.jsonl --batch 5 --gap-min 20` sends five, sleeps twenty minutes, repeats; it rewrites the queue after every send so a restart resumes, holds a pid lock so two senders cannot run, and stops the day on the first bounce or refusal. Launch it detached (`setsid nohup ... >> ops/logs/paced_send.log 2>&1 &`) and let the agent exit. Every message is personalised and carries an opt-out line, never a bulk template; a delivery error means stop and queue for tomorrow, never retry in a loop.
+- Replies are classified by the daily inbox job (`Ayar inbox watch`), which replies only from
+  `ops/reports/reply-templates.md`, never puts a price in a mail (it points to `/sponsor/`), never
+  auto-replies to an acknowledgement or to a prospect who has not written first, and never replies on
+  a thread the founder answered himself.
 - Historical AgentMail sends stay in `data/outreach.json` as history (append-only). Do not rewrite them.
 
 ## Sponsorship ticker (added 2026-12-01)
@@ -257,7 +259,9 @@ Two different browsers were in play, and both discarded cookies:
 
 Now: one persistent Chrome, `~/.local/share/ayar-chrome`, launched by `~/.local/bin/ayar-chrome`
 with `--password-store=basic` (there is no keyring on this headless display, so cookie encryption must not
-depend on one) and CDP on 9333. `scripts/ayar_chrome_guard.sh` runs every 10 minutes to restart it if it dies.
+depend on one) and CDP on 9333. `scripts/ayar_chrome_guard.sh --reap` runs every 10 minutes and quits the
+browser after 20 idle minutes (logins snapshotted first); call `--ensure` before any CDP work, because the
+bot screen is no longer kept up around the clock.
 The kiosk autostart no longer uses `--incognito` and has its own profile.
 
 - **The bot screen has two layers, and the guard must check both (fixed 2026-12-02 17:05 +03).** Xvfb `:20`

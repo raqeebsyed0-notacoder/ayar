@@ -1,0 +1,9 @@
+اللوحة تقيس الفصحى.
+عميلك يكتب بلهجته.
+
+أفضل نموذج عربي في المتوسط العام، وأداؤه في اللهجة قريب من التخمين.
+
+أي لهجة تكتب بها رسائل عملائك؟
+
+المصدر: معيار عيار v0.1 · ١ ديسمبر ٢٠٢٦
+https://ayar-orpin.vercel.app/ar/benchmark/?utm_source=linkedin&utm_medium=social&utm_campaign=dec26&utm_content=day01
