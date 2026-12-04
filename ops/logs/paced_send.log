@@ -11,3 +11,26 @@
 [2026-12-03T09:02:25+03:00] sent 9/23 -> contact@rekaz.io (Rekaz)
 [2026-12-03T09:02:31+03:00] sent 10/23 -> salbarrak@elm.sa (Elm)
 [2026-12-03T09:02:31+03:00] burst done (10/23); waiting 20 min
+[2026-12-04T08:19:06+03:00] queue 2026-12-04.jsonl: 17 rows; sending 17 in bursts of 5 with a 20 min gap
+[2026-12-04T08:19:06+03:00] 24 known dead address(es) will be refused, not retried
+[2026-12-04T08:19:09+03:00] sent 1/17 -> kinda@lableb.com (Lableb AI)
+[2026-12-04T08:19:12+03:00] sent 2/17 -> alan.griffin@inceptionai.ai (Inception (G42))
+[2026-12-04T08:19:16+03:00] sent 3/17 -> aalali@solutions.com.sa (solutions by stc)
+[2026-12-04T08:19:19+03:00] sent 4/17 -> andrew.beatman@g42.ai (G42)
+[2026-12-04T08:19:22+03:00] sent 5/17 -> nabil@qeen.ai (Qeen.ai)
+[2026-12-04T08:19:22+03:00] burst done (5/17); waiting 20 min
+[2026-12-04T08:39:26+03:00] sent 6/17 -> edmondo.orlotti@core42.ai (Core42)
+[2026-12-04T08:39:28+03:00] sent 7/17 -> elena.dreyer@presight.ai (Presight)
+[2026-12-04T08:39:30+03:00] sent 8/17 -> kkamel@cognna.com (COGNNA)
+[2026-12-04T08:39:32+03:00] sent 9/17 -> a.salama@wiseeai.com (Wisee AI)
+[2026-12-04T08:39:37+03:00] sent 10/17 -> brian@momntum.com (Momntum AI)
+[2026-12-04T08:39:37+03:00] burst done (10/17); waiting 20 min
+[2026-12-04T08:59:40+03:00] sent 11/17 -> soltane@caascom.com (D50 AI)
+[2026-12-04T08:59:42+03:00] sent 12/17 -> connect@humain.ai (HUMAIN)
+[2026-12-04T08:59:47+03:00] sent 13/17 -> contact.us@arabic.ai (Arabic.AI)
+[2026-12-04T08:59:52+03:00] sent 14/17 -> support@fanar.qa (QCRI Fanar)
+[2026-12-04T08:59:56+03:00] sent 15/17 -> info@thedar.ai (TheDar.AI)
+[2026-12-04T08:59:56+03:00] burst done (15/17); waiting 20 min
+[2026-12-04T09:20:00+03:00] sent 16/17 -> deep@deep.sa (Deep.SA)
+[2026-12-04T09:20:04+03:00] sent 17/17 -> info@newera.ai (Newera.ai)
+[2026-12-04T09:20:04+03:00] finished: 17 sent, 0 failed, 0 left in the queue

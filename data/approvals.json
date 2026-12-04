@@ -1,4 +1,23 @@
 {
  "note": "Founder approvals by exact copy. Written only by ops/approve_post.py after the Founder says yes.",
- "approved": []
+ "approved": [
+  {
+   "id": "24e1431691d9b197",
+   "sha256": "24e1431691d9b197dc818d1ae3fc5865cacb2cd788b4dcea01375ec5d48fc372",
+   "chars": 4835,
+   "head": "# The blank cell in an Arabic AI evaluation A vendor sends a one-page sheet. It ",
+   "note": "Founder: 'Approved.' 2026-12-04 — exact copy + cover, publish on LinkedIn",
+   "approved_by": "founder",
+   "at": "2026-12-04T14:38:01+03:00"
+  },
+  {
+   "id": "d1f332e5547c3a1c",
+   "sha256": "d1f332e5547c3a1cea0627bf7e6e1d83bcc4c393bce9a9db1a32448a77f1e380",
+   "chars": 287,
+   "head": "4 Dec 2026: on one Saudi TV test set, open Arabic speech models got 48 to 93% of",
+   "note": "Founder: 'Yes' 2026-12-04 — publish on X + LinkedIn with the two direction-01 cards",
+   "approved_by": "founder",
+   "at": "2026-12-04T15:35:16+03:00"
+  }
+ ]
 }

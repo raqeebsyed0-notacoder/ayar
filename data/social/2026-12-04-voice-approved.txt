@@ -1,0 +1,7 @@
+4 Dec 2026: on one Saudi TV test set, open Arabic speech models got 48 to 93% of Gulf dialect words wrong. On MSA, 19 to 66%. Every system on the leaderboard did worse on Khaliji than on MSA.
+
+Voice is where dialect breaks first.
+
+ayar-orpin.vercel.app
+
+Source: Qantara survey, 14 Oct 2026.

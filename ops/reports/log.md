@@ -213,3 +213,11 @@ text, `/corrections/` carries the 2026-12-04 note, `/tools/falcon-emirati/` serv
 (11 sourced, 3 lab-tested, 7 queued). After the add, the build gate ran 113 pages and 2,529 internal links with 0 failures.
 
 **Needs the founder.** A Vercel token, so publishes stop riding the git integration.
+
+## 2026-12-04 — inbox watch (cron, 10:00 +03)
+
+One real reply since the last report: Nous Support answered the 31 Oct billing question and
+cannot find a Portal account under raqeeb@. Replied once at 07:02Z with the org id
+(2a26a50b) and one question, unused Plus credit at renewal, verified back in All Mail.
+Lucidya's referral stands unanswered on their side; three bounces already retired. Full
+table: `ops/reports/inbox-2026-12-04.md`.

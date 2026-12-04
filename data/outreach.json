@@ -934,5 +934,275 @@
     "thread_id": null,
     "sent_at": "2026-12-04T04:03:46Z",
     "ok": true
+  },
+  {
+    "from": "raqeeb@euphoriaexperiences.com",
+    "to": [
+      "kinda@lableb.com"
+    ],
+    "cc": null,
+    "subject": "Lableb AI: a question on Najdi accuracy",
+    "chars": 1431,
+    "status": 250,
+    "provider": "proton",
+    "message_id": "<179636154627.992448.7462141103684877646@euphoriaexperiences.com>",
+    "thread_id": null,
+    "sent_at": "2026-12-04T05:19:09Z",
+    "ok": true
+  },
+  {
+    "from": "raqeeb@euphoriaexperiences.com",
+    "to": [
+      "alan.griffin@inceptionai.ai"
+    ],
+    "cc": null,
+    "subject": "Inception (G42): a question on Najdi accuracy",
+    "chars": 1437,
+    "status": 250,
+    "provider": "proton",
+    "message_id": "<179636154909.992504.2134546213836645459@euphoriaexperiences.com>",
+    "thread_id": null,
+    "sent_at": "2026-12-04T05:19:12Z",
+    "ok": true
+  },
+  {
+    "from": "raqeeb@euphoriaexperiences.com",
+    "to": [
+      "aalali@solutions.com.sa"
+    ],
+    "cc": null,
+    "subject": "solutions by stc: a question on Najdi accuracy",
+    "chars": 1452,
+    "status": 250,
+    "provider": "proton",
+    "message_id": "<179636155217.992533.15192704752915136327@euphoriaexperiences.com>",
+    "thread_id": null,
+    "sent_at": "2026-12-04T05:19:16Z",
+    "ok": true
+  },
+  {
+    "from": "raqeeb@euphoriaexperiences.com",
+    "to": [
+      "andrew.beatman@g42.ai"
+    ],
+    "cc": null,
+    "subject": "G42: a question on Najdi accuracy",
+    "chars": 1430,
+    "status": 250,
+    "provider": "proton",
+    "message_id": "<179636155650.992666.12420657072857552504@euphoriaexperiences.com>",
+    "thread_id": null,
+    "sent_at": "2026-12-04T05:19:19Z",
+    "ok": true
+  },
+  {
+    "from": "raqeeb@euphoriaexperiences.com",
+    "to": [
+      "nabil@qeen.ai"
+    ],
+    "cc": null,
+    "subject": "Qeen.ai: a question on Najdi accuracy",
+    "chars": 1482,
+    "status": 250,
+    "provider": "proton",
+    "message_id": "<179636155988.992706.17881429218813917758@euphoriaexperiences.com>",
+    "thread_id": null,
+    "sent_at": "2026-12-04T05:19:22Z",
+    "ok": true
+  },
+  {
+    "from": "raqeeb@euphoriaexperiences.com",
+    "to": [
+      "edmondo.orlotti@core42.ai"
+    ],
+    "cc": null,
+    "subject": "Core42: a question on Najdi accuracy",
+    "chars": 1437,
+    "status": 250,
+    "provider": "proton",
+    "message_id": "<179636276283.1020381.12762733316159268997@euphoriaexperiences.com>",
+    "thread_id": null,
+    "sent_at": "2026-12-04T05:39:26Z",
+    "ok": true
+  },
+  {
+    "from": "raqeeb@euphoriaexperiences.com",
+    "to": [
+      "elena.dreyer@presight.ai"
+    ],
+    "cc": null,
+    "subject": "Presight: a question on Najdi accuracy",
+    "chars": 1418,
+    "status": 250,
+    "provider": "proton",
+    "message_id": "<179636276624.1020414.8404959593455458794@euphoriaexperiences.com>",
+    "thread_id": null,
+    "sent_at": "2026-12-04T05:39:28Z",
+    "ok": true
+  },
+  {
+    "from": "raqeeb@euphoriaexperiences.com",
+    "to": [
+      "kkamel@cognna.com"
+    ],
+    "cc": null,
+    "subject": "COGNNA: a question on Najdi accuracy",
+    "chars": 1469,
+    "status": 250,
+    "provider": "proton",
+    "message_id": "<179636276843.1020453.11770086928605067146@euphoriaexperiences.com>",
+    "thread_id": null,
+    "sent_at": "2026-12-04T05:39:30Z",
+    "ok": true
+  },
+  {
+    "from": "raqeeb@euphoriaexperiences.com",
+    "to": [
+      "a.salama@wiseeai.com"
+    ],
+    "cc": null,
+    "subject": "Wisee AI: a question on Najdi accuracy",
+    "chars": 1404,
+    "status": 250,
+    "provider": "proton",
+    "message_id": "<179636277074.1020551.7723177914380379592@euphoriaexperiences.com>",
+    "thread_id": null,
+    "sent_at": "2026-12-04T05:39:32Z",
+    "ok": true
+  },
+  {
+    "from": "raqeeb@euphoriaexperiences.com",
+    "to": [
+      "brian@momntum.com"
+    ],
+    "cc": null,
+    "subject": "Momntum AI: a question on Najdi accuracy",
+    "chars": 1431,
+    "status": 250,
+    "provider": "proton",
+    "message_id": "<179636277301.1020589.18407673253311525142@euphoriaexperiences.com>",
+    "thread_id": null,
+    "sent_at": "2026-12-04T05:39:37Z",
+    "ok": true
+  },
+  {
+    "from": "raqeeb@euphoriaexperiences.com",
+    "to": [
+      "soltane@caascom.com"
+    ],
+    "cc": null,
+    "subject": "D50 AI: a question on Najdi accuracy",
+    "chars": 1420,
+    "status": 250,
+    "provider": "proton",
+    "message_id": "<179636397739.1045089.10960881693161044735@euphoriaexperiences.com>",
+    "thread_id": null,
+    "sent_at": "2026-12-04T05:59:40Z",
+    "ok": true
+  },
+  {
+    "from": "raqeeb@euphoriaexperiences.com",
+    "to": [
+      "connect@humain.ai"
+    ],
+    "cc": null,
+    "subject": "HUMAIN: following up on one question",
+    "chars": 533,
+    "status": 250,
+    "provider": "proton",
+    "message_id": "<179636398068.1045093.14150609589231734898@euphoriaexperiences.com>",
+    "thread_id": null,
+    "sent_at": "2026-12-04T05:59:42Z",
+    "ok": true
+  },
+  {
+    "from": "raqeeb@euphoriaexperiences.com",
+    "to": [
+      "contact.us@arabic.ai"
+    ],
+    "cc": null,
+    "subject": "Arabic.AI: following up on one question",
+    "chars": 539,
+    "status": 250,
+    "provider": "proton",
+    "message_id": "<179636398271.1045151.928808799501109886@euphoriaexperiences.com>",
+    "thread_id": null,
+    "sent_at": "2026-12-04T05:59:47Z",
+    "ok": true
+  },
+  {
+    "from": "raqeeb@euphoriaexperiences.com",
+    "to": [
+      "support@fanar.qa"
+    ],
+    "cc": null,
+    "subject": "QCRI Fanar: following up on one question",
+    "chars": 541,
+    "status": 250,
+    "provider": "proton",
+    "message_id": "<179636398708.1045344.3199112133966221630@euphoriaexperiences.com>",
+    "thread_id": null,
+    "sent_at": "2026-12-04T05:59:52Z",
+    "ok": true
+  },
+  {
+    "from": "raqeeb@euphoriaexperiences.com",
+    "to": [
+      "info@thedar.ai"
+    ],
+    "cc": null,
+    "subject": "TheDar.AI: following up on one question",
+    "chars": 539,
+    "status": 250,
+    "provider": "proton",
+    "message_id": "<179636399280.1045403.9426364263263466599@euphoriaexperiences.com>",
+    "thread_id": null,
+    "sent_at": "2026-12-04T05:59:56Z",
+    "ok": true
+  },
+  {
+    "from": "raqeeb@euphoriaexperiences.com",
+    "to": [
+      "deep@deep.sa"
+    ],
+    "cc": null,
+    "subject": "Deep.SA: following up on one question",
+    "chars": 535,
+    "status": 250,
+    "provider": "proton",
+    "message_id": "<179636519622.1070036.6157810768200950975@euphoriaexperiences.com>",
+    "thread_id": null,
+    "sent_at": "2026-12-04T06:20:00Z",
+    "ok": true
+  },
+  {
+    "from": "raqeeb@euphoriaexperiences.com",
+    "to": [
+      "info@newera.ai"
+    ],
+    "cc": null,
+    "subject": "Newera.ai: following up on one question",
+    "chars": 539,
+    "status": 250,
+    "provider": "proton",
+    "message_id": "<179636520039.1070134.6397578873283139021@euphoriaexperiences.com>",
+    "thread_id": null,
+    "sent_at": "2026-12-04T06:20:04Z",
+    "ok": true
+  },
+  {
+    "from": "raqeeb@euphoriaexperiences.com",
+    "to": [
+      "support@nousresearch.com"
+    ],
+    "cc": null,
+    "subject": "Re: [Nous Support] Billing question before 3 Nov renewal: does unused Plus credit carry over? (org 2a26a50b)",
+    "chars": 459,
+    "status": 250,
+    "provider": "proton",
+    "message_id": "<179636774147.1124107.12301727357221029511@euphoriaexperiences.com>",
+    "thread_id": null,
+    "sent_at": "2026-12-04T07:02:25Z",
+    "ok": true
   }
 ]

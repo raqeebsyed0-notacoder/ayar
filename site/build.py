@@ -1143,7 +1143,12 @@ def build_ar_tool_page(t, prompts=None) -> str:
     scores = (score_bar("الفصحى / العام",t["scores"]["msa"])
               + score_bar("اللهجة الخليجية",t["scores"]["gulf_dialect"])
               + score_bar("السياق السعودي",t["scores"]["saudi_context"]))
-    ev = "".join(f'<tr><td>{esc(e["claim"])}</td><td>{esc(e["value"])}</td><td><a href="{esc(e["source_url"])}">{esc(e["source"])}</a> · {ar_date_safe(e.get("date") or "")}</td></tr>' for e in t["evidence"])
+    def _row(e):
+        if not e.get("claim_ar") or not e.get("value_ar"):
+            raise SystemExit(f"tools.json: {t['slug']} has an evidence row without claim_ar/value_ar — an Arabic page cannot print English evidence")
+        return (f'<tr><td>{esc(e["claim_ar"])}</td><td>{esc(e["value_ar"])}</td>'
+                f'<td><a href="{esc(e["source_url"])}">{esc(e["source"])}</a> · {ar_date_safe(e.get("date") or "")}</td></tr>')
+    ev = "".join(_row(e) for e in t["evidence"])
     evidence = f'<div class="tablewrap"><table><thead><tr><th>الادعاء</th><th>القيمة</th><th>المصدر</th></tr></thead><tbody>{ev}</tbody></table></div>' if ev else '<p>لا يوجد مصدر منشور مسجل بعد.</p>'
     body = f"""<div class="wrap">
 <div class="crumbs"><a href="/">الرئيسية</a> / <a href="/ar/tools/">الأدوات</a> / {esc(t['name_ar'])}</div>
@@ -1189,17 +1194,24 @@ def build_ar_prompts_index(prompts) -> str:
 
 
 def build_ar_prompt_page(p) -> str:
-    variants="".join(f'<h3>{esc(k)}</h3><div class="ar" style="background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 20px">{esc(v)}</div>' for k,v in p["variants"].items())
-    body=f"""<div class="wrap"><div class="crumbs"><a href="/">الرئيسية</a> / <a href="/ar/prompts/">مكتبة الأوامر</a></div>
+    """The Arabic prompt page serves Arabic. An Arabic page that prints the English prompt is
+    the defect the Founder rejected on 2026-12-04: content in English inside the Arabic tree."""
+    if not p.get("prompt_ar"):
+        raise SystemExit(f"prompts.json: {p['slug']} has no prompt_ar — an Arabic page cannot print English copy")
+    variants_src = p.get("variants_ar") or p["variants"]
+    variants = "".join(
+        f'<h3>{esc(k)}</h3><div class="ar" style="background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 20px">{esc(v)}</div>'
+        for k, v in variants_src.items())
+    body = f"""<div class="wrap"><div class="crumbs"><a href="/">الرئيسية</a> / <a href="/ar/prompts/">مكتبة الأوامر</a></div>
 <h1>{esc(p['title_ar'])}</h1><p class="updated">{esc(ar_meta(p))} · {ar_date(TODAY)}</p>
-<p class="answer">انسخ نص الأمر الأصلي باللغة الإنجليزية كما هو، ثم راجع النتيجة باللهجة المناسبة قبل استخدامها.</p>
-<h2>الأمر الأصلي</h2><button class="copybtn" onclick="navigator.clipboard.writeText(document.getElementById('p').innerText);this.innerText='تم النسخ'">نسخ</button>
-<pre id="p" dir="ltr">{esc(p['prompt'])}</pre>
+<p class="answer">{esc(p.get('prompt_note_ar') or 'انسخ الأمر كما هو، ثم راجع النتيجة باللهجة المناسبة قبل استخدامها.')}</p>
+<h2>الأمر</h2><button class="copybtn" onclick="navigator.clipboard.writeText(document.getElementById('p').innerText);this.innerText='تم النسخ'">نسخ</button>
+<pre id="p" dir="rtl">{esc(p['prompt_ar'])}</pre>
 <h2>أمثلة باللهجات</h2>{variants}
 <h2>تنبيه قبل الاستخدام</h2><p>الأمر يساعد على الصياغة ولا يثبت صحة الأنظمة أو الأرقام. راجع الوقائع الحساسة من مصدر رسمي.</p>
 <p class="small"><a href="/prompts/{p['slug']}/">English details ↗</a></p></div>"""
-    return layout(f"{p['title_ar']} | عيار",f"{p['title_ar']}: أمر عملي جاهز للنسخ، مع أمثلة باللهجات وتنبيه قبل الاستخدام.",f"/ar/prompts/{p['slug']}/",body,
-                  [crumbs([("الرئيسية","/"),("مكتبة الأوامر","/ar/prompts/"),(p["title_ar"],f"/ar/prompts/{p['slug']}/")])],lang="ar")
+    return layout(f"{p['title_ar']} | عيار", f"{p['title_ar']}: أمر عملي جاهز للنسخ، مع أمثلة باللهجات وتنبيه قبل الاستخدام.", f"/ar/prompts/{p['slug']}/", body,
+                  [crumbs([("الرئيسية", "/"), ("مكتبة الأوامر", "/ar/prompts/"), (p["title_ar"], f"/ar/prompts/{p['slug']}/")])], lang="ar")
 
 
 def build_ar_static_pages() -> dict[str,str]:
@@ -1453,9 +1465,11 @@ def build_gap_viz_ar(tools) -> str:
 def build_prompt_strip_ar(prompts) -> str:
     out = '<div class="grid">'
     for p in prompts[:3]:
-        out += f"""<div class="card"><div class="meta" style="margin:0 0 8px">{esc(p.get("context") or "")} · {esc(p.get("difficulty") or "")}</div>
+        if not p.get("why_ar"):
+            raise SystemExit(f"prompts.json: {p['slug']} has no why_ar — the Arabic home cannot print English")
+        out += f"""<div class="card"><div class="meta" style="margin:0 0 8px">{esc(CTX_AR.get(p.get("context"), ""))} · {esc(DIFF_AR.get(p.get("difficulty"), ""))}</div>
         <h3><a href="/ar/prompts/{p["slug"]}/">{esc(p.get("title_ar") or p["title"])}</a></h3>
-        <p>{esc((p.get("why_ar") or p.get("why") or "")[:150])}…</p></div>"""
+        <p>{esc(p["why_ar"][:150])}…</p></div>"""
     return out + "</div>"
 
 

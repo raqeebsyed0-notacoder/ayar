@@ -82,6 +82,22 @@ OBS = {
                    "You build an AI-powered CRM for customer conversations."),
     "D50 AI": ("تبنون منصة ذكاء اصطناعي للشركات والوكالات.",
                "You build an AI platform for businesses and agencies."),
+    "Lableb AI": ("محرك البحث العربي لديكم يُقاس على استعلامات سعودية.",
+                  "Your Arabic search engine is judged on Saudi queries."),
+    "Inception (G42)": ("تبنون Jais، أحد النماذج العربية الأصلية القليلة.",
+                        "You build Jais, one of the few Arabic-native models."),
+    "Qeen.ai": ("تعملون على الذكاء الاصطناعي للتجارة الإلكترونية، وردود العملاء تأتي بلهجات مختلفة.",
+                "You build AI for e-commerce, where customer replies arrive in mixed dialects."),
+    "Core42": ("تبنون سحابة سيادية وذكاءً اصطناعيًا للمؤسسات في الإمارات.",
+               "You build sovereign cloud and enterprise AI in the UAE."),
+    "Presight": ("تبنون تحليلات بالذكاء الاصطناعي لقطاعات حكومية.",
+                 "You build AI analytics for government sectors."),
+    "G42": ("تقودون مجموعة من نماذج الذكاء الاصطناعي المنشورة في المنطقة.",
+            "You lead a group of AI models deployed across the region."),
+    "solutions by stc": ("مشتريات الذكاء الاصطناعي الحكومية في السعودية تمر عبركم.",
+                         "Saudi government AI procurement runs through you."),
+    "COGNNA": ("تعملون على الأمن السيبراني بالذكاء الاصطناعي، والهجمات العربية تبدأ من اللهجة.",
+               "You work on AI cybersecurity, and Arabic attacks start with dialect."),
 }
 
 SUBJECT = "{company}: a question on Najdi accuracy"
