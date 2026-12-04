@@ -186,3 +186,30 @@ Queue `data/queue/2026-12-03.jsonl`, paced 5 per 20 minutes from 08:41.
 **Replies.** 0 prospect replies. Inbox: 5 messages, LinkedIn newsletters and the founder's own copy.
 Follow-ups: none due (every prior contact is under 3 days old).
 
+
+
+---
+
+## 2026-12-04 · 07:00 daily pulse — one correction, one queued add, no outage
+
+**Pulse.** 20/20 vendor URLs reachable, 0 failing (Claude returns 403, the documented bot wall, as it has all week).
+Site QA on the 20-tool build: 111 pages, 2,485 links, 0 errors, 0 warnings.
+
+**Changed pages, read not guessed.** Fanar 2.0, Mistral Saba and ElevenLabs each returned different bytes.
+Fanar's chat page still serves and says nothing new about price or licence, so only `tested_on` moved.
+ElevenLabs changed shape (Eleven v4 added, platform reorganised around Creative/Agents/API); it stays queued with no
+tested date, because the homepage proves the product exists and not what it costs.
+
+**Correction published.** The Mistral Saba entry said API only, and its verdict treated in-Kingdom hosting as
+technically closed. The vendor's launch page states the model can also be deployed locally within a customer's
+premises. Entry and verdict rewritten, evidence row added, correction logged on `/corrections/` with today's date.
+
+**Queued add.** Falcon-Emirati (TII, 7B, Emirati dialect, vendor-reported 84.83% on Alyah) is now in the directory as
+queued with the TII announcement as its source. A secondary outlet claimed a "Falcon 3.0" release today; TII's own
+site does not carry it, so it was not added.
+
+**Deployed.** Build 2026-12-04T04:02:28Z live, read back after deploy: `/tools/mistral-saba/` carries the corrected
+text, `/corrections/` carries the 2026-12-04 note, `/tools/falcon-emirati/` serves, `/api/tools.json` returns 21 tools
+(11 sourced, 3 lab-tested, 7 queued). After the add, the build gate ran 113 pages and 2,529 internal links with 0 failures.
+
+**Needs the founder.** A Vercel token, so publishes stop riding the git integration.
