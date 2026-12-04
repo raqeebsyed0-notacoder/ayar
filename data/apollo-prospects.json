@@ -1,6 +1,6 @@
 {
  "note": "Apollo sponsor-prospect runs for Marqab. Written by ops/sponsors-playbook.md. Searches are credit-free; enrichment spends lead_credit. Never invent a contact.",
- "updated": "2026-12-02",
+ "updated": "2026-12-04",
  "account": {
   "connector": "apollo",
   "label": "apollo_urde-whift",
@@ -991,6 +991,162 @@
    "send_blocked": "daily send cap already used on 2026-12-02",
    "csv_rows_added": 5,
    "verdict": "5 new qualified accounts (Mistral, DeepL, CNTXT AI, Magna AI, Harmattan AI), all 5 emails verified, 0 sends."
+  },
+  {
+   "run_id": "apollo-2026-12-04-sponsor-engine",
+   "at": "2026-12-04T07:03:18+03:00",
+   "pass": "A (16 domains incl. tools.json vendors) + B (AI, KSA/UAE, pages 1-3)",
+   "filters": {
+    "passA": {
+     "q_organization_domains": [
+      "humain.com",
+      "humain.ai",
+      "mozn.ai",
+      "elm.sa",
+      "unifonic.com",
+      "sdaia.gov.sa",
+      "deepl.com",
+      "elevenlabs.io",
+      "tii.ae",
+      "mistral.ai",
+      "fanar.qa",
+      "openai.com",
+      "anthropic.com",
+      "google.com",
+      "github.com",
+      "huggingface.co"
+     ],
+     "pages": [
+      1,
+      2
+     ],
+     "total_entries": 324
+    },
+    "passB": {
+     "q_keywords": "AI",
+     "person_locations": [
+      "Saudi Arabia",
+      "United Arab Emirates"
+     ],
+     "person_titles": [
+      "head of marketing",
+      "marketing director",
+      "head of growth",
+      "co-founder",
+      "founder"
+     ],
+     "person_seniorities": [
+      "founder",
+      "c_suite",
+      "director",
+      "vp"
+     ],
+     "pages": [
+      1,
+      2,
+      3
+     ],
+     "total_entries": 1034
+    }
+   },
+   "credits": {
+    "lead_credit_left_before": 157,
+    "lead_credit_left_after": 149,
+    "lead_credit_spent": 8,
+    "addresses_written": 8,
+    "cycle_end": "2026-12-19T00:00:01-08:00"
+   },
+   "records": [
+    {
+     "id": "5fa291d328933c000151e546",
+     "name": "Saad Ajlan",
+     "title": "Founder",
+     "organization": "Nakhla AI",
+     "domain": "nakhla.ai",
+     "email": "saad@nakhla.ai",
+     "email_status": "verified",
+     "country": "Saudi Arabia",
+     "verdict": "kept"
+    },
+    {
+     "id": "6353ff3a2da8c00001392e3b",
+     "name": "Ahmed Salama",
+     "title": "Founder",
+     "organization": "Wisee AI",
+     "domain": "wiseeai.com",
+     "email": "a.salama@wiseeai.com",
+     "email_status": "verified",
+     "country": "United Arab Emirates",
+     "verdict": "kept"
+    },
+    {
+     "id": "6041a8ca1f4d740001a81494",
+     "name": "Brian Kenny",
+     "title": "Co-Founder",
+     "organization": "Momntum AI",
+     "domain": "momntum.com",
+     "email": "brian@momntum.com",
+     "email_status": "verified",
+     "country": "United Arab Emirates",
+     "verdict": "kept"
+    },
+    {
+     "id": "66f3e0cea7520b000166c3bc",
+     "name": "Soltane Yousfi",
+     "title": "Founder",
+     "organization": "D50 AI",
+     "domain": "d50.ai",
+     "email": "soltane@caascom.com",
+     "email_status": "verified",
+     "country": "United Arab Emirates",
+     "verdict": "kept"
+    },
+    {
+     "id": "54a2b7447468693fda567c37",
+     "name": "Ayoub Harij",
+     "title": "Founder",
+     "organization": "Fanous AI",
+     "domain": "harnessone.ai",
+     "email": "ayoub@fanous.ai",
+     "email_status": "verified",
+     "country": "United Arab Emirates",
+     "verdict": "rejected: consultancy"
+    },
+    {
+     "id": "5f7b3e760285fd00019db549",
+     "name": "Rami Saad",
+     "title": "Co-Founder",
+     "organization": "Halo AI",
+     "domain": "haloai.app",
+     "email": "rami@halo.live",
+     "email_status": "verified",
+     "country": "United Arab Emirates",
+     "verdict": "rejected: audience mismatch"
+    },
+    {
+     "id": "54c275c774686916392b4c9a",
+     "name": "Saad Zafar",
+     "title": "Co-Founder",
+     "organization": "Simpla AI",
+     "domain": "simpla.ai",
+     "email": "saadz@simpla.ai",
+     "email_status": "verified",
+     "country": "United Arab Emirates",
+     "verdict": "rejected: accounting"
+    },
+    {
+     "id": "6611457f0038800007fac7dc",
+     "name": "Charlie Murdoch",
+     "title": "Founder",
+     "organization": "Encipher AI",
+     "domain": "encipher.ai",
+     "email": "charlie@encipher.ai",
+     "email_status": "verified",
+     "country": "United Arab Emirates",
+     "verdict": "rejected: recruiter"
+    }
+   ],
+   "note": "Dedupe applied: person ids already recorded in this file before the run were skipped even when they carried no email. Search records from passA/passB are not stored individually."
   }
  ]
 }

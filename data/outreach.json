@@ -919,5 +919,20 @@
     "thread_id": null,
     "sent_at": "2026-12-03T06:45:56Z",
     "ok": true
+  },
+  {
+    "from": "raqeeb@euphoriaexperiences.com",
+    "to": [
+      "saad@nakhla.ai"
+    ],
+    "cc": null,
+    "subject": "Nakhla AI: a question on Najdi accuracy",
+    "chars": 1256,
+    "status": 250,
+    "provider": "proton",
+    "message_id": "<179635702320.878977.11012568297805093608@euphoriaexperiences.com>",
+    "thread_id": null,
+    "sent_at": "2026-12-04T04:03:46Z",
+    "ok": true
   }
 ]

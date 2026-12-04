@@ -74,6 +74,14 @@ OBS = {
                  "Your MEA buyers choose Arabic-capable models."),
     "Harmattan AI": ("تسوّقون في الخليج لمنشآت تختار النماذج العربية.",
                      "You market into the Gulf, where buyers pick Arabic-capable models."),
+    "Nakhla AI": ("تبنون منصة سعودية تربط الذكاء الاصطناعي بتطبيقات الأعمال.",
+                  "You build a Saudi platform that connects AI with business applications."),
+    "Wisee AI": ("تبنون أتمتة ذكاء اصطناعي للشركات من دبي.",
+                 "You build B2B AI automation from Dubai."),
+    "Momntum AI": ("تبنون منصة علاقات عملاء تعمل بالذكاء الاصطناعي.",
+                   "You build an AI-powered CRM for customer conversations."),
+    "D50 AI": ("تبنون منصة ذكاء اصطناعي للشركات والوكالات.",
+               "You build an AI platform for businesses and agencies."),
 }
 
 SUBJECT = "{company}: a question on Najdi accuracy"
