@@ -8,7 +8,38 @@ phone, and drift between the built data and the rendered counts.
 Exit 0 = clean. Exit 1 = findings (the cron fixes them, one class per run).
 """
 from __future__ import annotations
-import json, re, sys, urllib.request
+import json, os, re, subprocess, sys, urllib.request
+
+
+def _ensure_playwright() -> None:
+    """Run the browser checks under an interpreter that actually ships playwright.
+
+    The cron entry point calls a bare `python3`, which on this host resolves to a
+    runtime venv without playwright, so console, overflow and clipped-table checks
+    were skipped every day while the audit still printed a clean sweep. Re-exec
+    once into a known-good interpreter instead of silently degrading.
+    """
+    try:
+        import playwright.sync_api  # noqa: F401
+        return
+    except Exception:
+        pass
+    if os.environ.get("AYAR_BUG_AUDIT_REEXEC") == "1":
+        return                      # already tried once; check_browser reports it
+    for cand in ("/usr/bin/python3", "/home/euphoria/.camoufox-venv/bin/python3"):
+        if cand == sys.executable or not os.access(cand, os.X_OK):
+            continue
+        try:
+            probe = subprocess.run([cand, "-c", "import playwright.sync_api"],
+                                   capture_output=True, timeout=60)
+        except Exception:
+            continue
+        if probe.returncode == 0:
+            env = dict(os.environ, AYAR_BUG_AUDIT_REEXEC="1")
+            os.execve(cand, [cand, os.path.abspath(__file__), *sys.argv[1:]], env)
+
+
+_ensure_playwright()
 
 BASE = "https://ayar-orpin.vercel.app"
 PAGES = ["/", "/en/", "/tools/", "/ar/tools/", "/benchmark/", "/ar/benchmark/",
