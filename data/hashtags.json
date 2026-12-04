@@ -1,0 +1,27 @@
+{
+ "note": "Hashtag sets per channel and topic. Founder ruling 2026-12-04: every post carries hashtags — reach on X and LinkedIn depends on them. Tags are added by the operator (mechanical, no approval needed); the approval row always covers the final string including the tags.",
+ "x": {
+  "min": 2,
+  "max": 4,
+  "sets": {
+   "dialect": ["#ArabicNLP", "#SaudiArabic"],
+   "voice": ["#SpeechRecognition", "#ArabicAI"],
+   "benchmark": ["#ArabicNLP", "#LLM"],
+   "tools": ["#ArabicAI", "#AIinArabic"],
+   "prompts": ["#PromptEngineering", "#ArabicNLP"],
+   "default": ["#ArabicAI", "#SaudiTech"]
+  }
+ },
+ "linkedin": {
+  "min": 3,
+  "max": 5,
+  "sets": {
+   "dialect": ["#ArabicNLP", "#SaudiArabic", "#LanguageTechnology"],
+   "voice": ["#SpeechRecognition", "#ArabicAI", "#SaudiTech"],
+   "benchmark": ["#ArabicNLP", "#AIEvaluation", "#LLM"],
+   "tools": ["#ArabicAI", "#AITools", "#SaudiTech"],
+   "prompts": ["#PromptEngineering", "#ArabicNLP", "#AIinBusiness"],
+   "default": ["#ArabicAI", "#SaudiTech", "#LanguageTechnology"]
+  }
+ }
+}

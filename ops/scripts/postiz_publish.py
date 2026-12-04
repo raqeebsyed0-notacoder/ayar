@@ -19,6 +19,7 @@ with a publish time. Exit 0 only when the readback shows one row per requested c
 """
 import argparse
 import hashlib
+import re
 import json
 import os
 import subprocess
@@ -183,6 +184,11 @@ def _approval_ok(text: str) -> tuple[bool, str]:
 
 def create(text, media_items, platforms, when, post_type, story, carousel_name, short_link=False,
            allow_duplicate=False):
+    if not re.search(r"(^|\s)#\w", text):
+        print("POSTIZ REFUSED: no hashtags — reach on X and LinkedIn needs them (Founder ruling "
+              "2026-12-04). Add the channel set first: python3 ops/scripts/hashtags.py "
+              "--text-file <copy> --platform x --topic <topic>")
+        return 3
     ok, why = _approval_ok(text)
     if not ok:
         print("POSTIZ REFUSED: " + why)

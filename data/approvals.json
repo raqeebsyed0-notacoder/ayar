@@ -18,6 +18,15 @@
    "note": "Founder: 'Yes' 2026-12-04 — publish on X + LinkedIn with the two direction-01 cards",
    "approved_by": "founder",
    "at": "2026-12-04T15:35:16+03:00"
+  },
+  {
+   "id": "25c7eb8afb32b6ae",
+   "sha256": "25c7eb8afb32b6ae021e15e2360e63adfd57a3cf45c143164469e4f3f0429774",
+   "chars": 244,
+   "head": "4 Dec 2026: on one Saudi TV test set, open Arabic speech models got 48 to 93% of",
+   "note": "operator trim of the approved 4 Dec copy to fit X's 280 limit; same numbers, same claim (Founder: trimming needs no approval, 2026-12-04)",
+   "approved_by": "founder",
+   "at": "2026-12-04T15:46:52+03:00"
   }
  ]
 }
