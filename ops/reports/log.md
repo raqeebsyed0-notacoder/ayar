@@ -245,3 +245,9 @@ Saudi Najdi and Emirati Gulf. Source is the Hugging Face repo, read through the 
 with `granite-4-3b-ar` present.
 
 **Needs the founder.** A live Vercel token, so publishes stop riding the git integration.
+
+**Open item, not fixed today.** The rendered pages still carry em dashes in the title separator,
+the footer tagline and the corrections line. The copy law rejects dash punctuation, but the same
+dash is the documented title pattern in this runbook, so the separator is a copy decision rather
+than a typo. Owner: the 06:45 daily website pass, action: pick one separator and apply it to the
+title template, the footer and the corrections line in one change.
