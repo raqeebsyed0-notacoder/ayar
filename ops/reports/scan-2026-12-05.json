@@ -1,9 +1,9 @@
 {
   "date": "2026-12-05",
-  "checked": 21,
-  "up": 21,
+  "checked": 22,
+  "up": 22,
   "down": 0,
-  "changed": 3,
+  "changed": 0,
   "results": [
     {
       "slug": "falcon-h1-arabic",
@@ -106,7 +106,7 @@
       "bytes": 173483,
       "ok": true,
       "hash": "75bbe82a91aaf130",
-      "changed": true,
+      "changed": false,
       "first_seen": false
     },
     {
@@ -116,7 +116,7 @@
       "scan": "status",
       "status": 200,
       "final_url": "https://chatgpt.com/",
-      "bytes": 395340,
+      "bytes": 396320,
       "ok": true,
       "changed": false,
       "note": "liveness only (scan: status)"
@@ -129,11 +129,9 @@
       "ok": true,
       "blocked": true,
       "status": 403,
-      "error": "HTTP 403 \u2014 cleared via browser",
-      "escalated": "playwright",
-      "bytes": 2809,
-      "hash": "dabc3481d268ca6d",
-      "changed": true
+      "error": "HTTP 403 (bot wall \u2014 verify manually)",
+      "changed": false,
+      "note": "liveness only (scan: status)"
     },
     {
       "slug": "gemini",
@@ -154,7 +152,7 @@
       "scan": "status",
       "status": 200,
       "final_url": "https://github.com/openai/whisper",
-      "bytes": 283665,
+      "bytes": 283664,
       "ok": true,
       "changed": false,
       "note": "liveness only (scan: status)"
@@ -169,7 +167,7 @@
       "bytes": 400000,
       "ok": true,
       "hash": "18a9d8be81c1c448",
-      "changed": true,
+      "changed": false,
       "first_seen": false
     },
     {
@@ -203,7 +201,7 @@
       "scan": "status",
       "status": 200,
       "final_url": "https://github.com/rany2/edge-tts",
-      "bytes": 243543,
+      "bytes": 243548,
       "ok": true,
       "changed": false,
       "note": "liveness only (scan: status)"
@@ -270,6 +268,19 @@
       "bytes": 23987,
       "ok": true,
       "hash": "732ca30daf919630",
+      "changed": false,
+      "first_seen": false
+    },
+    {
+      "slug": "granite-4-3b-ar",
+      "name": "Granite 4.0 H 3B Arabic",
+      "url": "https://huggingface.co/ibm-research/granite-4.0-h-3b-ar",
+      "scan": "hf",
+      "status": 200,
+      "final_url": "https://huggingface.co/ibm-research/granite-4.0-h-3b-ar",
+      "bytes": 215513,
+      "ok": true,
+      "hash": "fe3d646f078c15dd",
       "changed": false,
       "first_seen": true
     }

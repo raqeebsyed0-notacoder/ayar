@@ -221,3 +221,27 @@ cannot find a Portal account under raqeeb@. Replied once at 07:02Z with the org 
 (2a26a50b) and one question, unused Plus credit at renewal, verified back in All Mail.
 Lucidya's referral stands unanswered on their side; three bounces already retired. Full
 table: `ops/reports/inbox-2026-12-04.md`.
+
+## 2026-12-05 daily scan and operator pass
+
+**Pulse.** 21/21 vendor URLs reachable, 0 failing. Claude answers 403, the documented bot wall, and is
+recorded as alive, not dead. Site QA on the 21-tool build: 113 pages, 2,676 links, 0 errors.
+
+**Three changed pages, each read.** Mistral Saba returns the same 17 Feb 2025 launch page: 24B, API plus
+local deployment inside customer premises, no price or licence text changed, so only `tested_on` moved to
+2026-12-05. ElevenLabs reorganized its homepage around Creative, Agents and API and now lists Eleven v4,
+Scribe v3 and Dubbing v2. Nothing on the page states a price, so the entry stays queued with no tested date.
+Claude's CHANGED flag was our own defect: the blocked-fetch escalation in `ops/scan.py` computed a content
+hash even for a liveness-only tool, so every bot wall read as a page edit. The branch now respects
+`scan: status`; a rescan of all 22 URLs printed 0 changed.
+
+**Queued add.** Granite 4.0 H 3B Arabic (IBM Research with MBZUAI, Apache 2.0, card last modified
+2026-06-30) is now in the directory as queued. Its card names MSA plus Egyptian, Moroccan, Levantine,
+Saudi Najdi and Emirati Gulf. Source is the Hugging Face repo, read through the model API today.
+
+**Deployed.** Publish ran build, verify and audit: 114 routes, 22 tools, 17 prompts, 2,727 internal links,
+0 failures. Vercel CLI token still expired, so the release rode the git integration. Live build
+2026-12-05T04:06:38Z proved at 24s, all seven checked routes 200, and `/api/tools.json` returns 22 tools
+with `granite-4-3b-ar` present.
+
+**Needs the founder.** A live Vercel token, so publishes stop riding the git integration.
