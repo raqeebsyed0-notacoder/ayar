@@ -2192,8 +2192,26 @@ def main() -> None:
             fallback = "/ar/" if 'hreflang="ar"' in m.group(0) else "/"
             return m.group(0).replace(f'href="{href}"', f'href="{fallback}"')
         t2 = re.sub(r'<a class="cta" href="([^"]+)"[^>]*>', _fix, t)
-        if t2 != orig:
-            f.write_text(t2, encoding="utf-8")
+        # hreflang must name the page's real counterpart, and only when that page exists.
+        # A wrong alternate is worse than none: 50 Arabic pages declared the English *home*
+        # as their alternate while a real counterpart existed, and two English pages pointed
+        # at Arabic URLs that were never built. Both are corrected here against `built`.
+        _route = "/" + str(f.relative_to(DIST)).replace("index.html", "")
+
+        def _alt(m):
+            tag, href = m.group(0), m.group(1)
+            if _route.startswith("/ar/"):
+                want = "/en/" if _route == "/ar/" else _route[len("/ar"):]
+            else:
+                rel = _route[len("/en"):] if _route.startswith("/en/") else _route
+                want = "/" if rel == "/" else "/ar" + rel
+            if want in built:
+                return tag.replace(f'href="{href}"', f'href="{SITE_URL}{want}"')
+            return ""
+
+        t3 = re.sub(r'<link rel="alternate" hreflang="[a-z-]+" href="([^"]+)">', _alt, t2)
+        if t3 != orig:
+            f.write_text(t3, encoding="utf-8")
 
     print(f"built {n} routes, {len(tools)} tools, {len(prompts)} prompts -> {DIST}")
 

@@ -4,10 +4,12 @@ lang/dir, switcher, links, endpoints, Arabic leakage).
 
 Exit 1 on any FAIL.
 """
-import json, re, sys, pathlib, collections
+import json, re, sys, pathlib, collections, os
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 DIST = ROOT / "dist"
+# Same default as site/build.py; SITE_URL=... overrides both ends together.
+SITE_URL = os.environ.get("SITE_URL", "https://ayar-orpin.vercel.app").rstrip("/")
 tools = json.load(open(ROOT / "data/tools.json", encoding="utf-8"))["tools"]
 prompts = json.load(open(ROOT / "data/prompts.json", encoding="utf-8"))["prompts"]
 lab = len(list((ROOT / "data/lab_runs").glob("*.json")))
@@ -205,6 +207,34 @@ for p in pages:
 print(f"{'PASS' if not hdr_bad else 'FAIL'}  header logo pinned right on {hdr_checked}/{len(pages)} pages "
       f"(Arabic and English)")
 for name, why in hdr_bad[:6]:
+    print("   ", name, why)
+    fail(f"{name}: {why}")
+
+# ---------------------------------------------------------------- 10. hreflang points at the real counterpart
+# A wrong alternate is worse than none: it tells a crawler this page's other-language
+# version is somewhere it is not, so the pair never resolves. Each emitted hreflang must
+# name this page's own counterpart, and that counterpart must exist in the build.
+built_routes = set()
+for _p in DIST.rglob("*.html"):
+    built_routes.add("/" + str(_p.relative_to(DIST)).replace("index.html", ""))
+alt_bad, alt_checked = [], 0
+for p in pages:
+    t = p.read_text(encoding="utf-8", errors="ignore")
+    route = "/" + str(p.relative_to(DIST)).replace("index.html", "")
+    for m in re.finditer(r'<link rel="alternate" hreflang="([a-z-]+)" href="([^"]+)">', t):
+        href = m.group(2).replace(SITE_URL, "")
+        if route.startswith("/ar/"):
+            want = "/en/" if route == "/ar/" else route[len("/ar"):]
+        else:
+            rel = route[len("/en"):] if route.startswith("/en/") else route
+            want = "/" if rel == "/" else "/ar" + rel
+        alt_checked += 1
+        if href.rstrip("/") != want.rstrip("/"):
+            alt_bad.append((route, f"alternate {href} is not this page's counterpart {want}"))
+        elif want not in built_routes:
+            alt_bad.append((route, f"alternate {href} does not exist in the build"))
+print(f"{'PASS' if not alt_bad else 'FAIL'}  hreflang names the real counterpart on {alt_checked - len(alt_bad)}/{alt_checked} tags")
+for name, why in alt_bad[:8]:
     print("   ", name, why)
     fail(f"{name}: {why}")
 
