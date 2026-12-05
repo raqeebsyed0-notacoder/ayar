@@ -1059,3 +1059,13 @@ header.site .wrap{height:auto;min-height:68px}
   html[dir="rtl"] .table-scroll th:first-child,html[dir="rtl"] .table-scroll td:first-child,
   html[dir="rtl"] .tablewrap th:first-child,html[dir="rtl"] .tablewrap td:first-child{box-shadow:-6px 0 8px -6px rgba(20,32,29,.30)}
 }
+
+/* v10.6 — a value cell is not always a number. The evidence table's VALUE column carries phrases
+   ("apache-2.0, 8.09B params, context 4K"), and td.num's white-space:nowrap forced that column to
+   312px at 390px: the table measured 493px inside a 352px wrapper, the SOURCE column was crushed to
+   77px off the right edge, and its rows grew to 151px. Let a value wrap on a phone and align it to
+   the reading edge, so a wrapped phrase starts where the reader looks; short numbers never wrap. */
+@media(max-width:640px){
+  td.num,th.num{white-space:normal;overflow-wrap:normal}
+  html[dir="ltr"] td.num{text-align:start}
+}
