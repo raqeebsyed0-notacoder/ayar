@@ -117,6 +117,15 @@ Deliberately **not** doing: display ads (destroys the reading experience and the
 - If Vercel reports deployment protection enabled, the site is invisible to crawlers — fix immediately, it silently kills the entire AEO strategy.
 - Keep a `known-issues` list at the bottom of this file; fix or explicitly accept within 7 days.
 
+## A failed cron is fixed and rerun now
+
+- Founder ruling 2026-12-05: a failing cron is diagnosed, fixed and rerun in the same window, never
+  pushed to tomorrow. The 10-minute watch `6a91e3db876f` (`ops/scripts/cron_fail_watch.py`) reports
+  the failure to the seat and reruns the job when a rerun is safe; spend and send jobs are never
+  rerun blind and get a repair lane instead. Two failures in a row goes to the Founder.
+- The 3-hourly escalation watch (`9de57b69c843`, `ops/scripts/escalation_watch.py`) pages the seat
+  first and the Founder only for his own decisions or a fault open past six hours.
+
 ## Escalate to the founder (do not decide alone)
 
 - Any claim about Saudi regulation, labour law, or tax.

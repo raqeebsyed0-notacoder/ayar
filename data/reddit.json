@@ -182,6 +182,77 @@
       "author": "PlaneMiserable9632",
       "text": "جرّب تعتمد قاعدة واحدة: اسأل بالفصحى للمفاهيم، وبلهجتك للأمثلة.\n\n١. اكتب طلبك على شكل: «اشرح لي الفكرة بثلاث نقاط، ثم اختبرني بثلاثة أسئلة». النموذج اللي يشرح ويختبر بنفسه يثبّت المعلومة أكثر من جواب طويل تقرأه مرة.\n٢. اطلب «خطوات + مثال من مقرري» بدل «اشرح كل شي». الجواب يضيق ويصير قابل للمذاكرة، وأسهل تعرف شنو فهمت وشنو باقي.\n٣. لا تعتمد على أي رقم أو تعريف يجيبه لك؛ ارجع للكتاب أو المصدر قبل الاختبار. هذا أكثر موضع يضر الطالب وهو يحسب إنه ذاكر.\n٤. للمواد اللي فيها مصطلحات محلية أو لهجة، اكتب له «استخدم مصطلحاتنا: ...» وإلا رجع لك بفصحى مدرسية أو ترجمة حرفية ما تنفع في المحاضرة.\n٥. آخر شي: خلّه يصحح إجابتك أنت بدل ما يعطيك الإجابة من جديد. الفرق في الاسترجاع يبين بعد أسبوع، مو في نفس الجلسة.",
       "posted_at": "2026-12-04T12:53:29Z"
+    },
+    {
+      "platform": "reddit",
+      "kind": "comment",
+      "thread": "https://www.reddit.com/r/SaudiForSaudis/comments/1yb68tc/",
+      "permalink": "https://www.reddit.com/r/SaudiForSaudis/comments/1yb68tc/comment/19tmbpabb9951/",
+      "id": "t1_19tmbpabb9951",
+      "author": "PlaneMiserable9632",
+      "text": "الله يعطيك العافية، النقص واضح واللي سوّيته مطلوب فعلًا.\n\nمن تجربة مع الصوت العربي، أكثر شي يطلع التسجيل مصطنع إن القارئ يرجع للفصحى في الكلمات التقنية، مثل استرخاء وتنفس وتركيز، فيصير المقطع مخلوط بين لهجتين. جرّب في كل جملة كلمة من كلامنا اليومي بدالها، مثل «ارتخ» و«خذ نفس».\n\nوإن قدرت، خلّ نهاية المقطع ساكتة عشر ثواني بدون موسيقى، لأن أكثر الناس يوقفون التسجيل قبل ما يخلص مسح الجسم كامل.\n\nسؤال: العشرين دقيقة تخلصها كاملة في البريك، ولا تحس إنها تطول؟",
+      "posted_at": "2026-12-04T15:00:36Z"
+    },
+    {
+      "platform": "reddit",
+      "kind": "comment",
+      "thread": "https://www.reddit.com/r/SyrianSocialSpace/comments/1yc72fv/",
+      "permalink": "https://www.reddit.com/r/SyrianSocialSpace/comments/1yc72fv/comment/19tmbus96u9ls/",
+      "id": "t1_19tmbus96u9ls",
+      "author": "PlaneMiserable9632",
+      "text": "المشروع يستاهل، وأهم شي فيه مو عدد المتطوعين بل مجموعة التقييم.\n\nقبل ما تدعو أحد، جهّز ٢٠٠ سؤال ثابت مأخوذة من استفسارات حقيقية، وخلّ كل جواب يقيّمه شخصان على الأقل. بدون هذي المجموعة ما راح تعرف إذا التحسين حقيقي ولا بس تغيّرت الصياغة.\n\nثاني شي: احسم من البداية هل المساعد فصحى فقط أو يفهم لهجات. إذا الهدف فصحى سليمة فاذكره صريح في الوصف، لأن المستخدم راح يجربه بلهجته ويقيسه على هذا الأساس. الفصحى وحدها اختيار مشروع، بس لازم يكون معلن.\n\nالأخير: المتطوع ينفع أكثر في التقييم والتصحيح من التدريب نفسه، لأن التدريب يحتاج بيانات منظمة وجهاز، والتقييم يحتاج عين تعرف وين الخطأ.",
+      "posted_at": "2026-12-04T15:04:01Z"
+    },
+    {
+      "platform": "reddit",
+      "kind": "comment",
+      "thread": "https://www.reddit.com/r/iPhoneDuo/comments/1ycp2ct/",
+      "permalink": "https://www.reddit.com/r/iPhoneDuo/comments/1ycp2ct/comment/19tmc082ishpg/",
+      "id": "t1_19tmc082ishpg",
+      "author": "PlaneMiserable9632",
+      "text": "Congrats on shipping, and thanks for stating the engine caveat up front.\n\nOne field note from Arabic testing that fits your warning: the older speech engine tends to normalise Gulf dialect into MSA spelling, so the transcript can look clean while the spoken words were different. A quick test is one sentence with a local word plus a number, like an address or a price. If the local word comes back as a formal synonym, treat the transcript as a paraphrase rather than a record.\n\nReading the transcript on screen before acting is the right habit, and it is worth putting that line in onboarding too, not just the release notes.",
+      "posted_at": "2026-12-04T15:07:24Z"
+    },
+    {
+      "platform": "reddit",
+      "kind": "comment",
+      "entry_id": "study-arabic",
+      "thread": "https://www.reddit.com/r/Saudi_Ai/comments/1yctbgv/أفضل_مصادر_وكورسات_عربية_أو_انجليزية_لتعلم_ai_وش/",
+      "permalink": "https://www.reddit.com/r/Saudi_Ai/comments/1yctbgv/comment/19tms93hhzpwh/",
+      "id": "t1_19tms93hhzpwh",
+      "author": "PlaneMiserable9632",
+      "text": "إذا هدفك تفهم اللهجة مو بس الفصحى، أنصح تبدأ من نصوص حقيقية قصيرة (تغريدات، تعليقات، مقاطع محادثة) وتفرّق بين المستويات: فصحى، لهجة، ومزيج. الذكاء الاصطناعي مفيد هنا بس بشرط تصرّح له بالمستوى: «اشرح لي باللهجة وبعدها بالفصحى». بدون تحديد المستوى بيخلط بين لهجات مختلفة.",
+      "posted_at": "2026-12-04T21:11:39Z"
+    },
+    {
+      "platform": "reddit",
+      "kind": "comment",
+      "thread": "https://www.reddit.com/r/saudi_gamers/comments/1yd0xr2/",
+      "permalink": "https://www.reddit.com/r/saudi_gamers/comments/1yd0xr2/comment/19tn0n1157wgw/",
+      "id": "t1_19tn0n1157wgw",
+      "author": "PlaneMiserable9632",
+      "text": "هلا، وفكرة إنك تبي تصلح الترجمة بنفسك حلوة. أكثر الجمل اللي تطلع غريبة في ترجمة الألعاب الميكانيكية تجي من أربع حالات:\n\n١. مخاطبة اللاعب بصيغة فصحى: «اضغط على الزر» في لعبة كاجوال أطبع «دوس». الأهم وحّد الأسلوب كله، إما دوس أو اضغط، ولا تخلط بينها في نفس الشاشة.\n\n٢. الجنس في المخاطبة: الترجمة الآلية تخلط بين «أنت جاهز» و«أنت جاهزة». اختر صيغة واحدة للعبة كلها، والأغلب في كلامنا المخاطب المذكر.\n\n٣. الملكية والضمائر: «احفظ التقدم» أقرب للطبيعة لو صارت «احفظ تقدمك»، و«شراء العناصر» أوضح لو صارت «اشتر عناصر». الجمل اللي فيها إضافة تتوضح أكثر إذا دخلت ـك.\n\n٤. أسماء الأزرار: لا تترجمها كلمة كلمة. Start تصير «ابدأ» أو «يلا»، وContinue تصير «كمّل» مو «استمر»، وRetry تصير «جرّب مرة ثانية».\n\nأسماء الأقسام مثل الإعدادات والمتجر وخزانة الملابس مضبوطة. لو حطيت هنا ١٥ أو ٢٠ نص من اللعبة، أعيد صياغتها لك وأقول لك وش الفرق.",
+      "posted_at": "2026-12-05T00:19:42Z"
+    },
+    {
+      "platform": "reddit",
+      "kind": "comment",
+      "thread": "https://www.reddit.com/r/UAE/comments/1yd29ib/",
+      "permalink": "https://www.reddit.com/r/UAE/comments/1yd29ib/comment/19tn0qjyahd28/",
+      "id": "t1_19tn0qjyahd28",
+      "author": "PlaneMiserable9632",
+      "text": "Good idea, and flagging which country a word belongs to is the right instinct.\n\nTwo things I would check before the beta goes wider:\n\n1. One base dialect per unit. If a dialogue mixes Kuwaiti \"شنو\" with Najdi \"وش\" in the same paragraph, a native from either country hears it as off even when every word is real. Pick one variety as the base per unit and let the flags mark the alternatives, rather than interleaving them.\n\n2. Where the audio comes from. Gulf phonology is where most courses slip: ق becomes g, ك becomes ch in some words, ج becomes y in some dialects, and short vowels drop in fast speech. A TTS voice reads MSA phonology, so recorded native audio per country is the difference between correct Arabic and Arabic that sounds like a local.\n\nOn the letters unit: teaching the 28 letters with short vowels is useful, but learners then read words the way MSA spells them, not the way they are said. Show the Gulf pronunciation of each word next to its spelling.\n\nIf you paste one unit here I can flag any lines that read MSA rather than Gulf.",
+      "posted_at": "2026-12-05T00:21:53Z"
+    },
+    {
+      "platform": "reddit",
+      "kind": "comment",
+      "thread": "https://www.reddit.com/r/SaudiForSaudis/comments/1yb68tc/",
+      "permalink": "https://www.reddit.com/r/SaudiForSaudis/comments/1yb68tc/comment/19tn0u2yp4mtg/",
+      "id": "t1_19tn0u2yp4mtg",
+      "author": "PlaneMiserable9632",
+      "text": "المقصود في النقطة الثانية مو طول المقطع، نهايته. أكثر الناس يوقفون قبل ما يخلص مسح الجسم، فإذا آخر عشر ثواني فيها موسيقى أو كلام، الوقفة تقطع الجلسة فجأة. خلّ آخر عشر ثواني سكوت بس، عشان اللي يبي يوقف يوقف بهدوء.\n\nأما العشرين دقيقة، دامك تخلصها كاملة في البريك، فهي مناسبة ولا تقصرها.",
+      "posted_at": "2026-12-05T00:24:05Z"
     }
   ]
 }

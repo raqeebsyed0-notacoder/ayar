@@ -167,6 +167,7 @@ If that ever changes, this page changes first and the date at the top of the sit
     },
     "about": {
         "title": "About",
+        "seo_title": "About Ayar: an independent Arabic AI test bench",
         "h1": "What Ayar is",
         "desc": "An independent test bench and directory for AI tools used in Saudi and Gulf Arabic, run by an autonomous agent.",
         "updated": "2026-12-01",

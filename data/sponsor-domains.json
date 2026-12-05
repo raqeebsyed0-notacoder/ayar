@@ -1,0 +1,28 @@
+{
+  "updated": "2026-12-04",
+  "note": "Founder 50-target list plus the earlier tier list. The 07:00 sponsor engine searches tier A, then B, then C, then D, and enriches in that order. Enrichment is capped at 15 a day and stops at 20 credits remaining. Government bodies and regulators are never searched or enriched.",
+  "tiers": {
+    "A_arabic_ai_and_voice": [
+      "mawj.ai", "nateq.io", "wittify.ai", "humain.com", "grow50x.ai", "dayl.ai",
+      "voysera.si", "labiba.ai", "loopz.ai", "reachmore.ai", "dring.ai", "elbi.ai",
+      "sawt.ai", "dello.ai", "hams.ai", "arabot.io", "009labs.ai", "nanovate.io"
+    ],
+    "B_ecommerce": [
+      "salla.com", "zid.sa", "youcan.shop", "matajer.sa", "expandcart.com", "easyorders.ai"
+    ],
+    "C_fintech": [
+      "tabby.ai", "tamara.com", "leantech.me", "hyperpay.com", "paytabs.com", "telr.com",
+      "ziina.com", "sav.money", "lendo.sa", "raqamyah.com", "hakbah.sa", "tarabut.com",
+      "alaan.com", "crediblex.io"
+    ],
+    "D_vertical_and_support": [
+      "foodics.com", "huspy.com", "stake.rent", "xebo.ai", "skipr.network",
+      "gulfinfotech.com", "lucidya.com", "unifonic.com", "cntxt.tech", "qeen.ai"
+    ]
+  },
+  "excluded": {
+    "duplicate_of_existing_brand": ["munsit.com is CNTXT's product; the CNTXT row already covers it"],
+    "unconfirmed_domain": ["elbi.ai", "matajer.sa"],
+    "do_not_solicit": ["sdaia.gov.sa", "sama.gov.sa", "any regulator or government body"]
+  }
+}

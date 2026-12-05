@@ -18,6 +18,31 @@ UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36")
 
 
+def blocked_marker(body: str) -> str:
+    """Return the anti-bot marker found in the body, or "" for a real page.
+
+    A Cloudflare/DataDome interstitial is served with HTTP 200, so a fetch that
+    only checks the status code reports a block page as success. Every engine
+    below passes through this check.
+    """
+    low = body[:4000].lower()
+    markers = (
+        "you have been blocked",
+        "attention required",
+        "just a moment",
+        "enable javascript and cookies to continue",
+        "access denied",
+        "cf-error-details",
+        "cloudflare ray id",
+        "datadome",
+        "captcha-delivery",
+    )
+    for m in markers:
+        if m in low:
+            return m
+    return ""
+
+
 def via_playwright(url: str, text_only: bool) -> str:
     import os
     from playwright.sync_api import sync_playwright
@@ -64,17 +89,42 @@ with Camoufox(headless=True) as b:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("url")
-    ap.add_argument("--engine", choices=["playwright", "camoufox"], default="playwright")
+    ap.add_argument("--engine", choices=["auto", "playwright", "camoufox"], default="auto",
+                    help="auto = playwright when importable, then camoufox on a block/failure")
     ap.add_argument("--text", action="store_true")
     a = ap.parse_args()
-    try:
-        out = via_camoufox(a.url, a.text) if a.engine == "camoufox" else via_playwright(a.url, a.text)
+
+    if a.engine == "camoufox":
+        ladder = [("camoufox", via_camoufox)]
+    elif a.engine == "playwright":
+        ladder = [("playwright", via_playwright)]
+    else:
+        ladder = [("playwright", via_playwright), ("camoufox", via_camoufox)]
+
+    notes = []
+    for name, fn in ladder:
+        try:
+            out = fn(a.url, a.text)
+        except Exception as e:  # noqa: BLE001
+            notes.append(f"{name}: {type(e).__name__}: {e}")
+            continue
+        marker = blocked_marker(out)
+        if marker:
+            notes.append(f"{name}: anti-bot wall served a 200 block page (marker: {marker!r})")
+            continue
+        if len(out.strip()) < 40:
+            # An empty shell is a wall or a JS-only page, never proof of what the site says.
+            notes.append(f"{name}: empty body ({len(out.strip())} chars after render)")
+            continue
         print(out)
         return 0
-    except Exception as e:  # noqa: BLE001
-        print(f"fetch failed ({a.engine}): {type(e).__name__}: {e}", file=sys.stderr)
-        print("escalate to the browser_exec tool (real browser session) for hard walls", file=sys.stderr)
-        return 1
+
+    for n in notes:
+        print(f"fetch failed, {n}", file=sys.stderr)
+    print("escalate to the bot-screen Chrome (~/.local/bin/ayar-chrome, CDP 9333) for hard walls; "
+          "if that is blocked too, report the anti-bot wall and its Ray ID, never a dead link",
+          file=sys.stderr)
+    return 1
 
 
 if __name__ == "__main__":

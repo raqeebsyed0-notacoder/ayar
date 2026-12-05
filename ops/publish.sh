@@ -36,7 +36,7 @@ deploy_vercel() {
   token="${VERCEL_TOKEN:-$(python3 -c "import json;print(json.load(open('$HOME/.local/share/com.vercel.cli/auth.json'))['token'])" 2>/dev/null || true)}"
   [[ -n "$token" ]] || return 1
   cp vercel.json dist/
-  out=$(vercel deploy --prod --yes --token "$token" 2>&1) || { printf '%s\n' "$out" | tail -3; return 1; }
+  out=$(timeout 240 vercel deploy --prod --yes --token "$token" 2>&1) || { printf '%s\n' "$out" | tail -3; echo "vercel deploy failed or exceeded 240s" >&2; return 1; }
   printf '%s\n' "$out" | grep -E 'Production URL|readyState|deployed to production' || true
 }
 
@@ -45,7 +45,7 @@ deploy_git() {
   tok=$(python3 -c "import re;print(re.search(r'oauth_token:\s*(\S+)', open('$GH_HOSTS').read()).group(1))" 2>/dev/null || true)
   [[ -n "$tok" ]] || return 1
   export TOK="$tok"
-  git -c credential.helper='!f() { echo username=x-access-token; echo "password=$TOK"; }; f' \
+  timeout 120 git -c credential.helper='!f() { echo username=x-access-token; echo "password=$TOK"; }; f' \
     push -q origin HEAD:main || return 1
   echo "pushed $(git rev-parse --short HEAD) to origin/main; the project's git integration builds it"
 }
@@ -61,12 +61,12 @@ fi
 
 echo "== prove the live build =="
 live=""
-for i in $(seq 1 18); do
-  live=$(curl -s --max-time 15 "$URL/" | grep -o 'name="ayar-build" content="[^"]*"' | head -1 | sed 's/.*content="//;s/"$//' || true)
+for i in $(seq 1 10); do
+  live=$(curl -s --max-time 10 "$URL/" | grep -o 'name="ayar-build" content="[^"]*"' | head -1 | sed 's/.*content="//;s/"$//' || true)
   if [[ -n "$live" && ! "$live" < "$BUILD_ID" ]]; then
-    echo "live build $live (local $BUILD_ID) after $((i*10))s"; break
+    echo "live build $live (local $BUILD_ID) after $((i*8))s"; break
   fi
-  sleep 10
+  sleep 8
 done
 if [[ -z "$live" || "$live" < "$BUILD_ID" ]]; then
   echo "LIVE BUILD STALE: live=${live:-none} local=$BUILD_ID" >&2

@@ -1,5 +1,10 @@
 # Laya fine-tune: what stands between today and a better model
 
+> **Ownership, 2026-12-04 (Founder ruling, recorded after both group chats):** the fine-tune run is
+> the **default seat's**. This seat's daily microtask (`fc91f6fad319`) is paused for that reason; the
+> 10-minute health guard (`59b0f0567b15`) stays, because the server is what both seats consume. This
+> file stays as the shared evidence and acceptance gate, not as this seat's plan of record.
+
 Laya answers **choice / score / noul**. It does not write prose. Improving it is a supervised
 decision task, not an instruction-tuning task, and that changes the whole plan.
 

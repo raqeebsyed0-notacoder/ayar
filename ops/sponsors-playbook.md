@@ -21,7 +21,7 @@ Measured on 2026-12-02 from `connectors__apollo__VIEW_CREDIT_USAGE_STATS`:
 Rules, non-negotiable:
 
 1. Read `VIEW_CREDIT_USAGE_STATS` first. If `lead_credit.left_over` is under 20, search only — no enrichment.
-2. Search is free; enrichment is not. **Maximum 40 enrichments per run** (Founder ruling 2026-12-03, raised from 5 so the 35 address-less rows can be worked). Spend them in rank order and never waste one:
+2. Search is free; enrichment is not. **Maximum 15 enrichments per day** (Founder ruling 2026-12-04: 15 leads a day, spent from the free credit already on the account; the earlier 40 and 55 figures are retired). Spend them in rank order and never waste one:
    - qualify first: Arabic AI, NLU, CPaaS, enterprise AI or government AI in KSA/GCC, with a hook already written in `sponsors.csv`;
    - never enrich a company that already has a `contact_email`, is marked `contacted` or `do-not-solicit`, or appears in `data/apollo-prospects.json` with an address;
    - one enrichment per target company per day, never a second attempt on a person who returned no email;
@@ -35,9 +35,11 @@ Rules, non-negotiable:
 ## Who a Ayar sponsor is
 
 - Sells AI into Saudi Arabia or the Gulf: model providers, Arabic AI SaaS, local integrators, AI infrastructure with a GCC desk.
+- **Or carries the dialect gap every day** (Founder ruling 2026-12-04): fintech and banking, e-commerce and retail, telecom, HR and workforce, digital government and smart services, cloud and sovereign infrastructure, healthcare. These buy visibility rather than a model, and they are ranked after the AI vendors only where fit is equal. Priority order: fintech and banking first, then e-commerce and retail, because their live workloads are the prompts Ayar publishes (WhatsApp Najdi replies, Absher-style letters, Qiwa questions). The tiered list lives in `ops/reports/priority-targets-2026-12-04.md`.
+- Natural placement by industry: fintech gets newsletter primary plus prompt page footers; e-commerce gets prompt library footers and directory featured; telecom gets newsletter and benchmark sidebar; HR gets prompt pages and context guide; government gets benchmark sidebar and newsletter; cloud gets directory featured plus newsletter; healthcare gets context guide and secondary newsletter.
+- Never a company Ayar scores: sponsored placements are labelled and excluded from rankings. Government bodies and regulators are do-not-solicit.
 - Has a marketing budget and a reason to be seen by practitioners choosing Arabic-capable models.
 - Fits one of the six ticker tiers in `data/sponsors.json`: directory 500, prompts 500, newsletter primary 750, newsletter secondary 500, context 600, benchmark 750 (SAR/month).
-- Never a company Ayar scores: sponsored placements are labelled and excluded from rankings.
 
 ## The pass ladder (measured yields, 2026-12-02)
 
