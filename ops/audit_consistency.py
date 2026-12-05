@@ -225,6 +225,9 @@ for p in pages:
         href = m.group(2).replace(SITE_URL, "")
         if route.startswith("/ar/"):
             want = "/en/" if route == "/ar/" else route[len("/ar"):]
+        elif route == "/":
+            # The Arabic home is "/" and its English counterpart is "/en/".
+            want = "/en/"
         else:
             rel = route[len("/en"):] if route.startswith("/en/") else route
             want = "/" if rel == "/" else "/ar" + rel

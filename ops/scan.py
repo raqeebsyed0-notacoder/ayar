@@ -99,7 +99,11 @@ def main() -> int:
             blocked = e.code in (401, 403, 429)
             rec.update(ok=blocked, blocked=blocked, status=e.code,
                        error=f"HTTP {e.code}" + (" (bot wall — verify manually)" if blocked else ""))
-            if blocked:
+            if mode == "status":
+                # Liveness-only tools (JS apps) must not report a content change from a bot wall.
+                rec["changed"] = False
+                rec["note"] = "liveness only (scan: status)"
+            elif blocked:
                 # Escalate to a real browser and record that the page is alive.
                 try:
                     r = subprocess.run(

@@ -2202,6 +2202,11 @@ def main() -> None:
             tag, href = m.group(0), m.group(1)
             if _route.startswith("/ar/"):
                 want = "/en/" if _route == "/ar/" else _route[len("/ar"):]
+            elif _route == "/":
+                # The Arabic home is "/" and its English counterpart is "/en/".
+                # Treating "/" as the English root made the Arabic home declare
+                # hreflang="en" at itself, suppressing the real /en/ alternate.
+                want = "/en/"
             else:
                 rel = _route[len("/en"):] if _route.startswith("/en/") else _route
                 want = "/" if rel == "/" else "/ar" + rel

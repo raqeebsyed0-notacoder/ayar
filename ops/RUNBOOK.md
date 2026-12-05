@@ -125,6 +125,8 @@ Deliberately **not** doing: display ads (destroys the reading experience and the
   rerun blind and get a repair lane instead. Two failures in a row goes to the Founder.
 - The 3-hourly escalation watch (`9de57b69c843`, `ops/scripts/escalation_watch.py`) pages the seat
   first and the Founder only for his own decisions or a fault open past six hours.
+- Skill pins: every agent cron and every delegated lane carries its `skills` list. An agent job with
+  none is a defect, listed by the 10-minute watch until pinned.
 
 ## Escalate to the founder (do not decide alone)
 

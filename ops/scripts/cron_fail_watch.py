@@ -76,14 +76,22 @@ def main() -> int:
             action = "spend or send job: NOT rerun blind, needs a repair lane"
         else:
             try:
-                subprocess.run([HERMES, "cron", "run", jid], capture_output=True, text=True,
-                               timeout=45, cwd=WORKDIR,
-                               env={**os.environ, "HERMES_HOME": "/home/euphoria/euphoria-v2/.hermes"})
+                # `hermes cron run` is synchronous and blocks for the whole job. Launch it detached
+                # in its own session so this watch returns at once and the run survives our exit.
+                subprocess.Popen(
+                    [HERMES, "cron", "run", jid],
+                    cwd=WORKDIR,
+                    stdin=subprocess.DEVNULL,
+                    stdout=subprocess.DEVNULL,
+                    stderr=subprocess.DEVNULL,
+                    start_new_session=True,
+                    env={**os.environ, "HERMES_HOME": "/home/euphoria/euphoria-v2/.hermes"},
+                )
                 entry["attempts"] = 1
                 entry["last_attempt_at"] = now.isoformat()
-                action = "rerun fired by this watch"
+                action = "rerun launched (detached)"
             except Exception as e:  # noqa: BLE001
-                action = f"rerun failed to fire: {type(e).__name__}: {e}"
+                action = f"rerun failed to launch: {type(e).__name__}: {e}"
 
         state[jid] = entry
         err = (job.get("last_error") or job.get("last_delivery_error") or "").strip()
@@ -104,6 +112,13 @@ def main() -> int:
         print("\n".join(lines))
         print("Rule: fix and rerun now, not tomorrow. Diagnosis and repair go to a delegated lane; "
               "spend and send jobs are never rerun blind.")
+
+    # An agent job with no skill pin improvises its method every run. That is a defect, not taste.
+    unpinned = [j["name"] for j in jobs
+                if j.get("enabled") and not j.get("no_agent") and not (j.get("skills") or [])]
+    if unpinned:
+        print("🟠 cron jobs with no skill pinned (%d): %s" % (len(unpinned), "; ".join(unpinned)))
+        print("Rule: every agent cron and every delegated lane carries its skill pins.")
     return 0
 
 
