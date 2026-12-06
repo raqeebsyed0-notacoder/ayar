@@ -16,3 +16,13 @@
 ## Operations rule
 
 Before each daily post, check `postiz integrations:list` and `postiz posts:list`; never duplicate an already covered date. Keep the final text within X's 280-character limit, include a relevant Ayar page, avoid unverified comparisons and legal advice, and verify the created post by reading the queue back. If access or verification fails, report the blocker rather than claiming a post was scheduled.
+
+## 2026-12-06 — 11:30 job added no post (day already covered)
+
+- Postiz `posts:list` for 2026-12-06 (UTC window) returns three X rows on integration `cmx4kvpl701y0n507h22ua4gp`:
+  - `cmx99okjf009jof07id506tm4` — **PUBLISHED** 07:00Z (10:00 Riyadh), 261 chars, https://twitter.com/zombie_1810/status/2129471239508914522 — "AI can parse, not replace official sources…"
+  - `cmx54k1rp07bbmp08v7lb7wnt` — QUEUE 10:00Z (13:00 Riyadh) — "Voice is where the Arabic gap is loudest…"
+  - `cmx54k2af07bcmp08qw8lcbqk` — QUEUE 13:00Z (16:00 Riyadh) — "Most 'the Arabic sounds wrong' complaints…"
+- The 11:30 job therefore published nothing: the 10:00 Riyadh daily slot had already gone live, and a fourth top-level post would break the 2/day cap recorded in `ops/reports/2026-12-02-x-botscreen.md`.
+- The published row was added to `data/x.json` (the same gap the 2026-12-02 report flagged: posting paths other than this job do not write that file).
+
