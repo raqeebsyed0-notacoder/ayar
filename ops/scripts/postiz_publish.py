@@ -182,12 +182,29 @@ def _approval_ok(text: str) -> tuple[bool, str]:
                    "get a yes, then record it with ops/approve_post.py")
 
 
+def _tag_count(t: str) -> int:
+    """Hashtags in the copy. Founder ruling 2026-12-04, reinforced 2026-12-06: X and
+    LinkedIn posts always carry the channel set — reach on both depends on them."""
+    return len(re.findall(r"(?<!\w)#\w+", t))
+
+
+def _tag_min(ident: str) -> int:
+    try:
+        cfg = json.loads((ROOT / "data/hashtags.json").read_text())
+        return int(cfg.get(ident, {}).get("min", 1))
+    except Exception:
+        return 1
+
+
 def create(text, media_items, platforms, when, post_type, story, carousel_name, short_link=False,
            allow_duplicate=False):
-    if not re.search(r"(^|\s)#\w", text):
-        print("POSTIZ REFUSED: no hashtags — reach on X and LinkedIn needs them (Founder ruling "
-              "2026-12-04). Add the channel set first: python3 ops/scripts/hashtags.py "
-              "--text-file <copy> --platform x --topic <topic>")
+    have = _tag_count(text)
+    short = [(p, _tag_min(p)) for p in platforms if have < _tag_min(p)]
+    if short:
+        print("POSTIZ REFUSED: hashtags below the channel minimum — "
+              + "; ".join(f"{LABEL[p]} needs {n}, copy has {have}" for p, n in short)
+              + ". Add the channel set first: python3 ops/scripts/hashtags.py --text-file <copy> "
+              "--platform <x|linkedin> --topic <dialect|voice|benchmark|tools|prompts>")
         return 3
     ok, why = _approval_ok(text)
     if not ok:

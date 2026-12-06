@@ -12,3 +12,14 @@
 {"at": "2026-12-04T17:38:35+00:00", "when": "2026-12-10T10:00:00+00:00", "type": "schedule", "chars": 192, "media": [], "rows": {"x": "cmx99p6mo0fr2o006rar6n1re"}, "skipped": []}
 {"at": "2026-12-04T17:38:36+00:00", "when": "2026-12-10T13:00:00+00:00", "type": "schedule", "chars": 192, "media": [], "rows": {"x": "cmx99p814009vof07hvcc6adx"}, "skipped": []}
 {"at": "2026-12-04T17:38:56+00:00", "when": "2026-12-04T20:41:54+03:00", "type": "schedule", "chars": 488, "media": [], "rows": {"linkedin": "cmx99pmz00frdo00605yf5nmf"}, "skipped": []}
+{"at": "2026-12-06T12:01:19+00:00", "when": "2026-12-06T12:30:00Z", "type": "schedule", "chars": 1126, "media": [], "rows": {"linkedin": "cmxbsj6i600bep206xge1fgty"}, "skipped": []}
+{"at": "2026-12-06T12:08:29+00:00", "when": "2026-12-06T13:00:00.000Z", "type": "schedule", "chars": 276, "media": [], "rows": {"x": "cmx54k2af07bcmp08qw8lcbqk"}, "skipped": []}
+{"at": "2026-12-06T12:08:32+00:00", "when": "2026-12-07T07:00:00.000Z", "type": "schedule", "chars": 177, "media": [], "rows": {"x": "cmxbssgji00hep307ml2eh6vg"}, "skipped": []}
+{"at": "2026-12-06T12:08:35+00:00", "when": "2026-12-07T10:00:00.000Z", "type": "schedule", "chars": 211, "media": [], "rows": {"x": "cmxbssiqz00iqp206ywthzk10"}, "skipped": []}
+{"at": "2026-12-06T12:08:38+00:00", "when": "2026-12-07T16:00:00.000Z", "type": "schedule", "chars": 184, "media": [], "rows": {"x": "cmxbsskwy00isp206jhg0u633"}, "skipped": []}
+{"at": "2026-12-06T12:08:41+00:00", "when": "2026-12-08T07:00:00.000Z", "type": "schedule", "chars": 235, "media": [], "rows": {"x": "cmxbssn2o00itp206bb423r49"}, "skipped": []}
+{"at": "2026-12-06T12:08:45+00:00", "when": "2026-12-08T10:00:00.000Z", "type": "schedule", "chars": 203, "media": [], "rows": {"x": "cmxbssqgo00i4p3070wcilxsx"}, "skipped": []}
+{"at": "2026-12-06T12:08:48+00:00", "when": "2026-12-08T13:00:00.000Z", "type": "schedule", "chars": 242, "media": [], "rows": {"x": "cmxbssssy00ixp206rlvgvksb"}, "skipped": []}
+{"at": "2026-12-06T12:08:51+00:00", "when": "2026-12-08T16:00:00.000Z", "type": "schedule", "chars": 216, "media": [], "rows": {"x": "cmxbssuzw00izp206ohxlfuhv"}, "skipped": []}
+{"at": "2026-12-06T12:08:54+00:00", "when": "2026-12-09T13:00:00.000Z", "type": "schedule", "chars": 186, "media": [], "rows": {"x": "cmxbssx6q00j0p206tn2cbkt4"}, "skipped": []}
+{"at": "2026-12-06T12:08:57+00:00", "when": "2026-12-09T16:00:00.000Z", "type": "schedule", "chars": 212, "media": [], "rows": {"x": "cmxbsszda00j1p206gm4045q4"}, "skipped": []}
