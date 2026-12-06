@@ -1,0 +1,89 @@
+{
+  "batches": [
+    {
+      "batch": "batch-01",
+      "signed_by": "Founder (Raqeeb Syed Hussain)",
+      "signed_date": "2026-12-06",
+      "sample_size": 10,
+      "sample": [
+        "qiwa-contract-summary-before-signing",
+        "qiwa-transfer-request-letter-ai",
+        "hrsd-escalation-timeline-ai",
+        "gosi-subscription-data-correction-ai",
+        "zatca-einvoice-review-before-send-ai",
+        "najiz-objection-memo-ai",
+        "muqeem-resident-data-match-ai",
+        "nafath-biometric-verification-prep-ai",
+        "absher-family-residence-renewal-match-ai",
+        "balady-commercial-licence-prep-ai"
+      ],
+      "records": 24,
+      "status": "published"
+    },
+    {
+      "batch": "batch-03",
+      "signed_by": "Founder (Raqeeb Syed Hussain)",
+      "signed_date": "2026-12-06",
+      "approval": "in-session approval 2026-12-06: \"Consider that I have signed. Approved. You may proceed.\"",
+      "sample_size": 10,
+      "sample": [
+        "gosi-contribution-history-match-ai",
+        "gosi-backdated-period-reconciliation-ai",
+        "gosi-maternity-compensation-notice-ai",
+        "gosi-benefits-amount-bilingual-certificate-ai",
+        "najiz-issue-power-of-attorney-ai",
+        "najiz-statement-of-claim-filing-ai",
+        "najiz-divorce-documentation-ai",
+        "najiz-custody-documentation-ai",
+        "najiz-court-fees-invoice-dispute-ai",
+        "najiz-execution-request-status-ai"
+      ],
+      "records": 25,
+      "status": "published"
+    },
+    {
+      "batch": "batch-02",
+      "signed_by": "Founder (Raqeeb Syed Hussain)",
+      "signed_date": "2026-12-06",
+      "approval": "in-session approval 2026-12-06: \"Consider that I have signed. Approved. You may proceed.\"",
+      "sample_size": 12,
+      "sample": [
+        "hrsd-work-permit-issue-renew-prep-ai",
+        "qiwa-change-establishment-activity-prep-ai",
+        "qiwa-job-mobility-no-consent-prep-ai",
+        "hrsd-domestic-worker-specifications-contract-prep-ai",
+        "ajeer-temporary-work-permit-prep-ai",
+        "zatca-vat-return-preparation-prep-ai",
+        "zatca-vat-installment-request-prep-ai",
+        "zatca-phase-two-technical-integration-matrix-ai",
+        "zatca-customs-declaration-amendment-prep-ai",
+        "zatca-restricted-goods-release-letters-prep-ai",
+        "absher-driving-licence-renewal-checklist",
+        "zatca-phase-two-readiness-checklist"
+      ],
+      "records": 25,
+      "status": "published"
+    },
+    {
+      "batch": "batch-04",
+      "signed_by": "Founder (Raqeeb Syed Hussain)",
+      "signed_date": "2026-12-06",
+      "approval": "in-session approval 2026-12-06: \"Consider that I have signed. Approved. You may proceed.\"",
+      "sample_size": 10,
+      "sample": [
+        "absher-traffic-branch-appointment-prep-ai",
+        "absher-family-register-update-prep-ai",
+        "muqeem-exit-reentry-extension-points-prep-ai",
+        "sdaia-nafath-login-prep-ai",
+        "momah-commercial-licence-renewal-types-ai",
+        "momah-building-licence-status-inquiry-ai",
+        "tawkkalna-citizen-registration-prep-ai",
+        "sehaty-appointment-booking-prep-ai",
+        "naql-driver-card-issuance-prep-ai",
+        "sanad-passport-renewal-abroad-prep-ai"
+      ],
+      "records": 25,
+      "status": "published"
+    }
+  ]
+}

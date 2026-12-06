@@ -1,0 +1,242 @@
+[
+  {
+    "id": "576af74fe64a",
+    "name": "Ayar scan and health",
+    "category": "platform",
+    "schedule": "0 7 * * *",
+    "state": "enabled",
+    "function": "Daily site scan and health check (ops/scan.py).",
+    "paused_reason": null,
+    "unblock": null
+  },
+  {
+    "id": "a46ce8f839eb",
+    "name": "Ayar SEO and AEO pass",
+    "category": "platform",
+    "schedule": "45 4 * * *",
+    "state": "enabled",
+    "function": "Daily SEO and AEO pass over the live site.",
+    "paused_reason": null,
+    "unblock": null
+  },
+  {
+    "id": "716542669175",
+    "name": "Ayar bug audit and fix",
+    "category": "qa",
+    "schedule": "30 5 * * *",
+    "state": "enabled",
+    "function": "Bug audit and fix pass (ops/scripts/bug_audit.py).",
+    "paused_reason": null,
+    "unblock": null
+  },
+  {
+    "id": "0fafdc3d1309",
+    "name": "Ayar LinkedIn post, approval-gated",
+    "category": "growth",
+    "schedule": "15 9 * * *",
+    "state": "enabled",
+    "function": "Prepare the daily LinkedIn post for founder approval (linkedin_bot.py).",
+    "paused_reason": null,
+    "unblock": null
+  },
+  {
+    "id": "576c6a40f68d",
+    "name": "Ayar X post",
+    "category": "growth",
+    "schedule": "30 11 * * *",
+    "state": "enabled",
+    "function": "Daily X post (x_bot.py).",
+    "paused_reason": null,
+    "unblock": null
+  },
+  {
+    "id": "2a6a36c4fc3f",
+    "name": "Ayar leads and engagement",
+    "category": "money",
+    "schedule": "30 13 * * *",
+    "state": "enabled",
+    "function": "Leads and engagement follow-up.",
+    "paused_reason": null,
+    "unblock": null
+  },
+  {
+    "id": "659eb59bee01",
+    "name": "Ayar Telegram brief",
+    "category": "platform",
+    "schedule": "0 9,19 * * *",
+    "state": "enabled",
+    "function": "Telegram brief, twice daily (09:00 and 19:00 Asia/Riyadh).",
+    "paused_reason": null,
+    "unblock": null
+  },
+  {
+    "id": "a02edcdf1a47",
+    "name": "Ayar escalation watch",
+    "category": "platform",
+    "schedule": "0 */3 * * *",
+    "state": "enabled",
+    "function": "Three-hourly escalation watch (ops/scripts/escalation_watch.py); restarts/pages when a watched unit is down.",
+    "paused_reason": null,
+    "unblock": null
+  },
+  {
+    "id": "cbce0143ce0d",
+    "name": "Ayar website design pass",
+    "category": "editorial",
+    "schedule": "45 6 * * *",
+    "state": "enabled",
+    "function": "Website design pass using the mobile audit (ops/scripts/mobile_audit.py).",
+    "paused_reason": null,
+    "unblock": null
+  },
+  {
+    "id": "c49cd7f3b4c7",
+    "name": "Ayar revenue operator",
+    "category": "money",
+    "schedule": "15 8 * * *",
+    "state": "enabled",
+    "function": "Revenue operator: sponsor/revenue mail and pipeline (ops/mail.py, sponsors.csv).",
+    "paused_reason": null,
+    "unblock": null
+  },
+  {
+    "id": "0e44ec88c3ef",
+    "name": "Ayar Apollo sponsors",
+    "category": "money",
+    "schedule": "30 9 * * *",
+    "state": "enabled",
+    "function": "Apollo sponsor prospecting (Apollo connectors, ops/mail.py).",
+    "paused_reason": null,
+    "unblock": null
+  },
+  {
+    "id": "fb42fdcd4116",
+    "name": "Ayar inbox watch",
+    "category": "money",
+    "schedule": "0 10 * * *",
+    "state": "paused",
+    "function": "Daily inbox watch: classify replies and prepare responses.",
+    "paused_reason": "IMAP unreachable (imap.protonmail.ch does not resolve; Bridge cannot run on this node); SMTP 587 only sends.",
+    "unblock": "a reachable IMAP transport"
+  },
+  {
+    "id": "47d3b9503019",
+    "name": "Ayar LinkedIn article Mon/Wed/Fri",
+    "category": "growth",
+    "schedule": "0 10 * * 1,3,5",
+    "state": "paused",
+    "function": "LinkedIn article on Mon/Wed/Fri (linkedin_bot.py).",
+    "paused_reason": "Playwright is installed but there is no signed-in LinkedIn session on a CDP 9333 Chrome.",
+    "unblock": "a signed-in Chrome on CDP 9333"
+  },
+  {
+    "id": "c5a6bad521c2",
+    "name": "Ayar LinkedIn reach pass Mon/Wed/Fri",
+    "category": "growth",
+    "schedule": "0 11 * * 1,3,5",
+    "state": "paused",
+    "function": "LinkedIn reach pass on Mon/Wed/Fri (linkedin_bot.py comment-search).",
+    "paused_reason": "Playwright is installed but there is no signed-in LinkedIn session on a CDP 9333 Chrome.",
+    "unblock": "a signed-in Chrome on CDP 9333"
+  },
+  {
+    "id": "b3eafd112017",
+    "name": "Ayar vault dashboard",
+    "category": "platform",
+    "schedule": "0 21 * * *",
+    "state": "enabled",
+    "function": "Daily vault dashboard update.",
+    "paused_reason": null,
+    "unblock": null
+  },
+  {
+    "id": "planned-ops-health-watch",
+    "name": "Ayar health watch (planned)",
+    "category": "platform",
+    "schedule": "0 8 * * *",
+    "state": "planned",
+    "function": "Run ops/health_watch.py against https://ayar-orpin.vercel.app (/, /ar/, /tools/, /llms.txt, /sitemap.xml, /api/tools.json) and report PASS/FAIL per URL.",
+    "paused_reason": "Planned only: no Hermes cron job created in L0; this registry is a file, not a live schedule.",
+    "unblock": "Ready: the script exists and passes; creating the job is a separate schedule step."
+  },
+  {
+    "id": "planned-editorial-use-cases-batch",
+    "name": "Ayar use-cases editorial batch (planned)",
+    "category": "editorial",
+    "schedule": "0 9 * * 1",
+    "state": "planned",
+    "function": "Prepare a weekly batch of sourced use-cases records (plan v7 lane L2, 250 records) through the page-worthiness test; batches of 100 with a 10-page Arabic sample.",
+    "paused_reason": "Planned only: no Hermes cron job created in L0; this registry is a file, not a live schedule.",
+    "unblock": "Unblock: L1 architecture live (use-cases section home at /use-cases/, coverage tracking in ops/coverage.py) and the page-worthiness gate available to the batch."
+  },
+  {
+    "id": "planned-editorial-guides-batch",
+    "name": "Ayar guides editorial batch (planned)",
+    "category": "editorial",
+    "schedule": "0 9 * * 2",
+    "state": "planned",
+    "function": "Prepare a weekly batch of sourced guides/compliance records (plan v7 lane L3, 120 records) citing official Saudi platform sources with read dates.",
+    "paused_reason": "Planned only: no Hermes cron job created in L0; this registry is a file, not a live schedule.",
+    "unblock": "Unblock: L2 use-cases gate met and the guides section home (/guides/) plus an official-source template with dated citations exist."
+  },
+  {
+    "id": "planned-editorial-careers-batch",
+    "name": "Ayar careers editorial batch (planned)",
+    "category": "editorial",
+    "schedule": "0 9 * * 3",
+    "state": "planned",
+    "function": "Prepare a weekly batch of sourced careers records (plan v7 lane L4, 60 records) with skills paths.",
+    "paused_reason": "Planned only: no Hermes cron job created in L0; this registry is a file, not a live schedule.",
+    "unblock": "Unblock: L3 guides gate met and the careers section home (/careers/) exists with sourced record support in coverage tracking."
+  },
+  {
+    "id": "planned-editorial-local-batch",
+    "name": "Ayar local editorial batch (planned)",
+    "category": "editorial",
+    "schedule": "0 9 * * 4",
+    "state": "planned",
+    "function": "Prepare a weekly batch of local city-category records (plan v7 lane L5, 60 records) with 14-day freshness.",
+    "paused_reason": "Planned only: no Hermes cron job created in L0; this registry is a file, not a live schedule.",
+    "unblock": "Unblock: L4 careers gate met and the local section home (/local/) exists with freshness tracking enforcing oldest record <= 14 days."
+  },
+  {
+    "id": "planned-governance-cost-guard",
+    "name": "Ayar cost guard (planned)",
+    "category": "governance",
+    "schedule": "0 8 * * *",
+    "state": "planned",
+    "function": "Run ops/cost_guard.py daily against data/cost.json; alert at $80/month and block above the $100/month ceiling (plan v7).",
+    "paused_reason": "Planned only: no Hermes cron job created in L0; this registry is a file, not a live schedule.",
+    "unblock": "Ready: the script exists and passes; creating the job is a separate schedule step."
+  },
+  {
+    "id": "planned-governance-analytics-check",
+    "name": "Ayar analytics check (planned)",
+    "category": "governance",
+    "schedule": "30 8 * * *",
+    "state": "planned",
+    "function": "Run ops/analytics.py --check daily to verify every event carries ts/event/section with a valid section (plan v7 criterion 10).",
+    "paused_reason": "Planned only: no Hermes cron job created in L0; this registry is a file, not a live schedule.",
+    "unblock": "Ready: the script exists and passes; creating the job is a separate schedule step."
+  },
+  {
+    "id": "planned-governance-acceptance",
+    "name": "Ayar acceptance check (planned)",
+    "category": "governance",
+    "schedule": "15 8 * * *",
+    "state": "planned",
+    "function": "Run ops/acceptance.py (one assertion per plan v7 difference) and report its exit code.",
+    "paused_reason": "Planned only: no Hermes cron job created in L0; this registry is a file, not a live schedule.",
+    "unblock": "Ready: the script exists and passes; creating the job is a separate schedule step."
+  },
+  {
+    "id": "planned-governance-monthly-review",
+    "name": "Ayar monthly section review (planned)",
+    "category": "governance",
+    "schedule": "0 10 1 * *",
+    "state": "planned",
+    "function": "Monthly per-section review (plan v7 criteria 11 and 14): section pricing only after 30 days and 1,000 section views; per-section kill-rule decision record.",
+    "paused_reason": "Planned only: no Hermes cron job created in L0; this registry is a file, not a live schedule.",
+    "unblock": "Unblock: create the Hermes cron job only after at least 30 days of per-section analytics exist in data/analytics.json with measured section views."
+  }
+]

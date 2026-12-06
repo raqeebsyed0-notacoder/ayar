@@ -1,0 +1,20 @@
+[
+  {
+    "candidate": "دليل تعاقد/إصدار تأشيرة أجر (PDF)",
+    "platform": "Ajeer",
+    "failed_check": "source_unopenable",
+    "reason": "الملف (1.44 مبايت) أعاد نصاً ثنائياً/غير مقروء، فلم أستطع فتحه وقراءته كموثّق؛ بُني السجل بدلاً منه من صفحة إصدار التأشيرة التي فتحت بنص مقروء."
+  },
+  {
+    "candidate": "جدول مواعيد إشعار المجموعات في مرحلة ربط الفوترة",
+    "platform": "ZATCA",
+    "failed_check": "one_task",
+    "reason": "يتداخل مع سجل جدول المطابقة التقني ويضيف مهمة ذكاء اصطناعي ثانية على نفس القرار؛ صار التفصيل قيدًا داخل ذلك السجل لا مهمة مستقلة."
+  },
+  {
+    "candidate": "qiwa-transfer-dependents-prep-ai",
+    "platform": "Qiwa / HRSD",
+    "failed_check": "unique_fact",
+    "reason": "Deleted in Repair 2026-12-06 (QA pass): opened both HRSD pages on 2026-12-06 — «نقل التابعين» and the published record's «نقل خدمة عامل وافد» carry the identical service text (recruiting non-Saudis currently with another employer or moving them between one's own establishments) and the same «وجود عقد مقدم» condition, so the record restated the published transfer service under a dependents framing (fact similarity 0.74). Replaced by qiwa-job-mobility-no-consent-prep-ai, which rests on the distinct no-consent/job-offer rule."
+  }
+]

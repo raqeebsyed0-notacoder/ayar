@@ -1204,5 +1204,20 @@
     "thread_id": null,
     "sent_at": "2026-12-04T07:02:25Z",
     "ok": true
+  },
+  {
+    "from": "raqeeb@euphoriaexperiences.com",
+    "to": [
+      "raqeeb@euphoriaexperiences.com"
+    ],
+    "cc": null,
+    "subject": "Ayar - L0 test edition [TEST]",
+    "chars": 2718,
+    "status": 250,
+    "provider": "proton-smtp",
+    "message_id": "<179657200928.8558.17409145706805582407@euphoriaexperiences.com>",
+    "thread_id": null,
+    "sent_at": "2026-12-06T15:46:51Z",
+    "ok": true
   }
 ]

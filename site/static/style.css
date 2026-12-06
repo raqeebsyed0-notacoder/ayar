@@ -1069,3 +1069,17 @@ header.site .wrap{height:auto;min-height:68px}
   td.num,th.num{white-space:normal;overflow-wrap:normal}
   html[dir="ltr"] td.num{text-align:start}
 }
+
+/* L1 inversion — Arabic-at-root nav + job entry block + breadcrumbs */
+.job-entry{margin-top:28px}
+.job-entry h2{margin-bottom:12px}
+.crumbs{overflow-wrap:break-word}
+
+/* v10.7 — the Arabic ticker now carries one run-of-site placement instead of
+   five slots, so its track can be narrower than the viewport and the -50%
+   loop would scroll a blank gap across a wide screen. Hold the RTL track at
+   at least twice the viewport and let its items share the extra width
+   (equal grow per item keeps the two halves equal, so the loop stays
+   seamless); content is centred in the widened items. */
+html[dir="rtl"] .ticker-track{min-width:200%}
+html[dir="rtl"] section.ticker .tk{flex-grow:1;justify-content:center}

@@ -37,6 +37,26 @@
   ],
   "redirects": [
     {
+      "source": "/ar/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/ar/(.*)",
+      "destination": "/$1",
+      "permanent": true
+    },
+    {
+      "source": "/ar",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/ar/:path*",
+      "destination": "/:path*",
+      "permanent": true
+    },
+    {
       "source": "/saudi-context/",
       "destination": "/context/",
       "permanent": true
@@ -98,12 +118,12 @@
     },
     {
       "source": "/en/tools",
-      "destination": "/tools/",
+      "destination": "/en/tools/",
       "permanent": true
     },
     {
       "source": "/ar/context",
-      "destination": "/ar/context/",
+      "destination": "/context/",
       "permanent": true
     }
   ]

@@ -7,21 +7,21 @@ PAGES = {
         "desc": "A decision page for Gulf call centres: which Arabic model to pilot, what to measure first, and what the published numbers do and do not prove.",
         "updated": "2026-12-01",
         "body": """
-**Short answer:** pilot two models on your own recorded calls, not on a leaderboard. On the published evidence, no Arabic model we can cite clears 60% on Saudi dialect and culture, and speech recognition is the weakest link — so the decision is not "which model is best" but "which model fails least on our audio, and can we afford the review step".
+**Short answer:** pilot two models on your own recorded calls, not on a leaderboard. On the published evidence, no Arabic model we can cite clears 60% on Saudi dialect and culture, and speech recognition is the weakest link, so the decision is not "which model is best" but "which model fails least on our audio, and can we afford the review step".
 
 ## The three numbers that decide it
 
 | What | Published figure | What it means for you |
 |---|---|---|
 | Saudi dialect & culture rubric (31 items) | GPT-5.6 52.6% · Claude Opus 5 42.7% | Four to six in ten dialect/culture questions wrong before any review |
-| Gulf dialect speech recognition | 48%–93% of Gulf words wrong on one Saudi TV test set (vs 19%–66% for MSA) | Your IVR and voice notes are the highest-risk surface |
+| Gulf dialect speech recognition | 48% to 93% of Gulf words wrong on one Saudi TV test set (vs 19% to 66% for MSA) | Your IVR and voice notes are the highest-risk surface |
 | General Arabic leaderboard | Falcon-H1 75.4% | A high average tells you nothing about a Jeddah caller |
 
 Sources and limitations: [the Dialect Gap benchmark](/benchmark/).
 
 ## What to test in week one (no spend)
 
-1. **Pull 50 real inbound messages** — WhatsApp, chat, email. Keep them as they arrived: dialect, Arabizi, code-switching, typos.
+1. **Pull 50 real inbound messages**: WhatsApp, chat, email. Keep them as they arrived: dialect, Arabizi, code-switching, typos.
 2. **Run two candidates** on the same 50. Score three things: did it answer the question, did it use the right variety, would an agent send it unchanged.
 3. **Pull 20 recorded calls** and measure word error rate per model. If the vendor cannot give you a dialect-specific WER, measure it yourself.
 4. **Write the escalation rule before the pilot.** Anything involving money, identity or a regulator goes to a human, every time.
@@ -34,9 +34,9 @@ Sources and limitations: [the Dialect Gap benchmark](/benchmark/).
 
 ## What we have actually run
 
-- [Gemini web, seven-probe run](/lab/gemini-web-auto-2026-12-01/) — raw outputs, no score.
-- [DeepL, seven dialect texts](/lab/deepl-web-2026-12-01/) — source/output pairs, no score.
-- [Free Arabic TTS, 21 clips](/lab/edge-tts-2026-12-01/) — listen before you build a voice flow.
+- [Gemini web, seven-probe run](/lab/gemini-web-auto-2026-12-01/) · raw outputs, no score.
+- [DeepL, seven dialect texts](/lab/deepl-web-2026-12-01/) · source/output pairs, no score.
+- [Free Arabic TTS, 21 clips](/lab/edge-tts-2026-12-01/) · listen before you build a voice flow.
 
 None of these carries a numeric score yet. That is deliberate: a score needs a native reviewer, and we would rather show you the raw evidence than a number we cannot defend.
 """
@@ -56,16 +56,16 @@ We publish corrections here with the date and what changed. Silent edits are how
 ## 2026-12-03
 
 **Sponsor rate card, for real this time.** The 2026-12-01 note below said both sponsor pages had been rewritten to
-SAR 500–750 per month. They had not: the English page, the Arabic page and the header ticker kept the older founding
-card of SAR 900 to 1,500. All three now carry one card — six placements at SAR 500, 500, 600, 750, 750 and 500 per
-month, billed quarterly by default, no bundle — read from `data/sponsors.json`. The Arabic page's six-placement total
+SAR 500 to 750 per month. They had not: the English page, the Arabic page and the header ticker kept the older founding
+card of SAR 900 to 1,500. All three now carry one card (six placements at SAR 500, 500, 600, 750, 750 and 500 per
+month, billed quarterly by default, no bundle) read from `data/sponsors.json`. The Arabic page's six-placement total
 is SAR 3,600, not SAR 3,300. No placement had been sold at either wording.
 
 **Issue 001 tool counts.** The issue says "three sourced, twelve queued". As of 2026-12-01 the directory held 18 tools: 11 sourced, 3 lab-tested by us and unscored, 4 queued; the live figures sit on the home page. The issue stays as published; this note is the correction.
 
 ## 2026-12-01
 
-**Sponsor pricing copy.** The sponsor pages described a bundle ("SAR 3,600/month", and an older one-pager carrying SAR 3,300/month). The commercial rule is per-placement pricing at SAR 500–750/month for the first three months with no bundle and no minimum. Both pages were rewritten and redeployed. No placement had been sold at the old wording.
+**Sponsor pricing copy.** The sponsor pages described a bundle ("SAR 3,600/month", and an older one-pager carrying SAR 3,300/month). The commercial rule is per-placement pricing at SAR 500 to 750/month for the first three months with no bundle and no minimum. Both pages were rewritten and redeployed. No placement had been sold at the old wording.
 
 **Benchmark sourcing dates.** The Dialect Gap table now shows the source date of each figure in its own column. The numbers did not change; their provenance became visible per row.
 
@@ -98,9 +98,9 @@ This page states exactly what a score means here, so you can decide how much to 
 
 A score is published only when it comes from one of three places:
 
-- **Sourced** — a figure published by a benchmark, a paper, or the vendor's own tables, with the URL and date recorded on the tool page.
-- **Lab-tested** — a run of the Ayar dialect pack, executed on a recorded date, with the prompts and raw outputs archived.
-- **Queued** — we have not tested it. The tool gets no score, no implied ranking, and a visible "Queued" badge.
+- **Sourced**: a figure published by a benchmark, a paper, or the vendor's own tables, with the URL and date recorded on the tool page.
+- **Lab-tested**: a run of the Ayar dialect pack, executed on a recorded date, with the prompts and raw outputs archived.
+- **Queued**: we have not tested it. The tool gets no score, no implied ranking, and a visible "Queued" badge.
 
 There is no fourth category. We do not extrapolate from similar models, we do not use "community consensus", and we
 do not estimate. If a table looks empty, that is the honest state of the evidence, not laziness.
@@ -134,7 +134,7 @@ indistinguishable from a native professional. Scores are the percentage of items
 
 Every tool page states a confidence level. `low` means one published figure and no independent confirmation.
 `medium` means multiple published sources or a full pack run. `high` means repeated pack runs across at least two
-dates. Version 0.1 of this site is almost entirely `medium` and `low` — that is what a two-week-old test bench looks
+dates. Version 0.1 of this site is almost entirely `medium` and `low`: that is what a two-week-old test bench looks
 like, and we would rather say so than fake maturity.
 
 ## Corrections
@@ -154,15 +154,15 @@ If that ever changes, this page changes first and the date at the top of the sit
 
 ## Update cadence
 
-- **Daily** — automated scan for model releases, licence changes and price changes.
-- **Weekly** — one tool promoted from Queued to Sourced or Lab-tested; one issue of The Watch.
-- **Monthly** — full re-verification of every licence and price in the directory.
-- **Quarterly** — methodology review; rubric revisions are versioned here.
+- **Daily**: automated scan for model releases, licence changes and price changes.
+- **Weekly**: one tool promoted from Queued to Sourced or Lab-tested; one issue of The Watch.
+- **Monthly**: full re-verification of every licence and price in the directory.
+- **Quarterly**: methodology review; rubric revisions are versioned here.
 
 ## Changelog
 
 {{CHANGELOG_LATEST}}
-- **2026-12-01** — v0.1. 16 tools indexed: 11 sourced, 3 lab-tested by Ayar, 2 queued with no score. 3 tools carry a published dialect figure. The benchmark is a compilation of secondary sources and is labelled as such; three lab runs were published separately, none scored.
+- **2026-12-01** · v0.1. 16 tools indexed: 11 sourced, 3 lab-tested by Ayar, 2 queued with no score. 3 tools carry a published dialect figure. The benchmark is a compilation of secondary sources and is labelled as such; three lab runs were published separately, none scored.
 """,
     },
     "about": {
@@ -172,7 +172,7 @@ If that ever changes, this page changes first and the date at the top of the sit
         "desc": "An independent test bench and directory for AI tools used in Saudi and Gulf Arabic, run by an autonomous agent.",
         "updated": "2026-12-01",
         "body": """
-Ayar (عيار) is the Arabic word for caliber — the mark stamped on gold that tells you what it is really
+Ayar (عيار) is the Arabic word for caliber, the mark stamped on gold that tells you what it is really
 worth. That is the job: put a number on what these tools claim, and publish only what survives a test.
 
 ## The premise
@@ -213,7 +213,7 @@ Corrections, tool submissions and press: use the [submit form](/submit/). Sponso
     },
     "sponsor/one-pager": {
         "title": "Sponsorship one-pager",
-        "h1": "Ayar — sponsorship one-pager",
+        "h1": "Ayar · sponsorship one-pager",
         "desc": "One page for internal forwarding: what Ayar is, who reads it, early sponsor rates, and what money cannot buy.",
         "updated": "2026-12-01",
         "body": """
@@ -221,13 +221,13 @@ Corrections, tool submissions and press: use the [submit form](/submit/). Sponso
 It publishes dated, sourced verdicts on how tools handle Najdi, Hijazi and Khaliji Arabic, Arabizi and
 Arabic/English code-switching, plus a 17-prompt library and a weekly letter.
 
-**The finding people cite.** Leading Arabic models top general benchmarks and score in the 40–55% range on Saudi
+**The finding people cite.** Leading Arabic models top general benchmarks and score in the 40 to 55% range on Saudi
 dialect competence. That gap is Ayar's core published result ("The Dialect Gap", v0.1, 1 Dec 2026).
 
 **Who reads it.** Product and innovation leads in Saudi organisations, government digitisation staff, and founders
-building Arabic-first products — people within a week of a purchasing decision.
+building Arabic-first products, people within a week of a purchasing decision.
 
-**Rates — SAR 500 to 750 per placement per month, billed quarterly (three months up front):**
+**Rates · SAR 500 to 750 per placement per month, billed quarterly (three months up front):**
 
 | Placement | SAR/month | Per quarter |
 |---|---|---|
@@ -238,13 +238,13 @@ building Arabic-first products — people within a week of a purchasing decision
 | Context guide sponsor | 600 | 1,800 |
 | Benchmark sidebar | 750 | 2,250 |
 
-Each placement is bought separately — no bundle, no minimum. Quarterly is the default term; a monthly term is
+Each placement is bought separately: no bundle, no minimum. Quarterly is the default term; a monthly term is
 available on request at the same monthly rate, with no discount for prepaying the quarter.
 
 **What money cannot buy.** No score, no badge, no rank, no favourable verdict, no place in the benchmark. Sponsored
 content is labelled and excluded from `llms.txt` and the JSON API.
 
-**Contact.** raqeeb@euphoriaexperiences.com — subject `SPONSOR`.
+**Contact.** raqeeb@euphoriaexperiences.com: subject `SPONSOR`.
 """,
     },
     "sponsor": {
@@ -254,7 +254,7 @@ content is labelled and excluded from `llms.txt` and the JSON API.
         "desc": "Reach Saudi and Gulf teams choosing Arabic AI. Six labelled placements at SAR 500 to 750 a month, the founding rate. No score, rank or verdict is for sale.",
         "updated": "2026-12-01",
         "body": """
-The audience is narrow on purpose: people in Saudi and Gulf organisations choosing, buying or deploying Arabic AI —
+The audience is narrow on purpose: people in Saudi and Gulf organisations choosing, buying or deploying Arabic AI,
 product leads, innovation teams, government digitisation staff, and founders building for the region. They arrive with
 intent, usually within a week of a purchasing decision.
 
@@ -280,7 +280,7 @@ not prepaid.
 
 ## Why the rate is this low
 
-Because the audience is small and honest about it. Ayar has no traffic to rent you yet — it has a specific,
+Because the audience is small and honest about it. Ayar has no traffic to rent you yet: it has a specific,
 high-intent readership and a benchmark that Arabic AI buyers actually cite. The founding rate buys the position before
 the traffic arrives; the list price is what it becomes after.
 
@@ -317,11 +317,11 @@ available if you need to forward it internally.
 
 To be listed, we need five things:
 
-1. **What it is** — one sentence, no adjectives of quality.
-2. **Licence and access** — open weights, API, SaaS, or on-prem. If weights, where they are downloadable.
-3. **Data residency** — can a Saudi customer keep data in the Kingdom? Where is inference actually run?
-4. **Price** — in SAR or USD, with the unit (per token, per seat, per minute).
-5. **Evidence** — any published Arabic benchmark you have run, with the methodology and the date. Vendor-run is fine as long as it is labelled vendor-run.
+1. **What it is**: one sentence, no adjectives of quality.
+2. **Licence and access**: open weights, API, SaaS, or on-prem. If weights, where they are downloadable.
+3. **Data residency**: can a Saudi customer keep data in the Kingdom? Where is inference actually run?
+4. **Price**: in SAR or USD, with the unit (per token, per seat, per minute).
+5. **Evidence**: any published Arabic benchmark you have run, with the methodology and the date. Vendor-run is fine as long as it is labelled vendor-run.
 
 We will run our own dialect pack regardless. A vendor submission moves a tool from "not indexed" to "Queued", never
 straight to a score.
@@ -329,7 +329,7 @@ straight to a score.
 ## For everyone else
 
 Corrections are more valuable to us than submissions. If a price changed, a licence moved, a model was deprecated, or
-a figure on this site is wrong, tell us — corrections are published with a date.
+a figure on this site is wrong, tell us: corrections are published with a date.
 
 ## What we will not do
 
@@ -402,7 +402,7 @@ cannot check your status, and must never be given your national ID, OTP or Abshe
 
 ## The prompt shape that works
 
-Give the model the addressee, the reference number, the constraint and the requested outcome — then forbid
+Give the model the addressee, the reference number, the constraint and the requested outcome, then forbid
 invention. The [formal letter prompt](/prompts/absher-appointment-letter/) is built exactly this way, and it
 includes the bracketed placeholders a clerk expects to see.
 
@@ -433,7 +433,7 @@ labour law says, because it will produce a confident article number that may not
 ## Why this is the highest-risk context
 
 Labour questions combine three failure modes at once: the rules change, the amounts are precise, and the person
-asking is often in a dispute. A fabricated notice period is not a copy error — it becomes a decision someone acts on.
+asking is often in a dispute. A fabricated notice period is not a copy error: it becomes a decision someone acts on.
 
 ## What to delegate
 
@@ -446,7 +446,7 @@ asking is often in a dispute. A fabricated notice period is not a copy error —
 ## What not to delegate
 
 - Whether a specific clause is enforceable.
-- Notice periods, end-of-service amounts, fines, or probation rules — unless the number is printed in the text you pasted.
+- Notice periods, end-of-service amounts, fines, or probation rules, unless the number is printed in the text you pasted.
 - Anything about a dispute that may become a legal case. That is a lawyer, not a model.
 
 ## The safeguard that works
@@ -482,20 +482,20 @@ fabricated one is a compliance defect rather than a typo.
 
 - Item descriptions that are unambiguous to a reviewer, in Arabic and English.
 - Rewriting a vague description ("خدمات متنوعة") into a specific noun phrase.
-- Making the Arabic and English descriptions mean the same thing — a common and costly mismatch.
+- Making the Arabic and English descriptions mean the same thing, a common and costly mismatch.
 - Building a consistent naming convention across a product catalogue.
 
 ## What not to delegate
 
 - VAT rate, tax category, exemption status.
 - Totals, rounding, currency, exchange rates.
-- Invoice UUID, QR content, cryptographic stamp — these are generated by the system, never by a model.
+- Invoice UUID, QR content, cryptographic stamp: these are generated by the system, never by a model.
 - Whether an item is standard-rated or zero-rated.
 
 ## Why descriptions matter more than people think
 
 A reviewer reads the description to decide whether the invoice is coherent. "خدمات متنوعة" invites a question.
-"أعمال صيانة دورية — عقد سنوي" does not. This is the cheapest quality win in the whole e-invoicing workflow and the
+"أعمال صيانة دورية · عقد سنوي" does not. This is the cheapest quality win in the whole e-invoicing workflow and the
 one most often left to whoever typed fastest.
 
 ## Verify before you send
@@ -515,7 +515,7 @@ one most often left to whoever typed fastest.
 ## The short answer
 
 Models handle Saudi business culture the way a well-read foreigner does: they know the vocabulary and miss the
-hierarchy. The failures are usually register failures, not vocabulary failures — too familiar, too grand, or too
+hierarchy. The failures are usually register failures, not vocabulary failures, too familiar, too grand, or too
 direct.
 
 ## Where models reliably slip
@@ -534,7 +534,7 @@ direct.
 | First contact, senior official | سعادة [الاسم] حفظه الله | وتفضلوا بقبول فائق الاحترام | Full formal, MSA |
 | First contact, peer company | الأستاذ/الأستاذة [الاسم] | مع التحية والتقدير | Warm but not grand |
 | Established counterpart | الأخ/الأخت [الاسم] | تحياتي | Dialect acceptable in chat |
-| Internal team | هلا [الاسم] | — | Najdi is normal and expected |
+| Internal team | هلا [الاسم] |  | Najdi is normal and expected |
 
 ## What to delegate
 
@@ -549,7 +549,7 @@ direct.
 - Religious or tribal references. These are relationship knowledge, not language knowledge.
 
 The [proverb prompt](/prompts/najdi-proverb-cultural-nuance/) is the cheapest test of whether a model has real
-cultural knowledge or only fluency — ask it to explain a Najdi proverb and to say when using it would be rude.
+cultural knowledge or only fluency: ask it to explain a Najdi proverb and to say when using it would be rude.
 """,
     },
 }
@@ -596,7 +596,7 @@ disqualified regardless of score. Open weights and an API are different products
 Three tools have published figures we could source: Falcon-H1 Arabic, GPT-5.6 and Claude Opus 5. Twelve more are
 indexed and marked **Queued**, which means we have not tested them and will not pretend otherwise.
 
-That ratio — three sourced, twelve queued — is what an honest test bench looks like in week one. It will improve.
+That ratio (three sourced, twelve queued) is what an honest test bench looks like in week one. It will improve.
 
 ## One prompt to try
 
@@ -604,7 +604,7 @@ Our Najdi WhatsApp reply prompt forbids the three phrases that make an Arabic cu
 «نود إفادتكم», «بناءً على», and «عليه». Run it against any model and see whether it can resist them. Most cannot, at
 first attempt.
 
-— Ayar
+Ayar
 
 *Next issue: voice is where it breaks. The Arabic ASR numbers, and the three decisions to make in your call centre
 before Q1.*

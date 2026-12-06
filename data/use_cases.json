@@ -1,0 +1,8 @@
+{
+  "meta": {
+    "updated": "2026-12-06",
+    "target": 250,
+    "note": "L2 seed records (plan v7 lane L2). Both records are drafts: nothing here may be published before a native Arabic signature (review.arabic_signer + review.signed_date). Schema and page-worthiness rules: ops/use_cases.py. Batch files live in data/use_cases/*.json and are loaded after this file."
+  },
+  "use_cases": []
+}

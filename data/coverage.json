@@ -1,0 +1,66 @@
+{
+  "generated_at": "2026-12-06T20:27:37.048882Z",
+  "sections": [
+    {
+      "key": "tools",
+      "label": "Tools",
+      "records": 40,
+      "target": 40,
+      "gap": 0
+    },
+    {
+      "key": "use_cases",
+      "label": "Use cases",
+      "records": 99,
+      "published": 99,
+      "target": 250,
+      "gap": 151
+    },
+    {
+      "key": "guides",
+      "label": "Guides",
+      "records": 0,
+      "target": 120,
+      "gap": 120
+    },
+    {
+      "key": "careers",
+      "label": "Careers",
+      "records": 0,
+      "target": 60,
+      "gap": 60
+    },
+    {
+      "key": "local",
+      "label": "Local",
+      "records": 0,
+      "target": 60,
+      "gap": 60
+    }
+  ],
+  "totals": {
+    "records": 139,
+    "target": 530,
+    "gap": 391,
+    "new_target": 490
+  },
+  "weeks": {
+    "planned": 26,
+    "rate_per_week": 24
+  },
+  "source_files": {
+    "present": [
+      "data/tools.json",
+      "data/use_cases.json",
+      "data/use_cases/batch-01.json",
+      "data/use_cases/batch-02.json",
+      "data/use_cases/batch-03.json",
+      "data/use_cases/batch-04.json"
+    ],
+    "missing": [
+      "data/guides.json",
+      "data/careers.json",
+      "data/local.json"
+    ]
+  }
+}

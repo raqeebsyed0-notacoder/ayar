@@ -1,0 +1,11 @@
+.env
+.env.*
+experiments/
+dist/
+.dryrun/
+data/laya/
+ops/state/
+node_modules/
+__pycache__/
+*.safetensors
+*.bin
