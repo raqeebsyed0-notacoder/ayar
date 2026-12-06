@@ -251,3 +251,7 @@ the footer tagline and the corrections line. The copy law rejects dash punctuati
 dash is the documented title pattern in this runbook, so the separator is a copy decision rather
 than a typo. Owner: the 06:45 daily website pass, action: pick one separator and apply it to the
 title template, the footer and the corrections line in one change.
+
+## 2026-12-06 — daily scan
+
+- checked 22, reachable 22, failing 0, changed 0. Claude (https://claude.ai/) answers 403 to the bot UA (documented bot wall, liveness-only; not a dead link). Build 114 routes / 22 tools / 17 prompts, verify PASS (2727 links, 0 errors). Live: / 200, /api/tools.json 200, /llms.txt 200, /sitemap.xml 200. No edits to data/tools.json.
