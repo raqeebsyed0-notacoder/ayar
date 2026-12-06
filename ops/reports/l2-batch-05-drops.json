@@ -1,0 +1,80 @@
+[
+  {
+    "candidate": "موقع قياس التعليمي QIYAS (qiyas.sa) — دورات واختبارات تجريبية تجارية",
+    "platform": "Qiyas",
+    "failed_check": "unique_fact",
+    "reason": "Opened 2026-12-06 by direct fetch: the site itself states it is an independent training platform and not the official ETEC site, and that registration, dates and results are via etec.gov.sa. No official Qiyas rule could be sourced from it, so it is never cited; the seven Qiyas records are sourced to the official ETEC المركز الوطني للقياس pages opened in a browser instead."
+  },
+  {
+    "candidate": "ets.org.sa (نطاق قياس السابق في التكليف)",
+    "platform": "Qiyas",
+    "failed_check": "source_unopenable",
+    "reason": "Direct fetch on 2026-12-06 returned a blocked/private-network error with no page content, so no Arabic rule text could be read; never cited. Official Qiyas content was read on etec.gov.sa instead."
+  },
+  {
+    "candidate": "jadarat.sa — الصفحة الرئيسية للمنصة الوطنية الموحدة للتوظيف",
+    "platform": "Jadarat",
+    "failed_check": "source_unopenable",
+    "reason": "jadarat.sa returned a Cloudflare block page ('Sorry, you have been blocked') in a real browser and failed direct fetch on 2026-12-06, so no rendered rule text could be read from the platform itself; never cited. The six Jadarat records are sourced to the official HRDF (صندوق تنمية الموارد البشرية) programme pages that operate Jadarat by Cabinet Decision 241 and link to jadarat.sa, opened in full instead."
+  },
+  {
+    "candidate": "نتائج الاختبارات — المركز الوطني للقياس (etec.gov.sa)",
+    "platform": "Qiyas / ETEC",
+    "failed_check": "unique_fact",
+    "reason": "Opened in a real browser on 2026-12-06: the page only lists the single inquiry service ('الاستعلام عن نتائج الاختبارات') and a general detailed-display description, with no specific condition, deadline or scope rule to constrain an AI task. Dropped under the no-catalogue-blurb rule; the fee-exemption service page (caps 4/2, steps and documents tabs read) took the seventh Qiyas slot instead."
+  },
+  {
+    "candidate": "استعراض الملف الدراسي للطالب (moe.gov.sa/studentprofile)",
+    "platform": "Madrasti / MoE",
+    "failed_check": "unique_fact",
+    "reason": "Opened 2026-12-06: the page lists a scope (weekly schedule, exam tables, homework and notes, academic/behavioural reports) and states no requirements, i.e. a catalogue description with no constraining rule, deadline or condition. Dropped; the eight MoE/Madrasti slots rest on pages stating requirements, routes or service levels."
+  },
+  {
+    "candidate": "استعلام عن بيانات مدارس الأبناء (moe.gov.sa/schoolinfoinquiry)",
+    "platform": "Madrasti / MoE",
+    "failed_check": "unique_fact",
+    "reason": "Opened 2026-12-06: the page only states that a parent can view basic school data and geographic location with no requirements ('لا يوجد'), which is a service listing without a specific rule. Dropped for the same reason as the student-profile page."
+  },
+  {
+    "candidate": "استعراض الرسوم الدراسية لمدارس التعليم الخاص (moe.gov.sa/studyfees)",
+    "platform": "Madrasti / MoE",
+    "failed_check": "unique_fact",
+    "reason": "Opened 2026-12-06: the page states no requirements and only generic search steps by education department and school name, with no fee rule, deadline or eligibility condition to constrain an AI output. Dropped; private-school fees were not built on a catalogue page."
+  },
+  {
+    "candidate": "spl-national-address-limits-prep-ai — حدود إضافة العناوين الوطنية (مواطن 4 / مقيم 2، وانتظار 6 أشهر بعد الحذف)",
+    "platform": "SPL / Saudi Post",
+    "failed_check": "not_answered",
+    "reason": "Opened on the SPL FAQ page 2026-12-06 (maximum 4 addresses for citizens, 2 for residents, and a new address only 6 months after deleting one at the limit), but batch-04 already covers this exact task as spl-national-address-limits-prep-ai, so a second record would duplicate it. The two SPL slots in this batch therefore rest on the destination-change rule (same FAQ page, different rule) and the Tawakkulna main-address service (distinct SPL news page)."
+  },
+  {
+    "candidate": "حاسبة الأسعار البريدية — الوزن الفعلي أو الحجمي أيهما أعلى (splonline.com.sa/ar/price-calculator)",
+    "platform": "SPL / Saudi Post",
+    "failed_check": "one_task",
+    "reason": "Opened 2026-12-06: the volumetric-vs-actual weight rule is specific and usable, but the slice allows exactly two SPL records, taken by the destination-change task (before/after dispatch) and the main-national-address designation task, which cover the shipment and address topics without a third SPL record. Held as a spare for a future batch."
+  },
+  {
+    "candidate": "إدارة الفرص الوظيفية للمنشآت في جدارات (صفحة HRDF للمنشآت)",
+    "platform": "Jadarat",
+    "failed_check": "one_task",
+    "reason": "Opened 2026-12-06: employer eligibility (registered with HRSD, holds a commercial register, Saudi user) could support an employer-side record, but this batch's six Jadarat slots are jobseeker tasks including teacher/public employment, and an employer task would displace one of them. Deferred to a future employer-focused batch."
+  },
+  {
+    "candidate": "تصاريح نسك للمعتمرين — العمرة وصلاة الروضة للرجال والنساء (masar.nusuk.sa)",
+    "platform": "Nusuk",
+    "failed_check": "one_task",
+    "reason": "Read on the Nusuk Masar landing FAQ 2026-12-06 (the Umrah company must issue Nusuk permits for performing Umrah and for Rawdah prayer for men and women, selecting type, pilgrims and date). It rests on the same Masar page as the retained programme-bookings record, and the second Nusuk slot was given to the individual-package refund terms on a distinct URL and audience instead. Held as a spare; not built to avoid a same-page Nusuk pair."
+  },
+  {
+    "candidate": "jadarat-private-requirements-match-ai: مطابقة متطلبات صاحب العمل قبل التقديم على وظيفة خاصة في جدارات",
+    "platform": "Jadarat",
+    "failed_check": "unique_fact",
+    "reason": "Removed in the 2026-12-06 QA repair. It rested on the HRDF apply page (https://www.hrdf.org.sa/products-and-services/programs/individuals/other/jadarat/apply/), which carried four records in batch-05; the batch QA rule flags more than two records on one URL as padding. The two records retained on that page rest on distinct conditional rules (public priority ordering, and proposing an alternative interview time before acceptance), so this record was dropped from the batch and replaced by the MoE unified admission record on a distinct official page. The candidate remains listed here so the removal is recorded, not silently deleted."
+  },
+  {
+    "candidate": "jadarat-application-tracking-interview-alerts-ai: تتبع طلبات جدارات وتنبيهات المقابلات في جدول متابعة",
+    "platform": "Jadarat",
+    "failed_check": "unique_fact",
+    "reason": "Removed in the 2026-12-06 QA repair for the same one-page stacking rule: the HRDF apply page carried four records, and only two were retained (public priority ordering, and the interview rescheduling proposal, each resting on a different stated conditional rule on that page). Application tracking rested on the same page's screen and notification description, so it was dropped from the batch and replaced by the SPL price calculator record on a distinct official page. The candidate remains listed here so the removal is recorded, not silently deleted."
+  }
+]
