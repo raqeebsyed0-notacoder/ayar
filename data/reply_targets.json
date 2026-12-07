@@ -1,0 +1,149 @@
+{
+  "purpose": "Reply guy target list adapted from Alex Finn: three lists (interact often, niche top, adjacent to grow into), replies that stand alone, every reply to our own posts answered the same day. Drafts only. Nothing posts until approve_post.py holds a row for that exact string.",
+  "created": "2026-12-08",
+  "operator": "Alex Finn (@AlexFinn)",
+  "operator_sources": [
+    "https://podscan.fm/podcasts/alex-finn/episodes/how-to-make-way-more-money-on-twitter (2026-12-06 episode: reply back to every reply on your own posts, verified accounts first)",
+    "https://www.alexfinn.ai/p/my-twitter-routine-that-got-me-100k (15 minutes replying daily across 3 Twitter lists: frequent interactors, niche top creators, adjacent niches)",
+    "https://www.alexfinn.ai/p/the-number-1-strategy-for-twitter (standalone retweetable replies, no naked emojis, no negativity, no constant contrarianism, time blocked sessions)",
+    "https://x.com/AlexFinn/status/2130023489201713376 (fetched 2026-12-08 via x_bot.py search, reply thread activity in the last 15 hours)"
+  ],
+  "cadence": {
+    "x_reply_back": "Reply to every reply on Ayar X posts the same day they land. This is the 2026-12-06 Alex Finn tactic and needs no target list, only the habit.",
+    "x_target_replies": "Up to 5 a week from tier 2 and tier 3, inside the leads and engagement lane (13:30 daily).",
+    "linkedin_comments": "Up to 7 a week from tier 1 across the reach pass (Mon Wed Fri 11:00) and the engagement lane.",
+    "refresh": "Re-run x_bot.py searches weekly. A target with no post in 30 days drops to watch. This file is a seed list from 2026-12-08 searches, not a static truth."
+  },
+  "rules": [
+    "A reply must stand alone as a tweet or it does not ship (Alex Finn, Number 1 Strategy).",
+    "No naked emojis, no negativity, no constant contrarianism.",
+    "Every number in a draft must equal data/tools.json as written, with its date. No number, no claim.",
+    "No link in a first reply unless the thread asks for the source.",
+    "Approval row first: python3 ops/approve_post.py --text-file <draft file> --note <label>. Denied or edited text gets a new row.",
+    "Measure landed replies in data/x.json and data/linkedin.json with permalinks, never by job status."
+  ],
+  "targets": [
+    {
+      "handle": "voiceaispace",
+      "platform": "x",
+      "tier": 1,
+      "why": "Weekly voice AI roundup. Ayar already replied in this thread on 2026-12-03 (data/x.json). Borrowed reach in the exact voice niche Ayar measures.",
+      "last_seen_url": "https://x.com/voiceaispace/status/2129852140080210419",
+      "last_seen": "Week 49 roundup, about 13 hours before the 2026-12-08 fetch (x_bot.py search)",
+      "angle": "Which variety an ASR test used: MSA read aloud or Gulf speech on a call.",
+      "status": "active"
+    },
+    {
+      "handle": "AIrisgpt",
+      "platform": "x",
+      "tier": 1,
+      "why": "Arabic dialect thread Ayar replied in on 2026-12-02 (data/x.json). Direct dialect conversation.",
+      "last_seen_url": "https://x.com/AIrisgpt/status/2128112429359829247",
+      "last_seen": "2026-12-02",
+      "angle": "Najdi versus Hijazi versus Emirati: which variety was trained first.",
+      "status": "watch"
+    },
+    {
+      "handle": "Youssouf Cherif",
+      "platform": "linkedin",
+      "tier": 1,
+      "why": "Ayar commented on the curated Arabic pretraining post on 2026-12-04 (data/linkedin.json, verified on profile).",
+      "last_seen_url": null,
+      "last_seen": "2026-12-04 comment in data/linkedin.json",
+      "angle": "Whether a curated corpus evaluation set included conversational dialect or fusha only.",
+      "status": "active"
+    },
+    {
+      "handle": "Hamed Zarzoura",
+      "platform": "linkedin",
+      "tier": 1,
+      "why": "Ayar commented on the Arabic RAG cleaning post on 2026-12-04 (data/linkedin.json).",
+      "last_seen_url": null,
+      "last_seen": "2026-12-04 comment in data/linkedin.json",
+      "angle": "Query side normalization versus index side, tested with a Gulf dialect question against fusha articles.",
+      "status": "watch"
+    },
+    {
+      "handle": "Caalm-AI",
+      "platform": "linkedin",
+      "tier": 1,
+      "why": "Ayar commented on the bilingual system post on 2026-12-02 (data/linkedin.json).",
+      "last_seen_url": null,
+      "last_seen": "2026-12-02 comment in data/linkedin.json",
+      "angle": "Approved term rendering kept canonical with variants matched, or normalized away.",
+      "status": "watch"
+    },
+    {
+      "handle": "ApacheAE",
+      "platform": "x",
+      "tier": 2,
+      "why": "GCC Arabic LLM post found by x_bot.py search on 2026-12-08. Local deployment and privacy angle matches Ayar buyers.",
+      "last_seen_url": "https://x.com/ApacheAE/status/2101296519249105064",
+      "last_seen": "2026-09-19, stale. Refresh search before any reply.",
+      "angle": "Which Arabic varieties the local model was actually tested on.",
+      "status": "watch"
+    },
+    {
+      "handle": "AlexFinn",
+      "platform": "x",
+      "tier": 3,
+      "why": "Adjacent niche (agents). Replies in public threads daily, fetched 2026-12-08. Value reply only, no pitch.",
+      "last_seen_url": "https://x.com/AlexFinn/status/2130023489201713376",
+      "last_seen": "About 2 hours before the 2026-12-08 fetch, plus four reply posts in the same search window",
+      "angle": "Swarm routing and dialect routing fail the same way: the average hides the broken route.",
+      "status": "active"
+    },
+    {
+      "handle": "Mosescreates",
+      "platform": "x",
+      "tier": 3,
+      "why": "Shipped an Arabic AI skills collection for Hermes Agent. Adjacent builder niche Ayar wants visibility in.",
+      "last_seen_url": "https://x.com/Mosescreates/status/2041334007212749040",
+      "last_seen": "2026-04-07, stale. Refresh search before any reply.",
+      "angle": "Dialect coverage inside Arabic skills: MSA only or Saudi varieties too.",
+      "status": "watch"
+    },
+    {
+      "handle": "LianwenJ",
+      "platform": "x",
+      "tier": 3,
+      "why": "Daily Hugging Face papers roundup. Adjacent evaluation niche.",
+      "last_seen_url": "https://x.com/LianwenJ/status/2076087204313784472",
+      "last_seen": "2026-07-12, stale. Refresh search before any reply.",
+      "angle": "Arabic dialect papers buried in daily paper lists.",
+      "status": "watch"
+    }
+  ],
+  "drafts": [
+    {
+      "id": "d1-voiceaispace-week49",
+      "platform": "x",
+      "to_handle": "voiceaispace",
+      "to_url": "https://x.com/voiceaispace/status/2129852140080210419",
+      "text": "Week 49 is a strong list. One gap I keep seeing in voice launches: the test set is MSA read aloud, not Gulf speech on a call. We publish per dialect figures with date and source. Which variety did your last ASR test use?",
+      "approval": "awaiting_founder_approval"
+    },
+    {
+      "id": "d2-alexfinn-swarm",
+      "platform": "x",
+      "to_handle": "AlexFinn",
+      "to_url": "https://x.com/AlexFinn/status/2130023489201713376",
+      "text": "Swarm routing has the same failure shape as dialect routing. One prompt goes out, many varieties answer, and the average hides which route broke. We score per variety so a buyer can see the cell that fails.",
+      "approval": "awaiting_founder_approval"
+    },
+    {
+      "id": "d3-linkedin-curated-corpus",
+      "platform": "linkedin",
+      "to_handle": "Youssouf Cherif",
+      "to_url": null,
+      "text": "One figure worth pairing with any curated corpus gain: Falcon H1 Arabic sits at 75.4% on MSA and 51.0% on Gulf dialect in our sourced record dated 1 Dec 2026. A corpus built on news Arabic can lift the first number and leave the second where it was. Did the evaluation set include conversational dialect material, or was it fusha only?",
+      "numbers_used": "Falcon-H1 Arabic msa 75.4, gulf_dialect 51.0 in data/tools.json, tested_on 2026-12-01, source https://aiinarabia.com/arabic-ai/arabic-llm-leaderboard-falcon-allam-fanar-arabic-ai-quick-take-2026-08-11",
+      "approval": "awaiting_founder_approval"
+    }
+  ],
+  "measurement": {
+    "baseline": "0 LinkedIn comments landed 2026-12-05 to 2026-12-07 (data/linkedin.json last comment 2026-12-04). 0 X replies landed in the same window (data/x.json last reply 2026-12-03).",
+    "next_window": "Comments and replies landed from this list with permalinks in data/linkedin.json and data/x.json by the 2026-12-11 audit. Target 7 LinkedIn comments a week, 5 X target replies a week, plus every reply on our own X posts answered the same day.",
+    "count_from": "data/linkedin.json comments[].at and data/x.json replies[].at, plus Postiz QUEUE scan for the untagged rows named in the 2026-12-08 learning page."
+  }
+}

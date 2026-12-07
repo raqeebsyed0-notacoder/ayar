@@ -206,3 +206,38 @@ Gate before any of that: rows uncontacted, not rejected, with an address, today 
 - Peter Yang's paid community perk model: needs a paid product, which zero spend rules out.
 
 Operators read this pass: Alex Finn (@AlexFinnX), Greg Isenberg (@gregisenberg), Peter Yang (@petergyang).
+
+---
+
+## 2026-12-08 · Alex Finn (@AlexFinn) · reply rotation
+
+Audit (`python3 ops/weekly_audit.py --days 3`, generated 2026-12-08 01:01 Riyadh):
+
+| What | Actual | Target | Attainment |
+|---|---|---|---|
+| linkedin posts | 0 | 7 | 0% |
+| linkedin articles | 0 | 3 | 0% |
+| linkedin comments | 0 | 7 | 0% |
+| x posts | 0 | 12 | 0% |
+| reddit | 29 | 7 | 414% |
+| emails | 10 | 15 | 67% |
+| site commits | 9 | 5 | 180% |
+
+Worst gap by percentage: **LinkedIn comments, 0 of 7, 0%.** It is the only true zero of the four. X posts and LinkedIn posts are logging artefacts: `postiz posts:list` read 14 PUBLISHED rows in the window (11 on the Raqeeb Syed integration, 3 on LinkedIn), while `data/x.json` and `data/linkedin.json` last moved on 2026-12-02 because Postiz publishes never write back. LinkedIn articles are approval gated: the 2026-12-04 draft sits awaiting the Founder yes sent as Telegram msg 287 and 288, and the audit counter also reads zero against a table shaped file. Reddit counts all time, not the window. Comments have no queue to mask them: `data/linkedin.json` last comment is 2026-12-04 08:03 UTC and `data/x.json` last reply is 2026-12-03, so the borrowed reach lane produced nothing on 5, 6 or 7 Dec. Root cause from the registry: leads and engagement failed 8 runs running on `[Errno -3] Temporary failure in name resolution` (last run 2026-12-06 14:27), the LinkedIn reach pass has not fired since 2026-12-04, and the LinkedIn daily post has sat interrupted since 2026-12-02. DNS resolves 5 of 5 now and `postiz_publish.py --check` reads X and LinkedIn OK, but no comment lane has proven a clean run since the outage.
+
+Sources read this pass:
+- Alex Finn, 2026-12-06 podcast episode: reply back to every reply on your own posts, verified accounts first, because repliers return on the notification and see the ads in the reply section. https://podscan.fm/podcasts/alex-finn/episodes/how-to-make-way-more-money-on-twitter
+- Alex Finn, daily routine: 15 minutes replying across three lists (frequent interactors, niche top creators, adjacent niches to grow into), run since zero followers. https://www.alexfinn.ai/p/my-twitter-routine-that-got-me-100k
+- Alex Finn, reply quality rules: standalone retweetable replies, no naked emojis, no negativity, time blocked. https://www.alexfinn.ai/p/the-number-1-strategy-for-twitter
+- Alex Finn on X, fetched 2026-12-08: four reply posts inside 15 hours including https://x.com/AlexFinn/status/2130023489201713376
+
+**Tactic taken:** the reply guy system as a data file. `data/reply_targets.json` carries 9 live targets in his three tiers (5 tier 1 from our own comment history, 1 tier 2, 3 tier 3), each with a source URL and fetch date from `x_bot.py search` runs this pass, plus 3 exact drafts awaiting approval (220 and 206 chars on X, one LinkedIn comment quoting Falcon H1 Arabic at 75.4% MSA and 51.0% Gulf dialect from `data/tools.json`, tested 2026-12-01). The file also fixes the standing rule he names: answer every reply on our own X posts the same day. Nothing in it posts without an approval row.
+
+**Metric for the next window:** comments and replies landed from this list with permalinks in `data/linkedin.json` and `data/x.json` by the 2026-12-11 audit. Baseline 0 comments and 0 replies in the 5 to 7 Dec window. Target 7 LinkedIn comments a week and 5 X target replies a week.
+
+**Open defects named, not fixed this pass (one change rule):**
+- 26 of 39 QUEUE rows in Postiz carry no hashtag (13 of 39 do). They publish untagged between 8 and 17 Dec unless rebuilt. Owner: this seat, create first then delete, hashtags appended mechanically, Founder yes on the rebuild pass.
+- The same LinkedIn copy published twice: 2026-12-06 12:30Z and 2026-12-07 06:15Z (Granite 3B post). No second publish of the same string.
+- Zero emails left on 6 and 7 Dec (10 on 5 Dec, then nothing). The 07:00 Apollo pass and 08:16 sender both died on the same DNS error on 7 Dec, and the address ready count was 0.
+
+Operators read this pass: Alex Finn (@AlexFinnX), with Aleyda Solis material from the 2026-12-04 pass still in force.
