@@ -182,7 +182,7 @@ one true specific fact gathered before the ask.
 - Today's stall, now truthful and still exit 3: 135 rows, 54 contacted, 6 rejected or do-not-solicit,
   75 have no address, 0 have an address without an observation, 0 ready. Constraint: address supply.
   The 07:56 Apollo pass and the 08:16 sender both died on `[Errno -3] Temporary failure in name
-  resolution`, the same DNS error that hit 11 Ayar jobs between 05:42 and 08:20. No mail moved today.
+  resolution`, the same DNS error that hit 14 Ayar jobs between 05:42 and 08:20. No mail moved today.
 
 The commit also carried nine `OBS` pairs an earlier uncommitted pass had written into `ops/cold_queue.py`
 (Wittify AI, Dello AI, Hams.AI, Arabot, Grow50X.ai, Labiba, DRING, Nanovate, Gabster). Each one matches its
