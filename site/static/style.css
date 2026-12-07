@@ -921,6 +921,12 @@ header.site .wrap{height:auto;min-height:68px}
   footer.site .small{line-height:1.6}
 }
 
+/* v9.5 — the tool name on each /tools/ card was a 23px-tall target on phones;
+   it is the card's primary link, so it gets the same 44px finger target */
+@media(max-width:900px){
+  .tool-row .row-title{min-height:44px;display:inline-flex;align-items:center}
+}
+
 /* v9.3 — phone header and ticker: what the screenshots showed */
 @media(max-width:640px){
   /* the 26px beacon mark reads as a hamburger next to the wordmark — drop it on phones */
