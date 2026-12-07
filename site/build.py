@@ -1724,7 +1724,7 @@ def build_ar_home(tools, prompts, path="/") -> str:
     schema = [org_schema(), {"@context": "https://schema.org", "@type": "WebSite", "name": "عيار",
                              "url": SITE_URL, "inLanguage": "ar"}, faq_schema,
               {"@context": "https://schema.org", "@type": "WebPage",
-               "name": "عيار · اختبار أدوات الذكاء الاصطناعي للعربية السعودية",
+               "name": "عيار · اختبار أدوات الذكاء الاصطناعي للعربية السعودية والخليجية",
                "inLanguage": "ar", "url": SITE_URL + path}]
     return layout("عيار · اختبار أدوات الذكاء الاصطناعي للعربية السعودية والخليجية",
                   "اختبار مستقل ومؤرّخ لأدوات الذكاء الاصطناعي على اللهجات السعودية (نجدي، حجازي، خليجي) "
