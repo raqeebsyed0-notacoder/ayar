@@ -24,6 +24,16 @@ import re
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 CSV_PATH = ROOT / "ops/reports/sponsors.csv"
 TEMPLATE = ROOT / "ops/reports/mail-ab-en-v1.md"
+PROBE_PATH = ROOT / "data/pitch_probes.json"
+
+
+def _probes() -> dict:
+    """Verbatim Arabic lines captured from each prospect's own site (pitch_probe.py)."""
+    try:
+        return json.loads(PROBE_PATH.read_text(encoding="utf-8")).get("probes", {})
+    except Exception:
+        return {}
+
 
 # One factual observation per company, taken from that company's own segment/hook row.
 # No numbers, no claims: only what their row already states.
@@ -44,6 +54,24 @@ OBS = {
              "You build enterprise AI assistants."),
     "AILA": ("تبنون مساعدين يعملون بالعربية.",
              "You build Arabic-language AI assistants."),
+    "Wittify AI": ("تبنون وكلاء صوت ومحادثة عربية لخدمة العملاء.",
+                   "You build Arabic voice and chat agents for customer service."),
+    "Dello AI": ("تبنون صوتًا يفهم متحدثي النجدي والخليجي والإماراتي.",
+                 "You build voice AI for Najdi, Gulf and Emirati callers."),
+    "Hams.AI": ("تدرّبون وكلاء صوت ومحادثة على العربية السعودية والخليجية.",
+                "You train voice and chat agents on Gulf and Saudi Arabic."),
+    "Arabot": ("تبنون وكلاء عربيًا أولًا للبنوك والصحة والقطاع الحكومي.",
+               "You build Arabic-first agents for banks, health and government."),
+    "Grow50X.ai": ("تبيعون وكلاء صوت ومحادثة في دول الخليج.",
+                   "You sell AI voice and chat agents across the GCC."),
+    "Labiba": ("تبنون شات بوت عربيًا للمؤسسات السعودية.",
+               "You build Arabic chatbots for Saudi enterprises."),
+    "DRING": ("وكلاؤكم يردون على المكالمات وواتساب في مركز الاتصال.",
+              "Your agents answer calls and WhatsApp in the call centre."),
+    "Nanovate": ("تبنون منصة وكلاء عربية تعمل بلا كود.",
+                 "You build an Arabic-first no-code agent platform."),
+    "Gabster": ("تبنون مساعدًا محادثاتيًا بالعربية.",
+                "You build a conversational Arabic assistant."),
     "Rekaz": ("تعملون على الذكاء الاصطناعي للتجارة الإلكترونية.",
               "You build AI for commerce."),
     "Elm": ("منصاتكم تمر عبرها معاملات السعوديين اليومية.",
@@ -168,7 +196,8 @@ def candidates(rows):
             continue
         if (r.get("send_status") or "").lower().startswith("sent"):
             continue
-        if (r.get("status") or "").lower() == "do-not-solicit":
+        st = (r.get("status") or "").lower()
+        if st == "do-not-solicit" or st.startswith("rejected"):
             continue
         if em.lower() in addrs:
             continue
@@ -177,10 +206,36 @@ def candidates(rows):
         if any(x in em.lower() for x in ("gov.sa", "gov.qa", "hbku.edu.qa")):
             continue
         if r["company"] not in OBS:
-            print(f"  skip {r['company']}: no authored observation")
+            sent = _probes().get(r["company"], {}).get("sentence", "")
+            if sent:
+                print(f"  skip {r['company']}: no authored observation (probe ready: \"{sent[:90]}\")")
+            else:
+                print(f"  skip {r['company']}: no authored observation "
+                      f"(run: python3 ops/scripts/pitch_probe.py --company \"{r['company']}\")")
             continue
         out.append(r)
     return out
+
+
+def bucket_report(rows) -> dict:
+    """Count where every prospect row actually stands, so a stall names its real cause."""
+    addrs, sent_cos = contact_sets(rows)
+    b = {"contacted": 0, "rejected": 0, "no_address": 0, "no_observation": 0, "ready": 0}
+    for r in rows:
+        em = (r.get("contact_email") or "").strip()
+        st = (r.get("status") or "").lower()
+        if st == "do-not-solicit" or st.startswith("rejected"):
+            b["rejected"] += 1
+        elif "@" not in em:
+            b["no_address"] += 1
+        elif (r.get("send_status") or "").lower().startswith("sent") \
+                or em.lower() in addrs or r["company"] in sent_cos:
+            b["contacted"] += 1
+        elif r["company"] not in OBS:
+            b["no_observation"] += 1
+        else:
+            b["ready"] += 1
+    return b
 
 
 def main() -> int:
@@ -200,6 +255,22 @@ def main() -> int:
     queue_path = ROOT / "data/queue" / f"{a.date}.jsonl"
 
     print(f"live counts: {tools} tools, {prompts} prompts · candidates: {len(cand)}")
+    if not cand:
+        if queue_path.exists() and queue_path.stat().st_size > 0:
+            print(f"queue already built for {a.date}: {sum(1 for _ in queue_path.open())} rows; nothing new to add.")
+            return 0
+        b = bucket_report(rows)
+        print(f"STALL: no candidates today. Of {len(rows)} prospect rows: {b['contacted']} contacted, "
+              f"{b['rejected']} rejected or do-not-solicit, {b['no_address']} have no address, "
+              f"{b['no_observation']} have an address but no authored observation, {b['ready']} ready.")
+        if b["no_observation"]:
+            cause = "authored observations: run ops/scripts/pitch_probe.py, then write the OBS pair"
+        elif b["no_address"]:
+            cause = "address supply: run the Apollo enrichment pass, then this builder again"
+        else:
+            cause = "nothing left to mail: new rows must come from enrichment"
+        print(f"       The constraint today is {cause}. Never let the day pass silently.")
+        return 3
     queue = []
     for r in cand:
         first = (r.get("name") or "").split(" ")[0].strip()

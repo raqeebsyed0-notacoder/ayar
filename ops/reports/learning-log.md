@@ -138,3 +138,53 @@ retired brand string, 8 of 22 today, target 0.
 **Open defect, named:** 22 QUEUE rows sit scheduled 5 to 10 Dec; 8 of them carry "Marqab" and will post
 the retired brand on a live account. `postiz` has no `posts:update`, so the fix is delete and re-create
 at the same slots, which needs his yes on the reworded copy. One decision, not a silent rewrite.
+
+---
+
+## 2026-12-07 · Greg Isenberg (@gregisenberg), with Alex Finn and Peter Yang read
+
+Sources read this pass (last seven days only):
+- Greg Isenberg, 5 Dec 2026, "4 Steps to Selling Voice Agents" (video summary):
+  https://coretakes.com/videos/MOhOTv1oG6o . Call 50 businesses of one type at half past six in the
+  evening and note who reaches voicemail, build a basic agent from the owner's public details before
+  you pitch, and send the owner a number to call instead of a brochure.
+- Greg Isenberg, 2 Dec 2026, X: https://nitter.gq/gregisenberg/status/2128265624392524031 . "I will find
+  the things people gatekeep, and I will give every single one of them to you for 100% free."
+- Alex Finn, 3 Dec 2026, X: https://nitter.gq/AlexFinn/status/2128544025829621953 . Receipt and
+  distribution first ("60% of views are from X, 40% are SEO and AEO"). Alex Finn, 4 Dec 2026, Starter
+  Story episode: https://castro.fm/episode/hGZGPT . A free crash course carries the paid product.
+- Peter Yang, 3 Dec 2026, "Are Newsletters Dead, or Just Not Only for Humans Anymore?":
+  https://creatoreconomy.so/p/are-newsletters-dead-or-just-not . Make the content free and monetise
+  through sponsorship; his own ratio is 3 to 4 times more from sponsorships than from subscriptions.
+
+**Tactic taken:** the audit before the pitch. Nobody writes an observation about a prospect from
+memory again: one verbatim Arabic sentence is captured from that prospect's own public site, with its
+URL and fetch date, and that quote is what the mail can carry. Greg's evening audit is the same move,
+one true specific fact gathered before the ask.
+
+**What changed:**
+- New `ops/scripts/pitch_probe.py` (stdlib only, zero spend, 8s timeouts, 8 threads, tries `/`, `/ar`,
+  `/ar-sa`). Writes `data/pitch_probes.json`, exits 1 when it probes nothing. Run on the 75 `status=new`
+  rows: 75 rows, 74 distinct domains, all 74 probed, 66 reachable, 51 verbatim quotes captured, 51 carry
+  Arabic in the served HTML, 15 carry none in the served HTML, 8 unreachable.
+- `ops/cold_queue.py`: rows marked `rejected` no longer print as "no authored observation" (they were
+  4 of the 4 names that skip printed), and the stall line now bucket-counts every row and names the
+  real constraint. A skip with a probe on file prints the ready quote, otherwise the exact command.
+- Today's stall, now truthful and still exit 3: 135 rows, 54 contacted, 6 rejected or do-not-solicit,
+  75 have no address, 0 have an address without an observation, 0 ready. Constraint: address supply.
+  The 07:56 Apollo pass and the 08:16 sender both died on `[Errno -3] Temporary failure in name
+  resolution`, the same DNS error that hit 11 Ayar jobs between 05:42 and 08:20. No mail moved today.
+
+**Metric for the next window:** of the next 15 sends, how many carry a verbatim, dated, sourced Arabic
+quote from the prospect's own site: baseline 0 of 94 sends. Target 15 of 15. Second number: replies
+per 15 sends, counted in the mailbox and not in the send log. Third: probe coverage, 74 of 74 new domains.
+Gate before any of that: rows uncontacted, not rejected, with an address, today 0.
+
+**Skipped, and why:**
+- Alex Finn's free template plus receipt post: the prompt library already ships free, and a receipt
+  post quoting revenue needs his approval, which this job never seeks.
+- Greg Isenberg's "comment interested" capture: that is a channel action, drafted only, and X DMs are
+  still passcode gated.
+- Peter Yang's paid community perk model: needs a paid product, which zero spend rules out.
+
+Operators read this pass: Alex Finn (@AlexFinnX), Greg Isenberg (@gregisenberg), Peter Yang (@petergyang).
