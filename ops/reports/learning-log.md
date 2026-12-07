@@ -131,6 +131,15 @@ Guard proven: a source carrying the retired brand name returns `REFUSED`.
 First draft: `ops/state/linkedin_draft_2026-12-04.txt`, 82 words, 488 chars, built from the approved
 4 Dec X post (48 to 93% of Gulf dialect words wrong against 19 to 66% on MSA), awaiting the Founder's yes.
 
+The commit also carried nine `OBS` pairs an earlier uncommitted pass had written into `ops/cold_queue.py`
+(Wittify AI, Dello AI, Hams.AI, Arabot, Grow50X.ai, Labiba, DRING, Nanovate, Gabster). Each one matches its
+own row's `hook` word for word, so they are kept, and they are not mine to claim as this pass's work.
+
+**Open defect, named:** those same nine rows carry `status: 250` receipts in `data/outreach.json` from the
+5 Dec paced batch, yet their `send_status` still reads "not sent, address verified 2026-12-05". The
+outreach-log dedupe is the only thing stopping a second send. The fix belongs in the paced sender: on a
+250, write `send_status` back to the row it just mailed.
+
 **Metric for the next window:** LinkedIn PUBLISHED rows in `postiz posts:list`, not the local log.
 Baseline 1 in 3 days. Target 3 in 7 days from the recycled lane. Second number: QUEUE rows carrying the
 retired brand string, 8 of 22 today, target 0.
@@ -174,6 +183,15 @@ one true specific fact gathered before the ask.
   75 have no address, 0 have an address without an observation, 0 ready. Constraint: address supply.
   The 07:56 Apollo pass and the 08:16 sender both died on `[Errno -3] Temporary failure in name
   resolution`, the same DNS error that hit 11 Ayar jobs between 05:42 and 08:20. No mail moved today.
+
+The commit also carried nine `OBS` pairs an earlier uncommitted pass had written into `ops/cold_queue.py`
+(Wittify AI, Dello AI, Hams.AI, Arabot, Grow50X.ai, Labiba, DRING, Nanovate, Gabster). Each one matches its
+own row's `hook` word for word, so they are kept, and they are not mine to claim as this pass's work.
+
+**Open defect, named:** those same nine rows carry `status: 250` receipts in `data/outreach.json` from the
+5 Dec paced batch, yet their `send_status` still reads "not sent, address verified 2026-12-05". The
+outreach-log dedupe is the only thing stopping a second send. The fix belongs in the paced sender: on a
+250, write `send_status` back to the row it just mailed.
 
 **Metric for the next window:** of the next 15 sends, how many carry a verbatim, dated, sourced Arabic
 quote from the prospect's own site: baseline 0 of 94 sends. Target 15 of 15. Second number: replies
