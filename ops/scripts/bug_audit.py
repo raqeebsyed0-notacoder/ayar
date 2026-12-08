@@ -42,8 +42,12 @@ def _ensure_playwright() -> None:
 _ensure_playwright()
 
 BASE = "https://ayar-orpin.vercel.app"
-PAGES = ["/", "/en/", "/tools/", "/ar/tools/", "/benchmark/", "/ar/benchmark/",
-         "/prompts/", "/ar/prompts/", "/sponsor/", "/ar/sponsor/", "/methodology/", "/about/"]
+# Arabic is canonical at the root and English lives only under /en/ (site/build.py
+# EN_PAGES); /ar/* is a 301 to the root, so listing it here measured the Arabic page
+# twice and mislabelled it English. Check the set the site actually publishes.
+PAGES = ["/", "/en/", "/tools/", "/en/tools/", "/benchmark/", "/prompts/", "/sponsor/",
+         "/methodology/", "/en/methodology/", "/about/", "/use-cases/", "/en/use-cases/",
+         "/guides/", "/en/guides/", "/careers/", "/en/careers/", "/local/", "/en/local/"]
 ENDPOINTS = ["/llms.txt", "/llms-full.txt", "/robots.txt", "/rss.xml", "/api/tools.json", "/api/benchmark.json"]
 
 problems: list[str] = []
@@ -94,7 +98,7 @@ def check_lang_dir() -> None:
         if not tag:
             problems.append(f"no <html> on {p}")
             continue
-        want_ar = p.startswith("/ar/") or p == "/"
+        want_ar = not p.startswith("/en/")
         tag = tag.group(0)
         if want_ar and 'dir="rtl"' not in tag:
             problems.append(f"{p} is Arabic but not dir=rtl")
