@@ -397,6 +397,7 @@ def layout(title: str, desc: str, path: str, body: str, schema: list | None = No
   </form>
   <noscript><a href="/tools/">{"تصفح كل الأدوات" if lang == "ar" else "Browse all tools"}</a></noscript>
   <script defer src="/static/search.js"></script>
+  <script>(function(){{var m=document.cookie.match(/ayar_locale=([^;]+)/);var l=(navigator.language||"").toLowerCase();if(!m&&location.pathname==="/"){{if(l.indexOf("en")===0&&l.indexOf("ar")!==0){{document.cookie="ayar_locale=en;path=/;max-age=31536000;SameSite=Lax";location.replace("/en/");}}}}else if(m&&m[1]==="ar"&&location.pathname==="/en/"){{location.replace("/");}}}})();</script>
   <script>document.querySelectorAll('[data-locale]').forEach(function(a){{a.addEventListener('click',function(e){{e.preventDefault();document.cookie='ayar_locale='+a.getAttribute('data-locale')+';path=/;max-age=31536000;SameSite=Lax';location.href=a.getAttribute('href');}});}});</script>
 </div></header>
 <main>
