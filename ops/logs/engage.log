@@ -81,3 +81,191 @@ NameError: name 'company' is not defined
 2026-12-08T04:00:37+00:00 FAILED li [2] Arabic AI dialect ok=False
 2026-12-08T04:01:29+00:00 X reply search failed: FAIL blocked by Cloudflare verification page https://x.com/account/access Ray ID: a668de5e7c165268
 
+2026-12-08T05:00:08+00:00 X search failed (Arabic AI model dialect): FAIL blocked by Cloudflare verification page https://x.com/account/access Ray ID: a669344b6f5659c5
+
+2026-12-08T05:00:15+00:00 X search failed (Arabic LLM benchmark): FAIL blocked by Cloudflare verification page https://x.com/account/access Ray ID: a6693472292059c5
+
+2026-12-08T05:00:21+00:00 X search failed (الذكاء الاصطناعي اللهجة): FAIL blocked by Cloudflare verification page https://x.com/account/access Ray ID: a6693498fbd059c5
+
+2026-12-08T05:00:21+00:00 candidates x=0 li_cards=1 budgets x=2 li=2 replies=2 search_hits={'li': 1}
+2026-12-08T05:00:40+00:00 COMMENTED li [2] Arabic AI dialect ok=True
+2026-12-08T05:01:31+00:00 X reply search failed: FAIL blocked by Cloudflare verification page https://x.com/account/access Ray ID: a669364fbcd9ed4b
+
+2026-12-08T05:01:49+00:00 FOLLOWED follow-up li:Arabic AI dialect:0 ok=True
+2026-12-08T06:00:08+00:00 X search failed (Arabic AI model dialect): FAIL blocked by Cloudflare verification page https://x.com/account/access Ray ID: a6698c2e8bd14c62
+
+2026-12-08T06:00:14+00:00 X search failed (Arabic LLM benchmark): FAIL blocked by Cloudflare verification page https://x.com/account/access Ray ID: a6698c557f964c62
+
+2026-12-08T06:00:21+00:00 X search failed (الذكاء الاصطناعي اللهجة): FAIL blocked by Cloudflare verification page https://x.com/account/access Ray ID: a6698c7c6ba74c62
+
+2026-12-08T06:00:21+00:00 candidates x=0 li_cards=0 budgets x=2 li=2 replies=2 search_hits={'li': 0}
+2026-12-08T06:00:21+00:00 STALL: no X URLs and no LinkedIn cards. The lane is not quiet, it is blind.
+2026-12-08T07:00:08+00:00 X search failed (Arabic AI model dialect): FAIL blocked by Cloudflare verification page https://x.com/account/access Ray ID: a669e412686be192
+
+2026-12-08T07:00:14+00:00 X search failed (Arabic LLM benchmark): FAIL blocked by Cloudflare verification page https://x.com/account/access Ray ID: a669e438fa3ae192
+
+2026-12-08T07:00:21+00:00 X search failed (الذكاء الاصطناعي اللهجة): FAIL blocked by Cloudflare verification page https://x.com/account/access Ray ID: a669e45f9a87e192
+
+2026-12-08T07:00:21+00:00 candidates x=0 li_cards=0 budgets x=2 li=2 replies=2 search_hits={'li': 0}
+2026-12-08T07:00:21+00:00 blind: no URLs and no cards, already reported inside the last 6 hours
+2026-12-08T08:00:08+00:00 X search failed (Arabic AI model dialect): FAIL blocked by Cloudflare verification page https://x.com/account/access Ray ID: a66a3bf57cdd98b5
+
+2026-12-08T08:00:14+00:00 X search failed (Arabic LLM benchmark): FAIL blocked by Cloudflare verification page https://x.com/account/access Ray ID: a66a3c1c28ba98b5
+
+2026-12-08T08:00:20+00:00 X search failed (الذكاء الاصطناعي اللهجة): FAIL blocked by Cloudflare verification page https://x.com/account/access Ray ID: a66a3c42ed5298b5
+
+2026-12-08T08:00:20+00:00 candidates x=0 li_cards=0 budgets x=2 li=2 replies=2 search_hits={'li': 0}
+2026-12-08T08:00:20+00:00 blind: no URLs and no cards, already reported inside the last 6 hours
+2026-12-08T09:00:08+00:00 X search failed (Arabic AI model dialect): FAIL blocked by Cloudflare verification page https://x.com/account/access Ray ID: a66a93d97a74bb1a
+
+2026-12-08T09:00:14+00:00 X search failed (Arabic LLM benchmark): FAIL blocked by Cloudflare verification page https://x.com/account/access Ray ID: a66a94004abebb1a
+
+2026-12-08T09:00:20+00:00 X search failed (الذكاء الاصطناعي اللهجة): FAIL blocked by Cloudflare verification page https://x.com/account/access Ray ID: a66a9426edd3bb1a
+
+2026-12-08T09:00:20+00:00 candidates x=0 li_cards=0 budgets x=2 li=2 replies=2 search_hits={'li': 0}
+2026-12-08T09:00:20+00:00 blind: no URLs and no cards, already reported inside the last 6 hours
+2026-12-08T10:00:08+00:00 X search failed (Arabic AI model dialect): FAIL blocked by Cloudflare verification page https://x.com/account/access Ray ID: a66aebbdca39edce
+
+2026-12-08T10:00:14+00:00 X search failed (Arabic LLM benchmark): FAIL blocked by Cloudflare verification page https://x.com/account/access Ray ID: a66aebe43fa6edce
+
+2026-12-08T10:00:20+00:00 X search failed (الذكاء الاصطناعي اللهجة): FAIL blocked by Cloudflare verification page https://x.com/account/access Ray ID: a66aec0acc15edce
+
+2026-12-08T10:00:20+00:00 candidates x=0 li_cards=0 budgets x=2 li=2 replies=2 search_hits={'li': 0}
+2026-12-08T10:00:20+00:00 blind: no URLs and no cards, already reported inside the last 6 hours
+2026-12-08T11:00:08+00:00 X search failed (Arabic AI model dialect): FAIL blocked by Cloudflare verification page https://x.com/account/access Ray ID: a66b43a17d25ee9b
+
+2026-12-08T11:00:14+00:00 X search failed (Arabic LLM benchmark): FAIL blocked by Cloudflare verification page https://x.com/account/access Ray ID: a66b43c80f16ee9b
+
+2026-12-08T11:00:20+00:00 X search failed (الذكاء الاصطناعي اللهجة): FAIL blocked by Cloudflare verification page https://x.com/account/access Ray ID: a66b43ef2935ee9b
+
+2026-12-08T11:00:20+00:00 candidates x=0 li_cards=0 budgets x=2 li=2 replies=2 search_hits={'li': 0}
+2026-12-08T11:00:20+00:00 blind: no URLs and no cards, already reported inside the last 6 hours
+2026-12-08T11:00:29+00:00 X search failed (Arabic AI model dialect):                  ~~~~~~~^^
+  File "/home/euphoria/ayar/ops/scripts/x_bot.py", line 51, in connect
+    from playwright.sync_api import sync_playwright
+ModuleNotFoundError: No module named 'playwright'
+
+2026-12-08T11:00:29+00:00 X search failed (Arabic LLM benchmark):                  ~~~~~~~^^
+  File "/home/euphoria/ayar/ops/scripts/x_bot.py", line 51, in connect
+    from playwright.sync_api import sync_playwright
+ModuleNotFoundError: No module named 'playwright'
+
+2026-12-08T11:00:29+00:00 X search failed (الذكاء الاصطناعي اللهجة):                  ~~~~~~~^^
+  File "/home/euphoria/ayar/ops/scripts/x_bot.py", line 51, in connect
+    from playwright.sync_api import sync_playwright
+ModuleNotFoundError: No module named 'playwright'
+
+2026-12-08T11:00:29+00:00 candidates x=0 li_cards=0 budgets x=2 li=2 replies=2 search_hits={'li': 0}
+2026-12-08T11:00:29+00:00 blind: no URLs and no cards, already reported inside the last 6 hours
+2026-12-08T11:00:42+00:00 X search failed (Arabic AI model dialect): FAIL blocked by Cloudflare verification page https://x.com/account/access Ray ID: a66b4473ec33ee9b
+
+2026-12-08T11:00:48+00:00 X search failed (Arabic LLM benchmark): FAIL blocked by Cloudflare verification page https://x.com/account/access Ray ID: a66b449a4ea1ee9b
+
+2026-12-08T11:00:54+00:00 X search failed (الذكاء الاصطناعي اللهجة): FAIL blocked by Cloudflare verification page https://x.com/account/access Ray ID: a66b44c13dd3ee9b
+
+2026-12-08T11:00:54+00:00 candidates x=0 li_cards=0 budgets x=2 li=2 replies=2 search_hits={'li': 0}
+2026-12-08T11:00:54+00:00 blind: no URLs and no cards, already reported inside the last 6 hours
+2026-12-08T12:00:08+00:00 X search failed (Arabic AI model dialect): FAIL blocked by Cloudflare verification page https://x.com/account/access Ray ID: a66b9b84c9d3ee95
+
+2026-12-08T12:00:14+00:00 X search failed (Arabic LLM benchmark): FAIL blocked by Cloudflare verification page https://x.com/account/access Ray ID: a66b9bab59f5ee95
+
+2026-12-08T12:00:20+00:00 X search failed (الذكاء الاصطناعي اللهجة): FAIL blocked by Cloudflare verification page https://x.com/account/access Ray ID: a66b9bd299ceee95
+
+2026-12-08T12:00:20+00:00 candidates x=0 li_cards=0 budgets x=2 li=2 replies=2 search_hits={'li': 0}
+2026-12-08T12:00:20+00:00 STALL: no X URLs and no LinkedIn cards. The lane is not quiet, it is blind.
+2026-12-08T12:49:17+00:00 X search failed (Arabic AI model dialect): FAIL blocked by Cloudflare verification page https://x.com/account/access Ray ID: a66be384899eed49
+
+2026-12-08T12:49:23+00:00 X search failed (Arabic LLM benchmark): FAIL blocked by Cloudflare verification page https://x.com/account/access Ray ID: a66be3ab0a4aed49
+
+2026-12-08T12:49:29+00:00 X search failed (الذكاء الاصطناعي اللهجة): FAIL blocked by Cloudflare verification page https://x.com/account/access Ray ID: a66be3d1ba82ed49
+
+2026-12-08T12:49:29+00:00 candidates x=0 li_cards=0 budgets x=2 li=2 replies=2 search_hits={'li': 0}
+2026-12-08T12:49:29+00:00 blind: no URLs and no cards, already reported inside the last 6 hours
+2026-12-08T12:50:10+00:00 X search failed (Arabic AI model dialect): FAIL blocked by Cloudflare verification page https://x.com/account/access Ray ID: a66be4ceeacaedd6
+
+2026-12-08T12:50:16+00:00 X search failed (Arabic LLM benchmark): FAIL blocked by Cloudflare verification page https://x.com/account/access Ray ID: a66be4f5ec54edd6
+
+2026-12-08T12:50:22+00:00 X search failed (الذكاء الاصطناعي اللهجة): FAIL blocked by Cloudflare verification page https://x.com/account/access Ray ID: a66be51c8aafedd6
+
+2026-12-08T12:50:22+00:00 candidates x=0 li_cards=4 budgets x=2 li=2 replies=2 search_hits={'li': 4}
+2026-12-08T12:50:22+00:00 SKIP li [2] Arabic LLM benchmark already commented today
+2026-12-08T12:50:22+00:00 SKIP li [1] Arabic AI dialect already commented today
+2026-12-08T12:50:29+00:00 X reply search failed: FAIL blocked by Cloudflare verification page https://x.com/account/access Ray ID: a66be5435896edd6
+
+2026-12-08T12:50:42+00:00 X search failed (Arabic AI model dialect): FAIL blocked by Cloudflare verification page https://x.com/account/access Ray ID: a66be595fa04edd6
+
+2026-12-08T12:50:48+00:00 X search failed (Arabic LLM benchmark): FAIL blocked by Cloudflare verification page https://x.com/account/access Ray ID: a66be5bcd83bedd6
+
+2026-12-08T12:50:54+00:00 X search failed (الذكاء الاصطناعي اللهجة): FAIL blocked by Cloudflare verification page https://x.com/account/access Ray ID: a66be5e38e38edd6
+
+2026-12-08T12:50:54+00:00 candidates x=0 li_cards=4 budgets x=2 li=2 replies=2 search_hits={'li': 4}
+2026-12-08T12:50:54+00:00 SKIP li [2] Arabic AI dialect already commented today
+2026-12-08T12:50:54+00:00 SKIP li [0] Arabic LLM benchmark already commented today
+2026-12-08T12:51:00+00:00 X reply search failed: FAIL blocked by Cloudflare verification page https://x.com/account/access Ray ID: a66be60aad4aedd6
+
+2026-12-08T12:51:27+00:00 X search failed (Arabic AI model dialect): FAIL blocked by Cloudflare verification page https://x.com/account/access Ray ID: a66be6b1ca9aedd6
+
+2026-12-08T12:51:33+00:00 X search failed (Arabic LLM benchmark): FAIL blocked by Cloudflare verification page https://x.com/account/access Ray ID: a66be6d8ab1fedd6
+
+2026-12-08T12:51:40+00:00 X search failed (الذكاء الاصطناعي اللهجة): FAIL blocked by Cloudflare verification page https://x.com/account/access Ray ID: a66be7009d4aedd6
+
+2026-12-08T12:51:40+00:00 candidates x=0 li_cards=4 budgets x=2 li=2 replies=2 search_hits={'li': 4}
+2026-12-08T12:51:59+00:00 COMMENTED li [2] Arabic speech model ok=True
+2026-12-08T12:52:52+00:00 FAILED li [5] Arabic LLM benchmark ok=False :: LID: 25,600 clips from a different source than anything Lisan trained on, against 5 open dialect-ID models. The test cove
+FAIL — card [5] does not contain 'Arabic'; result order moved, not commenting
+2026-12-08T12:53:44+00:00 X reply search failed: FAIL blocked by Cloudflare verification page https://x.com/account/access Ray ID: a66bea067f9aedd2
+
+2026-12-08T13:00:08+00:00 X search failed (Arabic AI model dialect): FAIL blocked by Cloudflare verification page https://x.com/account/access Ray ID: a66bf36a390dedd7
+
+2026-12-08T13:00:14+00:00 X search failed (Arabic LLM benchmark): FAIL blocked by Cloudflare verification page https://x.com/account/access Ray ID: a66bf3913847edd7
+
+2026-12-08T13:00:21+00:00 X search failed (الذكاء الاصطناعي اللهجة): FAIL blocked by Cloudflare verification page https://x.com/account/access Ray ID: a66bf3b84eceedd7
+
+2026-12-08T13:00:21+00:00 candidates x=0 li_cards=3 budgets x=2 li=1 replies=2 search_hits={'li': 3}
+2026-12-08T13:00:40+00:00 COMMENTED li [4] Arabic AI dialect ok=True
+2026-12-08T13:01:31+00:00 X reply search failed: FAIL blocked by Cloudflare verification page https://x.com/account/access Ray ID: a66bf56fdca4415f
+
+2026-12-08T14:00:08+00:00 X search failed (Arabic AI model dialect): FAIL blocked by Cloudflare verification page https://x.com/account/access Ray ID: a66c4b4e2811edb6
+
+2026-12-08T14:00:14+00:00 X search failed (Arabic LLM benchmark): FAIL blocked by Cloudflare verification page https://x.com/account/access Ray ID: a66c4b754e9dedb6
+
+2026-12-08T14:00:21+00:00 X search failed (الذكاء الاصطناعي اللهجة): FAIL blocked by Cloudflare verification page https://x.com/account/access Ray ID: a66c4b9c9eededb6
+
+2026-12-08T14:00:21+00:00 candidates x=0 li_cards=4 budgets x=2 li=2 replies=2 search_hits={'li': 4}
+2026-12-08T14:00:39+00:00 COMMENTED li [4] Arabic speech model ok=True
+2026-12-08T14:01:43+00:00 COMMENTED li [5] Arabic speech model ok=True
+2026-12-08T14:02:34+00:00 X reply search failed: FAIL blocked by Cloudflare verification page https://x.com/account/access Ray ID: a66c4edc8e1a4c52
+
+2026-12-08T15:00:26+00:00 candidates x=4 li_cards=4 budgets x=2 li=2 replies=2 search_hits={'x': 15, 'li': 4}
+2026-12-08T15:00:37+00:00 FAILED x https://x.com/vsachar/status/2129993843366097172 :: Which dialect did you test in, and did the model get the same result in writing 
+2026-12-08T15:01:34+00:00 FAILED x https://x.com/vsachar/status/2129960357414527034 :: Which dialect did you test in, and did the model get the same result in writing 
+2026-12-08T15:02:28+00:00 FAILED li [3] Arabic LLM benchmark ok=False :: ID: 25,600 clips from a different source than anything Lisan trained on, against 5 open dialect-ID models. The test cover
+FAIL — card [3] does not contain 'Arabic'; result order moved, not commenting
+2026-12-08T15:03:21+00:00 FAILED li [6] Arabic AI dialect ok=False :: e Koshy, COO Ibrahim AlJallaf, Technology Lead Dr. Larry Murray, Strategy Lead Dr. Scott Nowson, and Product Lead El Mehdi Amaziane. Dr. Larry Murray said the models enable 
+FAIL — index out of range
+2026-12-08T15:04:23+00:00 FAILED x https://x.com/airindia/status/2113663398873620562 ok=False
+2026-12-08T15:05:21+00:00 REPLIED x https://x.com/airindia/status/2113616473671479479 ok=True
+2026-12-08T15:12:30+00:00 candidates x=2 li_cards=4 budgets x=0 li=2 replies=1 search_hits={'x': 15, 'li': 18}
+2026-12-08T15:12:30+00:00 DRY li comment [3] on Arabic AI dialect match='Arabic' post=li:Yasser Shokry • 3rd+ Egyptian Arabic Voice Actor | AI Training & Da
+2026-12-08T15:12:30+00:00 SKIP li [4] Arabic AI dialect already commented today
+2026-12-08T15:12:36+00:00 SKIP x reply https://x.com/vsachar/status/2130317983289659862 — not an Arabic AI thread: Vishal Sachar @vsachar · 6m Replying to @zombie_1810 None yet, honestly - those 
+2026-12-08T15:12:36+00:00 SKIP x reply https://x.com/airindia/status/2113663398873620562 — not an Arabic AI thread: Air India @airindia · Oct 23 Replying to @zombie_1810 Dear Mr. Syed, we've writt
+2026-12-08T15:12:36+00:00 SKIP x reply https://x.com/airindia/status/2113601018214891635 — not an Arabic AI thread: Air India @airindia · Oct 23 Replying to @zombie_1810 Dear Mr. Syed, we hear you
+2026-12-08T15:13:46+00:00 candidates x=2 li_cards=4 budgets x=0 li=2 replies=2 search_hits={'x': 10, 'li': 18}
+2026-12-08T15:13:46+00:00 SKIP li [2] Arabic AI dialect already commented today
+2026-12-08T15:13:46+00:00 DRY li comment [3] on Arabic AI dialect match='Arabic' post=li:Yasser Shokry • 3rd+ Egyptian Arabic Voice Actor | AI Training & Da
+2026-12-08T15:13:54+00:00 DRY x reply https://x.com/vsachar/status/2130317983289659862
+2026-12-08T15:13:54+00:00 SKIP x reply https://x.com/airindia/status/2113663398873620562 — not an Arabic AI thread: Air India @airindia · Oct 23 Replying to @zombie_1810 Dear Mr. Syed, we've writt
+2026-12-08T15:13:54+00:00 SKIP x reply https://x.com/airindia/status/2113616473671479479 — not an Arabic AI thread: Air India @airindia · Oct 23 Replying to @zombie_1810 Dear Mr. Syed, we have rev
+2026-12-08T15:13:54+00:00 SKIP x reply https://x.com/airindia/status/2113601018214891635 — not an Arabic AI thread: Air India @airindia · Oct 23 Replying to @zombie_1810 Dear Mr. Syed, we hear you
+2026-12-08T15:15:04+00:00 candidates x=2 li_cards=4 budgets x=0 li=2 replies=2 search_hits={'x': 15, 'li': 18}
+2026-12-08T15:15:34+00:00 COMMENTED li [3] Arabic AI dialect ok=True
+2026-12-08T15:16:19+00:00 SKIP li [5] Arabic speech model already commented today
+2026-12-08T15:17:11+00:00 FAILED x https://x.com/vsachar/status/2130320271097897021 ok=False :: UNVERIFIED — composer cleared but the reply is not on the thread; not recorded
+2026-12-08T15:18:37+00:00 FAILED x https://x.com/vsachar/status/2130317983289659862 ok=False :: UNVERIFIED — composer cleared but the reply is not on the thread; not recorded
+2026-12-08T15:22:52+00:00 candidates x=2 li_cards=3 budgets x=0 li=1 replies=1 search_hits={'x': 10, 'li': 18}
+2026-12-08T15:22:52+00:00 SKIP li [4] Arabic AI dialect already commented today
+2026-12-08T15:23:32+00:00 SKIP x reply https://x.com/vsachar/status/2130320271097897021 — already replied to @vsachar today
+2026-12-08T15:23:32+00:00 SKIP x reply https://x.com/airindia/status/2113663398873620562 — not an Arabic AI thread: Air India @airindia · Oct 23 Replying to @zombie_1810 Dear Mr. Syed, we've writt
+2026-12-08T15:23:32+00:00 SKIP x reply https://x.com/airindia/status/2113616473671479479 — not an Arabic AI thread: Air India @airindia · Oct 23 Replying to @zombie_1810 Dear Mr. Syed, we have rev
+2026-12-08T15:23:32+00:00 SKIP x reply https://x.com/airindia/status/2113601018214891635 — not an Arabic AI thread: Air India @airindia · Oct 23 Replying to @zombie_1810 Dear Mr. Syed, we hear you

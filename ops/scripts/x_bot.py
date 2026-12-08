@@ -135,26 +135,90 @@ def cmd_post(text: str, image: str | None, dry: bool) -> int:
     return rc
 
 
+def _timeline_reply_ids(page) -> set[str]:
+    """Status ids of our own posts on the with_replies timeline (top of the list)."""
+    try:
+        return set(page.evaluate("""()=>[...document.querySelectorAll('article')].slice(0,12)
+          .filter(a=>(a.innerText||'').includes('@zombie_1810'))
+          .map(a=>{const l=[...a.querySelectorAll('a[href*="/status/"]')].map(x=>x.href);
+                   const m=(l.find(u=>u.includes('/status/'))||'').match(/status\\/(\\d+)/);
+                   return m?m[1]:null;}).filter(Boolean)"""))
+    except Exception:
+        return set()
+
+
 def cmd_reply(url: str, text: str) -> int:
     pw, browser, page = connect()
+    timeline = "https://x.com/zombie_1810/with_replies"
+    # Snapshot our own reply ids first: the confirmation below must find a reply that did not
+    # exist before this send, or an identical older reply reads as success for a send that
+    # never happened.
+    before: set[str] = set()
+    try:
+        page.goto(timeline, wait_until="domcontentloaded", timeout=45000); time.sleep(5)
+        before = _timeline_reply_ids(page)
+    except Exception:
+        before = set()
     page.goto(url, wait_until="domcontentloaded"); time.sleep(3)
     try:
         page.click('[data-testid="reply"]', timeout=10000); time.sleep(1.5)
         page.click('[data-testid="tweetTextarea_0"]', timeout=8000)
         page.keyboard.press("Control+A")  # clear a restored draft before typing
         page.keyboard.type(text, delay=12)
-        page.keyboard.press("Control+Enter"); time.sleep(5)
-        ok = page.evaluate("(t)=>document.body.innerText.includes(t)", text[:30])
-        if ok:
-            d = load(); d["replies"].append({"at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-                                             "url": url, "text": text}); save(d)
-            print("REPLIED — visible")
-        else:
-            print("UNVERIFIED")
-        browser.close(); pw.stop()
-        return 0 if ok else 6
     except Exception as e:
-        print("FAIL", str(e)[:120]); browser.close(); pw.stop(); return 7
+        print("FAIL composer —", str(e)[:140]); browser.close(); pw.stop(); return 7
+    typed = page.evaluate("""()=>{const e=document.querySelector('[data-testid="tweetTextarea_0"]');
+      return e ? (e.innerText || '').trim().length : 0;}""")
+    if typed < max(10, len(text) // 2):
+        print(f"FAIL not typed — composer holds {typed} chars; nothing sent")
+        browser.close(); pw.stop(); return 7
+    page.keyboard.press("Control+Enter"); time.sleep(3)
+    # The composer clearing means the send was accepted. Confirmation is a NEW reply on our
+    # with_replies timeline: reading the thread page missed children, and reading the page body
+    # matched the text still in the composer, so three live replies were once logged as failures
+    # and would have been posted again the next hour (2026-12-08).
+    sent = False
+    for _ in range(12):
+        try:
+            left = page.evaluate("""()=>{const e=document.querySelector('[data-testid="tweetTextarea_0"]');
+              return e ? (e.innerText || '').trim().length : 0;}""")
+        except Exception:
+            left = 0
+        if left == 0:
+            sent = True
+            break
+        time.sleep(1)
+    if not sent:
+        print("UNVERIFIED — composer still holds the text; not recorded")
+        browser.close(); pw.stop(); return 6
+    ok = False
+    permalink = None
+    try:
+        page.goto(timeline, wait_until="domcontentloaded", timeout=45000)
+        time.sleep(5)
+        for _ in range(6):
+            rows = page.evaluate("""(t)=>[...document.querySelectorAll('article')].slice(0,12).map(a=>{
+                const l=[...a.querySelectorAll('a[href*="/status/"]')].map(x=>x.href);
+                const u=l.find(x=>x.includes('/status/'))||'';
+                const m=u.match(/status\\/(\\d+)/);
+                return {id:m?m[1]:null, has:(a.innerText||'').includes(t)};})""", text[:40])
+            hit = next((r for r in rows if r["id"] and r["id"] not in before and r["has"]), None)
+            if hit:
+                ok = True
+                permalink = f"https://x.com/zombie_1810/status/{hit['id']}"
+                break
+            page.reload(wait_until="domcontentloaded")
+            time.sleep(4)
+    except Exception:
+        ok = False
+    if ok:
+        d = load(); d["replies"].append({"at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                                         "url": url, "text": text, "permalink": permalink}); save(d)
+        print(f"REPLIED — visible on the profile {permalink}")
+    else:
+        print("UNVERIFIED — composer cleared but no new reply on the profile; not recorded")
+    browser.close(); pw.stop()
+    return 0 if ok else 6
 
 
 def cmd_search(query: str, limit: int) -> int:

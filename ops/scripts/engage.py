@@ -11,6 +11,9 @@ Rules encoded here, because they are the ones that get an account banned or a br
     platform per hour, one follow-up per day.
   - every action is written to data/engage.json only after the bot reports it visible.
   - the lane stops after 24 days (campaign window set by START/END in CONFIG).
+  - the reply lane only answers posts that are on the Arabic AI topic. @zombie_1810 is also a
+    personal account: a mention about a flight delay is not a thread about dialect accuracy,
+    and answering it with a benchmark question published an off-topic reply on 2026-12-08.
 
 Nothing here calls a posting command as a read-only check. --dry-run writes no ledger and
 posts nothing.
@@ -19,6 +22,7 @@ from __future__ import annotations
 
 import json
 import pathlib
+import random
 import re
 import subprocess
 import sys
@@ -46,6 +50,7 @@ CONFIG = {
     "li_queries": [
         "Arabic AI dialect",
         "Arabic LLM benchmark",
+        "Arabic speech model",
     ],
 }
 
@@ -53,6 +58,12 @@ X_HANDLE = "zombie_1810"
 
 # Text we will never post, whatever the search returns.
 FORBIDDEN = re.compile(r"(https?://|www\.|@|Ayar|we see |we built|our platform|%|\b\d{2,}\b)")
+
+# A reply target must be about the work. Without this the lane answered an airline about a
+# benchmark question (2026-12-08), because `to:<handle>` returns every mention of a personal
+# account, not every mention of the topic.
+TOPIC = re.compile(r"(arabic|dialect|لهج|عرب|speech|صوت|transcri|llm|benchmark|\bmodel\b|"
+                   r"ذكاء|نماذج|كلام|لغة)", re.I)
 
 ANGLE_RULES = [
     (["benchmark", "leaderboard", "ranking", "score"], "benchmark"),
@@ -67,6 +78,11 @@ TEXTS = {
     "prompt": "Where does the review step sit in your flow: before the answer reaches the customer, or after?",
     "arabic": "Did you measure this on Arabic as it is spoken, or on written text first?",
 }
+
+# No dash punctuation in authored copy. The old reply carried an em dash and was published.
+REPLY_TEXT = "Fair point. Which test set was it, and did the same result hold in speech as in writing?"
+
+FOUND: dict[str, int] = {}
 
 
 def log(msg: str) -> None:
@@ -132,13 +148,24 @@ def _used_in_hour(d: dict, platform: str, kind: str, now: datetime, limit: int) 
     return n
 
 
+def _seen_post(d: dict, post_key: str, today: str) -> bool:
+    """A LinkedIn card already answered today, matched on author + body, not on the index."""
+    if not post_key:
+        return False
+    for v in d.get("comments", {}).values():
+        if v.get("ok") and v.get("post_key") == post_key and v.get("day") == today:
+            return True
+    return False
+
+
 def pick(rows: list[str], d: dict, platform: str, limit: int) -> list[str]:
     """Posts not commented on today by us, not ours, at most limit."""
     out = []
+    now = datetime.now(timezone.utc)
     for u in rows:
         if not u or f"/{X_HANDLE}/" in u:
             continue
-        if _posted(d, platform, "comment", u, datetime.now(timezone.utc)):
+        if _posted(d, platform, "comment", u, now):
             continue
         if any(v.get("platform") == platform and v.get("ok") and v.get("url") == u
                for v in d.get("comments", {}).values()):
@@ -153,7 +180,37 @@ def safe_text(text: str) -> bool:
     return not FORBIDDEN.search(text) and len(text) <= 280
 
 
-FOUND: dict[str, int] = {}
+def run(cmd: list[str], timeout: int = 180) -> tuple[int, str]:
+    try:
+        r = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout, cwd=str(ROOT))
+        return r.returncode, (r.stdout or "") + (r.stderr or "")
+    except Exception as e:
+        return 99, str(e)[:200]
+
+
+def parse_urls(out: str) -> list[str]:
+    return [u for u, _ in parse_posts(out)]
+
+
+def parse_posts(out: str) -> list[tuple[str, str]]:
+    """(url, text) pairs from x_bot.py search's JSON rows, deduped by url."""
+    start = out.find("[")
+    if start < 0:
+        return []
+    try:
+        rows = json.loads(out[start:out.rfind("]") + 1])
+    except Exception:
+        return []
+    seen, keep = set(), []
+    for r in rows:
+        if not isinstance(r, dict):
+            continue
+        u = (r.get("url") or "").split("?")[0].rstrip(")")
+        if not re.match(r"https://x\.com/[^\s\"']+/status/\d+", u) or u in seen:
+            continue
+        seen.add(u)
+        keep.append((u, (r.get("text") or "")))
+    return keep
 
 
 def x_candidates(d: dict, limit: int) -> list[str]:
@@ -163,72 +220,70 @@ def x_candidates(d: dict, limit: int) -> list[str]:
         if rc != 0:
             log(f"X search failed ({q}): {out[-200:]}")
             continue
-        n = len(parse_urls(out))
-        FOUND["x"] = FOUND.get("x", 0) + n
-        found += parse_urls(out)
+        posts = parse_posts(out)
+        FOUND["x"] = FOUND.get("x", 0) + len(posts)
+        found += [u for u, _ in posts]
         time.sleep(2)
     return pick(found, d, "x", limit)
 
 
-def li_cards(d: dict, limit: int) -> list[tuple[str, int, str]]:
-    """LinkedIn posts to comment on, as (query, index, match).
+def li_cards(d: dict, limit: int) -> list[tuple[str, int, str, str]]:
+    """LinkedIn result cards, read once per query, as (query, index, match, post_key).
 
-    LinkedIn's 2026 search results are server-driven and expose no /feed/update/ permalink,
-    so the comment goes into the result card itself by index. `match` makes the run refuse a
-    card that no longer holds the topic it was chosen for.
-    The ledger key (query, index) is the only post identity available for a card, so a card
-    already commented on and confirmed today (Riyadh day) is dropped here: without this the
-    hourly budget alone lets the same top card take a second comment inside the hour, and the
-    ledger write then overwrites the first entry under the same key.
+    The previous version invented indices 0..8 for every query without reading a search
+    result: it commented on cards that did not exist ("index out of range"), and the invented
+    list was never empty, so the blind check could not fire while the platform returned nothing.
+    `match` is a word taken from the card itself, so a drifted result order is refused instead
+    of commented on.
     """
     now = datetime.now(timezone.utc)
     today = _day(None, now)
-    out: list[tuple[str, int, str]] = []
+    out: list[tuple[str, int, str, str]] = []
+    seen: set[str] = set()
     for q in CONFIG["li_queries"]:
-        for i in range(3):
-            row = d.get("comments", {}).get(f"li:{q}:{i}")
-            if row and row.get("ok") and _day(row, now) == today:
+        rc, raw = run([sys.executable, str(HERE / "linkedin_bot.py"), "cards", "--query", q, "--limit", "8"])
+        payload = None
+        for line in raw.splitlines():
+            line = line.strip()
+            if line.startswith("CARDS_JSON "):
+                try:
+                    payload = json.loads(line[len("CARDS_JSON "):])
+                except Exception:
+                    payload = None
+        if rc != 0 or not payload:
+            log(f"LI cards failed ({q}): {raw[-200:]}")
+            continue
+        cards = payload.get("cards", [])
+        FOUND["li"] = FOUND.get("li", 0) + int(payload.get("count", len(cards)))
+        for c in cards:
+            text = c.get("text", "") or ""
+            body = re.sub(r"^Feed post\s*", "", text).strip()
+            key = ("li:" + body[:80]).strip()
+            if key in seen or _seen_post(d, key, today):
                 continue
-            out.append((q, i, "Arabic"))
-            if len(out) >= limit:
-                return out
+            if re.search(r"arabic", text, re.I):
+                match = "Arabic"
+            else:
+                m = re.search(r"[\u0600-\u06FF]{4,}", text)
+                if not m:
+                    continue          # no topic word on the card: nothing safe to verify against
+                match = m.group(0)
+            seen.add(key)
+            out.append((q, int(c["index"]), match, key))
+    random.shuffle(out)
+    return out[:limit]
+
+
+def _engaged_handles(d: dict, today: str) -> set[str]:
+    """Handles we commented on today. A reply from one of them is inside our own thread and
+    counts as on-topic even when the short search snippet does not repeat the topic word."""
+    out: set[str] = set()
+    for u, v in d.get("comments", {}).items():
+        if v.get("platform") == "x" and v.get("ok") and v.get("day") == today:
+            m = re.match(r"https://x\.com/([^/]+)/status/", u)
+            if m:
+                out.add(m.group(1).lower())
     return out
-
-
-FOUND: dict[str, int] = {}
-
-
-def x_candidates(d: dict, limit: int) -> list[str]:
-    found: list[str] = []
-    for q in CONFIG["x_queries"]:
-        rc, out = run([sys.executable, str(HERE / "x_bot.py"), "search", "--query", q, "--limit", "8"])
-        if rc != 0:
-            log(f"X search failed ({q}): {out[-200:]}")
-            continue
-        n = len(parse_urls(out))
-        FOUND["x"] = FOUND.get("x", 0) + n
-        found += parse_urls(out)
-        time.sleep(2)
-    return pick(found, d, "x", limit)
-
-
-def li_candidates(d: dict, limit: int) -> list[str]:
-    found: list[str] = []
-    for q in CONFIG["li_queries"]:
-        rc, out = run([sys.executable, str(HERE / "linkedin_bot.py"), "search", "--query", q, "--limit", "6"])
-        if rc != 0:
-            log(f"LI search failed ({q}): {out[-200:]}")
-            continue
-        hits = 0
-        for ln in out.splitlines():
-            ln = ln.strip()
-            if not ln:
-                continue
-            if "/feed/update/" in ln or "urn:li:activity" in ln or "linkedin.com/posts/" in ln:
-                hits += 1
-                found.append(ln.split("?")[0])
-        FOUND["li"] = FOUND.get("li", 0) + hits
-    return pick(found, d, "li", limit)
 
 
 def main() -> int:
@@ -246,9 +301,10 @@ def main() -> int:
 
     x_urls = x_candidates(d, x_budget + 2)
     li = li_cards(d, li_budget + 2)
-    FOUND["li"] = max(FOUND.get("li", 0), len(li))
-    log(f"candidates x={len(x_urls)} li_cards={len(li)} budgets x={x_budget} li={li_budget} replies={x_reply_budget} search_hits={FOUND}")
-    if not FOUND.get("x") and not li:
+    log(f"candidates x={len(x_urls)} li_cards={len(li)} budgets x={x_budget} li={li_budget} "
+        f"replies={x_reply_budget} search_hits={FOUND}")
+
+    if not FOUND.get("x") and not FOUND.get("li"):
         BLIND = ROOT / "data" / "engage_blind.json"
         last = None
         if BLIND.exists():
@@ -257,16 +313,20 @@ def main() -> int:
             except Exception:
                 last = None
         if last and now - last < timedelta(hours=6):
-            log("blind: no URLs and no cards, already reported inside the last 6 hours")
+            log("blind: no X URLs and no LinkedIn cards, already reported inside the last 6 hours")
             return 0
         BLIND.write_text(json.dumps({"at": now.isoformat(timespec="seconds")}), encoding="utf-8")
         log("STALL: no X URLs and no LinkedIn cards. The lane is not quiet, it is blind.")
         return 3
 
+    if dry and not x_urls and not li:
+        log("DRY: candidates exist but none is actionable (all done today or rejected) — nothing to post")
+        return 2
+
     x_urls = x_urls[:x_budget]
 
     for url in x_urls:
-        text = "Which dialect did you test in, and did the model get the same result in writing and in speech?"
+        text = TEXTS["dialect"]
         if dry:
             log(f"DRY x comment {url}")
             continue
@@ -276,19 +336,22 @@ def main() -> int:
         rc, out = run([sys.executable, str(HERE / "x_bot.py"), "reply", "--url", url, "--text", text])
         ok = rc == 0 and "REPLIED — visible" in out
         d["comments"][url] = {"platform": "x", "at": now.isoformat(timespec="seconds"), "day": today,
-                             "text": text, "ok": ok}
-        log(f"{'COMMENTED' if ok else 'FAILED'} x {url} :: {text[:80]}")
+                              "text": text, "ok": ok}
         save(d)
+        log(f"{'COMMENTED' if ok else 'FAILED'} x {url}" + ("" if ok else f" :: {out[-200:].strip()}"))
         time.sleep(45)
 
-    for query, idx, match in li[:li_budget]:
+    for query, idx, match, post_key in li[:li_budget]:
         prior = d["comments"].get(f"li:{query}:{idx}")
         if prior and prior.get("ok") and _day(prior, now) == today:
             log(f"SKIP li [{idx}] {query} already commented today")
             continue
-        text = "Which dialect did you test in, and did the model get the same result in writing and in speech?"
+        if _seen_post(d, post_key, today):
+            log(f"SKIP li [{idx}] {query} same post already answered today")
+            continue
+        text = TEXTS["dialect"]
         if dry:
-            log(f"DRY li comment [{idx}] on {query}")
+            log(f"DRY li comment [{idx}] on {query} match={match!r} post={post_key[:70]}")
             continue
         if not safe_text(text):
             log("SKIP unsafe text for LinkedIn")
@@ -298,34 +361,53 @@ def main() -> int:
         ok = rc == 0 and "COMMENTED" in out
         key = f"li:{query}:{idx}"
         d["comments"][key] = {"platform": "li", "at": now.isoformat(timespec="seconds"), "day": today,
-                             "text": text, "ok": ok, "query": query, "index": idx}
-        log(f"{'COMMENTED' if ok else 'FAILED'} li [{idx}] {query} ok={ok}" + ("" if ok else f" :: {out[-200:].strip()}"))
+                             "text": text, "ok": ok, "query": query, "index": idx,
+                             "match": match, "post_key": post_key}
         save(d)
+        log(f"{'COMMENTED' if ok else 'FAILED'} li [{idx}] {query} ok={ok}" + ("" if ok else f" :: {out[-200:].strip()}"))
         time.sleep(45)
 
-    # X replies: a reply to us is a post we commented on that now has a reply. Read-only search.
+    # X replies: a post that mentions us and is on the Arabic AI topic.
     if x_reply_budget > 0:
         rc, out = run([sys.executable, str(HERE / "x_bot.py"), "search",
                        "--query", f"to:{X_HANDLE} -from:{X_HANDLE}", "--limit", "10"])
         if rc != 0:
             log(f"X reply search failed: {out[-200:]}")
         else:
-            for u in parse_urls(out)[:2]:
+            taken = 0
+            engaged = _engaged_handles(d, today)
+            answered = {m.group(1).lower() for u2, v in d.get("replies", {}).items()
+                        if v.get("ok") and v.get("day") == today
+                        for m in [re.match(r"https://x\.com/([^/]+)/status/", u2)] if m}
+            for u, t in parse_posts(out):
+                if taken >= x_reply_budget:
+                    break
                 if _posted(d, "x", "reply", u, now):
+                    continue
+                author = ""
+                m = re.match(r"https://x\.com/([^/]+)/status/", u)
+                if m:
+                    author = m.group(1).lower()
+                if author and author in answered:
+                    log(f"SKIP x reply {u} — already replied to @{author} today")
+                    continue
+                if not TOPIC.search(t) and author not in engaged:
+                    log(f"SKIP x reply {u} — not an Arabic AI thread: {t[:80]}")
                     continue
                 if dry:
                     log(f"DRY x reply {u}")
+                    taken += 1
                     continue
-                text = "Thanks — that is the useful part. If you have the test set, the same question applies to your numbers."
-                if not safe_text(text):
+                if not safe_text(REPLY_TEXT):
                     log(f"SKIP unsafe reply text for {u}")
                     continue
-                rc2, out2 = run([sys.executable, str(HERE / "x_bot.py"), "reply", "--url", u, "--text", text])
+                rc2, out2 = run([sys.executable, str(HERE / "x_bot.py"), "reply", "--url", u, "--text", REPLY_TEXT])
                 ok = rc2 == 0 and "REPLIED — visible" in out2
                 d["replies"][u] = {"platform": "x", "at": now.isoformat(timespec="seconds"), "day": today,
-                                  "text": text, "ok": ok}
+                                  "text": REPLY_TEXT, "ok": ok}
                 save(d)
-                log(f"{'REPLIED' if ok else 'FAILED'} x {u} ok={ok}")
+                log(f"{'REPLIED' if ok else 'FAILED'} x {u} ok={ok}" + ("" if ok else f" :: {out2[-160:].strip()}"))
+                taken += 1
                 time.sleep(45)
 
     # Follow-up: one per thread, only where a reply exists, 6h after the first, one a day.
@@ -349,7 +431,7 @@ def main() -> int:
             else:
                 rc, out = run([sys.executable, str(HERE / "linkedin_bot.py"), "comment-search",
                               "--query", row.get("query", "Arabic AI dialect"), "--index", str(row.get("index", 0)),
-                              "--text", text, "--match", "Arabic"])
+                              "--text", text, "--match", row.get("match", "Arabic")])
                 ok = rc == 0 and "COMMENTED" in out
             d["followups"][url] = {"at": now.isoformat(timespec="seconds"), "day": today, "ok": ok}
             save(d)
@@ -358,26 +440,6 @@ def main() -> int:
             break
 
     return 0
-
-
-def run(cmd: list[str], timeout: int = 180) -> tuple[int, str]:
-    try:
-        r = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout, cwd=str(ROOT))
-        return r.returncode, (r.stdout or "") + (r.stderr or "")
-    except Exception as e:
-        return 99, str(e)[:200]
-
-
-def parse_urls(out: str) -> list[str]:
-    import re as _re
-    urls = _re.findall(r"https://x\.com/[^\s\"']+/status/\d+", out)
-    seen, keep = set(), []
-    for u in urls:
-        u = u.split("?")[0].rstrip(")")
-        if u not in seen:
-            seen.add(u)
-            keep.append(u)
-    return keep
 
 
 if __name__ == "__main__":

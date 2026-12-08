@@ -130,6 +130,76 @@
       "via": "search",
       "post_head": "Feed post Yousra Chtouki Phd • 2nd Speaker, an Author and a Professor of AI, Machine Learning, TinyMl at Al Akhawayn Uni",
       "result": "COMMENTED"
+    },
+    {
+      "at": "2026-12-08T05:00:40+00:00",
+      "query": "Arabic AI dialect",
+      "index": 2,
+      "author": "Mona Gajwani",
+      "text": "Which dialect did you test in, and did the model get the same result in writing and in speech?",
+      "via": "search",
+      "post_head": "Feed post Mona Gajwani • 3rd+ Project Head || AI/ML Engineer 6d • Follow URGENT DATA REQUIREMENT | ARABIC BUSINESS MEETI",
+      "result": "COMMENTED"
+    },
+    {
+      "at": "2026-12-08T05:01:49+00:00",
+      "query": "Arabic AI dialect",
+      "index": 0,
+      "author": "Abdulrhman Kamel",
+      "text": "One more thing: the same question applies to every number in the test set.",
+      "via": "search",
+      "post_head": "Feed post Abdulrhman Kamel • 3rd+ Data Engineer & Analyst || Data Scientist 3d • Follow For the last few weeks I've been",
+      "result": "COMMENTED"
+    },
+    {
+      "at": "2026-12-08T12:51:59+00:00",
+      "query": "Arabic speech model",
+      "index": 2,
+      "author": "Saleh Ibrahim",
+      "text": "Which dialect did you test in, and did the model get the same result in writing and in speech?",
+      "via": "search",
+      "post_head": "Feed post Saleh Ibrahim • 3rd+ Data Annotator | Skilled in Labeling, Classification, and Image/Text/Audio Annotation | S",
+      "result": "COMMENTED"
+    },
+    {
+      "at": "2026-12-08T13:00:39+00:00",
+      "query": "Arabic AI dialect",
+      "index": 4,
+      "author": "Vinit Mehta",
+      "text": "Which dialect did you test in, and did the model get the same result in writing and in speech?",
+      "via": "search",
+      "post_head": "Feed post Vinit Mehta • 3rd+ Head of Business Development, Middle East @ Agora (NASDAQ: API) | Enterprise AI & Agentic A",
+      "result": "COMMENTED"
+    },
+    {
+      "at": "2026-12-08T14:00:39+00:00",
+      "query": "Arabic speech model",
+      "index": 4,
+      "author": "Ben Sapirstein",
+      "text": "Which dialect did you test in, and did the model get the same result in writing and in speech?",
+      "via": "search",
+      "post_head": "Feed post Ben Sapirstein • 3rd+ Founder, Alef Alif | MSc MLDS 1d • Follow The SHAMS leaderboard is now open! SHAMS is an",
+      "result": "COMMENTED"
+    },
+    {
+      "at": "2026-12-08T14:01:43+00:00",
+      "query": "Arabic speech model",
+      "index": 5,
+      "author": "ai71",
+      "text": "Which dialect did you test in, and did the model get the same result in writing and in speech?",
+      "via": "search",
+      "post_head": "Feed post ai71 4h • Edited • Follow Introducing Sirocco, our open-weight Arabic speech-to-text model. It has been #1 on ",
+      "result": "COMMENTED"
+    },
+    {
+      "at": "2026-12-08T15:15:33+00:00",
+      "query": "Arabic AI dialect",
+      "index": 3,
+      "author": "Yasser Shokry",
+      "text": "Which dialect did you test in, and did the model get the same result in writing and in speech?",
+      "via": "search",
+      "post_head": "Feed post Yasser Shokry • 3rd+ Egyptian Arabic Voice Actor | AI Training & Data Annotation | Arabic Content Writer & Tra",
+      "result": "COMMENTED"
     }
   ],
   "connections": [
@@ -249,6 +319,16 @@
     },
     {
       "at": "2026-12-07T22:50:33+00:00",
+      "query": "Arabic AI dialect",
+      "results": 2
+    },
+    {
+      "at": "2026-12-08T06:01:11+00:00",
+      "query": "Arabic AI dialect",
+      "results": 2
+    },
+    {
+      "at": "2026-12-08T09:04:52+00:00",
       "query": "Arabic AI dialect",
       "results": 2
     }

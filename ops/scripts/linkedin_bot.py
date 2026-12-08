@@ -240,6 +240,32 @@ def cmd_search(query: str, limit: int = 10) -> int:
 
 
 
+def cmd_cards(query: str, limit: int = 10) -> int:
+    """Read-only: the result cards comment-search would act on, with their real indices.
+
+    Without this, the engagement lane invented index 0..8 for every query and then hit
+    "index out of range" on queries that returned four cards, and a fabricated list also made
+    the lane's blind check impossible to fire. This is the same URL and the same card selector
+    as cmd_comment_search, so an index printed here is the index it will comment on.
+    """
+    import urllib.parse
+    pw, browser, page = connect()
+    ctx = browser.contexts[0]
+    page = ctx.new_page()
+    posts = []
+    for attempt in range(3):
+        page.goto("https://www.linkedin.com/search/results/content/?keywords=" + urllib.parse.quote(query)
+                  + "&datePosted=%22past-week%22", wait_until="domcontentloaded")
+        time.sleep(6 + 2 * attempt)
+        posts = page.evaluate(_CARDS_JS)
+        if posts:
+            break
+    cards = [{"index": i, "text": (t or "")[:400]} for i, t in enumerate(posts[:limit])]
+    print("CARDS_JSON " + json.dumps({"query": query, "count": len(posts), "cards": cards}, ensure_ascii=False))
+    browser.close(); pw.stop()
+    return 0 if posts else 2
+
+
 def cmd_connect(person_url: str, note: str, dry: bool) -> int:
     """Send a connection request with a note when LinkedIn offers one, otherwise without.
 
@@ -685,7 +711,7 @@ def cmd_comment(url: str, text: str) -> int:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["status", "post", "comment", "check", "search", "comment-search", "find-people", "dm", "connect"])
+    ap.add_argument("cmd", choices=["status", "post", "comment", "check", "search", "cards", "comment-search", "find-people", "dm", "connect"])
     ap.add_argument("--text"); ap.add_argument("--text-file")
     ap.add_argument("--image"); ap.add_argument("--url")
     ap.add_argument("--dry-run", action="store_true")
@@ -728,6 +754,10 @@ def main() -> int:
         if not a.query:
             sys.exit("search needs --query")
         return cmd_search(a.query, a.limit)
+    if a.cmd == "cards":
+        if not a.query:
+            sys.exit("cards needs --query")
+        return cmd_cards(a.query, a.limit)
     if a.cmd == "comment":
         if not (a.url and text.strip()):
             sys.exit("comment needs --url and --text")
