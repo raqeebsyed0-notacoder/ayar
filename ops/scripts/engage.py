@@ -40,6 +40,8 @@ CONFIG = {
     "end": "2026-12-31",          # start + 23 days, inclusive
     "x_hourly": 2,
     "li_hourly": 2,
+    "x_daily": 8,
+    "li_daily": 6,
     "x_reply_hourly": 2,
     "followups_per_day": 1,
     "x_queries": [
@@ -72,15 +74,38 @@ ANGLE_RULES = [
     (["arabic", "صوت", "speech"], "arabic"),
 ]
 
+# Several variants per angle, because one fixed sentence posted 23 times in a day reads as a
+# bot and risks the account. The angle is chosen from the post, and a text already posted today
+# is never sent again (2026-12-08: every comment that day carried the same sentence).
 TEXTS = {
-    "benchmark": "The number only means something with the test behind it. Which set was it, and was dialect in the same score or a separate one?",
-    "dialect": "Which dialect did you test in, and did the model get the same result in writing and in speech?",
-    "prompt": "Where does the review step sit in your flow: before the answer reaches the customer, or after?",
-    "arabic": "Did you measure this on Arabic as it is spoken, or on written text first?",
+    "benchmark": [
+        "The number only means something with the test behind it. Which set was it, and was dialect in the same score or a separate one?",
+        "What was in the test set, and did it include dialect or only formal Arabic?",
+        "Was that a closed set you published, or one we would have to take on trust?",
+    ],
+    "dialect": [
+        "Which dialect did you test in, and did the model get the same result in writing and in speech?",
+        "Is that score for spoken Gulf Arabic, or for written text? The two pull apart quickly.",
+        "How did it hold up when the same sentence was said in Najdi instead of MSA?",
+    ],
+    "prompt": [
+        "Where does the review step sit in your flow: before the answer reaches the customer, or after?",
+        "When the model drafts the reply in dialect, who checks it before it is sent?",
+        "Does the prompt carry a dialect example, or only an instruction to sound natural?",
+    ],
+    "arabic": [
+        "Did you measure this on Arabic as it is spoken, or on written text first?",
+        "Which register was the input: spoken Gulf Arabic, or edited text?",
+        "Spoken and written Arabic behave like two different tasks here. Was both measured?",
+    ],
 }
 
 # No dash punctuation in authored copy. The old reply carried an em dash and was published.
-REPLY_TEXT = "Fair point. Which test set was it, and did the same result hold in speech as in writing?"
+REPLY_TEXTS = [
+    "Fair point. Which test set was it, and did the same result hold in speech as in writing?",
+    "Fair point. Was dialect in that number, or scored separately?",
+    "Fair point. Did the same answer hold when the input was spoken rather than typed?",
+]
 
 FOUND: dict[str, int] = {}
 
@@ -148,6 +173,13 @@ def _used_in_hour(d: dict, platform: str, kind: str, now: datetime, limit: int) 
     return n
 
 
+def _used_today(d: dict, platform: str, kind: str, today: str) -> int:
+    """Comments of this platform already posted on the Riyadh day."""
+    key = "comments" if kind == "comment" else "replies"
+    return sum(1 for v in d.get(key, {}).values()
+               if v.get("platform") == platform and v.get("ok") and v.get("day") == today)
+
+
 def _seen_post(d: dict, post_key: str, today: str) -> bool:
     """A LinkedIn card already answered today, matched on author + body, not on the index."""
     if not post_key:
@@ -178,6 +210,57 @@ def pick(rows: list[str], d: dict, platform: str, limit: int) -> list[str]:
 
 def safe_text(text: str) -> bool:
     return not FORBIDDEN.search(text) and len(text) <= 280
+
+
+def _norm(text: str) -> str:
+    return re.sub(r"\s+", " ", text or "").strip().lower()
+
+
+def angle_for(post_text: str) -> str:
+    """The angle the post itself raises, from its own words."""
+    t = (post_text or "").lower()
+    for keys, name in ANGLE_RULES:
+        if any(k.lower() in t for k in keys):
+            return name
+    return "dialect"
+
+
+def _used_texts_today(d: dict, today: str) -> set[str]:
+    """Every string we already posted today, replies and follow-ups included."""
+    out: set[str] = set()
+    for kind in ("comments", "replies", "followups"):
+        for v in d.get(kind, {}).values():
+            if v.get("day") == today and v.get("text"):
+                out.add(_norm(v["text"]))
+    return out
+
+
+def choose_text(post_text: str, d: dict, today: str) -> str | None:
+    """A comment for this post that we have not already posted today.
+
+    The angle follows the post; the variant rotates through the bank until one is unused.
+    None means every usable variant went out today, so the candidate is skipped rather than
+    repeating a sentence a follower can see twice.
+    """
+    used = _used_texts_today(d, today)
+    angle = angle_for(post_text)
+    order = [angle] + [a for a in TEXTS if a != angle]
+    for a in order:
+        for t in TEXTS[a]:
+            if not safe_text(t):
+                continue
+            if _norm(t) in used:
+                continue
+            return t
+    return None
+
+
+def choose_reply_text(d: dict, today: str) -> str | None:
+    used = _used_texts_today(d, today)
+    for t in REPLY_TEXTS:
+        if safe_text(t) and _norm(t) not in used:
+            return t
+    return None
 
 
 def run(cmd: list[str], timeout: int = 180) -> tuple[int, str]:
@@ -213,8 +296,9 @@ def parse_posts(out: str) -> list[tuple[str, str]]:
     return keep
 
 
-def x_candidates(d: dict, limit: int) -> list[str]:
+def x_candidates(d: dict, limit: int) -> list[tuple[str, str]]:
     found: list[str] = []
+    texts: dict[str, str] = {}
     for q in CONFIG["x_queries"]:
         rc, out = run([sys.executable, str(HERE / "x_bot.py"), "search", "--query", q, "--limit", "8"])
         if rc != 0:
@@ -222,13 +306,15 @@ def x_candidates(d: dict, limit: int) -> list[str]:
             continue
         posts = parse_posts(out)
         FOUND["x"] = FOUND.get("x", 0) + len(posts)
-        found += [u for u, _ in posts]
+        for u, t in posts:
+            found.append(u)
+            texts.setdefault(u, t)
         time.sleep(2)
-    return pick(found, d, "x", limit)
+    return [(u, texts.get(u, "")) for u in pick(found, d, "x", limit)]
 
 
-def li_cards(d: dict, limit: int) -> list[tuple[str, int, str, str]]:
-    """LinkedIn result cards, read once per query, as (query, index, match, post_key).
+def li_cards(d: dict, limit: int) -> list[tuple[str, int, str, str, str]]:
+    """LinkedIn result cards, read once per query, as (query, index, match, post_key, body).
 
     The previous version invented indices 0..8 for every query without reading a search
     result: it commented on cards that did not exist ("index out of range"), and the invented
@@ -238,7 +324,7 @@ def li_cards(d: dict, limit: int) -> list[tuple[str, int, str, str]]:
     """
     now = datetime.now(timezone.utc)
     today = _day(None, now)
-    out: list[tuple[str, int, str, str]] = []
+    out: list[tuple[str, int, str, str, str]] = []
     seen: set[str] = set()
     for q in CONFIG["li_queries"]:
         rc, raw = run([sys.executable, str(HERE / "linkedin_bot.py"), "cards", "--query", q, "--limit", "8"])
@@ -269,7 +355,7 @@ def li_cards(d: dict, limit: int) -> list[tuple[str, int, str, str]]:
                     continue          # no topic word on the card: nothing safe to verify against
                 match = m.group(0)
             seen.add(key)
-            out.append((q, int(c["index"]), match, key))
+            out.append((q, int(c["index"]), match, key, body))
     random.shuffle(out)
     return out[:limit]
 
@@ -297,6 +383,8 @@ def main() -> int:
 
     x_budget = max(0, CONFIG["x_hourly"] - _used_in_hour(d, "x", "comment", now, 2))
     li_budget = max(0, CONFIG["li_hourly"] - _used_in_hour(d, "li", "comment", now, 2))
+    x_budget = min(x_budget, max(0, CONFIG["x_daily"] - _used_today(d, "x", "comment", today)))
+    li_budget = min(li_budget, max(0, CONFIG["li_daily"] - _used_today(d, "li", "comment", today)))
     x_reply_budget = max(0, CONFIG["x_reply_hourly"] - _used_in_hour(d, "x", "reply", now, 2))
 
     x_urls = x_candidates(d, x_budget + 2)
@@ -325,10 +413,13 @@ def main() -> int:
 
     x_urls = x_urls[:x_budget]
 
-    for url in x_urls:
-        text = TEXTS["dialect"]
+    for url, post_text in x_urls:
+        text = choose_text(post_text, d, today)
+        if text is None:
+            log(f"SKIP x {url} — every comment text already went out today")
+            continue
         if dry:
-            log(f"DRY x comment {url}")
+            log(f"DRY x comment {url} :: {text}")
             continue
         if not safe_text(text):
             log(f"SKIP unsafe text for {url}")
@@ -341,7 +432,7 @@ def main() -> int:
         log(f"{'COMMENTED' if ok else 'FAILED'} x {url}" + ("" if ok else f" :: {out[-200:].strip()}"))
         time.sleep(45)
 
-    for query, idx, match, post_key in li[:li_budget]:
+    for query, idx, match, post_key, body in li[:li_budget]:
         prior = d["comments"].get(f"li:{query}:{idx}")
         if prior and prior.get("ok") and _day(prior, now) == today:
             log(f"SKIP li [{idx}] {query} already commented today")
@@ -349,9 +440,12 @@ def main() -> int:
         if _seen_post(d, post_key, today):
             log(f"SKIP li [{idx}] {query} same post already answered today")
             continue
-        text = TEXTS["dialect"]
+        text = choose_text(body, d, today)
+        if text is None:
+            log(f"SKIP li [{idx}] {query} — every comment text already went out today")
+            continue
         if dry:
-            log(f"DRY li comment [{idx}] on {query} match={match!r} post={post_key[:70]}")
+            log(f"DRY li comment [{idx}] on {query} match={match!r} post={post_key[:70]} :: {text}")
             continue
         if not safe_text(text):
             log("SKIP unsafe text for LinkedIn")
@@ -398,13 +492,17 @@ def main() -> int:
                     log(f"DRY x reply {u}")
                     taken += 1
                     continue
-                if not safe_text(REPLY_TEXT):
+                reply_text = choose_reply_text(d, today)
+                if reply_text is None:
+                    log(f"SKIP x reply {u} — every reply text already went out today")
+                    continue
+                if not safe_text(reply_text):
                     log(f"SKIP unsafe reply text for {u}")
                     continue
-                rc2, out2 = run([sys.executable, str(HERE / "x_bot.py"), "reply", "--url", u, "--text", REPLY_TEXT])
+                rc2, out2 = run([sys.executable, str(HERE / "x_bot.py"), "reply", "--url", u, "--text", reply_text])
                 ok = rc2 == 0 and "REPLIED — visible" in out2
                 d["replies"][u] = {"platform": "x", "at": now.isoformat(timespec="seconds"), "day": today,
-                                  "text": REPLY_TEXT, "ok": ok}
+                                  "text": reply_text, "ok": ok}
                 save(d)
                 log(f"{'REPLIED' if ok else 'FAILED'} x {u} ok={ok}" + ("" if ok else f" :: {out2[-160:].strip()}"))
                 taken += 1
