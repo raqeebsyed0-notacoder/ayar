@@ -1,0 +1,22 @@
+[
+  {"query": "ابغي اداه مجانيه وتكلفتها صفر، تحول كلام مكتوب لصوت عربي", "expect": "/tools/edge-tts/", "why": "tool query: Saudi typing without hamza/taa-marbuta (اداه/مجانيه); free text-to-speech task, صفر is the page's own framing of the free tier"},
+  {"query": "جيميناي وش يقدر عليه بالنجدي والحجازي", "expect": "/tools/gemini/", "why": "tool query: Arabic transliteration of the product name plus dialect capability question"},
+  {"query": "درجة كلود Opus باللهجة السعودية كم", "expect": "/tools/claude/", "why": "tool query, mixed Arabic-English: asks for the Saudi dialect score by product name"},
+  {"query": "أداة ترجمة مجانية أبدأ منها من العربي للإنجليزي", "expect": "/tools/google-translate/", "why": "tool query: starting-point free translator for Arabic-to-English work"},
+  {"query": "أدوات مايكروسوفت Azure للصوت ولوحة ar-SA السعودية", "expect": "/tools/azure-speech/", "why": "tool query, mixed Arabic-English: Microsoft Azure speech with the ar-SA Saudi voice locale"},
+  {"query": "شات جي بي تي GPT-5.6 وش درجته باللهجة السعودية", "expect": "/tools/chatgpt/", "why": "tool query, mixed Arabic-English: transliterated name plus model version and dialect score"},
+  {"query": "أبغى رد واتساب لعميل تأخر طلبه بالنجدي بدون تكلف", "expect": "/prompts/whatsapp-customer-reply-najdi/", "why": "prompt query: everyday Najdi WhatsApp reply for a late delivery, in natural Saudi phrasing"},
+  {"query": "وصف بنود فاتوره الكترونيه متوافقه مع زاتكا", "expect": "/prompts/zatca-invoice-description/", "why": "prompt query exercising normalization: فاتوره/الكترونيه typed with ه and bare ا instead of ة/إ; ZATCA invoice line descriptions"},
+  {"query": "موظف سألني عن بند في عقده بقوى، كيف أشرحها له بدون اختراع مادة", "expect": "/prompts/qiwa-contract-question/", "why": "prompt query: explaining a Qiwa contract clause to an employee without inventing a legal article"},
+  {"query": "كيف أجهز طلب نقل الكفالة والمستندات قبل ما أقدم", "expect": "/guides/transfer-sponsorship/", "why": "guide query: preparing a sponsorship transfer request and document checklist before applying"},
+  {"query": "وش طريقة تحويل كلام العربيزي لحروف عربيه واضحه", "expect": "/prompts/arabizi-normalizer/", "why": "prompt query exercising normalization: عربيه/واضحه with ه, and لحروف; converting Arabizi to Arabic letters"},
+  {"query": "رد على تقييم جوجل لعميل بلهجته هو، مو فصحى رسمية", "expect": "/prompts/google-review-reply-dialect/", "why": "prompt query: replying to a Google review in the reviewer's own dialect, not stiff MSA"},
+  {"query": "أنا بالرياض، وش فرق النجدي عن الفصحى في شغل المكتب", "expect": "/local/riyadh/", "why": "local query: Najdi at work in Riyadh versus MSA for official writing"},
+  {"query": "وش فيه صفحات للمسارات المهنية عن العمل في السعودية", "expect": "/careers/", "why": "career query: asking what career-path pages exist for work in Saudi Arabia"},
+  {"query": "أبي أفكار لحالات استخدام الذكاء الاصطناعي في شغلي اليومي", "expect": "/use-cases/", "why": "use-case query: ideas for using AI in everyday work"},
+  {"query": "كشف راتبي فيه استقطاعات التأمينات، كيف أفهمه بدون أرقام مخترعة", "expect": "/guides/salary-gosi/", "why": "guide/career query: understanding a payslip and GOSI deductions without invented figures"},
+  {"query": "ليش النماذج العربيه تتصدر بس تسقط في اللهجه السعوديه", "expect": "/benchmark/", "why": "normalization query: العربيه/اللهجه typed with ه; why Arabic models lead general boards but fail Saudi dialect"},
+  {"query": "كيف تقيمون الأدوات وتنشرون الدرجات بمصدر وتاريخ", "expect": "/methodology/", "why": "task query: how tools are scored and published only with a source and date"},
+  {"query": "نشرة عيار الأسبوعية عن اختبارات أدوات الذكاء الاصطناعي", "expect": "/newsletter/", "why": "task query: the weekly newsletter about tool testing"},
+  {"query": "وين ألقى كل أدوات الذكاء الاصطناعي للعربية السعودية", "expect": "/tools/", "why": "tool-directory query: where to find the full Arabic AI tool directory"}
+]

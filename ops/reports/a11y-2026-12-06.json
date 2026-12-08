@@ -1,0 +1,540 @@
+{
+  "generatedAt": "2026-12-06T16:49:14.135434+00:00",
+  "serveDir": "dist",
+  "baseUrl": "http://127.0.0.1:35533",
+  "axeCdn": "https://cdnjs.cloudflare.com/ajax/libs/axe-core/4.10.2/axe.min.js",
+  "axeSources": {
+    "cdn": 24
+  },
+  "tags": [
+    "wcag2a",
+    "wcag2aa",
+    "wcag21a",
+    "wcag21aa",
+    "wcag22aa"
+  ],
+  "pagesAttempted": 27,
+  "pagesAudited": 24,
+  "pagesMissing": [
+    "/ar/",
+    "/ar/tools/",
+    "/ar/prompts/"
+  ],
+  "totalViolationNodes": 0,
+  "totalViolationRuleHits": 0,
+  "byImpact": {},
+  "byRule": {},
+  "results": [
+    {
+      "path": "/",
+      "status": "audited",
+      "violations": [],
+      "violationNodes": 0,
+      "httpStatus": 200,
+      "axeSource": "cdn",
+      "passes": 29,
+      "incomplete": 2,
+      "incompleteRules": [
+        {
+          "id": "aria-valid-attr-value",
+          "impact": "critical",
+          "nodeCount": 1
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodeCount": 21
+        }
+      ]
+    },
+    {
+      "path": "/tools/",
+      "status": "audited",
+      "violations": [],
+      "violationNodes": 0,
+      "httpStatus": 200,
+      "axeSource": "cdn",
+      "passes": 29,
+      "incomplete": 2,
+      "incompleteRules": [
+        {
+          "id": "aria-valid-attr-value",
+          "impact": "critical",
+          "nodeCount": 1
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodeCount": 3
+        }
+      ]
+    },
+    {
+      "path": "/use-cases/",
+      "status": "audited",
+      "violations": [],
+      "violationNodes": 0,
+      "httpStatus": 200,
+      "axeSource": "cdn",
+      "passes": 28,
+      "incomplete": 1,
+      "incompleteRules": [
+        {
+          "id": "aria-valid-attr-value",
+          "impact": "critical",
+          "nodeCount": 1
+        }
+      ]
+    },
+    {
+      "path": "/guides/",
+      "status": "audited",
+      "violations": [],
+      "violationNodes": 0,
+      "httpStatus": 200,
+      "axeSource": "cdn",
+      "passes": 27,
+      "incomplete": 1,
+      "incompleteRules": [
+        {
+          "id": "aria-valid-attr-value",
+          "impact": "critical",
+          "nodeCount": 1
+        }
+      ]
+    },
+    {
+      "path": "/careers/",
+      "status": "audited",
+      "violations": [],
+      "violationNodes": 0,
+      "httpStatus": 200,
+      "axeSource": "cdn",
+      "passes": 28,
+      "incomplete": 1,
+      "incompleteRules": [
+        {
+          "id": "aria-valid-attr-value",
+          "impact": "critical",
+          "nodeCount": 1
+        }
+      ]
+    },
+    {
+      "path": "/local/",
+      "status": "audited",
+      "violations": [],
+      "violationNodes": 0,
+      "httpStatus": 200,
+      "axeSource": "cdn",
+      "passes": 27,
+      "incomplete": 1,
+      "incompleteRules": [
+        {
+          "id": "aria-valid-attr-value",
+          "impact": "critical",
+          "nodeCount": 1
+        }
+      ]
+    },
+    {
+      "path": "/about/",
+      "status": "audited",
+      "violations": [],
+      "violationNodes": 0,
+      "httpStatus": 200,
+      "axeSource": "cdn",
+      "passes": 27,
+      "incomplete": 1,
+      "incompleteRules": [
+        {
+          "id": "aria-valid-attr-value",
+          "impact": "critical",
+          "nodeCount": 1
+        }
+      ]
+    },
+    {
+      "path": "/benchmark/",
+      "status": "audited",
+      "violations": [],
+      "violationNodes": 0,
+      "httpStatus": 200,
+      "axeSource": "cdn",
+      "passes": 32,
+      "incomplete": 2,
+      "incompleteRules": [
+        {
+          "id": "aria-valid-attr-value",
+          "impact": "critical",
+          "nodeCount": 1
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodeCount": 1
+        }
+      ]
+    },
+    {
+      "path": "/methodology/",
+      "status": "audited",
+      "violations": [],
+      "violationNodes": 0,
+      "httpStatus": 200,
+      "axeSource": "cdn",
+      "passes": 29,
+      "incomplete": 2,
+      "incompleteRules": [
+        {
+          "id": "aria-valid-attr-value",
+          "impact": "critical",
+          "nodeCount": 1
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodeCount": 4
+        }
+      ]
+    },
+    {
+      "path": "/prompts/",
+      "status": "audited",
+      "violations": [],
+      "violationNodes": 0,
+      "httpStatus": 200,
+      "axeSource": "cdn",
+      "passes": 27,
+      "incomplete": 2,
+      "incompleteRules": [
+        {
+          "id": "aria-valid-attr-value",
+          "impact": "critical",
+          "nodeCount": 1
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodeCount": 1
+        }
+      ]
+    },
+    {
+      "path": "/context/",
+      "status": "audited",
+      "violations": [],
+      "violationNodes": 0,
+      "httpStatus": 200,
+      "axeSource": "cdn",
+      "passes": 27,
+      "incomplete": 2,
+      "incompleteRules": [
+        {
+          "id": "aria-valid-attr-value",
+          "impact": "critical",
+          "nodeCount": 1
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodeCount": 1
+        }
+      ]
+    },
+    {
+      "path": "/newsletter/",
+      "status": "audited",
+      "violations": [],
+      "violationNodes": 0,
+      "httpStatus": 200,
+      "axeSource": "cdn",
+      "passes": 27,
+      "incomplete": 2,
+      "incompleteRules": [
+        {
+          "id": "aria-valid-attr-value",
+          "impact": "critical",
+          "nodeCount": 1
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodeCount": 1
+        }
+      ]
+    },
+    {
+      "path": "/sponsor/",
+      "status": "audited",
+      "violations": [],
+      "violationNodes": 0,
+      "httpStatus": 200,
+      "axeSource": "cdn",
+      "passes": 30,
+      "incomplete": 1,
+      "incompleteRules": [
+        {
+          "id": "aria-valid-attr-value",
+          "impact": "critical",
+          "nodeCount": 1
+        }
+      ]
+    },
+    {
+      "path": "/submit/",
+      "status": "audited",
+      "violations": [],
+      "violationNodes": 0,
+      "httpStatus": 200,
+      "axeSource": "cdn",
+      "passes": 29,
+      "incomplete": 2,
+      "incompleteRules": [
+        {
+          "id": "aria-valid-attr-value",
+          "impact": "critical",
+          "nodeCount": 1
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodeCount": 1
+        }
+      ]
+    },
+    {
+      "path": "/corrections/",
+      "status": "audited",
+      "violations": [],
+      "violationNodes": 0,
+      "httpStatus": 200,
+      "axeSource": "cdn",
+      "passes": 29,
+      "incomplete": 1,
+      "incompleteRules": [
+        {
+          "id": "aria-valid-attr-value",
+          "impact": "critical",
+          "nodeCount": 1
+        }
+      ]
+    },
+    {
+      "path": "/ar/",
+      "status": "missing",
+      "violations": [],
+      "violationNodes": 0
+    },
+    {
+      "path": "/ar/tools/",
+      "status": "missing",
+      "violations": [],
+      "violationNodes": 0
+    },
+    {
+      "path": "/ar/prompts/",
+      "status": "missing",
+      "violations": [],
+      "violationNodes": 0
+    },
+    {
+      "path": "/en/",
+      "status": "audited",
+      "violations": [],
+      "violationNodes": 0,
+      "httpStatus": 200,
+      "axeSource": "cdn",
+      "passes": 29,
+      "incomplete": 2,
+      "incompleteRules": [
+        {
+          "id": "aria-valid-attr-value",
+          "impact": "critical",
+          "nodeCount": 1
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodeCount": 26
+        }
+      ]
+    },
+    {
+      "path": "/tools/acegpt/",
+      "status": "audited",
+      "violations": [],
+      "violationNodes": 0,
+      "httpStatus": 200,
+      "axeSource": "cdn",
+      "passes": 32,
+      "incomplete": 2,
+      "incompleteRules": [
+        {
+          "id": "aria-valid-attr-value",
+          "impact": "critical",
+          "nodeCount": 1
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodeCount": 3
+        }
+      ]
+    },
+    {
+      "path": "/tools/adobe-firefly/",
+      "status": "audited",
+      "violations": [],
+      "violationNodes": 0,
+      "httpStatus": 200,
+      "axeSource": "cdn",
+      "passes": 32,
+      "incomplete": 2,
+      "incompleteRules": [
+        {
+          "id": "aria-valid-attr-value",
+          "impact": "critical",
+          "nodeCount": 1
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodeCount": 1
+        }
+      ]
+    },
+    {
+      "path": "/prompts/absher-appointment-letter/",
+      "status": "audited",
+      "violations": [],
+      "violationNodes": 0,
+      "httpStatus": 200,
+      "axeSource": "cdn",
+      "passes": 27,
+      "incomplete": 2,
+      "incompleteRules": [
+        {
+          "id": "aria-valid-attr-value",
+          "impact": "critical",
+          "nodeCount": 1
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodeCount": 1
+        }
+      ]
+    },
+    {
+      "path": "/prompts/arabizi-normalizer/",
+      "status": "audited",
+      "violations": [],
+      "violationNodes": 0,
+      "httpStatus": 200,
+      "axeSource": "cdn",
+      "passes": 27,
+      "incomplete": 2,
+      "incompleteRules": [
+        {
+          "id": "aria-valid-attr-value",
+          "impact": "critical",
+          "nodeCount": 1
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodeCount": 1
+        }
+      ]
+    },
+    {
+      "path": "/context/absher/",
+      "status": "audited",
+      "violations": [],
+      "violationNodes": 0,
+      "httpStatus": 200,
+      "axeSource": "cdn",
+      "passes": 27,
+      "incomplete": 2,
+      "incompleteRules": [
+        {
+          "id": "aria-valid-attr-value",
+          "impact": "critical",
+          "nodeCount": 1
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodeCount": 1
+        }
+      ]
+    },
+    {
+      "path": "/context/business-culture/",
+      "status": "audited",
+      "violations": [],
+      "violationNodes": 0,
+      "httpStatus": 200,
+      "axeSource": "cdn",
+      "passes": 27,
+      "incomplete": 2,
+      "incompleteRules": [
+        {
+          "id": "aria-valid-attr-value",
+          "impact": "critical",
+          "nodeCount": 1
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodeCount": 1
+        }
+      ]
+    },
+    {
+      "path": "/newsletter/issue-001/",
+      "status": "audited",
+      "violations": [],
+      "violationNodes": 0,
+      "httpStatus": 200,
+      "axeSource": "cdn",
+      "passes": 28,
+      "incomplete": 2,
+      "incompleteRules": [
+        {
+          "id": "aria-valid-attr-value",
+          "impact": "critical",
+          "nodeCount": 1
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodeCount": 3
+        }
+      ]
+    },
+    {
+      "path": "/sponsor/one-pager/",
+      "status": "audited",
+      "violations": [],
+      "violationNodes": 0,
+      "httpStatus": 200,
+      "axeSource": "cdn",
+      "passes": 29,
+      "incomplete": 2,
+      "incompleteRules": [
+        {
+          "id": "aria-valid-attr-value",
+          "impact": "critical",
+          "nodeCount": 1
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodeCount": 1
+        }
+      ]
+    }
+  ]
+}

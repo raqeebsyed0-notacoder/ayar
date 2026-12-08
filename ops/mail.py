@@ -5,6 +5,10 @@ Transport: Proton Mail Bridge on loopback (SMTP 1025, IMAP 1143), account
 `protonmail-bridge.service`. The login is read from himalaya's config and is never
 printed, logged or committed. AgentMail is retired: there is no second provider.
 
+Relay: when AYAR_SMTP_HOST is set in the environment or the repo .env, sending
+uses that SMTP relay (STARTTLS, with SMTP_SSL on port 465) instead of the Bridge.
+IMAP still requires the Bridge; there is no direct IMAP path.
+
 Every send is appended to data/outreach.json with its message id, so a claim that
 "an email was sent" always has an id behind it.
 
@@ -52,6 +56,44 @@ FROM = env("AYAR_MAIL_FROM") or DEFAULT_FROM
 COLD_PER_DAY = int(env("AYAR_COLD_PER_DAY") or "50")
 
 
+def relay_config() -> dict | None:
+    """SMTP relay config from AYAR_SMTP_* (os.environ first, then repo .env), or None."""
+    host = env("AYAR_SMTP_HOST")
+    if not host:
+        return None
+    try:
+        port = int(env("AYAR_SMTP_PORT") or "587")
+    except ValueError:
+        port = 587
+    return {
+        "host": host,
+        "port": port,
+        "user": env("AYAR_SMTP_USER") or "",
+        "pass": env("AYAR_SMTP_PASS") or "",
+        "security": (env("AYAR_SMTP_SECURITY") or "starttls").strip().lower(),
+        "from": env("AYAR_MAIL_FROM") or FROM,
+    }
+
+
+def _relay_connect(cfg: dict):
+    """Connect to the relay, STARTTLS (or SSL on 465), and log in. Password never printed."""
+    if cfg["port"] == 465 or cfg["security"] in ("ssl", "smtps"):
+        s = smtplib.SMTP_SSL(cfg["host"], cfg["port"], timeout=30)
+    else:
+        s = smtplib.SMTP(cfg["host"], cfg["port"], timeout=30)
+        s.ehlo()
+        if cfg["security"] not in ("none", "plain", ""):
+            s.starttls()
+            s.ehlo()
+    if cfg["user"]:
+        s.login(cfg["user"], cfg["pass"])
+    return s
+
+
+def _scrub(text: str, secret: str) -> str:
+    return text.replace(secret, "***") if secret and secret in text else text
+
+
 def proton_credentials() -> tuple[str, str]:
     """Read the Bridge login from himalaya's config. Never printed, never logged."""
     d = tomllib.load(open(HIMALAYA, "rb"))
@@ -60,7 +102,25 @@ def proton_credentials() -> tuple[str, str]:
 
 
 def send_mail(to: list[str], subject: str, body: str, cc: list[str] | None = None) -> tuple[bool, dict]:
-    """Send through Proton Bridge on loopback, with the Ayar footer in text and HTML."""
+    """Send through the SMTP relay when configured, else Proton Bridge on loopback."""
+    cfg = relay_config()
+    if cfg:
+        frm = cfg["from"] or FROM
+        msg = EmailMessage()
+        msg["From"] = f"{footer.FROM_NAME} <{frm}>"
+        msg["To"] = ", ".join(to)
+        if cc:
+            msg["Cc"] = ", ".join(cc)
+        msg["Subject"] = subject
+        msg["Message-ID"] = email.utils.make_msgid(domain="euphoriaexperiences.com")
+        msg.set_content(footer.append(body))
+        msg.add_alternative(footer.html_body(body), subtype="html")
+        try:
+            with _relay_connect(cfg) as s:
+                s.send_message(msg)
+            return True, {"provider": "proton-smtp", "from": frm, "message_id": msg["Message-ID"]}
+        except Exception as e:
+            return False, {"provider": "proton-smtp", "from": frm, "error": _scrub(str(e), cfg["pass"])[:200]}
     login, pw = proton_credentials()
     msg = EmailMessage()
     msg["From"] = f"{footer.FROM_NAME} <{FROM}>"
@@ -83,8 +143,11 @@ def send_mail(to: list[str], subject: str, body: str, cc: list[str] | None = Non
 
 def inbox(limit: int) -> None:
     """List the newest messages in the mailbox over Bridge IMAP."""
-    login, pw = proton_credentials()
-    m = imaplib.IMAP4("127.0.0.1", PROTON_IMAP)
+    try:
+        login, pw = proton_credentials()
+        m = imaplib.IMAP4("127.0.0.1", PROTON_IMAP)
+    except Exception as e:
+        sys.exit(f"inbox unavailable: Bridge IMAP unreachable ({e})")
     try:
         m.login(login, pw)
         m.select("INBOX")
@@ -137,7 +200,17 @@ def inbox(limit: int) -> None:
 
 
 def whoami() -> None:
-    """Prove the Bridge identity without sending anything."""
+    """Prove identity without sending: relay SMTP auth when configured, else Bridge."""
+    cfg = relay_config()
+    if cfg:
+        try:
+            with _relay_connect(cfg) as s:
+                s.noop()
+        except Exception as e:
+            sys.exit(f"whoami failed: SMTP auth failed ({_scrub(str(e), cfg['pass'])})")
+        print(f"provider: proton-smtp · login: {cfg['user']} · from: {cfg['from'] or FROM}")
+        print(f"smtp: {cfg['host']}:{cfg['port']} · imap: unavailable without the Bridge")
+        return
     login, pw = proton_credentials()
     m = imaplib.IMAP4("127.0.0.1", PROTON_IMAP)
     try:
@@ -248,14 +321,14 @@ def main():
 
     ok, meta = send_mail(a.to, a.subject, body, a.cc)
     entry = {"from": meta.get("from", FROM), "to": a.to, "cc": a.cc, "subject": a.subject,
-             "chars": len(body), "status": 250 if ok else 0, "provider": "proton",
+             "chars": len(body), "status": 250 if ok else 0, "provider": meta.get("provider", "proton"),
              "message_id": meta.get("message_id"), "thread_id": None,
              "sent_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "ok": ok}
     append_log(entry)
     if not ok:
-        print("SEND FAILED (proton):", meta.get("error"))
+        print("SEND FAILED (" + str(meta.get("provider", "proton")) + "):", meta.get("error"))
         sys.exit(1)
-    print("SENT via proton", entry["message_id"], "->", ", ".join(a.to))
+    print("SENT via", meta.get("provider", "proton"), entry["message_id"], "->", ", ".join(a.to))
 
 
 if __name__ == "__main__":

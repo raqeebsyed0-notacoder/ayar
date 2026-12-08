@@ -243,6 +243,105 @@
    "note": "standing approval 2026-12-08 — standing approval 2026-12-08 (Standing approval: LinkedIn articles and posts and infograph) scope=linkedin media=design",
    "approved_by": "standing:founder",
    "at": "2026-12-08T01:01:07+00:00"
+  },
+  {
+   "id": "0406a83e0d9724b7",
+   "sha256": "0406a83e0d9724b7c1d475ec19f87270d902f70e47f134aff7fec2aed9e3b69c",
+   "chars": 1120,
+   "head": "A 3-billion-parameter open model puts Saudi Najdi in its own training card. Gran",
+   "note": "Founder: 'Yes.' 2026-12-06 in reply to the 09:15 Riyadh approval-gated delivery — publish on LinkedIn (Granite 4.0 H 3B Arabic, Najdi)",
+   "approved_by": "founder",
+   "at": "2026-12-06T12:01:13+00:00"
+  },
+  {
+   "id": "e2ad6fdc874a0b2c",
+   "sha256": "e2ad6fdc874a0b2ca6f8ae2da6402e67a610b41e6f9c3a11720f20d92152179c",
+   "chars": 275,
+   "head": "Most \"the Arabic sounds wrong\" complaints are under-specified prompts. State the",
+   "note": "mechanical hashtag addition (prompts set) to the already-approved queued copy — Founder ruling 2026-12-04 (tags are operator-added, approval covers the final string) and Founder instruction 2026-12-06 (hashtags on X and LinkedIn always)",
+   "approved_by": "founder",
+   "at": "2026-12-06T12:08:28+00:00"
+  },
+  {
+   "id": "db2b4dc5ab941825",
+   "sha256": "db2b4dc5ab94182515fb638a41a29838495739f0b19ecb68ced5d271c0061d0e",
+   "chars": 176,
+   "head": "1/6 Five questions that will save you from buying the wrong Arabic AI model. Non",
+   "note": "mechanical hashtag addition (tools set) to the already-approved queued copy — Founder ruling 2026-12-04 (tags are operator-added, approval covers the final string) and Founder instruction 2026-12-06 (hashtags on X and LinkedIn always)",
+   "approved_by": "founder",
+   "at": "2026-12-06T12:08:31+00:00"
+  },
+  {
+   "id": "4a4414a298da01d3",
+   "sha256": "4a4414a298da01d358ff3f906fd8958844cbc879b97e6f2c35f0643cc3db73de",
+   "chars": 210,
+   "head": "AI can parse, not replace official sources. For Saudi employment, ZATCA, Absher ",
+   "note": "mechanical hashtag addition (tools set) to the already-approved queued copy — Founder ruling 2026-12-04 (tags are operator-added, approval covers the final string) and Founder instruction 2026-12-06 (hashtags on X and LinkedIn always)",
+   "approved_by": "founder",
+   "at": "2026-12-06T12:08:34+00:00"
+  },
+  {
+   "id": "cbe1990bd0aade94",
+   "sha256": "cbe1990bd0aade948caaef08603641ae392f4facd9fcf8a96bb6f8c03de94c51",
+   "chars": 183,
+   "head": "\"Queued\" means we have not tested it, so it gets no number. That is the whole ru",
+   "note": "mechanical hashtag addition (benchmark set) to the already-approved queued copy — Founder ruling 2026-12-04 (tags are operator-added, approval covers the final string) and Founder instruction 2026-12-06 (hashtags on X and LinkedIn always)",
+   "approved_by": "founder",
+   "at": "2026-12-06T12:08:36+00:00"
+  },
+  {
+   "id": "fcd546cbb208b7a8",
+   "sha256": "fcd546cbb208b7a86105d41433b7670b8e9e3fcd67df83494a7e7a7f210b29bd",
+   "chars": 234,
+   "head": "Code-switching isn’t a typo. Saudi teams mix Arabic and English. Tell the model ",
+   "note": "mechanical hashtag addition (dialect set) to the already-approved queued copy — Founder ruling 2026-12-04 (tags are operator-added, approval covers the final string) and Founder instruction 2026-12-06 (hashtags on X and LinkedIn always)",
+   "approved_by": "founder",
+   "at": "2026-12-06T12:08:39+00:00"
+  },
+  {
+   "id": "2919217a72a46096",
+   "sha256": "2919217a72a460966d978b71983d23cab9714f4a5ae4e5ffac349136c5339b43",
+   "chars": 202,
+   "head": "A common failure we see in Arabic outputs: ask for Hijazi, get Egyptian. Over-re",
+   "note": "mechanical hashtag addition (dialect set) to the already-approved queued copy — Founder ruling 2026-12-04 (tags are operator-added, approval covers the final string) and Founder instruction 2026-12-06 (hashtags on X and LinkedIn always)",
+   "approved_by": "founder",
+   "at": "2026-12-06T12:08:44+00:00"
+  },
+  {
+   "id": "9932d970b9e559e8",
+   "sha256": "9932d970b9e559e88d39fdc4e970ad34bbd7e8c46e6d80c495ceed19b6d2771e",
+   "chars": 241,
+   "head": "Agentic workflows still need a review step. The useful pattern in Gulf teams: th",
+   "note": "mechanical hashtag addition (prompts set) to the already-approved queued copy — Founder ruling 2026-12-04 (tags are operator-added, approval covers the final string) and Founder instruction 2026-12-06 (hashtags on X and LinkedIn always)",
+   "approved_by": "founder",
+   "at": "2026-12-06T12:08:47+00:00"
+  },
+  {
+   "id": "ea67404fbe5ba87f",
+   "sha256": "ea67404fbe5ba87f62b30fd4db45fed9a56f57b33c51a6cd9ff409579f2160c2",
+   "chars": 215,
+   "head": "Arabic diglossia is the whole problem in one line: Fusha is what gets written, N",
+   "note": "mechanical hashtag addition (dialect set) to the already-approved queued copy — Founder ruling 2026-12-04 (tags are operator-added, approval covers the final string) and Founder instruction 2026-12-06 (hashtags on X and LinkedIn always)",
+   "approved_by": "founder",
+   "at": "2026-12-06T12:08:49+00:00"
+  },
+  {
+   "id": "f7b7cd23f2bdb5db",
+   "sha256": "f7b7cd23f2bdb5dbe8c6ad7bcd41c52bce028634462e79ea0064a04f5aff9e91",
+   "chars": 185,
+   "head": "17 practical prompts for Arabic-first AI — dialect-aware, Saudi context, ready t",
+   "note": "mechanical hashtag addition (prompts set) to the already-approved queued copy — Founder ruling 2026-12-04 (tags are operator-added, approval covers the final string) and Founder instruction 2026-12-06 (hashtags on X and LinkedIn always)",
+   "approved_by": "founder",
+   "at": "2026-12-06T12:08:52+00:00"
+  },
+  {
+   "id": "10fb91be7cc54d10",
+   "sha256": "10fb91be7cc54d105c3e73344d825107e0206a807ee0eea37be47a28dd921b4d",
+   "chars": 211,
+   "head": "The test that actually predicts performance: the same prompt in MSA and in the d",
+   "note": "mechanical hashtag addition (benchmark set) to the already-approved queued copy — Founder ruling 2026-12-04 (tags are operator-added, approval covers the final string) and Founder instruction 2026-12-06 (hashtags on X and LinkedIn always)",
+   "approved_by": "founder",
+   "at": "2026-12-06T12:08:55+00:00"
   }
  ]
 }

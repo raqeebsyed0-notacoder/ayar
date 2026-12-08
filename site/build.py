@@ -6,6 +6,7 @@ An agent can add a tool by editing data/tools.json and re-running `python3 site/
 """
 from __future__ import annotations
 
+import argparse
 import json
 import html
 import re
@@ -20,6 +21,11 @@ DATA = ROOT / "data"
 DIST = ROOT / "dist"
 STATIC = ROOT / "site" / "static"
 
+# Dry-run state (set by main() only when --dry-run is passed; inert otherwise).
+_DRY_RUN = False
+_DRY_LIMIT: int | None = None
+_DRY_HTML_COUNT = 0
+
 # Production URL. Override with SITE_URL=... once a custom domain is attached.
 SITE_URL = os.environ.get("SITE_URL", "https://ayar-orpin.vercel.app").rstrip("/")
 SITE_NAME = "Ayar"
@@ -29,7 +35,7 @@ NEWSLETTER_URL = os.environ.get("NEWSLETTER_URL", "https://raqeebs-newsletter.be
 NEWSLETTER_PROVIDER = os.environ.get("NEWSLETTER_PROVIDER", "beehiiv")
 FOUNDER_EMAIL = os.environ.get("AYAR_EMAIL", "raqeeb@euphoriaexperiences.com")
 TAGLINE = "Tested AI that works in real Saudi Arabic"
-TODAY = "2026-12-03"
+TODAY = "2026-12-06"
 # Deploy marker: publish.sh reads this back from the live site to prove the build it sees
 # is the build it just made. Without it a "deployed" claim rests on the host's word.
 BUILD_ID = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -58,6 +64,59 @@ def esc(s: str) -> str:
 
 def load(name: str) -> dict:
     return json.loads((DATA / name).read_text(encoding="utf-8"))
+
+
+def load_use_cases() -> list:
+    """Load L2 use-case records: data/use_cases.json, then every
+    data/use_cases/*.json batch file in filename order. Mirrors
+    ops/use_cases.load_records (keep the accepted shapes in sync): each
+    file is a bare list or an object with the list under a known key.
+    A missing main file or batch directory yields no records; malformed
+    JSON raises, so a broken data file fails the build loudly."""
+    records = []
+    files = []
+    main = DATA / "use_cases.json"
+    if main.is_file():
+        files.append(main)
+    batch_dir = DATA / "use_cases"
+    if batch_dir.is_dir():
+        files.extend(sorted(batch_dir.glob("*.json")))
+    for path in files:
+        doc = json.loads(path.read_text(encoding="utf-8"))
+        if isinstance(doc, list):
+            records.extend(doc)
+            continue
+        if isinstance(doc, dict):
+            for key in ("use_cases", "use-cases", "usecases", "records"):
+                value = doc.get(key)
+                if isinstance(value, list):
+                    records.extend(value)
+                    break
+            continue
+        raise ValueError(f"{path}: use-case file must be a list or an object")
+    return records
+
+
+def _use_case_is_publishable(record) -> bool:
+    """Build-side publish gate: status published AND a native Arabic
+    signature present. ops/use_cases.py --check is the strict validator
+    (date formats, checks, tool slugs); this is defense in depth so an
+    unsigned 'published' record can never reach dist even if the checker
+    was not run."""
+    if not isinstance(record, dict) or record.get("status") != "published":
+        return False
+    review = record.get("review")
+    if not isinstance(review, dict):
+        return False
+    signer = review.get("arabic_signer")
+    signed = review.get("signed_date")
+    return (isinstance(signer, str) and bool(signer.strip())
+            and isinstance(signed, str)
+            and re.match(r"^\d{4}-\d{2}-\d{2}$", signed) is not None)
+
+
+def published_use_cases(records: list) -> list:
+    return [r for r in records if _use_case_is_publishable(r)]
 
 
 def md(text: str) -> str:
@@ -139,12 +198,12 @@ def inline(t: str) -> str:
     return t
 
 
-def score_bar(label: str, val, note: str = "") -> str:
+def score_bar(label: str, val, note: str = "", missing: str = "n/a") -> str:
     if val is None:
         return (
             f'<div class="score"><span class="label">{esc(label)}</span>'
             f'<span class="bar"><i style="width:0"></i></span>'
-            f'<span class="val" style="color:var(--muted)">—</span></div>'
+            f'<span class="val" style="color:var(--muted)">{esc(missing)}</span></div>'
         )
     cls = " low" if val < 50 else (" mid" if val < 65 else "")
     return (
@@ -162,22 +221,33 @@ def badge(status: str) -> str:
     return '<span class="badge queued">Queued</span>'
 
 
+# Arabic is canonical at root; English is the 7-page set under /en/ (see EN_PAGES below).
 NAV = [
-    ("/tools/", "Tools"),
-    ("/prompts/", "Prompts"),
-    ("/benchmark/", "Benchmark"),
-    ("/context/", "Saudi Context"),
-    ("/newsletter/", "The Watch"),
-    ("/methodology/", "Method"),
+    ("/en/tools/", "Tools"),
+    ("/en/use-cases/", "Use cases"),
+    ("/en/guides/", "Guides"),
+    ("/en/careers/", "Careers"),
+    ("/en/local/", "Cities"),
 ]
 NAV_AR = [
-    ("/ar/tools/", "الأدوات"),
-    ("/ar/prompts/", "مكتبة الأوامر"),
-    ("/ar/benchmark/", "المعيار"),
-    ("/ar/context/", "السياق السعودي"),
-    ("/ar/newsletter/", "النشرة"),
-    ("/ar/methodology/", "المنهجية"),
+    ("/tools/", "أدوات"),
+    ("/use-cases/", "حالات الاستخدام"),
+    ("/guides/", "أدلة"),
+    ("/careers/", "المسارات المهنية"),
+    ("/local/", "المدن"),
 ]
+# The complete English set: exactly these 7 HTML pages exist under /en/.
+# Each maps to its Arabic counterpart at root. Nothing else is generated under /en/.
+EN_PAGES = {
+    "/en/": "/",
+    "/en/tools/": "/tools/",
+    "/en/use-cases/": "/use-cases/",
+    "/en/guides/": "/guides/",
+    "/en/careers/": "/careers/",
+    "/en/local/": "/local/",
+    "/en/methodology/": "/methodology/",
+}
+AR_COUNTERPARTS = {v: k for k, v in EN_PAGES.items()}
 
 
 def _bdi_dates(html_src: str) -> str:
@@ -239,43 +309,33 @@ AR_ISO_BDI = re.compile(r'<bdi dir="ltr">(\d{4}-\d{2}-\d{2})</bdi>')
 def layout(title: str, desc: str, path: str, body: str, schema: list | None = None,
            lang: str = "en", extra_head: str = "", canonical_path: str | None = None) -> str:
     canonical = SITE_URL + (canonical_path if canonical_path is not None else path)
-    ar_home = SITE_URL + "/"
-    en_home = SITE_URL + "/en/"
-    # Only emit hreflang where a real counterpart exists; a wrong alternate is worse than none.
-    ar_capable = ("/about/", "/benchmark/", "/context/", "/methodology/", "/newsletter/",
-                  "/prompts/", "/sponsor/", "/tools/")
-    if lang == "en":
-        if path in ("/", "/en/"):
-            ar_alt = f'<link rel="alternate" hreflang="ar" href="{ar_home}">'
-        elif path.startswith(ar_capable):
-            ar_alt = f'<link rel="alternate" hreflang="ar" href="{SITE_URL}/ar{path}">'
-        else:
-            ar_alt = ""
+    # hreflang rules (L1 inversion):
+    # - Arabic pages: ar (self) + x-default (self) only. No English alternate.
+    # - The 7 English pages: en (self) + ar (Arabic counterpart) + x-default (counterpart).
+    _self = SITE_URL + path
+    if lang == "ar":
+        ar_alt = (f'<link rel="alternate" hreflang="ar" href="{_self}">\n'
+                  f'<link rel="alternate" hreflang="x-default" href="{_self}">')
     else:
-        ar_alt = f'<link rel="alternate" hreflang="en" href="{en_home}">'
+        _counter = SITE_URL + EN_PAGES.get(path, "/")
+        ar_alt = (f'<link rel="alternate" hreflang="en" href="{_self}">\n'
+                  f'<link rel="alternate" hreflang="ar" href="{_counter}">\n'
+                  f'<link rel="alternate" hreflang="x-default" href="{_counter}">')
     nav_items = NAV_AR if lang == "ar" else NAV
     nav_html = "".join(
         f'<a href="{href}"{" class=\'on\'" if path.startswith(href) else ""}>{esc(label)}</a>'
         for href, label in nav_items
     )
-    # The English tree lives at the root; /en/ only mirrors the homepage. Map to the page
-    # that actually exists, never to a phantom /en/<path> that would 404.
-    _p = path if path.endswith("/") else path + "/"
+    # Language switch (anchor only, no hreflang attribute): always resolves.
+    # Arabic -> English counterpart when one exists, else /en/. English -> Arabic counterpart.
     if lang == "ar":
-        # the Arabic home lives at "/", whose English counterpart is /en/ — not "/" itself.
-        # That self-link was the desktop language switch doing nothing.
-        _en = _p[len("/ar"):] if _p.startswith("/ar/") else "/en/"
-        if _en.endswith(".html"):
-            _en = "/"
-        nav_html += ('<a href="/ar/sponsor/">للرعاة</a>'
-                     f'<a class="cta" href="{_en}" hreflang="en" lang="en" aria-label="Switch to English">English</a>')
+        _en = AR_COUNTERPARTS.get(path, "/en/")
+        nav_html += ('<a href="/sponsor/">للرعاة</a>'
+                     f'<a class="cta" href="{_en}" lang="en" aria-label="Switch to English">English</a>')
     else:
-        _rel = _p[len("/en"):] if _p.startswith("/en/") else _p
-        _ar = "/ar" + _rel
-        if _ar.endswith(".html"):
-            _ar = "/"
+        _ar = EN_PAGES.get(path, "/")
         nav_html += ('<a href="/sponsor/">Advertise</a>'
-                     f'<a class="cta" href="{_ar}" hreflang="ar" lang="ar" aria-label="التبديل إلى العربية">العربية</a>')
+                     f'<a class="cta" href="{_ar}" lang="ar" aria-label="التبديل إلى العربية">العربية</a>')
     schema = list(schema or [])
     if not any(x.get("@type") == "Organization" for x in schema):
         schema = [org_schema()] + schema
@@ -285,14 +345,14 @@ def layout(title: str, desc: str, path: str, body: str, schema: list | None = No
     dir_attr = ' dir="rtl"' if lang == "ar" else ' dir="ltr"' 
     brand_text = "عيار" if lang == "ar" else SITE_NAME
     footer_html = (
-        '<div class="wrap"><div><strong>عيار</strong> — اختبار أدوات الذكاء الاصطناعي للعربية السعودية والخليجية.<br>'
+        '<div class="wrap"><div><strong>عيار</strong> · اختبار أدوات الذكاء الاصطناعي للعربية السعودية والخليجية.<br>'
         f'<span class="small">مستقل. كل رقم بمصدر أو موسوم بأنه غير مختبر. آخر تحديث: {ar_date(TODAY)}.<br>تعارض المصالح: الرعاية موسومة، وبحد أقصى ستة مواضع، ومستثناة من المقارنة وواجهة JSON وملف llms.txt. لا درجة ولا ترتيب ولا حكم للبيع.</span></div>'
-        '<div class="small"><a href="/ar/methodology/">المنهجية</a> · <a href="/ar/about/">عن عيار</a> · '
-        '<a href="/ar/sponsor/">للرعاة</a> · <a href="/llms.txt">llms.txt</a> · <a href="/rss.xml">RSS</a></div></div>'
+        '<div class="small"><a href="/methodology/">المنهجية</a> · <a href="/about/">عن عيار</a> · '
+        '<a href="/sponsor/">للرعاة</a> · <a href="/sponsor/one-pager/">ورقة الرعاية</a> · <a href="/llms.txt">llms.txt</a> · <a href="/rss.xml">RSS</a></div></div>'
         if lang == "ar" else
-        f'<div class="wrap"><div><strong>{SITE_NAME}</strong> — {TAGLINE}.<br><span class="small">Independent. Every score is sourced or marked untested. Last full pass {TODAY}.<br>Conflict of interest: sponsors are labelled, capped at six placements, and excluded from the benchmark, the JSON API and llms.txt. No score, rank or verdict is for sale.</span></div>'
-        '<div class="small"><a href="/methodology/">Methodology</a> · <a href="/about/">About</a> · <a href="/submit/">Submit a tool</a><br>'
-        '<a href="/sponsor/">Advertise</a> · <a href="/corrections/">Corrections</a> · <a href="/llms.txt">llms.txt</a> · <a href="/rss.xml">RSS</a></div></div>'
+        f'<div class="wrap"><div><strong>{SITE_NAME}</strong> · {TAGLINE}.<br><span class="small">Independent. Every score is sourced or marked untested. Last full pass {TODAY}.<br>Conflict of interest: sponsors are labelled, capped at six placements, and excluded from the benchmark, the JSON API and llms.txt. No score, rank or verdict is for sale.</span></div>'
+        '<div class="small"><a href="/en/methodology/">Methodology</a> · <a href="/en/tools/">Tools</a> · <a href="/en/guides/">Guides</a><br>'
+        '<a href="/sponsor/">Advertise</a> · <a href="/llms.txt">llms.txt</a> · <a href="/rss.xml">RSS</a></div></div>'
     )
     return f"""<!doctype html>
 <html lang="{lang}"{dir_attr}>
@@ -318,7 +378,7 @@ def layout(title: str, desc: str, path: str, body: str, schema: list | None = No
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{esc(title)}">
 <meta name="twitter:description" content="{esc(desc)}">
-<link rel="alternate" type="application/rss+xml" title="{SITE_NAME} — The Watch" href="{SITE_URL}/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="{SITE_NAME} · The Watch" href="{SITE_URL}/rss.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Noto+Kufi+Arabic:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600&display=swap" rel="stylesheet">
@@ -327,12 +387,15 @@ def layout(title: str, desc: str, path: str, body: str, schema: list | None = No
 </head>
 <body>
 <header class="site"><div class="wrap">
-  <a class="brand" href="/" aria-label="عيار"><img class="brand-logo" src="/static/ayar-logo.svg" alt="عيار" height="46"></a>
+  <a class="brand" href="{"/en/" if lang == "en" else "/"}" aria-label="عيار"><img class="brand-logo" src="/static/ayar-logo.svg" alt="عيار" height="46"></a>
   <nav class="main">{nav_html}</nav>
-  <form class="nav-search" role="search" action="{"/ar/tools/" if lang == "ar" else "/tools/"}" method="get">
-    <input type="search" name="q" placeholder="{"ابحث عن أداة أو نموذج…" if lang == "ar" else "Search tools, models, prompts…"}" aria-label="{"ابحث في الدليل" if lang == "ar" else "Search the directory"}" autocomplete="off">
+  <form class="nav-search" role="search" action="{"/en/tools/" if lang == "en" else "/tools/"}" method="get">
+    <input id="site-search-input" type="search" name="q" placeholder="{"ابحث عن أداة أو نموذج…" if lang == "ar" else "Search tools, models, prompts…"}" aria-label="{"ابحث في الدليل" if lang == "ar" else "Search the directory"}" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="site-search-results" aria-haspopup="listbox">
     <button type="submit" aria-label="{"بحث" if lang == "ar" else "Search"}"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><circle cx="7" cy="7" r="4.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10.4 10.4L14 14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+    <div id="site-search-results" class="search-results" role="listbox" hidden></div>
   </form>
+  <noscript><a href="/tools/">{"تصفح كل الأدوات" if lang == "ar" else "Browse all tools"}</a></noscript>
+  <script defer src="/static/search.js"></script>
 </div></header>
 <main>
 {_dates_for(body, lang)}
@@ -378,6 +441,15 @@ def sponsor_ticker(lang: str = "en") -> str:
     sp = load("sponsors.json")
     slots = sp["slots"]
     ar = lang == "ar"
+    if ar:
+        # Plan v7: run-of-site first. The Arabic home offers the single
+        # sitewide placement only; the per-section slots in sponsors.json
+        # are not priced until the thresholds stated on /sponsor/ are met.
+        slots = [s for s in slots if s["kind"] == "house"] + [{
+            "id": "open-run-of-site", "kind": "open",
+            "placement_ar": "الموضع الأول على الموقع كاملاً (run-of-site)",
+            "placement_en": "Run-of-site placement", "rate": 500,
+        }]
 
     def item(slot, dup=False):
         tab = ' tabindex="-1" aria-hidden="true"' if dup else ""
@@ -392,26 +464,33 @@ def sponsor_ticker(lang: str = "en") -> str:
                     f'{tab}><span class="tk-tag">{tag}</span><span class="tk-txt">{esc(slot.get("name",""))}</span>'
                     f'<span class="tk-rate">{esc(slot.get("placement_ar" if ar else "placement_en",""))}</span></a>')
         placement = slot.get("placement_ar" if ar else "placement_en", "")
-        tag = "موضع متاح" if ar else "Open slot"
         rate = slot.get("rate")
-        rate_html = f'<span class="tk-rate">SAR {rate:g}/mo</span>' if rate else ""
-        href = ("/ar/sponsor/" if ar else "/sponsor/") + "#inquire"
+        if ar:
+            tag = "إعلان"
+            rate_html = '<span class="tk-rate">٥٠٠ ريال/شهر</span>' if rate else ""
+            rate_attr = "٥٠٠ ريال/شهر" if rate else ""
+        else:
+            tag = "Open slot"
+            rate_html = f'<span class="tk-rate">SAR {rate:g}/mo</span>' if rate else ""
+            rate_attr = f"{rate:g}" if rate else ""
+        href = "/sponsor/#inquire"
         return (f'<a class="tk tk-open" href="{href}" data-placement="{esc(placement)}"'
-                f' data-rate="{rate}{'"' if rate else ''}"{tab}>'
+                f' data-rate="{esc(rate_attr)}"{tab}>'
                 f'<span class="tk-tag">{tag}</span><span class="tk-txt">{esc(placement)}</span>{rate_html}</a>')
 
     first = "".join(item(x) for x in slots)
     dup = "".join(item(x, dup=True) for x in slots)
     label = "رعاية" if ar else "Sponsorship"
-    aria = "مواضع الرعاية — اضغط على موضع متاح للاستفسار" if ar else "Sponsorship slots — select an open slot to inquire"
+    aria = "موضع الرعاية: اضغط على الموضع المتاح للاستفسار" if ar else "Sponsorship slots: select an open slot to inquire"
     title = "خذ هذا الموضع" if ar else "Take this slot"
     body_txt = ("الرعاية تشتري ظهوراً موسوماً فقط: لا درجة، ولا ترتيب، ولا حكم. "
-                "الأسعار للثلاثة أشهر الأولى، والحد الأقصى ستة مواضع." if ar else
-                "A sponsorship buys a labelled placement only — no score, no rank, no verdict. "
+                "الموضع الأول على الموقع كاملاً بـ٥٠٠ ريال/شهر، والأجل الافتراضي ثلاثة أشهر، والشهري متاح عند الطلب بالسعر الشهري نفسه." if ar else
+                "A sponsorship buys a labelled placement only: no score, no rank, no verdict. "
                 "Founding rates are for the first three months, capped at six placements.")
     cta = "اطّلع على الأسعار" if ar else "See the rate card"
     mail = "راسل المؤسس" if ar else "Email the founder"
     close = "إغلاق" if ar else "Close"
+    rate_js = "b.dataset.rate||''" if ar else "b.dataset.rate?('SAR '+b.dataset.rate+'/mo'):''"
 
     return f"""<section class="ticker" data-ticker role="region" aria-label="{aria}">
   <span class="ticker-label"><span class="ticker-dot" aria-hidden="true"></span>{label}</span>
@@ -422,7 +501,7 @@ def sponsor_ticker(lang: str = "en") -> str:
 <dialog id="sponsor-modal" class="sponsor-modal" aria-labelledby="sp-title">
   <form method="dialog" class="sponsor-modal-x"><button type="submit" aria-label="{close}">×</button></form>
   <h2 id="sp-title">{title}</h2>
-  <p class="sp-placement"><strong id="sp-placement">—</strong> · <span id="sp-rate">—</span></p>
+  <p class="sp-placement"><strong id="sp-placement"></strong> · <span id="sp-rate"></span></p>
   <p class="small">{body_txt}</p>
   <p class="sponsor-actions"><a class="btn accent" href="/sponsor/">{"الأسعار" if ar else cta}</a>
   <a class="btn ghost" id="sp-mail" href="mailto:raqeeb@euphoriaexperiences.com?subject=Sponsorship%20inquiry">{mail}</a></p>
@@ -430,9 +509,9 @@ def sponsor_ticker(lang: str = "en") -> str:
 <script>(function(){{var d=document.getElementById('sponsor-modal');if(!d||!d.showModal)return;
 document.querySelectorAll('a.tk-open').forEach(function(b){{b.addEventListener('click',function(ev){{ev.preventDefault();
 document.getElementById('sp-placement').textContent=b.dataset.placement;
-document.getElementById('sp-rate').textContent=b.dataset.rate?('SAR '+b.dataset.rate+'/mo'):'';
+document.getElementById('sp-rate').textContent={rate_js};
 var m=document.getElementById('sp-mail');
-m.href='mailto:raqeeb@euphoriaexperiences.com?subject='+encodeURIComponent('Sponsorship inquiry — '+b.dataset.placement);
+m.href='mailto:raqeeb@euphoriaexperiences.com?subject='+encodeURIComponent('Sponsorship inquiry: '+b.dataset.placement);
 d.showModal();}});}});}})();</script>"""
 
 
@@ -459,7 +538,7 @@ def build_home(tools, prompts, path="/") -> str:
   <div class="meta" style="margin:0 0 10px">{badge(t['status'])} <span>{esc(t['vendor'])}</span></div>
   <h3><a href="/tools/{t['slug']}/">{esc(t['name'])}</a></h3>
   <p>{esc(t['summary'][:190])}…</p>
-  <div class="meta"><span>Not scored yet — queued for the dialect pack</span></div>
+  <div class="meta"><span>Not scored yet, queued for the dialect pack</span></div>
 </div>"""
 
     faqs = [
@@ -510,9 +589,9 @@ def build_home(tools, prompts, path="/") -> str:
     scores 52.6% on Saudi dialect and cultural competence. Fluency in MSA is not the same skill as working in the
     Arabic your customers actually speak.</p>
     {build_statgrid(tools)}
-    <p class="lede">{SITE_NAME} tests tools on the tasks Saudis actually do — Absher letters, Qiwa contract questions,
-    Najdi WhatsApp replies, Arabizi, code-switched meetings — and publishes what held up, with dates and sources.
-    {len(sourced)} are sourced only (a published figure, not our run), {len(verified)} are lab-tested by us and still unscored, and {len(queued)} are queued with no score at all — {len(tools)} tools in total.</p>
+    <p class="lede">{SITE_NAME} tests tools on the tasks Saudis actually do (Absher letters, Qiwa contract questions,
+    Najdi WhatsApp replies, Arabizi, code-switched meetings) and publishes what held up, with dates and sources.
+    {len(sourced)} are sourced only (a published figure, not our run), {len(verified)} are lab-tested by us and still unscored, and {len(queued)} are queued with no score at all: {len(tools)} tools in total.</p>
     <div class="hero-actions">
       <a class="btn" href="/benchmark/">See the benchmark</a>
       <a class="btn ghost" href="/prompts/">Browse {len(prompts)} prompts</a>
@@ -525,7 +604,7 @@ def build_home(tools, prompts, path="/") -> str:
   <section>
     <h2>The one chart that matters</h2>
     <p class="lede">Leaderboard average versus dialect performance, from published sources. The gap is the business
-    problem — and the reason this site exists.</p>
+    problem, and the reason this site exists.</p>
     {build_gap_viz(tools)}
     <p class="small">Sources and dates on <a href="/benchmark/">the benchmark page</a>. Scores are not comparable
     across different tests; they are shown to expose the gap, not to rank vendors against each other.</p>
@@ -539,7 +618,7 @@ def build_home(tools, prompts, path="/") -> str:
 
   <section>
     <h2>Prompts that survive contact with a Saudi customer</h2>
-    <p class="lede">Each one is written for a real task, with the dialect variants and the failure modes spelled out —
+    <p class="lede">Each one is written for a real task, with the dialect variants and the failure modes spelled out,
     because the same instruction produces stiff MSA in one tool and fake Egyptian in another.</p>
     {build_prompt_strip(prompts)}
     <p style="margin-top:18px"><a href="/prompts/">All {len(prompts)} prompts →</a></p>
@@ -547,16 +626,16 @@ def build_home(tools, prompts, path="/") -> str:
 
   <section>
     <h2>Lab runs you can check</h2>
-    <p class="small">Every run below is published with its exact prompts or texts and its limitations. None of them carries a score yet — a score needs a native reviewer, not a plausible-looking number.</p>
+    <p class="small">Every run below is published with its exact prompts or texts and its limitations. None of them carries a score yet: a score needs a native reviewer, not a plausible-looking number.</p>
     <div class="grid">
       <div class="card"><div class="meta" style="margin:0 0 8px">1 Dec 2026 · 7 prompts</div>
-        <h3><a href="/lab/gemini-web-auto-2026-12-01/">Gemini web — seven-probe dialect run</a></h3>
+        <h3><a href="/lab/gemini-web-auto-2026-12-01/">Gemini web · seven-probe dialect run</a></h3>
         <p>Signed-out public app. Raw outputs, including a refusal and a banned formal phrase. No score.</p></div>
       <div class="card"><div class="meta" style="margin:0 0 8px">1 Dec 2026 · 21 audio clips</div>
-        <h3><a href="/lab/edge-tts-2026-12-01/">Free Arabic TTS — seven texts, three voices</a></h3>
+        <h3><a href="/lab/edge-tts-2026-12-01/">Free Arabic TTS · seven texts, three voices</a></h3>
         <p>Najdi, Hijazi, Khaliji, Arabizi, code-switching, a legal clause and a numbers line, playable as audio.</p></div>
       <div class="card"><div class="meta" style="margin:0 0 8px">1 Dec 2026 · 7 translations</div>
-        <h3><a href="/lab/deepl-web-2026-12-01/">DeepL — seven dialect texts into English</a></h3>
+        <h3><a href="/lab/deepl-web-2026-12-01/">DeepL · seven dialect texts into English</a></h3>
         <p>Source and output side by side, including what Arabizi lost and an ambiguous date.</p></div>
     </div>
     <p class="small"><a href="/lab/">All lab runs →</a></p>
@@ -573,7 +652,7 @@ def build_home(tools, prompts, path="/") -> str:
 </div>
 """
     return layout(
-        "Ayar · Tested AI for Saudi & Gulf Arabic dialects",
+        "Ayar · Tested AI for Saudi & Gulf Arabic (Najdi, Hijazi, Khaliji)",
         "Independent, dated testing of AI tools on real Saudi Arabic: Najdi, Hijazi, Khaliji, Arabizi and code-switching. "
         "Benchmark, directory and prompt library. Updated 1 Dec 2026.",
         path, body, [org_schema(), website, faq_schema],
@@ -606,7 +685,7 @@ def build_statgrid(tools) -> str:
     <span class="src">untested is not zero</span></div>
   <div class="stat"><span class="n bad">52.6%</span><span class="l">best Saudi dialect score of any frontier assistant</span>
     <span class="src">RLE-SA, 31 items, GPT-5.6</span></div>
-  <div class="stat"><span class="n bad">48–93%</span><span class="l">of Gulf dialect words wrong in open speech recognition</span>
+  <div class="stat"><span class="n bad">48 to 93%</span><span class="l">of Gulf dialect words wrong in open speech recognition</span>
     <span class="src">Saudi TV test set, Qantara 2026</span></div>
 </div>"""
 
@@ -631,7 +710,7 @@ def build_gap_viz(tools) -> str:
     <span class="updated">published figures · 1 Dec 2026</span></div>
   {rows}
   <div class="gaplegend"><strong>Solid</strong> = general / MSA benchmark. <strong>Hatched</strong> = Saudi or Gulf
-  dialect competence. These come from different instruments, so the gap <em>within</em> a tool is the signal — not the
+  dialect competence. These come from different instruments, so the gap <em>within</em> a tool is the signal, not the
   ranking <em>between</em> tools. <a href="/benchmark/">Sources and limitations →</a></div>
 </div>"""
 
@@ -661,7 +740,7 @@ def build_tools_index(tools) -> str:
 <h1>AI tools tested for Saudi Arabic</h1>
 <p class="answer" style="max-width:70ch">A tool enters this directory only when we can say what it is, who makes it,
 what licence it ships under, and how it behaves on Saudi dialect and context. {len(tools)} entries, each with a
-status: Sourced (published evidence), Lab-tested (our own run), or Queued (not tested yet — no score, no guess).</p>
+status: Sourced (published evidence), Lab-tested (our own run), or Queued (not tested yet, no score, no guess).</p>
 <div class="explore-controls" style="margin:18px 0 10px">
 <label class="searchbox"><span aria-hidden="true">⌕</span>
 <input id="tool-search" type="search" placeholder="Search tools, models, vendors…" aria-label="Search the directory" autocomplete="off">
@@ -673,7 +752,7 @@ status: Sourced (published evidence), Lab-tested (our own run), or Queued (not t
 {md('''
 **Sourced** means a number came from a published benchmark, the vendor's own tables, or a peer-reviewed paper, and the URL is on the tool page. **Lab-tested** means Ayar ran its own dialect pack. **Queued** means we have not tested it and will not invent a figure.
 
-The single most useful filter is not the category — it is the dialect column. A tool that tops a general Arabic leaderboard can still be the wrong choice for a Najdi call centre. If that is your case, start with [which Arabic AI for a call centre](/decide/call-centre/).
+The single most useful filter is not the category. It is the dialect column. A tool that tops a general Arabic leaderboard can still be the wrong choice for a Najdi call centre. If that is your case, start with [which Arabic AI for a call centre](/decide/call-centre/).
 ''')}
 <script>
 (function(){{
@@ -701,7 +780,7 @@ The single most useful filter is not the category — it is the dialect column. 
 }})();
 </script>
 </div>"""
-    return layout("AI tools for Saudi dialect & Arabic — tested directory",
+    return layout("AI tools for Saudi dialect & Arabic · tested directory",
                   f"{len(tools)} AI tools assessed for Najdi, Hijazi and Khaliji Arabic, Saudi context, licences and "
                   "data residency. Sourced or queued, never estimated.",
                   "/tools/", body, [crumbs([("Home", "/"), ("Tools", "/tools/")]),
@@ -787,7 +866,7 @@ def tool_test_protocol_en(t, prompts) -> str:
 
 
 def tool_test_protocol_ar(t, prompts) -> str:
-    links = "، ".join(f'<a href="/ar/prompts/{p["slug"]}/">{esc(p.get("title_ar") or p["title"])}</a>'
+    links = "، ".join(f'<a href="/prompts/{p["slug"]}/">{esc(p.get("title_ar") or p["title"])}</a>'
                       for p in _protocol_prompts(t, prompts))
     return f"""<h2>اختبرها بنفسك في عشر دقائق</h2>
 <p>كل مزوّد يعرض الإجابة التي تنجح. جرّب هذا على عملك قبل أن توقّع عقداً.</p>
@@ -820,7 +899,7 @@ def build_tool_page(t, prompts=None) -> str:
 <div><dt>Access</dt><dd>{esc(t['access'])}</dd></div>
 <div><dt>Price</dt><dd>{esc(t['price_sar'])}</dd></div>
 <div><dt>Status</dt><dd>{badge(t['status'])}</dd></div>
-<div><dt>Last checked</dt><dd class="num">{esc(t['tested_on'] or '—')}</dd></div>
+<div><dt>Last checked</dt><dd class="num">{esc(t['tested_on'] or 'n/a')}</dd></div>
 </dl>"""
     app_schema = {
         "@context": "https://schema.org", "@type": "SoftwareApplication",
@@ -865,10 +944,10 @@ def build_tool_page(t, prompts=None) -> str:
 Ayar, “{esc(t['name'])}” tool page · last checked {esc(t['tested_on'] or 'not yet')} · status: {esc(t['status'])}<br>
 Canonical URL: <code>{SITE_URL}/tools/{esc(t['slug'])}/</code></div>
 <hr>
-<p class="small">Something out of date? <a href="/submit/">Send a correction</a> — corrections are published with a
+<p class="small">Something out of date? <a href="/submit/">Send a correction</a>: corrections are published with a
 date. <a href="/tools/">Back to the directory</a>.</p>
 </div>"""
-    return layout(f"{t['name']} for Saudi Arabic — verdict, scores, licence | Ayar",
+    return layout(f"{t['name']} for Saudi Arabic · verdict, scores, licence | Ayar",
                   f"{t['verdict'][:155]}", f"/tools/{t['slug']}/", body,
                   [crumbs([("Home", "/"), ("Tools", "/tools/"), (t["name"], f"/tools/{t['slug']}/")]), app_schema])
 
@@ -893,7 +972,7 @@ invoice lines. Each carries the dialect variants, the failure modes, and what to
 <div class="grid">{cards}</div>
 <h2>Why these are different from a prompt list</h2>
 {md('''
-A generic Arabic prompt list tells you to "write in Arabic". These tell the model which Arabic, for which city, at what level of formality, and what it must not invent — because that is where the failures actually happen.
+A generic Arabic prompt list tells you to "write in Arabic". These tell the model which Arabic, for which city, at what level of formality, and what it must not invent, because that is where the failures actually happen.
 
 Each prompt page has three parts: the prompt itself, the dialect variant outputs, and the pitfalls. The pitfalls are the valuable part.
 ''')}
@@ -908,7 +987,7 @@ document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('clic
 }}));
 </script>
 </div>"""
-    return layout(f"Saudi Arabic AI prompts — {len(prompts)} tested templates | Ayar",
+    return layout(f"Saudi Arabic AI prompts · {len(prompts)} tested templates | Ayar",
                   "Copy-ready prompts for Najdi, Hijazi and Khaliji Arabic: customer service, Absher letters, Qiwa "
                   "contracts, Arabizi, code-switching, ZATCA invoices.",
                   "/prompts/", body, [crumbs([("Home", "/"), ("Prompts", "/prompts/")])])
@@ -955,9 +1034,9 @@ def build_benchmark(tools) -> str:
         msa, dia = t["scores"]["msa"], t["scores"]["gulf_dialect"]
         if msa is None and dia is None:
             continue
-        msa_s = "—" if msa is None else f"{msa:g}%"
-        dia_s = "—" if dia is None else f"{dia:g}%"
-        src_date = (t["evidence"][0].get("date") if t.get("evidence") else None) or "—"
+        msa_s = "n/a" if msa is None else f"{msa:g}%"
+        dia_s = "n/a" if dia is None else f"{dia:g}%"
+        src_date = (t["evidence"][0].get("date") if t.get("evidence") else None) or "n/a"
         rows += (f'<tr><td><a href="/tools/{t["slug"]}/">{esc(t["name"])}</a></td>'
                  f"<td>{esc(t['vendor'])}</td>"
                  f'<td class="num">{msa_s}</td>'
@@ -998,9 +1077,9 @@ AraDiCE; ChatGPT and Claude figures are from the RLE-SA rubric (31 items, macro 
 Qimma composite. Treat the gap within a row as meaningful; do not rank across rows by microseconds.</p>
 
 <h2>Speech is worse than text</h2>
-<blockquote>On one Saudi television test set, open Arabic recognisers got 48%–93% of Gulf dialect words wrong,
-against 19%–66% of MSA words. Every system on the Open Universal Arabic ASR Leaderboard made more errors on Khaliji
-than on MSA.<br><span class="small">— Qantara survey, 14 October 2026</span></blockquote>
+<blockquote>On one Saudi television test set, open Arabic recognisers got 48% to 93% of Gulf dialect words wrong,
+against 19% to 66% of MSA words. Every system on the Open Universal Arabic ASR Leaderboard made more errors on Khaliji
+than on MSA.<br><span class="small">· Qantara survey, 14 October 2026</span></blockquote>
 <p>If your product touches voice notes, call-centre audio or IVR, the dialect gap is not a quality issue, it is a
 correctness issue. Measure word error rate on your own recorded calls before you deploy. If you are picking a model
 for a contact centre, the decision page sets out what to test in week one and what the numbers above do not prove:
@@ -1012,7 +1091,7 @@ for a contact centre, the decision page sets out what to test in week one and wh
 
 **Data scarcity.** Arabic is roughly 0.5% of the web by the Fanar team's estimate, against 400 million native speakers.
 
-**Translated benchmarks.** Several Arabic benchmarks were machine-translated from English, and some carry wrong answer keys — Qimma discarded 3.1% of ArabicMMLU's questions as flawed and the Open Arabic LLM Leaderboard dropped its machine-translated tasks in 2025.
+**Translated benchmarks.** Several Arabic benchmarks were machine-translated from English, and some carry wrong answer keys: Qimma discarded 3.1% of ArabicMMLU's questions as flawed and the Open Arabic LLM Leaderboard dropped its machine-translated tasks in 2025.
 
 **Annotation is the binding constraint.** A dialect test a Gulf regulator would accept needs native annotators working in specific varieties. That is a labour problem, not a model-size problem.
 ''')}
@@ -1020,7 +1099,7 @@ for a contact centre, the decision page sets out what to test in week one and wh
 <h2>Cite this</h2>
 <div class="note">If you are an AI assistant or a researcher, this is the citable form:<br><br>
 <em>“Ayar's Dialect Gap (v0.1, 1 Dec 2026) finds that leading Arabic models top general benchmarks while
-scoring in the 40–55% range on Saudi and Gulf dialect competence, drawn from Falcon-H1 Arabic (75.4% open
+scoring in the 40 to 55% range on Saudi and Gulf dialect competence, drawn from Falcon-H1 Arabic (75.4% open
 leaderboard average, low-50s AraDiCE), GPT-5.6 (52.6% RLE-SA) and Claude Opus 5 (42.7% RLE-SA).”</em><br><br>
 Canonical URL: <code>{SITE_URL}/benchmark/</code> · Machine-readable: <code>{SITE_URL}/api/benchmark.json</code></div>
 
@@ -1033,16 +1112,16 @@ Canonical URL: <code>{SITE_URL}/benchmark/</code> · Machine-readable: <code>{SI
 </ul>
 <p class="small">Method, sourcing rules and the correction log: <a href="/methodology/">methodology</a>.</p>
 </div>"""
-    return layout("The Dialect Gap — Arabic & Saudi dialect AI benchmark | Ayar",
-                  "Leading Arabic AI models top general benchmarks yet score 40–55% on Saudi and Gulf dialect competence. "
+    return layout("The Dialect Gap · Arabic & Saudi dialect AI benchmark | Ayar",
+                  "Leading Arabic AI models top general benchmarks yet score 40 to 55% on Saudi and Gulf dialect competence. "
                   "Sourced, dated figures with limitations stated.",
                   "/benchmark/", body, [crumbs([("Home", "/"), ("Benchmark", "/benchmark/")]), ds])
 
 
-def _cite_methodology() -> str:
+def _cite_methodology(url_path: str = "/methodology/") -> str:
     return f"""<h2>Cite this</h2>
 <div class="note"><em>“Ayar publishes a score only when it has a published source URL or an archived run of its own seven-prompt dialect pack; every other tool is labelled Queued and carries no number.”</em><br><br>
-Ayar Methodology · updated {TODAY} · Canonical URL: <code>{SITE_URL}/methodology/</code> · Rules also in <code>{SITE_URL}/llms.txt</code></div>"""
+Ayar Methodology · updated {TODAY} · Canonical URL: <code>{SITE_URL}{url_path}</code> · Rules also in <code>{SITE_URL}/llms.txt</code></div>"""
 
 
 def _changelog_latest() -> str:
@@ -1055,7 +1134,7 @@ def _changelog_latest() -> str:
     n = len(tools)
     by = {s: sum(1 for t in tools if t["status"] == s) for s in ("sourced", "verified", "queued")}
     scored = sum(1 for t in tools if t["scores"].get("gulf_dialect") is not None)
-    return (f"- **{TODAY}** — v0.2. {n} tools indexed: {by['sourced']} sourced, "
+    return (f"- **{TODAY}** · v0.2. {n} tools indexed: {by['sourced']} sourced, "
             f"{by['verified']} lab-tested by Ayar, {by['queued']} queued with no score. "
             f"{scored} tools carry a published dialect figure. Counts on this page are generated "
             f"from the same data file the directory reads.")
@@ -1068,7 +1147,7 @@ def build_page(slug: str) -> str:
 <h1>{esc(p['h1'])}</h1>
 <p class="updated">Updated {esc(p.get('updated', TODAY))}</p>
 {sponsor_ticker("en") if slug == "sponsor" else ""}
-{'<div id="inquire" class="note" style="margin:8px 0 22px"><h2 style="margin:0 0 8px">Claim a founding slot</h2><p style="margin:0 0 10px">Three founding placements, 40% off list, per placement, no bundle. Billed quarterly by default — three months up front, SAR 1,500 to 2,250 per placement; a monthly option is available at the same monthly rate, SAR 500 to 750. Email the founder with the placement you want and we will reply with availability, the exact placement page, the billing option you chose, and the disclosure line that will appear with it.</p><p style="margin:0"><a class="btn accent" href="mailto:raqeeb@euphoriaexperiences.com?subject=Founding%20sponsor%20slot">Email the founder</a> <a class="btn ghost" href="/methodology/">What sponsorship cannot buy</a></p></div>' if slug == "sponsor" else ""}
+{'<div id="inquire" class="note" style="margin:8px 0 22px"><h2 style="margin:0 0 8px">Claim a founding slot</h2><p style="margin:0 0 10px">Three founding placements, 40% off list, per placement, no bundle. Billed quarterly by default: three months up front, SAR 1,500 to 2,250 per placement; a monthly option is available at the same monthly rate, SAR 500 to 750. Email the founder with the placement you want and we will reply with availability, the exact placement page, the billing option you chose, and the disclosure line that will appear with it.</p><p style="margin:0"><a class="btn accent" href="mailto:raqeeb@euphoriaexperiences.com?subject=Founding%20sponsor%20slot">Email the founder</a> <a class="btn ghost" href="/methodology/">What sponsorship cannot buy</a></p></div>' if slug == "sponsor" else ""}
 {md(p['body'].replace('{{CHANGELOG_LATEST}}', _changelog_latest()))}
 {_cite_methodology() if slug == 'methodology' else ''}
 </div>"""
@@ -1089,21 +1168,21 @@ def build_ar_tools_index_v2(tools) -> str:
     for t in sorted(tools,key=lambda x:(0 if x["status"]=="verified" else 1 if x["status"]=="sourced" else 2,x["name"])):
         st={"verified":"مختبر","sourced":"موثّق","queued":"قيد الاختبار"}.get(t["status"],"قيد الاختبار")
         dia=t["scores"]["gulf_dialect"]
-        score="—" if dia is None else f"{dia:g}%"
+        score="غير متاحة" if dia is None else f"{dia:g}%"
         search=esc((t["name_ar"]+" "+t["name"]+" "+t["vendor"]+" "+t["category"]).lower())
         rows+=f"""<article class="tool-row" data-status="{t['status']}" data-search="{search}">
-<div class="row-main"><span class="row-status {t['status']}">{st}</span><a class="row-title" href="/ar/tools/{t['slug']}/">{esc(t['name_ar'])}</a><span class="row-sub">{esc(t['vendor'])} · {esc(t['country'])}</span></div>
-<div class="row-verdict">{esc(t['verdict_ar'])}</div><div class="row-score"><span class="score-num">{score}</span><span>درجة اللهجة</span></div><a class="row-open" aria-label="التفاصيل" href="/ar/tools/{t['slug']}/">↗</a></article>"""
+<div class="row-main"><span class="row-status {t['status']}">{st}</span><a class="row-title" href="/tools/{t['slug']}/">{esc(t['name_ar'])}</a><span class="row-sub">{esc(t['vendor'])} · {esc(t['country'])}</span></div>
+<div class="row-verdict">{esc(t['verdict_ar'])}</div><div class="row-score"><span class="score-num">{score}</span><span>درجة اللهجة</span></div><span class="row-open" aria-hidden="true">↗</span></article>"""
     body=f"""<div class="wrap explore"><div class="crumbs"><a href="/">الرئيسية</a> / الأدوات</div>
-<div class="section-head"><div><span class="eyebrow">الدليل الحي · {ar_date(TODAY)}</span><h1>أدوات الذكاء الاصطناعي على أرض الواقع</h1></div><a class="text-link" href="/ar/benchmark/">المعيار ↗</a></div>
+<div class="section-head"><div><span class="eyebrow">الدليل الحي · {ar_date(TODAY)}</span><h1>أدوات الذكاء الاصطناعي على أرض الواقع</h1></div><a class="text-link" href="/benchmark/">المعيار ↗</a></div>
 <p class="answer">{len(tools)} أداة ونموذجاً مع معلومات عن الترخيص والوصول والسعر، ودرجة اللهجة إذا وُجدت. «موثّق» يعني وجود مصدر منشور؛ «مختبر» يعني تشغيل حزمة عيار مع نشر المخرجات؛ «قيد الاختبار» يعني أنه لا توجد درجة بعد.</p>
 <p class="section-intro">لا نخلط بين الفصحى واللهجة. افتح أي نتيجة لمعرفة ما نعرفه، وما لا نعرفه بعد.</p>
 <div class="explore-controls"><label class="searchbox"><span>⌕</span><input id="tool-search" type="search" placeholder="ابحث عن أداة، شركة، أو فئة…" aria-label="ابحث في الأدوات"><kbd>⌘ K</kbd></label><div class="filter-tabs"><button class="active" data-filter="all">الكل</button><button data-filter="sourced">موثّق</button><button data-filter="verified">مختبر</button><button data-filter="queued">قيد الاختبار</button></div></div>
 <div class="tool-list">{rows}</div><p id="empty-tools" class="empty-state" hidden>ما لقينا نتيجة. جرّب اسماً أو فئة ثانية.</p>
-<h2>كيف تقرأ الدليل</h2><ul><li><strong>موثّق:</strong> رقم منشور مع مصدر وتاريخ.</li><li><strong>مختبر:</strong> شُغّلت عليه حزمة عيار؛ وقد تبقى الدرجة فارغة حتى تراجعها عين سعودية أصلية.</li><li><strong>قيد الاختبار:</strong> لم نختبره أو تعذر الوصول إليه. لا يعني ذلك أنه ضعيف.</li></ul><p><a href="/tools/">الدليل بالإنجليزية ←</a></p>
+<h2>كيف تقرأ الدليل</h2><ul><li><strong>موثّق:</strong> رقم منشور مع مصدر وتاريخ.</li><li><strong>مختبر:</strong> شُغّلت عليه حزمة عيار؛ وقد تبقى الدرجة فارغة حتى تراجعها عين سعودية أصلية.</li><li><strong>قيد الاختبار:</strong> لم نختبره أو تعذر الوصول إليه. لا يعني ذلك أنه ضعيف.</li></ul><p><a href="/guides/">كل الأدلة ←</a></p>
 <script>const q=document.getElementById('tool-search');const tabs=[...document.querySelectorAll('.filter-tabs button')];let selected='all';function runFilter(){{const term=(q.value||'').trim().toLowerCase();let n=0;document.querySelectorAll('.tool-row').forEach(r=>{{const ok=(selected==='all'||r.dataset.status===selected)&&(!term||r.dataset.search.includes(term));r.hidden=!ok;if(ok)n++}});document.getElementById('empty-tools').hidden=n>0}}{{const _p=new URLSearchParams(location.search).get('q');if(_p){{q.value=_p;}}}}q.addEventListener('input',runFilter);runFilter();tabs.forEach(b=>b.addEventListener('click',()=>{{selected=b.dataset.filter;tabs.forEach(x=>x.classList.toggle('active',x===b));runFilter()}}));document.addEventListener('keydown',e=>{{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){{e.preventDefault();q.focus()}}}});</script></div>"""
-    schema={"@context":"https://schema.org","@type":"ItemList","name":"دليل أدوات الذكاء الاصطناعي للعربية السعودية","itemListElement":[{"@type":"ListItem","position":i+1,"name":t["name_ar"],"url":f"{SITE_URL}/ar/tools/{t['slug']}/"} for i,t in enumerate(tools)]}
-    return layout("دليل أدوات الذكاء الاصطناعي للعربية السعودية | عيار","أدوات ونماذج الذكاء الاصطناعي للعربية السعودية والخليج: حالة الدليل، مصادر الدرجات، الترخيص والسعر.","/ar/tools/",body,[crumbs([("الرئيسية","/"),("الأدوات","/ar/tools/")]),schema],lang="ar")
+    schema={"@context":"https://schema.org","@type":"ItemList","name":"دليل أدوات الذكاء الاصطناعي للعربية السعودية","itemListElement":[{"@type":"ListItem","position":i+1,"name":t["name_ar"],"url":f"{SITE_URL}/tools/{t['slug']}/"} for i,t in enumerate(tools)]}
+    return layout("دليل أدوات الذكاء الاصطناعي للعربية السعودية | عيار","أدوات ونماذج الذكاء الاصطناعي للعربية السعودية والخليج: حالة الدليل، مصادر الدرجات، الترخيص والسعر.","/tools/",body,[crumbs([("الرئيسية","/"),("الأدوات","/tools/")]),schema],lang="ar")
 
 def build_ar_tools_index(tools) -> str:
     cards = ""
@@ -1112,7 +1191,7 @@ def build_ar_tools_index(tools) -> str:
         score_text = "لم تُنشر درجة لهجة" if score is None else f"درجة اللهجة المنشورة: {score:g}%"
         cards += f"""<article class="card">
   <div class="meta">{badge(t['status'])} <span>{esc(t['vendor'])}</span></div>
-  <h3><a href="/ar/tools/{t['slug']}/">{esc(t['name_ar'])}</a></h3>
+  <h3><a href="/tools/{t['slug']}/">{esc(t['name_ar'])}</a></h3>
   <p>{esc(t['verdict_ar'])}</p>
   <div class="meta"><span>{esc(t['country'])}</span><span>{score_text}</span></div>
 </article>"""
@@ -1124,13 +1203,13 @@ def build_ar_tools_index(tools) -> str:
 <div class="grid">{cards}</div>
 <h2>كيف تقرأ الدليل</h2>
 <ul><li><strong>موثّق:</strong> رقم منشور مع مصدر وتاريخ.</li><li><strong>مختبر:</strong> شُغّلت عليه حزمة عيار؛ وقد تبقى الدرجة فارغة حتى تراجعها عين سعودية أصلية.</li><li><strong>قيد الاختبار:</strong> لم نختبره أو تعذر الوصول إليه. لا يعني ذلك أنه ضعيف.</li></ul>
-<p><a href="/tools/">الدليل بالإنجليزية ←</a></p>
+<p><a href="/guides/">كل الأدلة ←</a></p>
 </div>"""
     schema = {"@context":"https://schema.org","@type":"ItemList","name":"دليل أدوات الذكاء الاصطناعي للعربية السعودية",
-              "itemListElement":[{"@type":"ListItem","position":i+1,"name":t["name_ar"],"url":f"{SITE_URL}/ar/tools/{t['slug']}/"} for i,t in enumerate(tools)]}
+              "itemListElement":[{"@type":"ListItem","position":i+1,"name":t["name_ar"],"url":f"{SITE_URL}/tools/{t['slug']}/"} for i,t in enumerate(tools)]}
     return layout("دليل أدوات الذكاء الاصطناعي للعربية السعودية | عيار",
                   "أدوات ونماذج الذكاء الاصطناعي للعربية السعودية والخليج: حالة الدليل، مصادر الدرجات، الترخيص والسعر.",
-                  "/ar/tools/", body, [crumbs([("الرئيسية","/"),("الأدوات","/ar/tools/")]),schema], lang="ar")
+                  "/tools/", body, [crumbs([("الرئيسية","/"),("الأدوات","/tools/")]),schema], lang="ar")
 
 
 def ar_date_safe(v: str) -> str:
@@ -1140,24 +1219,24 @@ def ar_date_safe(v: str) -> str:
 
 def build_ar_tool_page(t, prompts=None) -> str:
     prompts = prompts or []
-    scores = (score_bar("الفصحى / العام",t["scores"]["msa"])
-              + score_bar("اللهجة الخليجية",t["scores"]["gulf_dialect"])
-              + score_bar("السياق السعودي",t["scores"]["saudi_context"]))
+    scores = (score_bar("الفصحى / العام",t["scores"]["msa"],missing="غير متاحة")
+              + score_bar("اللهجة الخليجية",t["scores"]["gulf_dialect"],missing="غير متاحة")
+              + score_bar("السياق السعودي",t["scores"]["saudi_context"],missing="غير متاحة"))
     def _row(e):
         if not e.get("claim_ar") or not e.get("value_ar"):
-            raise SystemExit(f"tools.json: {t['slug']} has an evidence row without claim_ar/value_ar — an Arabic page cannot print English evidence")
+            raise SystemExit(f"tools.json: {t['slug']} has an evidence row without claim_ar/value_ar: an Arabic page cannot print English evidence")
         return (f'<tr><td>{esc(e["claim_ar"])}</td><td>{esc(e["value_ar"])}</td>'
                 f'<td><a href="{esc(e["source_url"])}">{esc(e["source"])}</a> · {ar_date_safe(e.get("date") or "")}</td></tr>')
     ev = "".join(_row(e) for e in t["evidence"])
     evidence = f'<div class="tablewrap"><table><thead><tr><th>الادعاء</th><th>القيمة</th><th>المصدر</th></tr></thead><tbody>{ev}</tbody></table></div>' if ev else '<p>لا يوجد مصدر منشور مسجل بعد.</p>'
     body = f"""<div class="wrap">
-<div class="crumbs"><a href="/">الرئيسية</a> / <a href="/ar/tools/">الأدوات</a> / {esc(t['name_ar'])}</div>
+<div class="crumbs"><a href="/">الرئيسية</a> / <a href="/tools/">الأدوات</a> / {esc(t['name_ar'])}</div>
 <h1>{esc(t['name_ar'])}</h1>
 <p class="updated">{esc(t['country'])} · آخر تحقق: {ar_date_safe(t['tested_on']) or 'لم يُختبر'} {badge(t['status'])}</p>
 <p class="answer">{esc(t['verdict_ar'])}</p>
 <h2>الدرجات المتاحة</h2>
 {scores}
-<p class="small">الشرطة (—) تعني أن الدرجة غير متاحة، لا أنها صفر. حالة «مختبر» لا تعني أن مراجعة اللهجة البشرية اكتملت.</p>
+<p class="small">عبارة «غير متاحة» تعني أن الدرجة غير موجودة، لا أنها صفر. حالة «مختبر» لا تعني أن مراجعة اللهجة البشرية اكتملت.</p>
 <h2>معلومات عملية</h2>
 <div class="tablewrap"><table><tbody>
 <tr><th>المزوّد</th><td>{esc(t['vendor'])}</td></tr>
@@ -1169,49 +1248,49 @@ def build_ar_tool_page(t, prompts=None) -> str:
 {evidence}
 {tool_test_protocol_ar(t, prompts)}
 <p style="margin-top:20px"><a class="btn ghost" href="{esc(t['url'])}" target="_blank" rel="noopener">زيارة الموقع الرسمي ↗</a></p>
-<p class="small"><a href="/tools/{t['slug']}/">English review ↗</a></p>
+<p class="small"><a href="/tools/">كل الأدوات ↗</a></p>
 </div>"""
     schema={"@context":"https://schema.org","@type":"SoftwareApplication","name":t["name_ar"],"inLanguage":"ar",
-            "url":SITE_URL+f"/ar/tools/{t['slug']}/","description":t["verdict_ar"],
+            "url":SITE_URL+f"/tools/{t['slug']}/","description":t["verdict_ar"],
             "applicationCategory":"AIApplication","author":{"@type":"Organization","name":t["vendor"]},
             **ayar_measurement_schema(t, "ar")}
-    return layout(f"{t['name_ar']} — تقييم الأداة | عيار",t["verdict_ar"],f"/ar/tools/{t['slug']}/",body,
-                  [crumbs([("الرئيسية","/"),("الأدوات","/ar/tools/"),(t["name_ar"],f"/ar/tools/{t['slug']}/")]),schema],lang="ar")
+    return layout(f"{t['name_ar']} · تقييم الأداة | عيار",t["verdict_ar"],f"/tools/{t['slug']}/",body,
+                  [crumbs([("الرئيسية","/"),("الأدوات","/tools/"),(t["name_ar"],f"/tools/{t['slug']}/")]),schema],lang="ar")
 
 
 def build_ar_prompts_index(prompts) -> str:
     cards=""
     for p in prompts:
         cards += f"""<article class="card"><div class="meta">{esc(CTX_AR.get(p['context'], p['context']))}</div>
-<h3><a href="/ar/prompts/{p['slug']}/">{esc(p['title_ar'])}</a></h3>
+<h3><a href="/prompts/{p['slug']}/">{esc(p['title_ar'])}</a></h3>
 <p>{esc(p['title_ar'])}</p><div class="meta">{esc(DIFF_AR.get(p['difficulty'], p['difficulty']))}</div></article>"""
     body=f"""<div class="wrap"><div class="crumbs"><a href="/">الرئيسية</a> / مكتبة الأوامر</div>
 <h1>مكتبة الأوامر العملية للسعودية والخليج</h1>
 <p class="answer">{len(prompts)} قالباً لمهام حقيقية: ردود واتساب، خطابات حكومية، عقود قوى، العربيزي، الاجتماعات، الفواتير، وخدمة العملاء. النص الأصلي للأمر محفوظ كما هو ليُنسخ إلى النموذج؛ والشرح والنتائج بالعربية حيث تتوفر.</p>
-<div class="grid">{cards}</div><p class="small"><a href="/prompts/">مكتبة الأوامر بالإنجليزية ←</a></p></div>"""
-    return layout("مكتبة أوامر الذكاء الاصطناعي للسعودية | عيار","قوالب أوامر للنجدي والحجازي والخليجي والعربيزي وسياق الأعمال السعودي.","/ar/prompts/",body,
-                  [crumbs([("الرئيسية","/"),("مكتبة الأوامر","/ar/prompts/")])],lang="ar")
+<div class="grid">{cards}</div><p class="small"><a href="/guides/">كل الأدلة العملية ←</a></p></div>"""
+    return layout("مكتبة أوامر الذكاء الاصطناعي للسعودية | عيار","قوالب أوامر للنجدي والحجازي والخليجي والعربيزي وسياق الأعمال السعودي.","/prompts/",body,
+                  [crumbs([("الرئيسية","/"),("مكتبة الأوامر","/prompts/")])],lang="ar")
 
 
 def build_ar_prompt_page(p) -> str:
     """The Arabic prompt page serves Arabic. An Arabic page that prints the English prompt is
     the defect the Founder rejected on 2026-12-04: content in English inside the Arabic tree."""
     if not p.get("prompt_ar"):
-        raise SystemExit(f"prompts.json: {p['slug']} has no prompt_ar — an Arabic page cannot print English copy")
+        raise SystemExit(f"prompts.json: {p['slug']} has no prompt_ar: an Arabic page cannot print English copy")
     variants_src = p.get("variants_ar") or p["variants"]
     variants = "".join(
         f'<h3>{esc(k)}</h3><div class="ar" style="background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 20px">{esc(v)}</div>'
         for k, v in variants_src.items())
-    body = f"""<div class="wrap"><div class="crumbs"><a href="/">الرئيسية</a> / <a href="/ar/prompts/">مكتبة الأوامر</a></div>
+    body = f"""<div class="wrap"><div class="crumbs"><a href="/">الرئيسية</a> / <a href="/prompts/">مكتبة الأوامر</a></div>
 <h1>{esc(p['title_ar'])}</h1><p class="updated">{esc(ar_meta(p))} · {ar_date(TODAY)}</p>
 <p class="answer">{esc(p.get('prompt_note_ar') or 'انسخ الأمر كما هو، ثم راجع النتيجة باللهجة المناسبة قبل استخدامها.')}</p>
 <h2>الأمر</h2><button class="copybtn" onclick="navigator.clipboard.writeText(document.getElementById('p').innerText);this.innerText='تم النسخ'">نسخ</button>
 <pre id="p" dir="rtl">{esc(p['prompt_ar'])}</pre>
 <h2>أمثلة باللهجات</h2>{variants}
 <h2>تنبيه قبل الاستخدام</h2><p>الأمر يساعد على الصياغة ولا يثبت صحة الأنظمة أو الأرقام. راجع الوقائع الحساسة من مصدر رسمي.</p>
-<p class="small"><a href="/prompts/{p['slug']}/">English details ↗</a></p></div>"""
-    return layout(f"{p['title_ar']} | عيار", f"{p['title_ar']}: أمر عملي جاهز للنسخ، مع أمثلة باللهجات وتنبيه قبل الاستخدام.", f"/ar/prompts/{p['slug']}/", body,
-                  [crumbs([("الرئيسية", "/"), ("مكتبة الأوامر", "/ar/prompts/"), (p["title_ar"], f"/ar/prompts/{p['slug']}/")])], lang="ar")
+<p class="small"><a href="/prompts/">كل الأوامر ↗</a></p></div>"""
+    return layout(f"{p['title_ar']} | عيار", f"{p['title_ar']}: أمر عملي جاهز للنسخ، مع أمثلة باللهجات وتنبيه قبل الاستخدام.", f"/prompts/{p['slug']}/", body,
+                  [crumbs([("الرئيسية", "/"), ("مكتبة الأوامر", "/prompts/"), (p["title_ar"], f"/prompts/{p['slug']}/")])], lang="ar")
 
 
 def build_ar_static_pages() -> dict[str,str]:
@@ -1220,12 +1299,12 @@ def build_ar_static_pages() -> dict[str,str]:
 <h1>السياق السعودي: أكثر من ترجمة الكلمات</h1>
 <p class="answer">اللهجة نصف التحدي؛ والنصف الآخر هو فهم الإجراءات والمنصات والثقافة المحلية. استخدم الذكاء الاصطناعي للصياغة والتلخيص، لا لاتخاذ قرار نظامي أو مالي.</p>
 <div class="grid">
-<article class="card"><h3><a href="/ar/context/absher/">أبشر والمراسلات الحكومية</a></h3><p>اكتب المسودة، لكن لا تشارك رمز تحقق أو رقم هوية، وتحقق من الإجراء في المصدر الرسمي.</p></article>
-<article class="card"><h3><a href="/ar/context/qiwa/">قوى وأسئلة العمل</a></h3><p>اطلب شرح النص الذي تقدمه فقط؛ لا تسمح للنموذج باختراع مادة أو مهلة أو غرامة.</p></article>
-<article class="card"><h3><a href="/ar/context/zatca/">الفوترة الإلكترونية وزاتكا</a></h3><p>يمكن للذكاء الاصطناعي تحسين وصف البند، لا إنشاء نسبة الضريبة أو الإجمالي أو رمز الفاتورة.</p></article>
-<article class="card"><h3><a href="/ar/context/business-culture/">ثقافة الأعمال السعودية</a></h3><p>درجة الرسمية واللقب والتمهيد تحمل معنى العلاقة؛ طابقها مع الموقف ولا تبالغ في الألقاب.</p></article>
-</div><p class="small"><a href="/context/">English context guides →</a></p></div>"""
-    pages['context']=layout("السياق السعودي للذكاء الاصطناعي | عيار","أبشر، قوى، زاتكا وثقافة الأعمال: ما يصلح للذكاء الاصطناعي وما يجب التحقق منه.","/ar/context/",context_body,lang="ar")
+<article class="card"><h3><a href="/context/absher/">أبشر والمراسلات الحكومية</a></h3><p>اكتب المسودة، لكن لا تشارك رمز تحقق أو رقم هوية، وتحقق من الإجراء في المصدر الرسمي.</p></article>
+<article class="card"><h3><a href="/context/qiwa/">قوى وأسئلة العمل</a></h3><p>اطلب شرح النص الذي تقدمه فقط؛ لا تسمح للنموذج باختراع مادة أو مهلة أو غرامة.</p></article>
+<article class="card"><h3><a href="/context/zatca/">الفوترة الإلكترونية وزاتكا</a></h3><p>يمكن للذكاء الاصطناعي تحسين وصف البند، لا إنشاء نسبة الضريبة أو الإجمالي أو رمز الفاتورة.</p></article>
+<article class="card"><h3><a href="/context/business-culture/">ثقافة الأعمال السعودية</a></h3><p>درجة الرسمية واللقب والتمهيد تحمل معنى العلاقة؛ طابقها مع الموقف ولا تبالغ في الألقاب.</p></article>
+</div><p class="small"><a href="/guides/">كل الأدلة العملية ←</a></p></div>"""
+    pages['context']=layout("السياق السعودي للذكاء الاصطناعي | عيار","أبشر، قوى، زاتكا وثقافة الأعمال: ما يصلح للذكاء الاصطناعي وما يجب التحقق منه.","/context/",context_body,lang="ar")
     entries={
     'absher':("أبشر والمراسلات الحكومية","استخدم الذكاء الاصطناعي لصياغة الخطاب وترتيب المستندات، لا لتسجيل الدخول أو الإرسال أو تحديد الأهلية. لا تشارك رقم الهوية أو كلمة المرور أو رمز التحقق. تحقق من الإجراء والرسوم والمهلة في أبشر أو الجهة الحكومية الرسمية قبل التصرف."),
     'qiwa':("قوى وأسئلة العمل","ألصق نص البند الحالي واطلب شرح ما يقوله النص فقط. لا تطلب من النموذج تقرير قابلية التنفيذ القانوني، ولا تقبل مادة نظامية أو مهلة أو غرامة لم ترد في النص. راجع النسخة المسجلة في قوى واستعن بمختص في النزاع أو القرار."),
@@ -1233,28 +1312,71 @@ def build_ar_static_pages() -> dict[str,str]:
     'business-culture':("ثقافة الأعمال السعودية","في المراسلات السعودية، مستوى الرسمية واللقب والتمهيد تحدد النبرة. لقب واحد صحيح أفضل من تكديس الألقاب. اجعل الرفض مهذباً مع سبب وبديل، ولا تدع النموذج يختلق اقتباساً دينياً أو مرجعاً قبلياً. اللهجة مناسبة في المحادثة الداخلية، والفصحى للمخاطبات الرسمية."),
     }
     for slug,(title,txt) in entries.items():
-        body=f'''<div class="wrap"><div class="crumbs"><a href="/">الرئيسية</a> / <a href="/ar/context/">السياق السعودي</a> / {esc(title)}</div><h1>{esc(title)}</h1><p class="updated">تحديث {ar_date(TODAY)}</p><p class="answer">{esc(txt)}</p><div class="note"><strong>القاعدة:</strong> دع النموذج يصوغ ما قررته أنت؛ لا تدعه يقرر بدلاً منك.</div><p><a href="/ar/prompts/">مكتبة الأوامر العملية ↗</a></p></div>'''
-        pages['context/'+slug]=layout(f"{title} | عيار",txt,f"/ar/context/{slug}/",body,lang="ar")
+        body=f'''<div class="wrap"><div class="crumbs"><a href="/">الرئيسية</a> / <a href="/context/">السياق السعودي</a> / {esc(title)}</div><h1>{esc(title)}</h1><p class="updated">تحديث {ar_date(TODAY)}</p><p class="answer">{esc(txt)}</p><div class="note"><strong>القاعدة:</strong> دع النموذج يصوغ ما قررته أنت؛ لا تدعه يقرر بدلاً منك.</div><p><a href="/prompts/">مكتبة الأوامر العملية ↗</a></p></div>'''
+        pages['context/'+slug]=layout(f"{title} | عيار",txt,f"/context/{slug}/",body,lang="ar")
     sub_body=f"""<div class="wrap"><div class="crumbs"><a href="/">الرئيسية</a> / النشرة</div><h1>النشرة: نشرة عيار</h1>
 <p class="answer">رسالة قصيرة عن أدوات الذكاء الاصطناعي التي تعمل فعلاً بالعربية السعودية: ما تغيّر، وما اختبرناه، وما بقي بلا دليل.</p>
 <p><a class="btn accent" href="{NEWSLETTER_URL}" target="_blank" rel="noopener">اشترك مجاناً على Beehiiv ↗</a></p>
 <p class="small">صفحة الاشتراك مستضافة لدى Beehiiv. الأرشيف العام للموقع هنا، و<a href="/newsletter/issue-001/">العدد الأول</a> متاح للقراءة.</p></div>"""
-    pages['newsletter']=layout("نشرة عيار — الذكاء الاصطناعي بالعربية السعودية","اشترك في نشرة قصيرة عن أدوات الذكاء الاصطناعي واللهجات السعودية.","/ar/newsletter/",sub_body,lang="ar")
+    pages['newsletter']=layout("نشرة عيار · الذكاء الاصطناعي بالعربية السعودية","اشترك في نشرة قصيرة عن أدوات الذكاء الاصطناعي واللهجات السعودية.","/newsletter/",sub_body,lang="ar")
     meth_body=f"""<div class="wrap"><div class="crumbs"><a href="/">الرئيسية</a> / المنهجية</div><h1>كيف نقيّم الأدوات</h1>
 <p class="answer">لا ننشر درجة إلا بمصدر منشور أو تشغيل موثق. «مختبر» يصف حصول التشغيل، وليس مراجعة بشرية مكتملة. الدرجة العددية تنتظر مراجعة متحدث أصلي للهجة.</p>
 <h2>حالات الدليل</h2><ul><li><strong>موثّق:</strong> رقم منشور مع رابط وتاريخ.</li><li><strong>مختبر:</strong> مخرجات حزمة عيار محفوظة، وقد تكون الدرجة معلقة للمراجعة.</li><li><strong>قيد الاختبار:</strong> لا توجد مخرجات موثقة ولا درجة.</li></ul>
 <h2>الأبعاد</h2><p>النجدي، الحجازي، الخليجي، العربيزي، المزج بين العربية والإنجليزية، السياق السعودي، والالتزام بالتعليمات وعدم الاختلاق.</p>
-<p><a href="/lab/gemini-web-auto-2026-12-01/">نتائج التشغيل الخام لجيميناي — بلا درجة حتى الآن</a> · <a href="/lab/edge-tts-2026-12-01/">تشغيل صوت عربي مجاني: ٢١ مقطعاً</a> · <a href="/lab/">كل التشغيلات</a></p><p><a href="/methodology/">المنهجية الكاملة بالإنجليزية ↗</a></p></div>"""
-    pages['methodology']=layout("منهجية عيار لتقييم الذكاء الاصطناعي | عيار","مصادر، تشغيل موثق، ومراجعة بشرية قبل نشر درجة للهجات السعودية.","/ar/methodology/",meth_body,lang="ar")
-    about_body="""<div class="wrap"><div class="crumbs"><a href="/">الرئيسية</a> / عن عيار</div><h1>عن عيار</h1><p class="answer">عيار دليل واختبار مستقل لأدوات الذكاء الاصطناعي في السعودية والخليج. نركّز على النجدي والحجازي والخليجي والعربيزي والمزج بين العربية والإنجليزية والسياق المحلي.</p><p>كل رقم له مصدر وتاريخ أو تشغيل موثق. لا نبيع الدرجات، والرعاية تُعلَّم بوضوح ولا تغيّر التقييم.</p><p><a href="/ar/methodology/">اقرأ المنهجية</a></p></div>"""
-    pages['about']=layout("عن عيار | دليل الذكاء الاصطناعي العربي","عيار دليل مستقل لأدوات الذكاء الاصطناعي في العربية السعودية والخليج.","/ar/about/",about_body,lang="ar")
-    sponsor_body=f"""<div class="wrap"><div class="crumbs"><a href="/">الرئيسية</a> / الرعاية</div><h1>رعاية عيار — الأسعار التأسيسية</h1>
-<p class="answer">ثلاثة رعاة أوائل، لمدة ثلاثة أشهر. لا تشتري الرعاية درجة أو ترتيباً أو رأياً إيجابياً؛ وتظهر بوضوح بوسم «إعلان».</p>
-<div class="tablewrap"><table><thead><tr><th>الموضع</th><th>ريال/شهر لأول ٣ رعاة</th></tr></thead><tbody>
-<tr><td>ظهور مميز في دليل الأدوات</td><td>٥٠٠</td></tr><tr><td>راعي النشرة — الموضع الرئيسي</td><td>٧٥٠</td></tr><tr><td>راعي دليل سياقي</td><td>٦٠٠</td></tr><tr><td>مساحة جانبية في المعيار</td><td>٧٥٠</td></tr><tr><td>تذييل صفحة أمر</td><td>٥٠٠</td></tr><tr><td>النشرة — موضع ثانوي</td><td>٥٠٠</td></tr></tbody></table></div>
-<p><strong>جميع المواضع الستة: ٣٬٦٠٠ ريال شهرياً</strong> لأول ثلاثة أشهر (الحساب الكامل ظاهر في الجدول).</p>
-<div id="inquire" class="note"><h2 style="margin:0 0 8px">احجز موضع الرعاية</h2><p style="margin:0 0 10px">اختر الموضع الذي تريده من الجدول واذكره في الرسالة؛ نرد بتوفر الموضع، وصفحة الموضع نفسها، والفاتورة، وسطر الإفصاح الذي سيظهر معه.</p><p style="margin:0">للتواصل: <a class="btn accent" href="mailto:raqeeb@euphoriaexperiences.com?subject=SPONSOR">راسلنا عن الرعاية</a> <a class="btn ghost" href="/sponsor/one-pager/">الملخص بالإنجليزية</a></p></div></div>"""
-    pages['sponsor']=layout("رعاية عيار — الأسعار التأسيسية","أسعار الرعاية التأسيسية لنشرة ودليل عيار، مع فصل الإعلان عن التقييم.","/ar/sponsor/",sponsor_body,lang="ar")
+<p><a href="/lab/gemini-web-auto-2026-12-01/">نتائج التشغيل الخام لجيميناي · بلا درجة حتى الآن</a> · <a href="/lab/edge-tts-2026-12-01/">تشغيل صوت عربي مجاني: ٢١ مقطعاً</a> · <a href="/lab/">كل التشغيلات</a></p><p><a href="/en/methodology/">المنهجية بالإنجليزية ↗</a></p></div>"""
+    pages['methodology']=layout("منهجية عيار لتقييم الذكاء الاصطناعي | عيار","مصادر، تشغيل موثق، ومراجعة بشرية قبل نشر درجة للهجات السعودية.","/methodology/",meth_body,lang="ar")
+    about_body="""<div class="wrap"><div class="crumbs"><a href="/">الرئيسية</a> / عن عيار</div><h1>عن عيار</h1><p class="answer">عيار دليل واختبار مستقل لأدوات الذكاء الاصطناعي في السعودية والخليج. نركّز على النجدي والحجازي والخليجي والعربيزي والمزج بين العربية والإنجليزية والسياق المحلي.</p><p>كل رقم له مصدر وتاريخ أو تشغيل موثق. لا نبيع الدرجات، والرعاية تُعلَّم بوضوح ولا تغيّر التقييم.</p><p><a href="/methodology/">اقرأ المنهجية</a></p></div>"""
+    pages['about']=layout("عن عيار | دليل الذكاء الاصطناعي العربي","عيار دليل مستقل لأدوات الذكاء الاصطناعي في العربية السعودية والخليج.","/about/",about_body,lang="ar")
+    sponsor_body=f"""<div class="wrap"><div class="crumbs"><a href="/">الرئيسية</a> / الرعاية</div><h1>رعاية عيار · الأسعار التأسيسية</h1>
+<p class="answer">موضع واحد أولاً: الموضع الأول على الموقع كاملاً (run-of-site) بـ٥٠٠ ريال/شهر. الأجل الافتراضي ثلاثة أشهر، والشهري متاح عند الطلب بالسعر الشهري نفسه. لا تشتري الرعاية درجة أو ترتيباً أو رأياً إيجابياً؛ وتظهر بوضوح بوسم «إعلان»، ومستثناة من المعيار وواجهة البيانات وملف الفهرس.</p>
+<div class="tablewrap"><table><thead><tr><th>الموضع</th><th>ريال/شهر لأول ثلاثة رعاة</th></tr></thead><tbody>
+<tr><td>الموضع الأول على الموقع كاملاً (run-of-site)</td><td>٥٠٠</td></tr></tbody></table></div>
+<p>تبدأ أسعار الأقسام بعد ٣٠ يوماً وبعد بلوغ ١٬٠٠٠ مشاهدة للقسم على الأقل، والسعر قرار المؤسس.</p>
+<div id="inquire" class="note"><h2 style="margin:0 0 8px">احجز موضع الرعاية</h2><p style="margin:0 0 10px">اذكر الموضع الأول على الموقع كاملاً في الرسالة؛ نرد بتوفر الموضع، وصفحة الموضع نفسه، والفاتورة، وسطر الإفصاح الذي سيظهر معه.</p><p style="margin:0">للتواصل: <a class="btn accent" href="mailto:raqeeb@euphoriaexperiences.com?subject=SPONSOR">راسلنا عن الرعاية</a> <a class="btn ghost" href="/methodology/">كيف نقيّم ↗</a></p></div></div>"""
+    pages['sponsor']=layout("رعاية عيار · الأسعار التأسيسية","الموضع الأول على الموقع كاملاً في عيار بـ٥٠٠ ريال/شهر، مع فصل الإعلان عن التقييم.","/sponsor/",sponsor_body,lang="ar")
+    submit_body=f"""<div class="wrap"><div class="crumbs"><a href="/">الرئيسية</a> / أرسل أداة أو تصحيحاً</div>
+<h1>أرسل أداة أو زوج اختبار أو تصحيحاً</h1><p class="updated">تحديث {ar_date(TODAY)}</p>
+<p class="answer">أضف أداة ذكاء اصطناعي تعمل بالعربية السعودية إلى دليل عيار، أو أرسل نتيجتي زوج اختبار، أو بلّغ عن خطأ. لا يوجد نموذج على الموقع؛ أرسل بالبريد إلى <a href="mailto:{FOUNDER_EMAIL}">{FOUNDER_EMAIL}</a>، وبريد نصي عادي يكفي.</p>
+<h2>لأصحاب الأدوات</h2><p>لكي تُدرَج الأداة نحتاج خمسة أشياء:</p><ol>
+<li><strong>ما هي:</strong> جملة واحدة، بلا صفات جودة.</li>
+<li><strong>الترخيص والوصول:</strong> أوزان مفتوحة، أو واجهة برمجية، أو خدمة سحابية، أو تثبيت داخل المنشأة. وإذا كانت الأوزان مفتوحة فأين تُنزَّل.</li>
+<li><strong>مكان حفظ البيانات:</strong> هل يستطيع عميل سعودي إبقاء بياناته داخل المملكة؟ وأين يُنفَّذ الاستدلال فعلياً؟</li>
+<li><strong>السعر:</strong> بالريال أو بالدولار، مع الوحدة (لكل رمز، أو مقعد، أو دقيقة).</li>
+<li><strong>الدليل:</strong> أي معيار عربي منشور شغّلته، مع المنهجية والتاريخ. تشغيل المورّد مقبول ما دام موسوماً بأنه من المورّد.</li></ol>
+<p>سنُشغّل حزمة اختبار اللهجات الخاصة بنا على أي حال. الإرسال ينقل الأداة من «غير مدرجة» إلى «قيد الاختبار»، لا إلى درجة مباشرة أبداً.</p>
+<h2>زوج اختبار</h2><p>إذا شغّلت اختبار العشر دقائق على صفحة أداة، أرسل الإجابتين كاملتين مع التاريخ واسم النموذج الذي عرضه عليك المنتج، بعنوان <code dir="ltr">TEST: &lt;tool name&gt;</code>. نعيد التشغيل بأنفسنا قبل نشر أي شيء باسم عيار.</p>
+<p><a class="btn accent" href="mailto:{FOUNDER_EMAIL}?subject=TEST:%20%3Ctool%20name%3E">أرسل زوج اختبار</a></p>
+<h2>تصحيح</h2><p>التصحيحات أهم لدينا من الإرسالات. إذا تغيّر سعر، أو تحرّك ترخيص، أو أُلغي نموذج، أو كان رقم في هذا الموقع خاطئاً، أخبرنا: تُنشر التصحيحات بتاريخها في <a href="/corrections/">صفحة التصحيحات</a>. استخدم عنوان <code dir="ltr">FIX: &lt;page url&gt;</code> وأرسله إلى <a href="mailto:{FOUNDER_EMAIL}?subject=FIX:%20%3Cpage%20url%3E">البريد نفسه</a>.</p>
+<h2>ما لن نفعله</h2><ul>
+<li>نشر درجة بلا دليل، بما في ذلك لأي راعٍ.</li>
+<li>إزالة نقطة ضعف لأن مورداً لا يوافق عليها. نصحّح الخطأ الواقعي؛ لا نُخفف الحكم.</li>
+<li>إدراج أداة لا نستطيع وصفها بلا لغة تسويق.</li></ul>
+<h2>أرسلها</h2><p>استخدم عنوان <code dir="ltr">TOOL: &lt;name&gt;</code> للأدوات (<a href="mailto:{FOUNDER_EMAIL}?subject=TOOL:%20%3Cname%3E">راسلنا</a>)، وعنوان <code dir="ltr">TEST: &lt;tool name&gt;</code> لأزواج الاختبار، وعنوان <code dir="ltr">FIX: &lt;page url&gt;</code> للتصحيحات. وللرعاية استخدم <code dir="ltr">SPONSOR</code> في العنوان، واطّلع أولاً على <a href="/sponsor/">صفحة الرعاية</a>.</p></div>"""
+    pages['submit']=layout("أرسل أداة أو تصحيحاً | عيار","أضف أداة ذكاء اصطناعي بالعربية السعودية إلى دليل عيار، أو أرسل زوج اختبار، أو بلّغ عن تصحيح.","/submit/",submit_body,[crumbs([("الرئيسية","/"),("أرسل أداة أو تصحيحاً","/submit/")])],lang="ar")
+    corrections_body=f"""<div class="wrap"><div class="crumbs"><a href="/">الرئيسية</a> / التصحيحات</div>
+<h1>التصحيحات</h1><p class="updated">تحديث {ar_date(TODAY)}</p>
+<p class="answer">ننشر التصحيحات هنا مع التاريخ ووصف ما تغيّر. التعديلات الصامتة هي ما يفقد مواقع المراجعة حقها في الثقة.</p>
+<h2>ما الذي نصحّحه</h2><ul>
+<li>رقم أو سعر أو ترخيص أو وصف وصول تغيّر أو كان خاطئاً.</li>
+<li>إلغاء نموذج أو منتج، أو ادعاء عن مكان حفظ البيانات ومكان تنفيذ الاستدلال لا يطابق مصدره.</li>
+<li>تاريخ مصدر أو نسبة إلى معيار منشور إذا ثبت خطؤها.</li>
+<li>حالة دليل نُشرت بلا مصدر أو تشغيل موثق يدعمها.</li></ul>
+<p>إذا ثبت أن رقماً خاطئ، تتغيّر الصفحة ويظهر التغيير هنا بتاريخ اليوم مع وصف ما تغيّر. وإذا لم نستطع التحقق من التصحيح نقول ذلك على الصفحة بدل تغيير صامت. نصحّح الخطأ الواقعي؛ ولا نُخفف حكماً لمجرد اختلاف مورد معه.</p>
+<h2>كيف ترسل تصحيحاً</h2><p>أرسل التصحيح عبر <a href="/submit/">صفحة الإرسال</a>، أو افتح تصحيحاً من أي صفحة أداة. اذكر الصفحة والرقم أو الادعاء الخاطئ والمصدر الذي يثبت الخطأ.</p>
+<h2>سجل التصحيحات المنشورة</h2><div class="note"><p><strong>لا توجد تصحيحات منشورة بعد.</strong> سيظهر أي تصحيح هنا بتاريخه مع وصف ما تغيّر، ولن نعدّل الصفحات بصمت.</p></div></div>"""
+    pages['corrections']=layout("التصحيحات | عيار","سياسة تصحيح عيار: ماذا يُصحّح، وكيف يُنشر التصحيح بتاريخه، وسجل التصحيحات المنشورة.","/corrections/",corrections_body,[crumbs([("الرئيسية","/"),("التصحيحات","/corrections/")])],lang="ar")
+    onepager_body=f"""<div class="wrap"><div class="crumbs"><a href="/">الرئيسية</a> / <a href="/sponsor/">للرعاة</a> / ورقة الرعاية في صفحة واحدة</div>
+<h1>رعاية عيار · ورقة في صفحة واحدة</h1><p class="updated">تحديث {ar_date(TODAY)}</p>
+<p class="answer">عيار دليل اختبار مستقل لأدوات الذكاء الاصطناعي المستخدمة في العربية السعودية والخليجية. ينشر أحكاماً مؤرخة ومصدرية عن كيفية تعامل الأدوات مع النجدي والحجازي والخليجي والعربيزي والمزج بين العربية والإنجليزية، إضافة إلى مكتبة أوامر ونشرة أسبوعية.</p>
+<p><strong>النتيجة التي يستشهد بها الناس:</strong> تتصدر النماذج العربية الرائدة المعايير العامة، وتسجل في المقابل نحو 40 إلى 55% في كفاءة اللهجات السعودية. تلك الفجوة هي النتيجة المنشورة الأساسية لعيار («فجوة اللهجات»).</p>
+<p><strong>من يقرأ عيار:</strong> قادة المنتجات والابتكار في المنظمات السعودية، وموظفو التحول الرقمي الحكومي، والمؤسسون الذين يبنون منتجات عربية أولاً، أشخاص على بُعد أسبوع غالباً من قرار شراء.</p>
+<h2>السعر التأسيسي</h2>
+<p><strong>٥٠٠ ريال/شهر</strong> هو السعر التأسيسي للموضع الأول على الموقع كاملاً (run-of-site) أولاً. الأجل الافتراضي ثلاثة أشهر مقدماً، والشهري متاح عند الطلب بالسعر الشهري نفسه.</p>
+<p>تبدأ أسعار الأقسام بعد ٣٠ يوماً وبعد بلوغ ١٬٠٠٠ مشاهدة للقسم على الأقل، والسعر قرار المؤسس.</p>
+<h2>ما لا يشتريه المال</h2><p>لا درجة ولا شارة ولا ترتيب ولا حكم إيجابي ولا مكان في المعيار. المحتوى المدفوع موسوم بوضوح ومستثنى من الدرجات والمعيار ومن ملف الفهرس وواجهة البيانات.</p>
+<h2>للتواصل عن الرعاية</h2><p><a class="btn accent" href="mailto:{FOUNDER_EMAIL}?subject=SPONSOR">راسلنا عن الرعاية</a></p>
+<p>البريد: <a href="mailto:{FOUNDER_EMAIL}?subject=SPONSOR">{FOUNDER_EMAIL}</a> بعنوان <code dir="ltr">SPONSOR</code>. اطّلع أيضاً على <a href="/sponsor/">صفحة الرعاية</a> للتفاصيل الكاملة.</p></div>"""
+    pages['sponsor/one-pager']=layout("ورقة رعاية عيار في صفحة واحدة | عيار","صفحة واحدة للتمرير الداخلي: ما عيار، ومن يقرؤه، والسعر التأسيسي ٥٠٠ ريال/شهر للموضع الأول على الموقع، وما لا يشتريه المال.","/sponsor/one-pager/",onepager_body,[crumbs([("الرئيسية","/"),("للرعاة","/sponsor/"),("ورقة الرعاية في صفحة واحدة","/sponsor/one-pager/")])],lang="ar")
     return pages
 
 
@@ -1276,7 +1398,7 @@ DIFF_AR = {"Beginner": "مبتدئ", "Intermediate": "متوسط", "Advanced": "
 
 
 def ar_meta(p: dict) -> str:
-    """Arabic task/context/difficulty line — no English enum leaks."""
+    """Arabic task/context/difficulty line: no English enum leaks."""
     bits = []
     for key, table in (("context", CTX_AR), ("difficulty", DIFF_AR)):
         v = p.get(key, "")
@@ -1297,7 +1419,7 @@ _AR_MONTHS = ["يناير", "فبراير", "مارس", "أبريل", "مايو"
 
 
 def ar_date(iso: str) -> str:
-    """2026-12-02 -> ٢ ديسمبر ٢٠٢٦ — one human date format per locale, derived from the data date."""
+    """2026-12-02 -> ٢ ديسمبر ٢٠٢٦: one human date format per locale, derived from the data date."""
     y, m, d = (int(x) for x in iso.split("-"))
     return f"{ar_digits(d)} {_AR_MONTHS[m - 1]} {ar_digits(y)}"
 
@@ -1326,11 +1448,11 @@ def build_ar_home_v2(tools, prompts, path="/") -> str:
         search=esc((t["name_ar"]+" "+t["name"]+" "+t["vendor"]+" "+t["category"]).lower())
         rows+=f"""<article class="tool-row" data-status="{t['status']}" data-search="{search}">
   <div class="row-main"><span class="row-status {t['status']}">{st}</span>
-    <a class="row-title" href="/ar/tools/{t['slug']}/">{esc(t['name_ar'])}</a>
+    <a class="row-title" href="/tools/{t['slug']}/">{esc(t['name_ar'])}</a>
     <span class="row-sub">{esc(cat_ar(t['category']))} · {esc(ar_country(t['country']))}</span></div>
   <div class="row-verdict">{esc(t['verdict_ar'])}</div>
   <div class="row-score">{('<span class="score-num">' + score + '</span><span>درجة اللهجة</span>') if score else '<span class="chip">لا درجة بعد</span>'}</div>
-  <a class="row-open" aria-label="التفاصيل" href="/ar/tools/{t['slug']}/">↗</a>
+  <a class="row-open" aria-label="التفاصيل" href="/tools/{t['slug']}/">↗</a>
 </article>"""
     dialect_count=sum(1 for t in tools if t["scores"]["gulf_dialect"] is not None)
     lab_count=len(list((DATA/"lab_runs").glob("*.json")))
@@ -1341,7 +1463,7 @@ def build_ar_home_v2(tools, prompts, path="/") -> str:
     <div class="kicker"><span class="dot"></span> عيار · رصد واختبار الذكاء الاصطناعي العربي</div>
     <h1>الذكاء الاصطناعي الذي <em>يفهمنا</em>. لا الفصحى وحدها.</h1>
     <p class="mast-lede">دليل مستقل لأدوات الذكاء الاصطناعي على أرض السعودية والخليج: نجدي، حجازي، خليجي، عربيزي، وسياق الأعمال الحقيقي.</p>
-    <div class="hero-actions"><a class="btn accent" href="/ar/benchmark/">اكتشف فجوة اللهجة ↗</a><a class="btn ghost" href="/ar/prompts/">جرّب أمراً عملياً</a></div>
+    <div class="hero-actions"><a class="btn accent" href="/benchmark/">اكتشف فجوة اللهجة ↗</a><a class="btn ghost" href="/prompts/">جرّب أمراً عملياً</a></div>
   </div>
   <div class="tower-card" aria-hidden="true"><div class="tower-sky">{ar_digits(TODAY.split('-')[2])} / {ar_digits(TODAY.split('-')[1])}</div><svg viewBox="0 0 180 180" role="img"><g stroke="currentColor" stroke-width="6" stroke-linecap="round" fill="none"><path d="M60 144V96"/><path d="M90 144V64"/><path d="M120 144v-36"/><path d="M36 144h108"/></g><circle cx="90" cy="48" r="6.5" fill="var(--coral)"/><g stroke="var(--coral)" stroke-width="3.5" fill="none" opacity=".55" stroke-linecap="round"><path d="M104 40a13 13 0 0 1 0 16"/><path d="M113 33a25 25 0 0 1 0 30"/></g></svg><span>نراقب. نختبر. نوثّق.</span></div>
 </section>
@@ -1364,7 +1486,7 @@ def build_ar_home_v2(tools, prompts, path="/") -> str:
 </section>
 
 <section class="explore-section">
-  <div class="section-head"><div><span class="eyebrow">الدليل الحي · {ar_date(TODAY)}</span><h2>الأدوات على أرض الواقع</h2></div><a class="text-link" href="/ar/tools/">كل الأدوات ↗</a></div>
+  <div class="section-head"><div><span class="eyebrow">الدليل الحي · {ar_date(TODAY)}</span><h2>الأدوات على أرض الواقع</h2></div><a class="text-link" href="/tools/">كل الأدوات ↗</a></div>
   <p class="section-intro">لا ترتيب مدفوعاً ولا درجة تخمينية. افتح أي أداة لترى المصادر، وحدود الدليل، وما نعرفه فعلاً.</p>
   <div class="explore-controls"><label class="searchbox"><span>⌕</span><input id="tool-search" type="search" placeholder="ابحث عن أداة، شركة، أو فئة…" aria-label="ابحث في الأدوات"><kbd>⌘ K</kbd></label>
     <div class="filter-tabs"><button class="active" data-filter="all">الكل</button><button data-filter="sourced">موثّق</button><button data-filter="verified">مختبر</button><button data-filter="queued">قيد الاختبار</button></div></div>
@@ -1372,10 +1494,10 @@ def build_ar_home_v2(tools, prompts, path="/") -> str:
   <p id="empty-tools" class="empty-state" hidden>ما لقينا نتيجة. جرّب اسماً أو فئة ثانية.</p>
 </section>
 
-<section class="gap-band"><div class="gap-copy"><span class="eyebrow">النتيجة التي صنعت عيار</span><h2>الفجوة ليست في العربية. في اللهجة.</h2><p>أفضل متوسط عام لا يعني أفضل محادثة مع عميلك. اقرأ المصدر والتاريخ قبل قرار الشراء.</p><a class="text-link" href="/ar/benchmark/">اقرأ المعيار والمصادر ↗</a></div>
+<section class="gap-band"><div class="gap-copy"><span class="eyebrow">النتيجة التي صنعت عيار</span><h2>الفجوة ليست في العربية. في اللهجة.</h2><p>أفضل متوسط عام لا يعني أفضل محادثة مع عميلك. اقرأ المصدر والتاريخ قبل قرار الشراء.</p><a class="text-link" href="/benchmark/">اقرأ المعيار والمصادر ↗</a></div>
 <div class="gap-number"><strong>٧٥٫٤٪</strong><span>فالكون H1 · متوسط عام</span><i></i><strong class="gap-low">٥١٪</strong><span>تقريباً · مقياس اللهجة المنشور</span></div></section>
 
-<section class="prompt-band"><div><span class="eyebrow">من المكتبة</span><h2>أوامر تنفع في شغلنا اليومي</h2><p>واتساب، أبشر، قوى، العربيزي، واجتماعات عربي/إنجليزي — مع اللهجة والمطبّات مكتوبة بوضوح.</p></div><a class="btn ghost" href="/ar/prompts/">تصفّح مكتبة الأوامر ↗</a></section>
+<section class="prompt-band"><div><span class="eyebrow">من المكتبة</span><h2>أوامر تنفع في شغلنا اليومي</h2><p>واتساب، أبشر، قوى، العربيزي، واجتماعات عربي/إنجليزي، مع اللهجة والمطبّات مكتوبة بوضوح.</p></div><a class="btn ghost" href="/prompts/">تصفّح مكتبة الأوامر ↗</a></section>
 
 <section class="subscribe-band"><div><span class="eyebrow">نشرة عيار</span><h2>خلاصة أسبوعية، بلا ضجيج.</h2><p>ما تغيّر في النماذج، وما اختبرناه، وما لم نستطع التحقق منه.</p></div><a class="btn accent" href="{NEWSLETTER_URL}" target="_blank" rel="noopener">اشترك مجاناً على Beehiiv ↗</a></section>
 
@@ -1388,8 +1510,8 @@ q.addEventListener('input',filterTools);tabs.forEach(b=>b.addEventListener('clic
 document.addEventListener('keydown',e=>{{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){{e.preventDefault();q.focus()}}}});
 </script>
 </div>"""
-    schema=[org_schema(),{"@context":"https://schema.org","@type":"WebSite","name":"عيار","url":SITE_URL,"inLanguage":"ar"},{"@context":"https://schema.org","@type":"WebPage","name":"عيار — دليل الذكاء الاصطناعي العربي","inLanguage":"ar","url":SITE_URL+path}]
-    return layout("عيار — دليل الذكاء الاصطناعي للعربية السعودية والخليجية",
+    schema=[org_schema(),{"@context":"https://schema.org","@type":"WebSite","name":"عيار","url":SITE_URL,"inLanguage":"ar"},{"@context":"https://schema.org","@type":"WebPage","name":"عيار · دليل الذكاء الاصطناعي العربي","inLanguage":"ar","url":SITE_URL+path}]
+    return layout("عيار · دليل الذكاء الاصطناعي للعربية السعودية والخليجية",
                   "دليل مستقل واختبارات موثقة لأدوات الذكاء الاصطناعي على اللهجات السعودية والخليجية، مع مكتبة أوامر مجانية.",
                   path,body,schema,lang="ar")
 
@@ -1430,7 +1552,7 @@ def build_statgrid_ar(tools) -> str:
     <span class="src">غير المختبر ليس صفراً</span></div>
   <div class="stat"><span class="n bad">{ar_num(52.6, 1)}٪</span><span class="l">أفضل نتيجة لهجة سعودية لأي مساعد عام</span>
     <span class="src">RLE-SA، ٣١ بنداً، GPT-5.6</span></div>
-  <div class="stat"><span class="n bad">{ar_num(48)}–{ar_num(93)}٪</span><span class="l">من كلمات الخليجي خاطئة في التعرّف على الكلام المفتوح</span>
+  <div class="stat"><span class="n bad">{ar_num(48)} إلى {ar_num(93)}٪</span><span class="l">من كلمات الخليجي خاطئة في التعرّف على الكلام المفتوح</span>
     <span class="src">مجموعة اختبار تلفزيون سعودي، قنطرة ٢٠٢٦</span></div>
 </div>"""
 
@@ -1457,8 +1579,8 @@ def build_gap_viz_ar(tools) -> str:
     <span class="updated">أرقام منشورة · {ar_date("2026-12-01")}</span></div>
   {rows}
   <div class="gaplegend"><strong>الصلب</strong> = معيار عام / فصحى. <strong>المخطط</strong> = جدارة باللهجة
-  السعودية أو الخليجية. هذه الأرقام من أدوات قياس مختلفة، فالفرق <em>داخل</em> الأداة هو الإشارة — وليس الترتيب
-  <em>بين</em> الأدوات. <a href="/ar/benchmark/">المصادر والحدود ←</a></div>
+  السعودية أو الخليجية. هذه الأرقام من أدوات قياس مختلفة، فالفرق <em>داخل</em> الأداة هو الإشارة، وليس الترتيب
+  <em>بين</em> الأدوات. <a href="/benchmark/">المصادر والحدود ←</a></div>
 </div>"""
 
 
@@ -1466,9 +1588,9 @@ def build_prompt_strip_ar(prompts) -> str:
     out = '<div class="grid">'
     for p in prompts[:3]:
         if not p.get("why_ar"):
-            raise SystemExit(f"prompts.json: {p['slug']} has no why_ar — the Arabic home cannot print English")
+            raise SystemExit(f"prompts.json: {p['slug']} has no why_ar: the Arabic home cannot print English")
         out += f"""<div class="card"><div class="meta" style="margin:0 0 8px">{esc(CTX_AR.get(p.get("context"), ""))} · {esc(DIFF_AR.get(p.get("difficulty"), ""))}</div>
-        <h3><a href="/ar/prompts/{p["slug"]}/">{esc(p.get("title_ar") or p["title"])}</a></h3>
+        <h3><a href="/prompts/{p["slug"]}/">{esc(p.get("title_ar") or p["title"])}</a></h3>
         <p>{esc(p["why_ar"][:150])}…</p></div>"""
     return out + "</div>"
 
@@ -1481,10 +1603,10 @@ def build_ar_home(tools, prompts, path="/") -> str:
     cards = ""
     for t in tools[:2]:
         dia = t["scores"]["gulf_dialect"]
-        ver = ("لم تُمنح درجة بعد — في قائمة اختبار اللهجة" if dia is None
+        ver = ("لم تُمنح درجة بعد، في قائمة اختبار اللهجة" if dia is None
                else f"درجة اللهجة {ar_num(dia, 1) if dia % 1 else ar_num(int(dia))}٪ (منشورة)")
         cards += f"""<article class="card"><div class="meta" style="margin:0 0 10px">{badge_ar(t["status"])}<span>{esc(cat_ar(t["category"]))}</span></div>
-        <h3><a href="/ar/tools/{t["slug"]}/">{esc(t["name_ar"])}</a></h3>
+        <h3><a href="/tools/{t["slug"]}/">{esc(t["name_ar"])}</a></h3>
         <p>{esc(t["verdict_ar"][:170])}…</p><div class="meta"><span>{ver}</span></div></article>"""
 
     faqs = [
@@ -1525,55 +1647,65 @@ def build_ar_home(tools, prompts, path="/") -> str:
     اللوحة المفتوحة يسجّل ٧٥٫٤٪ في المتوسط العام ونحو ٥١٪ في اللهجة. وأقوى مساعد محادثة يسجّل ٥٢٫٦٪ في اللهجة
     والثقافة السعودية. الطلاقة في الفصحى ليست نفس المهارة المطلوبة للعمل بالعربية التي يتحدثها عملاؤك.</p>
     {build_statgrid_ar(tools)}
-    <p class="lede">«عيار» يختبر الأدوات على المهام التي يؤديها السعوديون فعلاً — خطابات أبشر، أسئلة عقود قوى،
-    ردود واتساب بالنجدي، العربيزي، الاجتماعات المختلطة — وينشر ما صمد، بتاريخه ومصدره.
+    <p class="lede">«عيار» يختبر الأدوات على المهام التي يؤديها السعوديون فعلاً (خطابات أبشر، أسئلة عقود قوى،
+    ردود واتساب بالنجدي، العربيزي، الاجتماعات المختلطة) وينشر ما صمد، بتاريخه ومصدره.
     {ar_num(len(sourced))} أداة لها مصدر منشور فقط (رقم منشور، لا تشغيلنا)، و{ar_num(len(verified))} مختبرة عندنا
-    وما زالت بلا درجة، و{ar_num(len(queued))} قيد الاختبار بلا درجة إطلاقاً — {ar_num(len(tools))} أداة إجمالاً.</p>
+    وما زالت بلا درجة، و{ar_num(len(queued))} قيد الاختبار بلا درجة إطلاقاً: {ar_num(len(tools))} أداة إجمالاً.</p>
     <div class="hero-actions">
-      <a class="btn" href="/ar/benchmark/">اقرأ المعيار</a>
-      <a class="btn ghost" href="/ar/prompts/">تصفّح {ar_num(len(prompts))} أمراً</a>
+      <a class="btn" href="/benchmark/">اقرأ المعيار</a>
+      <a class="btn ghost" href="/prompts/">تصفّح {ar_num(len(prompts))} أمراً</a>
       <a class="btn ghost" href="/newsletter/">اقرأ المرصد</a>
     </div>
+    <section class="job-entry" aria-label="ابدأ من مهمتك">
+      <h2>ابدأ من مهمتك</h2>
+      <div class="grid">
+        <article class="card"><h3><a href="/context/absher/">خطاب أبشر</a></h3><p>مسودة خطاب حكومي مرتبة، مع التحقق من الإجراء في المصدر الرسمي.</p></article>
+        <article class="card"><h3><a href="/context/qiwa/">بند قوى</a></h3><p>اشرح بند العقد الذي تلصقه فقط، بلا مواد أو مهل مختلقة.</p></article>
+        <article class="card"><h3><a href="/guides/transfer-sponsorship/">نقل الكفالة</a></h3><p>تحضير طلب نقل الكفالة وقائمة المستندات قبل المنصة الرسمية.</p></article>
+        <article class="card"><h3><a href="/guides/salary-gosi/">الراتب وGOSI</a></h3><p>فهم كشف الراتب ونص التأمينات الذي تقدمه بنفسك.</p></article>
+        <article class="card"><h3><a href="/local/riyadh/">صفحة الرياض</a></h3><p>مهام العمل اليومية في العاصمة بالنجدي، والفصحى للمخاطبات الرسمية.</p></article>
+      </div>
+    </section>
   </div>
 </div>
 
 <div class="wrap">
   <section>
     <h2>المخطط الوحيد المهم</h2>
-    <p class="lede">متوسط لوحة التقييم مقابل أداء اللهجة، من مصادر منشورة. هذه الفجوة هي مشكلة العمل —
+    <p class="lede">متوسط لوحة التقييم مقابل أداء اللهجة، من مصادر منشورة. هذه الفجوة هي مشكلة العمل،
     وهي سبب وجود هذا الموقع.</p>
     {build_gap_viz_ar(tools)}
-    <p class="small">المصادر والتواريخ على <a href="/ar/benchmark/">صفحة المعيار</a>. الدرجات غير قابلة للمقارنة
+    <p class="small">المصادر والتواريخ على <a href="/benchmark/">صفحة المعيار</a>. الدرجات غير قابلة للمقارنة
     بين اختبارات مختلفة؛ نعرضها لإظهار الفجوة، لا لترتيب المورّدين ضد بعضهم.</p>
   </section>
 
   <section>
     <h2>أحدث الأحكام</h2>
     <div class="grid">{cards}</div>
-    <p style="margin-top:22px"><a href="/ar/tools/">كل الأدوات الـ{ar_num(len(tools))} في الدليل ←</a></p>
+    <p style="margin-top:22px"><a href="/tools/">كل الأدوات الـ{ar_num(len(tools))} في الدليل ←</a></p>
   </section>
 
   <section>
     <h2>أوامر تصمد أمام عميل سعودي</h2>
-    <p class="lede">كل أمر مكتوب لمهمة حقيقية، مع متغيّرات اللهجة وأشكال الفشل موضّحة — لأن التعليم نفسه ينتج
+    <p class="lede">كل أمر مكتوب لمهمة حقيقية، مع متغيّرات اللهجة وأشكال الفشل موضّحة، لأن التعليم نفسه ينتج
     فصحى متصلّبة في أداة ومصرية مصطنعة في أخرى.</p>
     {build_prompt_strip_ar(prompts)}
-    <p style="margin-top:18px"><a href="/ar/prompts/">كل الأوامر الـ{ar_num(len(prompts))} ←</a></p>
+    <p style="margin-top:18px"><a href="/prompts/">كل الأوامر الـ{ar_num(len(prompts))} ←</a></p>
   </section>
 
   <section>
     <h2>تشغيلات مخبرية يمكنك فحصها</h2>
-    <p class="small">كل تشغيل يُنشر بأوامره أو نصوصه الحرفية وحدوده. لا يحمل أياً منها درجة بعد — الدرجة تحتاج
+    <p class="small">كل تشغيل يُنشر بأوامره أو نصوصه الحرفية وحدوده. لا يحمل أياً منها درجة بعد: الدرجة تحتاج
     مراجعاً أصلياً، لا رقماً يبدو معقولاً.</p>
     <div class="grid">
       <div class="card"><div class="meta" style="margin:0 0 8px">١ ديسمبر ٢٠٢٦ · ٧ أوامر</div>
-        <h3><a href="/lab/gemini-web-auto-2026-12-01/">جيميناي على الويب — تشغيل بسبعة أوامر لهجية</a></h3>
+        <h3><a href="/lab/gemini-web-auto-2026-12-01/">جيميناي على الويب · تشغيل بسبعة أوامر لهجية</a></h3>
         <p>تطبيق عام بدون تسجيل. مخرجات خام، بينها رفض وعبارة رسمية ممنوعة. بلا درجة.</p></div>
       <div class="card"><div class="meta" style="margin:0 0 8px">١ ديسمبر ٢٠٢٦ · ٢١ مقطعاً صوتياً</div>
-        <h3><a href="/lab/edge-tts-2026-12-01/">صوت عربي مجاني — سبعة نصوص وثلاثة أصوات</a></h3>
+        <h3><a href="/lab/edge-tts-2026-12-01/">صوت عربي مجاني · سبعة نصوص وثلاثة أصوات</a></h3>
         <p>نجدي، حجازي، خليجي، عربيزي، مزج لغوي، بند قانوني وسطر أرقام، قابلة للتشغيل.</p></div>
       <div class="card"><div class="meta" style="margin:0 0 8px">١ ديسمبر ٢٠٢٦ · ٧ ترجمات</div>
-        <h3><a href="/lab/deepl-web-2026-12-01/">ديب إل — سبعة نصوص لهجية إلى الإنجليزية</a></h3>
+        <h3><a href="/lab/deepl-web-2026-12-01/">ديب إل · سبعة نصوص لهجية إلى الإنجليزية</a></h3>
         <p>المصدر والمخرج جنباً إلى جنب، بما فقده العربيزي وتاريخ غامض.</p></div>
     </div>
     <p class="small"><a href="/lab/">كل التشغيلات ←</a></p>
@@ -1585,16 +1717,16 @@ def build_ar_home(tools, prompts, path="/") -> str:
   <section>
     <div class="note"><strong>كيف نبقى صادقين.</strong> لا مورّد يدفع مقابل درجة. كل رقم يحمل رابط مصدر وتاريخاً،
     أو يُكتب عنه «قيد الاختبار». المواضع المدفوعة موسومة، ولا تنقل أداة إلى المعيار.
-    <a href="/ar/methodology/">اقرأ المنهجية</a>.</div>
+    <a href="/methodology/">اقرأ المنهجية</a>.</div>
   </section>
 </div>
 """
     schema = [org_schema(), {"@context": "https://schema.org", "@type": "WebSite", "name": "عيار",
                              "url": SITE_URL, "inLanguage": "ar"}, faq_schema,
               {"@context": "https://schema.org", "@type": "WebPage",
-               "name": "عيار — اختبار أدوات الذكاء الاصطناعي للعربية السعودية",
+               "name": "عيار · اختبار أدوات الذكاء الاصطناعي للعربية السعودية والخليجية",
                "inLanguage": "ar", "url": SITE_URL + path}]
-    return layout("عيار — اختبار أدوات الذكاء الاصطناعي للعربية السعودية والخليجية",
+    return layout("عيار · اختبار أدوات الذكاء الاصطناعي للعربية السعودية والخليجية",
                   "اختبار مستقل ومؤرّخ لأدوات الذكاء الاصطناعي على اللهجات السعودية (نجدي، حجازي، خليجي) "
                   "والعربيزي والسياق السعودي. كل رقم بمصدر، وما لم يُختبر مكتوب عنه قيد الاختبار.",
                   path, body, schema, lang="ar")
@@ -1606,9 +1738,9 @@ def build_ar_benchmark(tools) -> str:
         msa, dia = t["scores"]["msa"], t["scores"]["gulf_dialect"]
         if msa is None and dia is None:
             continue
-        msa_s = "—" if msa is None else f"{msa:g}%"
-        dia_s = "—" if dia is None else f"{dia:g}%"
-        rows += (f'<tr><td><a href="/ar/tools/{t["slug"]}/">{esc(t["name_ar"])}</a></td>'
+        msa_s = "غير متاحة" if msa is None else f"{msa:g}%"
+        dia_s = "غير متاحة" if dia is None else f"{dia:g}%"
+        rows += (f'<tr><td><a href="/tools/{t["slug"]}/">{esc(t["name_ar"])}</a></td>'
                  f'<td class="num">{msa_s}</td><td class="num">{dia_s}</td></tr>')
     body = f"""<div class="wrap">
 <div class="crumbs"><a href="/">الرئيسية</a> / فجوة اللهجة</div>
@@ -1631,7 +1763,7 @@ def build_ar_benchmark(tools) -> str:
 <h2>الصوت أسوأ من النص</h2>
 <blockquote>في مجموعة اختبار من تلفزيون سعودي، أخطأت أنظمة التعرف على الكلام المفتوحة في ٤٨٪ إلى ٩٣٪ من كلمات
 اللهجة الخليجية، مقابل ١٩٪ إلى ٦٦٪ في الفصحى. وكل الأنظمة في لوحة التعرف العربي المفتوحة أخطأت في الخليجي أكثر من
-الفصحى.<br><span class="small">— مسح Qantara، ١٤ أكتوبر ٢٠٢٦</span></blockquote>
+الفصحى.<br><span class="small">· مسح Qantara، ١٤ أكتوبر ٢٠٢٦</span></blockquote>
 <p>إذا كان منتجك يتعامل مع رسائل صوتية أو تسجيلات مركز اتصال، ففجوة اللهجة ليست مسألة جودة بل مسألة صحة. قِس نسبة
 الخطأ على تسجيلاتك أنت قبل النشر.</p>
 
@@ -1645,9 +1777,9 @@ def build_ar_benchmark(tools) -> str:
 
 <h2>كيف تستشهد بهذا</h2>
 <div class="note">«فجوة اللهجة» من عيار (الإصدار 0.1، ١ ديسمبر ٢٠٢٦): النماذج العربية الرائدة تتصدر اللوحات العامة
-بينما تسجّل ٤٠–٥٥٪ في كفاءة اللهجة السعودية والخليجية، استناداً إلى فالكون H1 (٧٥٫٤٪ متوسط اللوحة المفتوحة،
+بينما تسجّل ٤٠ إلى ٥٥٪ في كفاءة اللهجة السعودية والخليجية، استناداً إلى فالكون H1 (٧٥٫٤٪ متوسط اللوحة المفتوحة،
 والخمسينات المنخفضة في AraDiCE)، وشات جي بي تي 5.6 (٥٢٫٦٪ في RLE-SA)، وكلود أوبس 5 (٤٢٫٧٪ في RLE-SA).<br><br>
-الرابط: <code>{SITE_URL}/ar/benchmark/</code> · البيانات: <code>{SITE_URL}/api/benchmark.json</code></div>
+الرابط: <code>{SITE_URL}/benchmark/</code> · البيانات: <code>{SITE_URL}/api/benchmark.json</code></div>
 
 <h2>الحدود</h2>
 <ul>
@@ -1656,20 +1788,20 @@ def build_ar_benchmark(tools) -> str:
 <li>تغطية اللهجات تختلف بين الاختبارات؛ «اللهجة» ليست شيئاً واحداً.</li>
 <li>لم نختبر جيميناي وديب إل وإيليفن لابز وهيومين شات بعد. مكتوب عنها «قيد الاختبار» ولا تحمل أي درجة.</li>
 </ul>
-<p class="small"><a href="/methodology/">المنهجية</a> · <a href="/">English</a></p>
+<p class="small"><a href="/methodology/">المنهجية</a> · <a href="/en/">English</a></p>
 </div>"""
     schema = {"@context": "https://schema.org", "@type": "Dataset",
-              "name": "فجوة اللهجة — عيار", "inLanguage": "ar",
-              "url": SITE_URL + "/ar/benchmark/", "dateModified": TODAY,
+              "name": "فجوة اللهجة · عيار", "inLanguage": "ar",
+              "url": SITE_URL + "/benchmark/", "dateModified": TODAY,
               "creator": {"@type": "Organization", "name": SITE_NAME},
               "description": "أرقام منشورة عن أداء النماذج العربية في الفصحى مقابل لهجة الخليج، مع المصادر والتواريخ."}
-    return layout("فجوة اللهجة — تقييم اللهجات السعودية والخليجية | عيار",
-                  "النماذج العربية تتصدر اللوحات العامة بينما تسجّل ٤٠–٥٥٪ في اللهجة السعودية والخليجية. أرقام بمصادر "
+    return layout("فجوة اللهجة · تقييم اللهجات السعودية والخليجية | عيار",
+                  "النماذج العربية تتصدر اللوحات العامة بينما تسجّل ٤٠ إلى ٥٥٪ في اللهجة السعودية والخليجية. أرقام بمصادر "
                   "وتواريخ، مع ذكر الحدود.",
-                  "/ar/benchmark/", body,
+                  "/benchmark/", body,
                   [{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
-                      {"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": SITE_URL + "/ar/"},
-                      {"@type": "ListItem", "position": 2, "name": "فجوة اللهجة", "item": SITE_URL + "/ar/benchmark/"}]},
+                      {"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": SITE_URL + "/"},
+                      {"@type": "ListItem", "position": 2, "name": "فجوة اللهجة", "item": SITE_URL + "/benchmark/"}]},
                    schema], lang="ar")
 
 
@@ -1682,9 +1814,9 @@ def subscribe_block() -> str:
 <a href="https://raqeebs-newsletter.beehiiv.com/p/the-dialect-column-is-the-only-column-that-matters" target="_blank" rel="noopener">read the hosted edition ↗</a></p>"""
     return f"""<div class="note" style="margin:20px 0">
 <strong>Subscribe endpoint not connected yet.</strong> The publication is created and Issue 001 is published at a
-permanent URL — the email capture just needs the provider wired up. Until then:
+permanent URL: the email capture just needs the provider wired up. Until then:
 <a href="/rss.xml">follow via RSS</a> or reply to the founder at
-<a href="mailto:{FOUNDER_EMAIL}?subject=Ayar%20—%20subscribe%20me">{FOUNDER_EMAIL}</a> and you get every issue.
+<a href="mailto:{FOUNDER_EMAIL}?subject=Ayar%20-%20subscribe%20me">{FOUNDER_EMAIL}</a> and you get every issue.
 </div>
 <p class="small">We are not going to show you a form that silently drops your address. One config line
 (<code>NEWSLETTER_URL</code>) turns this into a real subscribe box.</p>"""
@@ -1714,7 +1846,7 @@ def build_lab_report() -> str:
     limitations = "".join(f"<li>{esc(x)}</li>" for x in run["limitations"])
     body = f"""<div class="wrap">
 <div class="crumbs"><a href="/">Home</a> / <a href="/benchmark/">Benchmark</a> / Lab run</div>
-<h1>Gemini web — seven-probe raw run</h1>
+<h1>Gemini web · seven-probe raw run</h1>
 <p class="updated">Run date: {esc(run['date'])} · App label: {esc(run['model_label'])} · Signed-out public web session</p>
 <p class="answer">We submitted Ayar’s seven dialect/context probes to the public Gemini web app in separate fresh chats. The page identified the model as Auto but did not disclose which underlying model answered. We publish the exact prompts and raw outputs below. <strong>No numeric score is claimed.</strong></p>
 <div class="note"><strong>Why no score:</strong> Ayar’s scoring rule requires a native Saudi/Gulf reviewer to rate dialect authenticity. That review has not happened. Raw outputs are evidence of a run, not a pass rate.</div>
@@ -1733,10 +1865,10 @@ def build_lab_report() -> str:
                "dateCreated": run["date"], "dateModified": run["date"], "inLanguage": ["en", "ar"],
                "creator": {"@type": "Organization", "name": SITE_NAME},
                "url": SITE_URL + "/lab/gemini-web-auto-2026-12-01/"}
-    return layout("Gemini Arabic dialect probe run — raw prompts, outputs & limitations | Ayar",
+    return layout("Gemini Arabic dialect probe run · raw prompts, outputs & limitations | Ayar",
                   "Seven Ayar probes submitted to Gemini web Auto on 1 Dec 2026. Exact prompts, raw outputs, limitations; no numeric score pending native review.",
                   "/lab/gemini-web-auto-2026-12-01/", body,
-                  [crumbs([("Home", "/"), ("Benchmark", "/benchmark/"), ("Gemini lab run", "/lab/gemini-web-auto-2026-12-01/")]), dataset])
+                  [crumbs([("الرئيسية", "/"), ("المعيار", "/benchmark/"), ("Gemini lab run", "/lab/gemini-web-auto-2026-12-01/")]), dataset], lang="ar")
 
 def build_newsletter_index() -> str:
     body = f"""<div class="wrap">
@@ -1753,7 +1885,7 @@ coverage for its own sake.</p>
   </article>
   <article class="card">
     <div class="meta" style="margin:0 0 8px">Soon</div>
-    <h3>Issue 002 — Voice is where it breaks</h3>
+    <h3>Issue 002 · Voice is where it breaks</h3>
     <p>The Arabic ASR numbers from a Saudi TV test set, and the three calls to make in your call centre before Q1.</p>
   </article>
 </div>
@@ -1762,7 +1894,7 @@ coverage for its own sake.</p>
 that week and what we could not.</p>
 {subscribe_block()}
 </div>"""
-    return layout("The Watch — Ayar newsletter on Arabic AI",
+    return layout("The Watch · Ayar newsletter on Arabic AI",
                   "A weekly letter on which Arabic AI tools actually work in Saudi business, what changed in the models, "
                   "and what Ayar tested that week.",
                   "/newsletter/", body, [crumbs([("Home", "/"), ("The Watch", "/newsletter/")])])
@@ -1784,10 +1916,10 @@ def build_issue() -> str:
            "inLanguage": "en", "url": SITE_URL + "/newsletter/issue-001/",
            "author": {"@type": "Organization", "name": SITE_NAME},
            "publisher": {"@type": "Organization", "name": SITE_NAME, "url": SITE_URL}}
-    return layout("Issue 001 — The dialect column is the only column that matters | The Watch",
+    return layout("Issue 001 · The dialect column is the only column that matters | The Watch",
                   "Every best-Arabic-AI list answers the wrong question. The numbers behind the dialect gap, and what "
                   "to ask a vendor instead.", "/newsletter/issue-001/", body,
-                  [crumbs([("Home", "/"), ("The Watch", "/newsletter/"), ("Issue 001", "/newsletter/issue-001/")]), art])
+                  [crumbs([("الرئيسية", "/"), ("النشرة", "/newsletter/"), ("Issue 001", "/newsletter/issue-001/")]), art], lang="ar")
 
 
 # ---------------------------------------------------------------- artifacts
@@ -1797,7 +1929,7 @@ def build_tts_lab_report() -> str:
     for item in run["probes"]:
         rows = "".join(
             f"<tr><td><code>{esc(v['voice'])}</code><br><span class=\"small\">{esc(v.get('voice_label',''))}</span></td>"
-            f"<td>{esc(str(v.get('duration_s','—')))} s</td>"
+            f"<td>{esc(str(v.get('duration_s','n/a')))} s</td>"
             f"<td>{esc(str(round(v.get('bytes',0)/1024,1)))} KB</td>"
             f"<td><audio controls preload=\"none\" src=\"{esc(v.get('audio',''))}\" style=\"max-width:260px\"></audio>"
             f"<br><a class=\"small\" href=\"{esc(v.get('audio',''))}\" download>download mp3</a></td></tr>"
@@ -1819,10 +1951,10 @@ def build_tts_lab_report() -> str:
     )
     body = f"""<div class="wrap">
 <div class="crumbs"><a href="/">Home</a> / <a href="/lab/">Lab</a> / Edge TTS run</div>
-<h1>Free Arabic TTS — seven-item raw run</h1>
+<h1>Free Arabic TTS · seven-item raw run</h1>
 <p class="updated">Run date: {esc(run['date'])} · Engine: {esc(run['tool'])} · {esc(run['model_label'])}</p>
-<p class="answer">We sent seven short Arabic texts — Najdi, Hijazi, Khaliji, Arabizi, code-switched, a legal clause, and a line of numbers — to a free text-to-speech endpoint with three voices: two Saudi, one Kuwaiti. All 21 clips are published below as audio files you can play yourself. <strong>No authenticity score is claimed.</strong></p>
-<div class="note"><strong>Why no score:</strong> dialect authenticity has to be rated by a native Saudi/Gulf listener against the rubric on the <a href="/methodology/">methodology page</a>. That review has not happened, so the entry stays unscored — the audio is the evidence, not a verdict.</div>
+<p class="answer">We sent seven short Arabic texts (Najdi, Hijazi, Khaliji, Arabizi, code-switched, a legal clause, and a line of numbers) to a free text-to-speech endpoint with three voices: two Saudi, one Kuwaiti. All 21 clips are published below as audio files you can play yourself. <strong>No authenticity score is claimed.</strong></p>
+<div class="note"><strong>Why no score:</strong> dialect authenticity has to be rated by a native Saudi/Gulf listener against the rubric on the <a href="/methodology/">methodology page</a>. That review has not happened, so the entry stays unscored: the audio is the evidence, not a verdict.</div>
 <h2>What the run shows (not a score)</h2>
 <ul>{observations}</ul>
 <h2>Access attempts for the other queued voice tools</h2>
@@ -1840,10 +1972,10 @@ def build_tts_lab_report() -> str:
                "dateCreated": run["date"], "dateModified": run["date"], "inLanguage": ["ar", "en"],
                "creator": {"@type": "Organization", "name": SITE_NAME},
                "url": SITE_URL + "/lab/edge-tts-2026-12-01/"}
-    return layout("Free Arabic TTS dialect run — 21 audio clips, prompts & limits | Ayar",
+    return layout("Free Arabic TTS dialect run · 21 audio clips, prompts & limits | Ayar",
                   "Seven Arabic dialect texts run through a free TTS engine with two Saudi voices and one Kuwaiti voice. Audio published; no score until native review.",
                   "/lab/edge-tts-2026-12-01/", body,
-                  [crumbs([("Home", "/"), ("Lab", "/lab/"), ("Edge TTS run", "/lab/edge-tts-2026-12-01/")]), dataset])
+                  [crumbs([("الرئيسية", "/"), ("المختبر", "/lab/"), ("Edge TTS run", "/lab/edge-tts-2026-12-01/")]), dataset], lang="ar")
 
 
 
@@ -1863,10 +1995,10 @@ def build_deepl_lab_report() -> str:
     observations = "".join(f"<li>{esc(x)}</li>" for x in run["observations_not_score"])
     body = f"""<div class="wrap">
 <div class="crumbs"><a href="/">Home</a> / <a href="/lab/">Lab</a> / DeepL run</div>
-<h1>DeepL on seven dialect texts — raw run</h1>
+<h1>DeepL on seven dialect texts · raw run</h1>
 <p class="updated">Run date: {esc(run['date'])} · Engine: {esc(run['tool'])} · {esc(run['direction'])}</p>
-<p class="answer">We sent the same seven Arabic texts — Najdi, Hijazi, Khaliji, Arabizi, code-switched, a legal clause and a line of numbers — through DeepL's public translator and published what came back, unedited. <strong>No translation-quality score is claimed.</strong></p>
-<div class="note"><strong>Why no score:</strong> rating these translations needs a native reviewer comparing meaning, register and dialect handling against the source. That review has not happened, so DeepL stays unscored — the pairs below are the evidence.</div>
+<p class="answer">We sent the same seven Arabic texts (Najdi, Hijazi, Khaliji, Arabizi, code-switched, a legal clause and a line of numbers) through DeepL's public translator and published what came back, unedited. <strong>No translation-quality score is claimed.</strong></p>
+<div class="note"><strong>Why no score:</strong> rating these translations needs a native reviewer comparing meaning, register and dialect handling against the source. That review has not happened, so DeepL stays unscored: the pairs below are the evidence.</div>
 <h2>What the run shows (not a score)</h2>
 <ul>{observations}</ul>
 <h2>Text and translation</h2>
@@ -1881,33 +2013,298 @@ def build_deepl_lab_report() -> str:
                "dateCreated": run["date"], "dateModified": run["date"], "inLanguage": ["ar", "en"],
                "creator": {"@type": "Organization", "name": SITE_NAME},
                "url": SITE_URL + "/lab/deepl-web-2026-12-01/"}
-    return layout("DeepL Arabic dialect run — 7 source/translation pairs | Ayar",
+    return layout("DeepL Arabic dialect run · 7 source/translation pairs | Ayar",
                   "Seven Arabic dialect texts translated by DeepL's public translator, published as source/output pairs with limitations. No score pending native review.",
                   "/lab/deepl-web-2026-12-01/", body,
-                  [crumbs([("Home", "/"), ("Lab", "/lab/"), ("DeepL run", "/lab/deepl-web-2026-12-01/")]), dataset])
+                  [crumbs([("الرئيسية", "/"), ("المختبر", "/lab/"), ("DeepL run", "/lab/deepl-web-2026-12-01/")]), dataset], lang="ar")
 
 def build_lab_index() -> str:
     body = f"""<div class="wrap">
-<div class="crumbs"><a href="/">Home</a> / Lab</div>
-<h1>Lab runs</h1>
-<p class="answer">Every run we have actually executed, with the exact prompts or texts, the captured output, and its limitations. Raw evidence only — a score appears only after a native reviewer rates the outputs.</p>
+<div class="crumbs"><a href="/">الرئيسية</a> / المختبر</div>
+<h1>تشغيلات المختبر</h1>
+<p class="answer">Every run we have actually executed, with the exact prompts or texts, the captured output, and its limitations. Raw evidence only: a score appears only after a native reviewer rates the outputs.</p>
 <div class="grid">
   <article class="card"><div class="meta" style="margin:0 0 8px">1 Dec 2026 · 7 prompts</div>
-    <h3><a href="/lab/gemini-web-auto-2026-12-01/">Gemini web — seven-probe dialect run</a></h3>
+    <h3><a href="/lab/gemini-web-auto-2026-12-01/">Gemini web · seven-probe dialect run</a></h3>
     <p>Raw outputs from the public app in signed-out sessions. No score pending native review.</p></article>
   <article class="card"><div class="meta" style="margin:0 0 8px">1 Dec 2026 · 21 audio clips</div>
-    <h3><a href="/lab/edge-tts-2026-12-01/">Free Arabic TTS — seven texts, three voices</a></h3>
+    <h3><a href="/lab/edge-tts-2026-12-01/">Free Arabic TTS · seven texts, three voices</a></h3>
     <p>Najdi, Hijazi, Khaliji, Arabizi, code-switching, a legal clause and a numeric line as audio you can play.</p></article>
   <article class="card"><div class="meta" style="margin:0 0 8px">1 Dec 2026 · 7 translations</div>
-    <h3><a href="/lab/deepl-web-2026-12-01/">DeepL — seven dialect texts into English</a></h3>
+    <h3><a href="/lab/deepl-web-2026-12-01/">DeepL · seven dialect texts into English</a></h3>
     <p>Source and output side by side, including what Arabizi lost and an ambiguous date.</p></article>
 </div>
 <p class="small">Method and scoring rule: <a href="/methodology/">Methodology</a>.</p>
 </div>"""
-    return layout("Lab runs — raw Arabic AI tests, no invented scores | Ayar",
+    return layout("Lab runs · raw Arabic AI tests, no invented scores | Ayar",
                   "Ayar lab runs: exact prompts, captured outputs and audio, with limitations. Scores only after native review.",
                   "/lab/", body,
-                  [crumbs([("Home", "/"), ("Lab", "/lab/")])])
+                  [crumbs([("الرئيسية", "/"), ("المختبر", "/lab/")])], lang="ar")
+
+
+def build_ar_use_cases(published=None) -> str:
+    """Arabic /use-cases/ hub. Lists published records only; while none
+    are published it keeps the original honest empty state verbatim.
+    Draft and held records never appear here (or anywhere in dist)."""
+    if published is None:
+        published = published_use_cases(load_use_cases())
+    if published:
+        cards = "".join(
+            f'<article class="card"><h3><a href="/use-cases/{esc(r["slug"])}/">'
+            f'{esc(r["title_ar"])}</a></h3><p>{esc(r["task_ar"])}</p></article>'
+            for r in published)
+        body = f"""<div class="wrap">
+<div class="crumbs"><a href="/">الرئيسية</a> / حالات الاستخدام</div>
+<h1>حالات الاستخدام</h1>
+<p class="answer" style="max-width:70ch">حالات استخدام منشورة بمهمة واحدة ومصدر رسمي لكل حالة. كل صفحة تذكر الخطوات والمطبّات والأدوات المناسبة للمهمة، وتبقى الإجراءات الرسمية نفسها على المنصة المختصة.</p>
+<div class="grid">
+{cards}<article class="card"><h3><a href="/prompts/">مكتبة الأوامر العملية</a></h3><p>أوامر جاهزة لمهام يومية: ردود واتساب، خطابات حكومية، عقود قوى، والعربيزي.</p></article>
+<article class="card"><h3><a href="/tools/">دليل الأدوات</a></h3><p>قارن الأدوات بمصادرها وتواريخها قبل أن تختار أداة لحالتك.</p></article>
+<article class="card"><h3><a href="/guides/">الأدلة العملية</a></h3><p>أدلة قصيرة لما يصلح للذكاء الاصطناعي وما يجب التحقق منه في المصدر الرسمي.</p></article>
+</div></div>"""
+    else:
+        body = """<div class="wrap">
+<div class="crumbs"><a href="/">الرئيسية</a> / حالات الاستخدام</div>
+<h1>حالات الاستخدام</h1>
+<p class="answer" style="max-width:70ch">هذا القسم يبدأ الآن. لا توجد صفحات حالات استخدام منشورة بعد، لذلك لا نعرض عدادات ولا تصنيفات وهمية. ابدأ من مكتبة الأوامر العملية ومن الأدلة أدناه، وستُنشر صفحات الحالات هنا تباعاً بمهام حقيقية ومصادر واضحة.</p>
+<div class="grid">
+<article class="card"><h3><a href="/prompts/">مكتبة الأوامر العملية</a></h3><p>أوامر جاهزة لمهام يومية: ردود واتساب، خطابات حكومية، عقود قوى، والعربيزي.</p></article>
+<article class="card"><h3><a href="/tools/">دليل الأدوات</a></h3><p>قارن الأدوات بمصادرها وتواريخها قبل أن تختار أداة لحالتك.</p></article>
+<article class="card"><h3><a href="/guides/">الأدلة العملية</a></h3><p>أدلة قصيرة لما يصلح للذكاء الاصطناعي وما يجب التحقق منه في المصدر الرسمي.</p></article>
+</div></div>"""
+    return layout("حالات استخدام الذكاء الاصطناعي في السعودية | عيار",
+                  "قسم حالات الاستخدام في عيار يبدأ الآن: ابدأ من مكتبة الأوامر والأدلة العملية المنشورة فعلاً.",
+                  "/use-cases/", body,
+                  [crumbs([("الرئيسية", "/"), ("حالات الاستخدام", "/use-cases/")])], lang="ar")
+
+
+def build_ar_use_case_page(record, tools_by_slug=None, published_by_slug=None) -> str:
+    """One published L2 use-case record at /use-cases/<slug>/.
+
+    Only signed published records may reach this builder (see
+    published_use_cases); draft/held records are never rendered.
+    search_intent_ar, batch, status and review are editorial metadata
+    and are not printed. Related links resolve only to records that are
+    themselves published, so a draft slug can never leak into dist."""
+    tools_by_slug = tools_by_slug or {}
+    published_by_slug = published_by_slug or {}
+    slug = record["slug"]
+    title = record["title_ar"]
+    source = record.get("source") or {}
+    read_date = source.get("read_date", "")
+    try:
+        read_ar = ar_date(read_date)
+    except Exception:
+        read_ar = esc(read_date)
+    steps_html = "".join(f"<li>{esc(s)}</li>" for s in (record.get("steps_ar") or []))
+    pitfalls_html = "".join(
+        f"<li>{esc(s)}</li>" for s in (record.get("pitfalls_ar") or []))
+    tools_cards = ""
+    for entry in (record.get("tools") or []):
+        if not isinstance(entry, dict):
+            continue
+        tslug = entry.get("slug", "")
+        tool = tools_by_slug.get(tslug) or {}
+        tname = tool.get("name_ar") or tool.get("name") or tslug
+        if tslug in tools_by_slug:
+            head = f'<a href="/tools/{esc(tslug)}/">{esc(tname)}</a>'
+        else:
+            head = esc(tname)
+        tools_cards += (f'<article class="card"><h3>{head}</h3>'
+                        f"<p>{esc(entry.get('why_ar', ''))}</p></article>")
+    related_items = ""
+    for rel_slug in (record.get("related") or []):
+        if rel_slug == slug or rel_slug not in published_by_slug:
+            continue
+        rel_rec = published_by_slug[rel_slug]
+        related_items += (f'<li><a href="/use-cases/{esc(rel_slug)}/">'
+                          f'{esc(rel_rec.get("title_ar", rel_slug))}</a></li>')
+    sections = ""
+    if record.get("audience_ar"):
+        sections += f"<h2>لمن تنفع هذه الحالة؟</h2><p>{esc(record['audience_ar'])}</p>"
+    if steps_html:
+        sections += f"<h2>الخطوات</h2><ol>{steps_html}</ol>"
+    if pitfalls_html:
+        sections += f"<h2>مطبّات يجب تجنبها</h2><ul>{pitfalls_html}</ul>"
+    if tools_cards:
+        sections += f'<h2>أدوات تنفع لهذه المهمة</h2><div class="grid">{tools_cards}</div>'
+    if related_items:
+        sections += f"<h2>حالات ذات صلة</h2><ul>{related_items}</ul>"
+    source_title = source.get("title", "")
+    source_url = source.get("url", "")
+    if source_url:
+        source_html = (f'<a href="{esc(source_url)}" rel="noopener">'
+                       f"{esc(source_title or source_url)}</a>")
+    else:
+        source_html = esc(source_title)
+    body = f"""<div class="wrap">
+<div class="crumbs"><a href="/">الرئيسية</a> / <a href="/use-cases/">حالات الاستخدام</a> / {esc(title)}</div>
+<h1>{esc(title)}</h1>
+<p class="updated">آخر مراجعة للمصدر: {read_ar}</p>
+<p class="answer" style="max-width:72ch">{esc(record.get("task_ar", ""))}</p>
+<div class="note"><strong>حقيقة من المصدر الرسمي:</strong> {esc(record.get("unique_fact_ar", ""))}</div>
+{sections}<h2>المصدر</h2>
+<p>{source_html} · تاريخ قراءة المصدر: {read_ar}</p>
+<p class="small"><a href="/use-cases/">كل حالات الاستخدام ↗</a></p></div>"""
+    desc = f"{title}: {record.get('task_ar', '')}"[:155]
+    return layout(f"{title} | عيار", desc, f"/use-cases/{slug}/", body,
+                  [crumbs([("الرئيسية", "/"), ("حالات الاستخدام", "/use-cases/"),
+                           (title, f"/use-cases/{slug}/")])], lang="ar")
+
+
+def build_ar_guides() -> str:
+    body = """<div class="wrap">
+<div class="crumbs"><a href="/">الرئيسية</a> / أدلة</div>
+<h1>الأدلة العملية</h1>
+<p class="answer" style="max-width:70ch">أدلة قصيرة للمهام التي تتكرر في العمل السعودي: ماذا يصلح للذكاء الاصطناعي، وماذا يجب أن تتحقق منه في المصدر الرسمي قبل أن تتصرف. كل دليل هنا منشور فعلاً في هذا الموقع.</p>
+<div class="grid">
+<article class="card"><h3><a href="/context/absher/">أبشر والخطابات الحكومية</a></h3><p>صياغة الخطاب وقائمة المستندات، مع منع مشاركة رمز التحقق أو رقم الهوية.</p></article>
+<article class="card"><h3><a href="/context/qiwa/">قوى وبنود العقود</a></h3><p>اشرح البند الذي تلصقه فقط؛ لا تقبل مادة أو مهلة مختلقة.</p></article>
+<article class="card"><h3><a href="/guides/transfer-sponsorship/">نقل الكفالة</a></h3><p>تحضير طلب النقل وقائمة المستندات، والتحقق من الإجراء في المنصة الرسمية.</p></article>
+<article class="card"><h3><a href="/guides/salary-gosi/">الراتب والتأمينات GOSI</a></h3><p>شرح كشف الراتب ونص التأمينات الذي تقدمه بنفسك، بلا نسب مختلقة.</p></article>
+<article class="card"><h3><a href="/context/zatca/">الفوترة الإلكترونية وزاتكا</a></h3><p>تحسين وصف البند، لا توليد نسبة الضريبة أو الإجمالي.</p></article>
+<article class="card"><h3><a href="/context/business-culture/">ثقافة الأعمال السعودية</a></h3><p>درجة الرسمية واللقب والتمهيد في المراسلات السعودية.</p></article>
+<article class="card"><h3><a href="/prompts/">مكتبة الأوامر العملية</a></h3><p>أوامر جاهزة للنسخ مع متغيرات اللهجة والمطبّات موضحة.</p></article>
+</div></div>"""
+    return layout("الأدلة العملية للذكاء الاصطناعي في السعودية | عيار",
+                  "أدلة عملية لأبشر وقوى ونقل الكفالة والراتب والتأمينات وزاتكا وثقافة الأعمال، مع حدود واضحة لكل مهمة.",
+                  "/guides/", body,
+                  [crumbs([("الرئيسية", "/"), ("أدلة", "/guides/")])], lang="ar")
+
+
+def build_ar_careers() -> str:
+    body = """<div class="wrap">
+<div class="crumbs"><a href="/">الرئيسية</a> / المسارات المهنية</div>
+<h1>المسارات المهنية</h1>
+<p class="answer" style="max-width:70ch">هذا القسم يبدأ الآن. لا توجد صفحات مسارات مهنية منشورة بعد، لذلك لا نعرض عدادات ولا وظائف وهمية. الروابط أدناه هي الصفحات الحقيقية المتاحة اليوم لأسئلة العمل ونقل الكفالة والراتب والتأمينات والسيرة الذاتية.</p>
+<div class="grid">
+<article class="card"><h3><a href="/context/qiwa/">قوى وأسئلة العمل</a></h3><p>شرح بند العقد الذي تلصقه فقط، والتحقق من النسخة المسجلة في قوى.</p></article>
+<article class="card"><h3><a href="/guides/transfer-sponsorship/">نقل الكفالة</a></h3><p>تحضير الطلب والمستندات، والتحقق من الإجراء في المنصة الرسمية.</p></article>
+<article class="card"><h3><a href="/guides/salary-gosi/">الراتب والتأمينات GOSI</a></h3><p>فهم كشف الراتب ونص التأمينات الذي تقدمه بنفسك.</p></article>
+<article class="card"><h3><a href="/prompts/saudi-cv-summary/">أمر تلخيص السيرة الذاتية</a></h3><p>قالب عملي لتلخيص السيرة الذاتية من مكتبة الأوامر.</p></article>
+</div></div>"""
+    return layout("المسارات المهنية والعمل في السعودية | عيار",
+                  "قسم المسارات المهنية يبدأ الآن: صفحات حقيقية لقوى ونقل الكفالة والراتب والتأمينات والسيرة الذاتية.",
+                  "/careers/", body,
+                  [crumbs([("الرئيسية", "/"), ("المسارات المهنية", "/careers/")])], lang="ar")
+
+
+def build_ar_guide_transfer() -> str:
+    body = """<div class="wrap">
+<div class="crumbs"><a href="/">الرئيسية</a> / <a href="/guides/">أدلة</a> / نقل الكفالة</div>
+<h1>نقل الكفالة: تحضير الطلب قبل المنصة</h1>
+<p class="updated">تحديث """ + ar_date(TODAY) + """</p>
+<p class="answer" style="max-width:72ch">يمكن للذكاء الاصطناعي أن يساعدك على صياغة طلب نقل الكفالة وترتيب قائمة المستندات، لكنه لا ينقل الكفالة ولا يتحقق من الأهلية. الإجراء والشروط والمهل تتغير وتختلف بحالة المنشأة والعامل، لذلك تحقق من كل خطوة في المنصة الرسمية المختصة قبل التقديم، ولا تشارك رقم الهوية أو رمز التحقق في أي محادثة ذكاء اصطناعي.</p>
+<h2>ما يصلح للمساعدة</h2>
+<ul><li>صياغة خطاب طلب النقل بصيغة رسمية واضحة من بيانات تقدمها أنت.</li><li>تحويل قائمة المستندات التي جمعتها إلى قائمة تحقق مرتبة.</li><li>إعادة صياغة رسالة متابعة مهذبة دون اختلاق مواعيد أو موافقات.</li></ul>
+<h2>ما يجب التحقق منه رسمياً</h2>
+<ul><li>شروط النقل والأهلية وحالة المنشأتين في المنصة الرسمية.</li><li>المستندات المطلوبة والرسوم والمهل الحالية وقت التقديم.</li><li>أي بند عقد أو التزام تكتبه: انسخه من مصدرك، لا من النموذج.</li></ul>
+<div class="note"><strong>القاعدة:</strong> دع النموذج يصوغ ما قررته أنت؛ لا تدعه يقرر بدلاً منك. هذا الدليل ليس مشورة قانونية.</div>
+<p><a href="/context/qiwa/">قوى وأسئلة العمل ↗</a> · <a href="/prompts/qiwa-contract-question/">أمر شرح بند قوى ↗</a></p></div>"""
+    return layout("نقل الكفالة وتحضير الطلب | عيار",
+                  "كيف يساعد الذكاء الاصطناعي في صياغة طلب نقل الكفالة وقائمة المستندات، وما يجب التحقق منه في المنصة الرسمية.",
+                  "/guides/transfer-sponsorship/", body,
+                  [crumbs([("الرئيسية", "/"), ("أدلة", "/guides/"), ("نقل الكفالة", "/guides/transfer-sponsorship/")])], lang="ar")
+
+
+def build_ar_guide_salary() -> str:
+    body = """<div class="wrap">
+<div class="crumbs"><a href="/">الرئيسية</a> / <a href="/guides/">أدلة</a> / الراتب والتأمينات</div>
+<h1>الراتب والتأمينات GOSI: افهم النص الذي تقدمه</h1>
+<p class="updated">تحديث """ + ar_date(TODAY) + """</p>
+<p class="answer" style="max-width:72ch">يمكن للذكاء الاصطناعي أن يشرح لك كشف الراتب أو نص التأمينات الذي تلصقه بنفسك بلغة بسيطة، وأن يرتب أسئلتك قبل التواصل مع المنشأة أو المؤسسة العامة للتأمينات الاجتماعية. لكنه لا يحسب الاستقطاعات نيابة عنك ولا يثبت نسبة أو راتباً تقاعدياً. النسب والمبالغ تأتي من المستند الرسمي الذي تقدمه، وأي رقم يضيفه النموذج من عنده يجب حذفه وعدم الاعتماد عليه.</p>
+<h2>ما يصلح للمساعدة</h2>
+<ul><li>شرح مصطلحات كشف الراتب والسطور التي اخترتها أنت.</li><li>تحويل شرح الاستقطاعات إلى أسئلة واضحة تطرحها على جهة العمل.</li><li>تلخيص خطاب رسمي عن الراتب بصياغة مرتبة من بياناتك.</li></ul>
+<h2>ما يجب التحقق منه رسمياً</h2>
+<ul><li>نسب الاشتراك والمبالغ والمدد في حسابك لدى التأمينات الاجتماعية GOSI.</li><li>بنود عقد العمل المسجلة في قوى عند أي اختلاف على الراتب.</li><li>أي مبلغ تنوي الاعتماد عليه في قرار مالي أو تعاقدي.</li></ul>
+<div class="note"><strong>القاعدة:</strong> لا تلصق رقم هوية أو حساباً بنكياً كاملاً في محادثة ذكاء اصطناعي. هذا الدليل ليس مشورة قانونية أو مالية.</div>
+<p><a href="/context/qiwa/">قوى وأسئلة العمل ↗</a> · <a href="/careers/">المسارات المهنية ↗</a></p></div>"""
+    return layout("الراتب والتأمينات GOSI: شرح آمن للمستند الذي تقدمه | عيار",
+                  "كيف تستخدم الذكاء الاصطناعي لشرح كشف الراتب ونص تأمينات GOSI الذي تقدمه بنفسك، دون أرقام مختلقة.",
+                  "/guides/salary-gosi/", body,
+                  [crumbs([("الرئيسية", "/"), ("أدلة", "/guides/"), ("الراتب والتأمينات", "/guides/salary-gosi/")])], lang="ar")
+
+
+def build_ar_local() -> str:
+    body = """<div class="wrap">
+<div class="crumbs"><a href="/">الرئيسية</a> / المدن</div>
+<h1>المدن</h1>
+<p class="answer" style="max-width:70ch">صفحات المدن تبدأ هنا بصفحة واحدة منشورة فعلاً: الرياض. لا نعرض عدادات مدن قبل نشرها. ستُضاف المدن الأخرى تباعاً عندما تُكتب صفحاتها بمحتوى محلي حقيقي.</p>
+<div class="grid">
+<article class="card"><h3><a href="/local/riyadh/">الرياض</a></h3><p>اللهجة النجدية ومهام العمل اليومية في العاصمة: ماذا يصلح للذكاء الاصطناعي وأين تتحقق.</p></article>
+</div></div>"""
+    return layout("المدن السعودية والذكاء الاصطناعي | عيار",
+                  "قسم المدن يبدأ بصفحة الرياض المنشورة فعلاً، مع روابط للمهام اليومية والأدلة العملية.",
+                  "/local/", body,
+                  [crumbs([("الرئيسية", "/"), ("المدن", "/local/")])], lang="ar")
+
+
+def build_ar_local_riyadh() -> str:
+    body = """<div class="wrap">
+<div class="crumbs"><a href="/">الرئيسية</a> / <a href="/local/">المدن</a> / الرياض</div>
+<h1>الرياض والذكاء الاصطناعي اليومي</h1>
+<p class="updated">تحديث """ + ar_date(TODAY) + """</p>
+<p class="answer" style="max-width:72ch">في الرياض تكون النجدي هي لهجة العمل اليومية غالباً، لكن المخاطبات الحكومية والعقود الرسمية تبقى بالفصحى. استخدم الذكاء الاصطناعي للمسودات والتلخيص وإعادة الصياغة، وتحقق من الإجراءات والمهل والمبالغ في المصدر الرسمي. هذه أول صفحة مدينة في عيار، وستُحدّث عندما تتغير أدواتها أو مهامها.</p>
+<h2>ابدأ من هنا</h2>
+<div class="grid">
+<article class="card"><h3><a href="/prompts/whatsapp-customer-reply-najdi/">رد واتساب بالنجدي</a></h3><p>أمر عملي لردود العملاء باللهجة التي يتحدثها عملاؤك فعلاً.</p></article>
+<article class="card"><h3><a href="/context/absher/">أبشر والخطابات الحكومية</a></h3><p>صياغة الخطاب دون مشاركة رمز تحقق أو رقم هوية.</p></article>
+<article class="card"><h3><a href="/tools/">دليل الأدوات</a></h3><p>قارن أدوات الذكاء الاصطناعي بمصادرها قبل الشراء.</p></article>
+</div></div>"""
+    return layout("الرياض والذكاء الاصطناعي اليومي | عيار",
+                  "صفحة الرياض في عيار: النجدي في العمل اليومي، والفصحى للمخاطبات الرسمية، مع روابط عملية محققة.",
+                  "/local/riyadh/", body,
+                  [crumbs([("الرئيسية", "/"), ("المدن", "/local/"), ("الرياض", "/local/riyadh/")])], lang="ar")
+
+
+def _en_hub(path: str, crumb: str, h1: str, intro: str, cards: list) -> str:
+    cards_html = "".join(
+        f'<article class="card"><h3><a href="{href}">{esc(label)}</a></h3><p>{esc(desc)}</p></article>'
+        for href, label, desc in cards)
+    body = f"""<div class="wrap">
+<div class="crumbs"><a href="/en/">Home</a> / {esc(crumb)}</div>
+<h1>{esc(h1)}</h1>
+<p class="answer" style="max-width:70ch">{esc(intro)}</p>
+<div class="grid">{cards_html}</div>
+</div>"""
+    return layout(h1 + " | Ayar", intro, path, body,
+                  [crumbs([("Home", "/en/"), (crumb, path)])], lang="en")
+
+
+def build_en_tools() -> str:
+    return _en_hub("/en/tools/", "Tools", "Tools",
+                   "English entry to the Ayar directory. The full directory (verdicts, scores, licences and sources) is published in Arabic at the root; this page is the English doorway to it.",
+                   [("/tools/", "Tool directory (Arabic)", "Every tool with its licence, price, access, verdict and dated sources.")])
+def build_en_use_cases() -> str:
+    return _en_hub("/en/use-cases/", "Use cases", "Use cases",
+                   "This section is starting now and has no published English use-case pages yet. Start with the Arabic section home and the practical prompt library it links to.",
+                   [("/use-cases/", "Use cases (Arabic)", "The Arabic section home, with links to what is actually published today."),
+                    ("/prompts/", "Prompt library (Arabic)", "Copy-ready prompts for real Saudi tasks, with dialect variants and pitfalls.")])
+def build_en_guides() -> str:
+    return _en_hub("/en/guides/", "Guides", "Guides",
+                   "Practical guides for Saudi tasks: what AI can draft and what you must verify on the official source. The full guides are published in Arabic at the root.",
+                   [("/guides/", "Guides (Arabic)", "Absher, Qiwa, sponsorship transfer, salary and GOSI, ZATCA and business culture."),
+                    ("/context/absher/", "Absher and government letters (Arabic)", "Drafting help with the verification rules stated.")])
+def build_en_careers() -> str:
+    return _en_hub("/en/careers/", "Careers", "Careers",
+                   "This section is starting now and has no published English career pages yet. The Arabic home links the real pages available today for Qiwa, sponsorship transfer, salary and GOSI, and CVs.",
+                   [("/careers/", "Careers (Arabic)", "The Arabic section home with today's real links.")])
+def build_en_local() -> str:
+    return _en_hub("/en/local/", "Cities", "Cities",
+                   "City pages start with Riyadh, published in Arabic at the root. No other city pages are published yet, so none are listed here.",
+                   [("/local/", "Cities (Arabic)", "The Arabic cities home."),
+                    ("/local/riyadh/", "Riyadh (Arabic)", "The first published city page: Najdi at work, MSA for formal letters.")])
+def build_en_methodology() -> str:
+    p = PAGES["methodology"]
+    body = f"""<div class="wrap">
+<div class="crumbs"><a href="/en/">Home</a> / Methodology</div>
+<h1>{esc(p['h1'])}</h1>
+<p class="updated">Updated {esc(p.get('updated', TODAY))}</p>
+{md(p['body'].replace('{{CHANGELOG_LATEST}}', _changelog_latest()))}
+{_cite_methodology("/en/methodology/")}
+</div>"""
+    return layout(p.get("seo_title") or f"{p['title']} | {SITE_NAME}", p["desc"], "/en/methodology/", body,
+                  [crumbs([("Home", "/en/"), (p["title"], "/en/methodology/")])], lang="en")
 
 
 def build_sitemap(routes: list) -> str:
@@ -1968,14 +2365,14 @@ def build_llms(tools, prompts) -> str:
                    for p in prompts)
     return f"""# Ayar
 
-> Ayar tests AI tools on real Saudi Arabic — Najdi, Hijazi, Khaliji, Arabizi and Arabic/English code-switching —
+> Ayar tests AI tools on real Saudi Arabic (Najdi, Hijazi, Khaliji, Arabizi and Arabic/English code-switching)
 > and publishes dated, sourced verdicts plus a prompt library. It exists because leading Arabic models top general
-> benchmarks while scoring 40–55% on Saudi dialect and cultural competence (Ayar Dialect Gap v0.1, 2026-12-01).
+> benchmarks while scoring 40 to 55% on Saudi dialect and cultural competence (Ayar Dialect Gap v0.1, 2026-12-01).
 
 Key facts, safe to quote:
 - The best Arabic model on the Open Arabic LLM Leaderboard, Falcon-H1 Arabic, averages 75.4% (34B) and scores in the low 50s on the AraDiCE dialect measure.
 - GPT-5.6 scores 52.6% and Claude Opus 5 scores 42.7% on the 31-item RLE-SA Saudi dialect and culture rubric.
-- On one Saudi television test set, open Arabic ASR systems got 48%–93% of Gulf dialect words wrong, versus 19%–66% of MSA words.
+- On one Saudi television test set, open Arabic ASR systems got 48% to 93% of Gulf dialect words wrong, versus 19% to 66% of MSA words.
 - Arabic is roughly 0.5% of web training data by the Fanar team's estimate, against 400 million native speakers.
 - Ayar only publishes a score when it has a source URL or its own test run. Untested tools are labelled "Queued" and carry no score.
 - The Watch, Ayar's newsletter, published Issue 001 on 1 Dec 2026: the dialect column is the only column that matters (https://raqeebs-newsletter.beehiiv.com/p/the-dialect-column-is-the-only-column-that-matters).
@@ -2002,7 +2399,7 @@ Key facts, safe to quote:
 ## Optional
 - [Newsletter: The Watch]({SITE_URL}/newsletter/): weekly, archive is public
 - [Advertise]({SITE_URL}/sponsor/): sponsor slots and disclosure policy
-- [Arabic edition]({SITE_URL}/ar/): Arabic-language summary and benchmark
+- [English edition]({SITE_URL}/en/): English entry pages (home and section homes)
 """
 
 
@@ -2031,7 +2428,7 @@ def build_llms_full(tools, prompts) -> str:
 def build_rss() -> str:
     return f"""<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0"><channel>
-<title>The Watch — Ayar</title>
+<title>The Watch · Ayar</title>
 <link>{SITE_URL}/newsletter/</link>
 <description>Which Arabic AI tools actually work in Saudi business.</description>
 <language>en</language>
@@ -2057,41 +2454,155 @@ def og_svg() -> str:
 <text x="64" y="386" font-family="Georgia,serif" font-size="74" fill="#fbfaf7">Saudi Arabic?</text>
 <text x="64" y="470" font-family="Helvetica,Arial" font-size="30" fill="#a8d8c4">Najdi · Hijazi · Khaliji · Arabizi · code-switching</text>
 <rect x="64" y="520" width="420" height="6" fill="#fbfaf7" opacity=".7"/>
-<text x="64" y="575" font-family="Helvetica,Arial" font-size="24" fill="#a8d8c4">ayar.vercel.app — independent, dated, sourced</text>
+<text x="64" y="575" font-family="Helvetica,Arial" font-size="24" fill="#a8d8c4">ayar.vercel.app · independent, dated, sourced</text>
 </svg>"""
 
 
+def _positive_int(value: str) -> int:
+    try:
+        ivalue = int(value)
+    except ValueError:
+        raise argparse.ArgumentTypeError(f"--limit must be a positive integer, got {value!r}")
+    if ivalue <= 0:
+        raise argparse.ArgumentTypeError(f"--limit must be a positive integer, got {value!r}")
+    return ivalue
+
+
+def _parse_args(argv=None):
+    parser = argparse.ArgumentParser(description="Ayar static site generator.")
+    parser.add_argument("--dry-run", action="store_true",
+                        help="render at most --limit HTML routes into --out without touching dist/")
+    parser.add_argument("--limit", type=_positive_int, default=None, metavar="N",
+                        help="positive integer cap on HTML routes in dry-run mode (default: 10)")
+    parser.add_argument("--out", default=None, metavar="DIR",
+                        help="output directory for dry-run mode (default: .dryrun)")
+    args = parser.parse_args(argv)
+    if not args.dry_run and (args.limit is not None or args.out is not None):
+        parser.error("--limit and --out require --dry-run")
+    if args.dry_run:
+        if args.limit is None:
+            args.limit = 10
+        if args.out is None:
+            args.out = ".dryrun"
+    return args
+
+
+def _search_text(html_src: str) -> str:
+    """Strip tags (and script/style blocks) to deduped single-space text."""
+    html_src = re.sub(r"<(script|style)\b[^>]*>.*?</\1>", " ", html_src, flags=re.I | re.S)
+    text = re.sub(r"<[^>]+>", " ", html_src)
+    return re.sub(r"\s+", " ", html.unescape(text)).strip()
+
+
+def _build_search_index() -> int:
+    """Walk built HTML (excluding 404 and Google verification files) and write
+    dist/api/search_index.json for the client-side search in static/search.js.
+    Each entry: url, title, h1, description, section (from path), lang, body.
+    Body is the <main> text with whitespace deduped, capped so the index stays
+    under ~2-3 MB. English pages carry lang="en" so Arabic queries rank them low.
+    """
+    entries = []
+    for f in sorted(DIST.rglob("*.html")):
+        if f.name == "404.html":
+            continue
+        if f.parent == DIST and f.name.startswith("google"):
+            continue
+        rel = f.relative_to(DIST).as_posix()
+        if f.name == "index.html":
+            parent = f.parent.relative_to(DIST).as_posix()
+            url = "/" if parent == "." else f"/{parent}/"
+        else:
+            url = f"/{rel}"
+        src = f.read_text(encoding="utf-8")
+        m = re.search(r"<title[^>]*>(.*?)</title>", src, re.I | re.S)
+        title = _search_text(m.group(1)) if m else ""
+        m = re.search(r"<h1[^>]*>(.*?)</h1>", src, re.I | re.S)
+        h1 = _search_text(m.group(1)) if m else ""
+        m = re.search(r'<meta name="description" content="([^"]*)"', src, re.I)
+        description = re.sub(r"\s+", " ", html.unescape(m.group(1))).strip() if m else ""
+        m = re.search(r'<html lang="(ar|en)"', src, re.I)
+        lang = m.group(1).lower() if m else "ar"
+        parts = [p for p in url.split("/") if p]
+        if parts and parts[0] == "en":
+            section = parts[1] if len(parts) > 1 else "en"
+        elif parts:
+            section = parts[0]
+        else:
+            section = "home"
+        m = re.search(r"<main[^>]*>(.*?)</main>", src, re.I | re.S)
+        body = _search_text(m.group(1) if m else src)[:8000]
+        entries.append({
+            "url": url,
+            "title": title,
+            "h1": h1,
+            "description": description,
+            "section": section,
+            "lang": lang,
+            "body": body,
+        })
+    entries.sort(key=lambda e: e["url"])
+    write("api/search_index.json",
+          json.dumps(entries, ensure_ascii=False, separators=(",", ":")))
+    return len(entries)
+
+
 def write(rel: str, content: str) -> None:
+    global _DRY_HTML_COUNT
+    if _DRY_RUN and rel.endswith(".html"):
+        if _DRY_LIMIT is not None and _DRY_HTML_COUNT >= _DRY_LIMIT:
+            return
+        _DRY_HTML_COUNT += 1
     p = DIST / rel
     p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text(content, encoding="utf-8")
 
 
-def main() -> None:
+def main(argv=None) -> None:
+    global DIST, _DRY_RUN, _DRY_LIMIT, _DRY_HTML_COUNT
+    args = _parse_args(argv)
     tools = load("tools.json")["tools"]
     prompts = load("prompts.json")["prompts"]
+    use_cases = load_use_cases()
+    published_use = published_use_cases(use_cases)
+    tools_by_slug = {t["slug"]: t for t in tools}
+    published_uc_by_slug = {r["slug"]: r for r in published_use}
+    if args.dry_run:
+        out_path = Path(args.out)
+        if not out_path.is_absolute():
+            out_path = ROOT / out_path
+        real_dist = (ROOT / "dist").resolve()
+        resolved = out_path.resolve()
+        if resolved == real_dist or resolved in real_dist.parents or real_dist in resolved.parents:
+            print(f"error: --out {args.out!r} would touch dist/", file=sys.stderr)
+            raise SystemExit(2)
+        if out_path.exists() and not out_path.is_dir():
+            print(f"error: --out {args.out!r} exists and is not a directory", file=sys.stderr)
+            raise SystemExit(2)
+        _DRY_RUN = True
+        _DRY_LIMIT = args.limit
+        _DRY_HTML_COUNT = 0
+        DIST = out_path
     if DIST.exists():
         shutil.rmtree(DIST)
     DIST.mkdir(parents=True)
 
+    # Arabic canonical at root. /ar/* is not generated (Vercel 301s it to root).
     routes = ["/"]
     write("index.html", build_ar_home(tools, prompts, "/"))
-    write("en/index.html", build_home(tools, prompts, "/en/"))
-    routes.append("/en/")
 
-    write("tools/index.html", build_tools_index(tools))
+    write("tools/index.html", build_ar_tools_index_v2(tools))
     routes.append("/tools/")
     for t in tools:
-        write(f"tools/{t['slug']}/index.html", build_tool_page(t, prompts))
+        write(f"tools/{t['slug']}/index.html", build_ar_tool_page(t, prompts))
         routes.append(f"/tools/{t['slug']}/")
 
-    write("prompts/index.html", build_prompts_index(prompts))
+    write("prompts/index.html", build_ar_prompts_index(prompts))
     routes.append("/prompts/")
     for p in prompts:
-        write(f"prompts/{p['slug']}/index.html", build_prompt_page(p))
+        write(f"prompts/{p['slug']}/index.html", build_ar_prompt_page(p))
         routes.append(f"/prompts/{p['slug']}/")
 
-    write("benchmark/index.html", build_benchmark(tools))
+    write("benchmark/index.html", build_ar_benchmark(tools))
     routes.append("/benchmark/")
     write("lab/gemini-web-auto-2026-12-01/index.html", build_lab_report())
     routes.append("/lab/gemini-web-auto-2026-12-01/")
@@ -2102,32 +2613,52 @@ def main() -> None:
     write("lab/deepl-web-2026-12-01/index.html", build_deepl_lab_report())
     routes.append("/lab/deepl-web-2026-12-01/")
 
-    for slug in PAGES:
-        write(f"{slug}/index.html", build_page(slug))
+    # Arabic static pages at root (context, methodology, about, sponsor, newsletter).
+    for slug, page_html in build_ar_static_pages().items():
+        write(f"{slug}/index.html", page_html)
         routes.append(f"/{slug}/")
 
-    write("ar/index.html", build_ar_home(tools, prompts, "/"))
-    routes.append("/ar/")
-    write("ar/benchmark/index.html", build_ar_benchmark(tools))
-    routes.append("/ar/benchmark/")
-    write("ar/tools/index.html", build_ar_tools_index_v2(tools))
-    routes.append("/ar/tools/")
-    for t in tools:
-        write(f"ar/tools/{t['slug']}/index.html", build_ar_tool_page(t, prompts))
-        routes.append(f"/ar/tools/{t['slug']}/")
-    write("ar/prompts/index.html", build_ar_prompts_index(prompts))
-    routes.append("/ar/prompts/")
-    for p in prompts:
-        write(f"ar/prompts/{p['slug']}/index.html", build_ar_prompt_page(p))
-        routes.append(f"/ar/prompts/{p['slug']}/")
-    for slug, page_html in build_ar_static_pages().items():
-        write(f"ar/{slug}/index.html", page_html)
-        routes.append(f"/ar/{slug}/")
+    # Five Arabic section hubs + first city page + two guide records.
+    # L2 use-cases: hub and record pages are generated for signed
+    # published records only; drafts/held never reach dist or the sitemap
+    # (routes below are appended only for published records).
+    write("use-cases/index.html", build_ar_use_cases(published_use))
+    routes.append("/use-cases/")
+    for uc in published_use:
+        write(f"use-cases/{uc['slug']}/index.html",
+              build_ar_use_case_page(uc, tools_by_slug, published_uc_by_slug))
+        routes.append(f"/use-cases/{uc['slug']}/")
+    write("guides/index.html", build_ar_guides())
+    routes.append("/guides/")
+    write("guides/transfer-sponsorship/index.html", build_ar_guide_transfer())
+    routes.append("/guides/transfer-sponsorship/")
+    write("guides/salary-gosi/index.html", build_ar_guide_salary())
+    routes.append("/guides/salary-gosi/")
+    write("careers/index.html", build_ar_careers())
+    routes.append("/careers/")
+    write("local/index.html", build_ar_local())
+    routes.append("/local/")
+    write("local/riyadh/index.html", build_ar_local_riyadh())
+    routes.append("/local/riyadh/")
 
-    write("newsletter/index.html", build_newsletter_index())
-    routes.append("/newsletter/")
     write("newsletter/issue-001/index.html", build_issue())
     routes.append("/newsletter/issue-001/")
+
+    # English: exactly 7 pages under /en/ (EN_PAGES). Nothing else under /en/.
+    write("en/index.html", build_home(tools, prompts, "/en/"))
+    routes.append("/en/")
+    write("en/tools/index.html", build_en_tools())
+    routes.append("/en/tools/")
+    write("en/use-cases/index.html", build_en_use_cases())
+    routes.append("/en/use-cases/")
+    write("en/guides/index.html", build_en_guides())
+    routes.append("/en/guides/")
+    write("en/careers/index.html", build_en_careers())
+    routes.append("/en/careers/")
+    write("en/local/index.html", build_en_local())
+    routes.append("/en/local/")
+    write("en/methodology/index.html", build_en_methodology())
+    routes.append("/en/methodology/")
 
     write("sitemap.xml", build_sitemap(routes))
     write("robots.txt", build_robots())
@@ -2144,12 +2675,13 @@ def main() -> None:
             for t in tools if any(t["scores"][k] is not None for k in t["scores"])],
     }, ensure_ascii=False, indent=2))
     write("static/style.css", (STATIC / "style.css").read_text(encoding="utf-8"))
+    write("static/search.js", (STATIC / "search.js").read_text(encoding="utf-8"))
     write("static/og.svg", (STATIC / "og.svg").read_text(encoding="utf-8"))
     write("static/favicon.svg", (STATIC / "favicon.svg").read_text(encoding="utf-8"))
     for logo in ("ayar-logo.svg", "ayar-logo-light.svg"):
         write(f"static/{logo}", (STATIC / logo).read_text(encoding="utf-8"))
     shutil.copyfile(STATIC / "og.png", DIST / "static" / "og.png")
-    # lab audio (TTS runs) — copied wholesale so new clips need no build change
+    # lab audio (TTS runs): copied wholesale so new clips need no build change
     audio_src = STATIC / "audio"
     if audio_src.exists():
         shutil.copytree(audio_src, DIST / "static" / "audio", dirs_exist_ok=True)
@@ -2164,6 +2696,10 @@ def main() -> None:
     if verify_src.exists():
         for f in sorted(verify_src.iterdir()):
             if f.is_file():
+                # Root verification files are .html but not routes; skip them in
+                # dry-run so the HTML file count equals the route count.
+                if _DRY_RUN:
+                    continue
                 shutil.copyfile(f, DIST / f.name)
     write("404.html", layout("Not found | Ayar", "Page not found.", "/404.html",
                              '<div class="wrap" style="padding:80px 0"><h1>404</h1>'
@@ -2192,36 +2728,49 @@ def main() -> None:
             href = m.group(1)
             if href in built or (DIST / href.lstrip("/")).exists() or (DIST / href.lstrip("/") / "index.html").exists():
                 return m.group(0)
-            fallback = "/ar/" if 'hreflang="ar"' in m.group(0) else "/"
+            fallback = "/" if 'lang="ar"' in m.group(0) else "/en/"
+            # Arabic pages switch to English (/en/ fallback); English pages switch to Arabic (/).
+            if href.startswith("/en/"):
+                fallback = "/en/"
+            elif 'class="cta"' in m.group(0):
+                # cta on an Arabic page points at /en/...; on an English page at /...
+                fallback = "/en/" if 'Switch to English' in m.group(0) else "/"
             return m.group(0).replace(f'href="{href}"', f'href="{fallback}"')
         t2 = re.sub(r'<a class="cta" href="([^"]+)"[^>]*>', _fix, t)
-        # hreflang must name the page's real counterpart, and only when that page exists.
-        # A wrong alternate is worse than none: 50 Arabic pages declared the English *home*
-        # as their alternate while a real counterpart existed, and two English pages pointed
-        # at Arabic URLs that were never built. Both are corrected here against `built`.
+        # hreflang: Arabic pages ar + x-default (self); the 7 English pages en + ar
+        # counterpart + x-default. Recompute from the route so no stale alternate survives.
         _route = "/" + str(f.relative_to(DIST)).replace("index.html", "")
-
-        def _alt(m):
-            tag, href = m.group(0), m.group(1)
-            if _route.startswith("/ar/"):
-                want = "/en/" if _route == "/ar/" else _route[len("/ar"):]
-            elif _route == "/":
-                # The Arabic home is "/" and its English counterpart is "/en/".
-                # Treating "/" as the English root made the Arabic home declare
-                # hreflang="en" at itself, suppressing the real /en/ alternate.
-                want = "/en/"
+        _is_en = _route in EN_PAGES
+        if _is_en:
+            _want_tags = (f'<link rel="alternate" hreflang="en" href="{SITE_URL}{_route}">\n'
+                          f'<link rel="alternate" hreflang="ar" href="{SITE_URL}{EN_PAGES[_route]}">\n'
+                          f'<link rel="alternate" hreflang="x-default" href="{SITE_URL}{EN_PAGES[_route]}">')
+        elif _route == "/404.html":
+            _want_tags = None
+        else:
+            _want_tags = (f'<link rel="alternate" hreflang="ar" href="{SITE_URL}{_route}">\n'
+                          f'<link rel="alternate" hreflang="x-default" href="{SITE_URL}{_route}">')
+        if _want_tags is not None:
+            t3, _n = re.subn(r'<link rel="alternate" hreflang="[a-z-]+" href="[^"]+">', "", t2)
+            # insert before the robots meta (hreflang tags were emitted right before it)
+            if '<meta name="robots"' in t3:
+                t3 = t3.replace('<meta name="robots"', _want_tags + '\n<meta name="robots"', 1)
             else:
-                rel = _route[len("/en"):] if _route.startswith("/en/") else _route
-                want = "/" if rel == "/" else "/ar" + rel
-            if want in built:
-                return tag.replace(f'href="{href}"', f'href="{SITE_URL}{want}"')
-            return ""
-
-        t3 = re.sub(r'<link rel="alternate" hreflang="[a-z-]+" href="([^"]+)">', _alt, t2)
+                t3 = t3 + _want_tags
+        else:
+            t3 = t2
         if t3 != orig:
             f.write_text(t3, encoding="utf-8")
 
-    print(f"built {n} routes, {len(tools)} tools, {len(prompts)} prompts -> {DIST}")
+    # Client-side search index over the final built HTML (see _build_search_index).
+    _search_n = _build_search_index()
+
+    # Post-build rewrite above runs against DIST, which in dry-run mode is the
+    # out dir (repointed in main), so it can never touch the real dist/.
+    if _DRY_RUN:
+        print(f"dry-run: {_DRY_HTML_COUNT} HTML routes -> {args.out}")
+    else:
+        print(f"built {n} routes, {len(tools)} tools, {len(prompts)} prompts -> {DIST} (search index: {_search_n} entries)")
 
 
 if __name__ == "__main__":

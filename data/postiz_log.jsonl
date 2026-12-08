@@ -16,6 +16,17 @@
 {"at": "2026-12-05T04:39:05+00:00", "when": "2026-12-05T12:00:00Z", "type": "schedule", "chars": 349, "media": ["/home/euphoria/ayar/ops/brand/social/out/day-01.png"], "rows": {"linkedin": "cmx9xalo70e97o708a9ymrsxh"}, "skipped": []}
 {"at": "2026-12-05T04:46:22+00:00", "when": "2026-12-05T12:00:00Z", "type": "schedule", "chars": 164, "media": ["ops/brand/social/out/03-split-ar.png", "ops/brand/social/out/03-split-en.png"], "rows": {"x": "cmx9xjywn0fdiof07wm9ie8mf"}, "skipped": []}
 {"at": "2026-12-05T04:46:34+00:00", "when": "2026-12-05T12:00:00Z", "type": "schedule", "chars": 349, "media": ["ops/brand/social/out/03-split-ar.png", "ops/brand/social/out/03-split-en.png"], "rows": {"linkedin": "cmx9xk81l0fdoof07xa198ojw"}, "skipped": []}
+{"at": "2026-12-06T12:01:19+00:00", "when": "2026-12-06T12:30:00Z", "type": "schedule", "chars": 1126, "media": [], "rows": {"linkedin": "cmxbsj6i600bep206xge1fgty"}, "skipped": []}
+{"at": "2026-12-06T12:08:29+00:00", "when": "2026-12-06T13:00:00.000Z", "type": "schedule", "chars": 276, "media": [], "rows": {"x": "cmx54k2af07bcmp08qw8lcbqk"}, "skipped": []}
+{"at": "2026-12-06T12:08:32+00:00", "when": "2026-12-07T07:00:00.000Z", "type": "schedule", "chars": 177, "media": [], "rows": {"x": "cmxbssgji00hep307ml2eh6vg"}, "skipped": []}
+{"at": "2026-12-06T12:08:35+00:00", "when": "2026-12-07T10:00:00.000Z", "type": "schedule", "chars": 211, "media": [], "rows": {"x": "cmxbssiqz00iqp206ywthzk10"}, "skipped": []}
+{"at": "2026-12-06T12:08:38+00:00", "when": "2026-12-07T16:00:00.000Z", "type": "schedule", "chars": 184, "media": [], "rows": {"x": "cmxbsskwy00isp206jhg0u633"}, "skipped": []}
+{"at": "2026-12-06T12:08:41+00:00", "when": "2026-12-08T07:00:00.000Z", "type": "schedule", "chars": 235, "media": [], "rows": {"x": "cmxbssn2o00itp206bb423r49"}, "skipped": []}
+{"at": "2026-12-06T12:08:45+00:00", "when": "2026-12-08T10:00:00.000Z", "type": "schedule", "chars": 203, "media": [], "rows": {"x": "cmxbssqgo00i4p3070wcilxsx"}, "skipped": []}
+{"at": "2026-12-06T12:08:48+00:00", "when": "2026-12-08T13:00:00.000Z", "type": "schedule", "chars": 242, "media": [], "rows": {"x": "cmxbssssy00ixp206rlvgvksb"}, "skipped": []}
+{"at": "2026-12-06T12:08:51+00:00", "when": "2026-12-08T16:00:00.000Z", "type": "schedule", "chars": 216, "media": [], "rows": {"x": "cmxbssuzw00izp206ohxlfuhv"}, "skipped": []}
+{"at": "2026-12-06T12:08:54+00:00", "when": "2026-12-09T13:00:00.000Z", "type": "schedule", "chars": 186, "media": [], "rows": {"x": "cmxbssx6q00j0p206tn2cbkt4"}, "skipped": []}
+{"at": "2026-12-06T12:08:57+00:00", "when": "2026-12-09T16:00:00.000Z", "type": "schedule", "chars": 212, "media": [], "rows": {"x": "cmxbsszda00j1p206gm4045q4"}, "skipped": []}
 {"at": "2026-12-07T22:12:24+00:00", "when": "2026-12-08T04:00:00Z", "type": "schedule", "chars": 450, "media": ["ops/brand/social/out/01-paper-ar.png", "ops/brand/social/out/01-paper-en.png"], "rows": {"linkedin": "cmxdtsvay0akgpn08ljdj4lrc"}, "skipped": ["X (text is 450 chars, X caps at 280)"]}
 {"at": "2026-12-07T22:12:42+00:00", "when": "2026-12-08T04:00:00Z", "type": "schedule", "chars": 133, "media": ["ops/brand/social/out/01-paper-ar.png", "ops/brand/social/out/01-paper-en.png"], "rows": {"x": "cmxdtt9of0akmpn08jtu8osa1"}, "skipped": []}
 {"at": "2026-12-07T22:12:49+00:00", "when": "2026-12-09T04:00:00Z", "type": "schedule", "chars": 419, "media": ["ops/brand/social/out/02-photo-ar.png", "ops/brand/social/out/02-photo-en.png"], "rows": {"linkedin": "cmxdttet60akqpn08vr5djmui"}, "skipped": []}

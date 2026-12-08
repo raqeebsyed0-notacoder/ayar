@@ -431,10 +431,22 @@ channel; every line here cost a diagnosis once.
   readback path. Guard: cron `a4e0098d8ec6` (`scripts/postiz_guard.py`, every 6h) re-reads the
   credential, counts integrations and resyncs `.env` — failures alert Telegram, successes stay local.
 - **Publishing rule (Founder, 2026-12-03)** — posts, reels and carousels go out on **all four** channels
-  through Postiz: `python3 ops/scripts/postiz_publish.py --text "..." --media <file|url>`, which reads the
+  through Postiz: `python3 ops/scripts/postiz_publish.py --text "<...>" --media <file|url>`, which reads the
   live channels, creates one grouped post, and proves it by reading the queue back (draft by default;
   `--type schedule --when <ISO>` to publish). Articles, research, comments and learning stay on the
   bot-screen lane for X and LinkedIn. Full rule: skill `ayar-publishing-lanes`.
+- **Hashtags are mandatory (Founder, 2026-12-04, reinforced 2026-12-06: "always use hashtags on X and
+  LinkedIn — lack of hashtags decreases our reach")** — every post carries the channel set. Sets and
+  minimums live in `data/hashtags.json`: X **2–4** tags, LinkedIn **3–5**, chosen by topic
+  (`dialect`, `voice`, `benchmark`, `tools`, `prompts`, `default`). Apply them before the approval ask:
+  `python3 ops/scripts/hashtags.py --text-file <copy> --platform <x|linkedin> --topic <topic>`
+  (idempotent — leaves already-tagged copy alone). `postiz_publish.py` refuses copy below the minimum
+  with exit 3, so a zero-tag post cannot reach a channel; the gate is the enforcement, not a reminder.
+  Adding tags is mechanical and needs no new Founder approval — but the approval row must cover the
+  final string including the tags, so tag first, approve after. Audit 2026-12-06: 16 posts had already
+  published with no tags (14 X, 2 LinkedIn) before this gate existed; the 10 queued X rows were
+  rebuilt tagged the same day (create tagged copy at the same publish time, verify, delete the old row —
+  Postiz has no `posts:update`).
 - **Reddit** — comments work (two landed 2026-12-02). Standalone posts are gated by design: the account
   must be 7+ days old and 25+ karma, so the "draft … (not posted)" lines in the log are the gate, not a bug.
 - **Newsletter** — issue 001 is live at `/newsletter/issue-001/`. The email send is pending a Beehiiv draft.

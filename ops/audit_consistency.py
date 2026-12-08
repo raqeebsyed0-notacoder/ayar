@@ -27,7 +27,21 @@ def fail(msg):
 AR_DIGITS = str.maketrans("٠١٢٣٤٥٦٧٨٩", "0123456789")
 # Search-engine verification files are plain text with an .html name, not pages.
 pages = sorted(p for p in DIST.rglob("*.html") if not p.name.startswith("google"))
-is_ar = lambda p: "/ar/" in str(p) or pathlib.Path(p).parent.name == "ar" or pathlib.Path(p).name == "index.html" and pathlib.Path(p).parent == DIST
+EN_PAGES = {
+    "/en/": "/", "/en/tools/": "/tools/", "/en/use-cases/": "/use-cases/",
+    "/en/guides/": "/guides/", "/en/careers/": "/careers/",
+    "/en/local/": "/local/", "/en/methodology/": "/methodology/",
+}
+
+
+def _route_of(p) -> str:
+    return "/" + str(pathlib.Path(p).relative_to(DIST)).replace("index.html", "")
+
+
+def is_ar(p) -> bool:
+    # Arabic is canonical at root; English is only the 7 pages under /en/.
+    r = _route_of(p)
+    return r != "/404.html" and not r.startswith("/en/")
 
 
 def num(s):
@@ -210,36 +224,74 @@ for name, why in hdr_bad[:6]:
     print("   ", name, why)
     fail(f"{name}: {why}")
 
-# ---------------------------------------------------------------- 10. hreflang points at the real counterpart
-# A wrong alternate is worse than none: it tells a crawler this page's other-language
-# version is somewhere it is not, so the pair never resolves. Each emitted hreflang must
-# name this page's own counterpart, and that counterpart must exist in the build.
+# ---------------------------------------------------------------- 10. hreflang under Arabic-at-root
+# Arabic pages: ar (self) + x-default (self) only, no English alternate.
+# The 7 English pages: en (self) + ar (Arabic counterpart) + x-default (counterpart).
 built_routes = set()
 for _p in DIST.rglob("*.html"):
     built_routes.add("/" + str(_p.relative_to(DIST)).replace("index.html", ""))
 alt_bad, alt_checked = [], 0
 for p in pages:
     t = p.read_text(encoding="utf-8", errors="ignore")
-    route = "/" + str(p.relative_to(DIST)).replace("index.html", "")
-    for m in re.finditer(r'<link rel="alternate" hreflang="([a-z-]+)" href="([^"]+)">', t):
-        href = m.group(2).replace(SITE_URL, "")
-        if route.startswith("/ar/"):
-            want = "/en/" if route == "/ar/" else route[len("/ar"):]
-        elif route == "/":
-            # The Arabic home is "/" and its English counterpart is "/en/".
-            want = "/en/"
-        else:
-            rel = route[len("/en"):] if route.startswith("/en/") else route
-            want = "/" if rel == "/" else "/ar" + rel
-        alt_checked += 1
-        if href.rstrip("/") != want.rstrip("/"):
-            alt_bad.append((route, f"alternate {href} is not this page's counterpart {want}"))
-        elif want not in built_routes:
-            alt_bad.append((route, f"alternate {href} does not exist in the build"))
-print(f"{'PASS' if not alt_bad else 'FAIL'}  hreflang names the real counterpart on {alt_checked - len(alt_bad)}/{alt_checked} tags")
+    route = _route_of(p)
+    if route == "/404.html":
+        continue
+    tags = {m.group(1): m.group(2).replace(SITE_URL, "")
+            for m in re.finditer(r'<link rel="alternate" hreflang="([a-z-]+)" href="([^"]+)">', t)}
+    alt_checked += len(tags)
+    if route in EN_PAGES:
+        want = {"en": route.rstrip("/"), "ar": EN_PAGES[route].rstrip("/") or "/",
+                "x-default": EN_PAGES[route].rstrip("/") or "/"}
+        # "/" rstrip is "" -> normalise both sides by stripping trailing slash.
+        norm = {k: (v.rstrip("/") or "/") for k, v in tags.items()}
+        want_n = {k: (v.rstrip("/") or "/") for k, v in want.items()}
+        if norm != want_n:
+            alt_bad.append((route, f"hreflang {norm} != expected {want_n}"))
+        if EN_PAGES[route] not in built_routes and route not in built_routes:
+            alt_bad.append((route, "Arabic counterpart does not exist in the build"))
+    else:
+        if set(tags) != {"ar", "x-default"}:
+            alt_bad.append((route, f"hreflang keys {sorted(tags)} != [ar, x-default] (no English alternate allowed)"))
+        for k, href in tags.items():
+            if (href.rstrip("/") or "/") != (route.rstrip("/") or "/"):
+                alt_bad.append((route, f"hreflang {k} -> {href} is not self {route}"))
+print(f"{'PASS' if not alt_bad else 'FAIL'}  hreflang follows Arabic-at-root rules on {alt_checked - len(alt_bad)}/{alt_checked} tags")
 for name, why in alt_bad[:8]:
     print("   ", name, why)
     fail(f"{name}: {why}")
+
+# ---------------------------------------------------------------- 11. L1 architecture: hubs, nav, job block, English set
+en_routes = sorted(r for r in built_routes if r.startswith("/en/"))
+if en_routes != sorted(EN_PAGES):
+    fail(f"English set {en_routes} != expected {sorted(EN_PAGES)}")
+else:
+    print(f"PASS  English set is exactly the 7 pages {en_routes}")
+if any(r == "/ar/" or r.startswith("/ar/") for r in built_routes):
+    fail("dist still contains /ar/ pages")
+else:
+    print("PASS  no /ar/ pages in dist")
+for hub in ("/tools/", "/use-cases/", "/guides/", "/careers/", "/local/"):
+    hp = DIST / hub.lstrip("/") / "index.html"
+    if not hp.exists():
+        fail(f"hub {hub} missing")
+    elif 'class="crumbs"' not in hp.read_text(encoding="utf-8"):
+        fail(f"hub {hub} has no breadcrumbs")
+print("PASS  five Arabic hubs exist with breadcrumbs")
+_nav = re.search(r'<nav class="main">(.*?)</nav>', ar_home, re.S)
+_nav_labels = re.findall(r"<a [^>]*>([^<]+)</a>", _nav.group(1)) if _nav else []
+for want_label in ("أدوات", "حالات الاستخدام", "أدلة", "المسارات المهنية", "المدن"):
+    if want_label not in _nav_labels:
+        fail(f"Arabic nav label {want_label!r} missing from {_nav_labels}")
+if _nav_labels[:5] != ["أدوات", "حالات الاستخدام", "أدلة", "المسارات المهنية", "المدن"]:
+    fail(f"Arabic nav first five labels out of order: {_nav_labels[:5]}")
+else:
+    print("PASS  Arabic nav labels in order")
+if "ابدأ من مهمتك" not in ar_home:
+    fail("Arabic home job block ابدأ من مهمتك missing")
+for href in ("/context/absher/", "/context/qiwa/", "/guides/transfer-sponsorship/", "/guides/salary-gosi/", "/local/riyadh/"):
+    if f'href="{href}"' not in ar_home:
+        fail(f"job block link {href} missing on Arabic home")
+print("PASS  job block present with its five links")
 
 print(f"\n== {len(fails)} failures ==")
 for f in fails[:30]:

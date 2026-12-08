@@ -1,0 +1,5 @@
+{
+  "month": "2026-12",
+  "entries": [],
+  "note": "Manual ledger from provider billing until wired; do not fabricate spend. Ceiling $100/month, alert $80 (plan v7). Entries: {date, item, usd}."
+}

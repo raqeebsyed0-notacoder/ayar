@@ -16,3 +16,19 @@
 ## Operations rule
 
 Before each daily post, check `postiz integrations:list` and `postiz posts:list`; never duplicate an already covered date. Keep the final text within X's 280-character limit, include a relevant Ayar page, avoid unverified comparisons and legal advice, and verify the created post by reading the queue back. If access or verification fails, report the blocker rather than claiming a post was scheduled.
+
+## 2026-12-06 — 11:30 job added no post (day already covered)
+
+- Postiz `posts:list` for 2026-12-06 (UTC window) returns three X rows on integration `cmx4kvpl701y0n507h22ua4gp`:
+  - `cmx99okjf009jof07id506tm4` — **PUBLISHED** 07:00Z (10:00 Riyadh), 261 chars, https://twitter.com/zombie_1810/status/2129471239508914522 — "AI can parse, not replace official sources…"
+  - `cmx54k1rp07bbmp08v7lb7wnt` — QUEUE 10:00Z (13:00 Riyadh) — "Voice is where the Arabic gap is loudest…"
+  - `cmx54k2af07bcmp08qw8lcbqk` — QUEUE 13:00Z (16:00 Riyadh) — "Most 'the Arabic sounds wrong' complaints…"
+- The 11:30 job therefore published nothing: the 10:00 Riyadh daily slot had already gone live, and a fourth top-level post would break the 2/day cap recorded in `ops/reports/2026-12-02-x-botscreen.md`.
+- The published row was added to `data/x.json` (the same gap the 2026-12-02 report flagged: posting paths other than this job do not write that file).
+
+## 2026-12-07 — 11:30 job added no post (day already covered)
+
+- 7 Dec is Thread 3. Its root went out at 07:00Z (10:00 Riyadh): `cmxcvd6g30r0go607kw2jb375`, state **PUBLISHED**, 177 chars, https://twitter.com/zombie_1810/status/2129833464664867310
+- Three more X top-level rows are queued today (10:00Z, 13:00Z, 16:00Z = 13:00, 16:00, 19:00 Riyadh): `cmxcvd7gd0r0ho6077ki4kpqt` (211), `cmxcvd8eq0r0jo607olfchbfa` (215), `cmxcvd9ec0r0lo607zi0prte0` (184). The day's one-post minimum was already met and the 2/day cap in `ops/reports/2026-12-02-x-botscreen.md` was already exceeded by the queue, so this run published nothing rather than add a fifth top-level post.
+- The published root was written into `data/x.json` with its real readback text, id and state.
+

@@ -1,0 +1,20 @@
+[
+  {
+    "candidate": "طلب الإدخال (case entry request — commercial case filing)",
+    "platform": "MOJ / Najiz",
+    "failed_check": "source_unopenable",
+    "reason": "The catalogued service URL returned the ministry's 'الصفحة غير موجودة 404' page on both direct fetch and a real browser, so no service fact could be read; the commercial-case filing task was instead covered by 'صحيفة دعوى'."
+  },
+  {
+    "candidate": "تنفيذ الاستقطاع (wage/garnishment execution)",
+    "platform": "MOJ / Najiz",
+    "failed_check": "source_unopenable",
+    "reason": "The service page loaded without any extractable description, steps, conditions or fee data, so no concrete fact could be paraphrased; the record was dropped rather than estimated."
+  },
+  {
+    "candidate": "تنفيذ صك/شيك (cheque execution)",
+    "platform": "MOJ / Najiz",
+    "failed_check": "source_unopenable",
+    "reason": "No Najiz/MOJ e-service in the 154-item catalogue matches cheque execution; the nearest execution services (execution-status enquiry) were used instead, and no unopened URL was substituted."
+  }
+]

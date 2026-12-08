@@ -1,0 +1,11 @@
+{
+  "events": [
+    {
+      "ts": "2026-12-06T15:28:47.702027Z",
+      "event": "page_view",
+      "section": "tools",
+      "path": "/tools/",
+      "source": "local_test"
+    }
+  ]
+}

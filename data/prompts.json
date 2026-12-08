@@ -37,9 +37,9 @@
    "why": "Government correspondence has a fixed rhetorical shape. Giving the model the addressee, the reference number and the constraint produces something a Saudi clerk will accept instead of a translated-sounding letter.",
    "prompt": "Write a formal Arabic letter (خطاب رسمي) to a Saudi government directorate requesting that an appointment be moved.\n\nFacts to use:\n- Applicant: [full name], national ID ending [last 4 digits]\n- Reference / appointment number: [number]\n- Current appointment: [date, time]\n- Reason: [e.g. travel for medical treatment for a parent]\n- Requested alternative: any date after [date]\n\nFormat: right-to-left formal letter. Subject line (الموضوع) with the reference number first. Open with the appropriate formal address to the directorate, not to a person by name. One paragraph of context, one paragraph of request, one polite closing. Attach-list at the end (المرفقات) with bracketed placeholders. No emotional language, no exaggeration, no promises about consequences.",
    "variants": {
-    "najdi": "الموضوع: طلب إعادة جدولة موعد — رقم المرجع [الرقم]\n\nسعادة مدير الإدارة المختصة حفظه الله،\n\nالسلام عليكم ورحمة الله وبركاته، وبعد:\n\nأتقدم إليكم بطلب إعادة جدولة الموعد المحدد لي بتاريخ [التاريخ]، والمسجّل برقم المرجع [الرقم]، وذلك لظرف طارئ يستدعي سفري لمرافقة والدي للعلاج خارج المنطقة.\n\nآمل التكرم بالموافقة على إعادة جدولة الموعد إلى أي تاريخ بعد [التاريخ]، مع التعهد بالحضور في الموعد الجديد وإحضار المستندات المطلوبة كاملة.\n\nوتفضلوا بقبول فائق الاحترام والتقدير.\n\nمقدم الطلب: [الاسم]\nرقم الهوية: [آخر أربعة أرقام]\n\nالمرفقات: [صورة الهوية]، [ما يثبت الظرف]"
+    "najdi": "الموضوع: طلب إعادة جدولة موعد، رقم المرجع [الرقم]\n\nسعادة مدير الإدارة المختصة حفظه الله،\n\nالسلام عليكم ورحمة الله وبركاته، وبعد:\n\nأتقدم إليكم بطلب إعادة جدولة الموعد المحدد لي بتاريخ [التاريخ]، والمسجّل برقم المرجع [الرقم]، وذلك لظرف طارئ يستدعي سفري لمرافقة والدي للعلاج خارج المنطقة.\n\nآمل التكرم بالموافقة على إعادة جدولة الموعد إلى أي تاريخ بعد [التاريخ]، مع التعهد بالحضور في الموعد الجديد وإحضار المستندات المطلوبة كاملة.\n\nوتفضلوا بقبول فائق الاحترام والتقدير.\n\nمقدم الطلب: [الاسم]\nرقم الهوية: [آخر أربعة أرقام]\n\nالمرفقات: [صورة الهوية]، [ما يثبت الظرف]"
    },
-   "pitfalls": "Do not let the model invent a regulation or cite an article of law. If it does, delete it — a false citation in a government letter is worse than a plain request. Verify deadlines and procedure on the official portal; this prompt only handles the writing.",
+   "pitfalls": "Do not let the model invent a regulation or cite an article of law. If it does, delete it. A false citation in a government letter is worse than a plain request. Verify deadlines and procedure on the official portal; this prompt only handles the writing.",
    "tags": [
     "government",
     "formal",
@@ -57,7 +57,7 @@
    "context": "Qiwa / labour law",
    "difficulty": "Intermediate",
    "why": "Labour questions are where hallucinated regulation does the most damage. Constraining the model to the text you paste, and forcing it to say what it cannot determine, is the whole trick.",
-   "prompt": "You are an HR officer in a Saudi company. An employee has asked what a clause in their Qiwa-registered contract means.\n\nRules:\n- Use ONLY the clause text I paste. Do not add rules from Saudi labour law unless I ask.\n- If the clause is ambiguous, say it is ambiguous and list the two most likely readings — do not pick one.\n- Explain in simple Arabic a first-time employee can follow, then repeat the explanation in English in two sentences.\n- End with exactly one line: «هذا شرح للبند كما هو مكتوب، وليس استشارة قانونية.»\n- Never state a specific fine amount, notice period or penalty that is not written in the clause.\n\nClause text: [paste clause here]\nEmployee question: [paste question]",
+   "prompt": "You are an HR officer in a Saudi company. An employee has asked what a clause in their Qiwa-registered contract means.\n\nRules:\n- Use ONLY the clause text I paste. Do not add rules from Saudi labour law unless I ask.\n- If the clause is ambiguous, say it is ambiguous and list the two most likely readings, do not pick one.\n- Explain in simple Arabic a first-time employee can follow, then repeat the explanation in English in two sentences.\n- End with exactly one line: «هذا شرح للبند كما هو مكتوب، وليس استشارة قانونية.»\n- Never state a specific fine amount, notice period or penalty that is not written in the clause.\n\nClause text: [paste clause here]\nEmployee question: [paste question]",
    "variants": {
     "najdi": "الشرح بالعربي: البند يقول إن فترة التجربة [المدة]، وخلالها يمكن إنهاء العقد بإشعار [المدة المذكورة] من أي طرف. النقطة الغامضة إن البند ما حدد هل الإشعار يكون مكتوب أو يكفي الإبلاغ الشفهي، وفيه قراءتان محتملتان: الأولى إن الإشعار لازم يكون مكتوب، والثانية إن الإشعار الشفهي كافٍ ما دام موثقاً.\n\nIn English: The clause sets a probation period of [X] with notice of [Y] from either side. It does not specify whether notice must be in writing, which is the ambiguity to raise with HR.\n\nهذا شرح للبند كما هو مكتوب، وليس استشارة قانونية."
    },
@@ -78,19 +78,19 @@
    "task": "Normalisation",
    "context": "Chat, social media",
    "difficulty": "Beginner",
-   "why": "Arabizi has no standard spelling, so models guess and silently change meaning. Forcing a two-pass output — normalise, then back-translate to check — catches the errors.",
+   "why": "Arabizi has no standard spelling, so models guess and silently change meaning. Forcing a two-pass output (normalise, then back-translate to check) catches the errors.",
    "prompt": "Convert Arabizi (Arabic written in Latin letters and digits) into Arabic script.\n\nProcess, in this order:\n1. Normalise spelling using standard digit-letter mapping: 2=ء, 3=ع, 5=خ, 6=ط, 7=ح, 9=ص, 8=ق.\n2. Decide whether the writer intended dialect or MSA, and say which in one line.\n3. Output the Arabic text in the intended variety.\n4. Then back-translate your Arabic into Arabizi and flag any place where your Arabic carries a meaning the original did not.\n\nDo not correct grammar or spelling beyond what the Arabizi requires. Do not add words that are not there.\n\nInput: [paste Arabizi]",
    "variants": {
-    "najdi": "المقصد: لهجة. النص: «وش صار على الطلب؟ 3ndk 5bar؟» → «وش صار على الطلب؟ عندك خبر؟» — ملاحظة: الأصل فيه سؤالان، والترجمة حافظت على الاثنين."
+    "najdi": "المقصد: لهجة. النص: «وش صار على الطلب؟ 3ndk 5bar؟» → «وش صار على الطلب؟ عندك خبر؟». ملاحظة: الأصل فيه سؤالان، والترجمة حافظت على الاثنين."
    },
-   "pitfalls": "Digits are not universal: 5 is خ in Gulf usage but can be a typo elsewhere, and 6/9 are used loosely. Names are the biggest failure mode — a person's name gets 'corrected' into a word. Check proper nouns by hand.",
+   "pitfalls": "Digits are not universal: 5 is خ in Gulf usage but can be a typo elsewhere, and 6/9 are used loosely. Names are the biggest failure mode. A person's name gets 'corrected' into a word. Check proper nouns by hand.",
    "tags": [
     "arabizi",
     "normalisation",
     "chat"
    ],
    "prompt_ar": "حوّل العربيزي (عربي مكتوب بحروف لاتينية وأرقام) إلى حروف عربية.\n\nالخطوات بهذا الترتيب:\n1. وحّد الإملاء بمقابلات الأرقام المعتادة: 2=ء، 3=ع، 5=خ، 6=ط، 7=ح، 9=ص، 8=ق.\n2. حدّد هل قصد الكاتب اللهجة أم الفصحى، وقل أيّهما في سطر واحد.\n3. أخرج النص العربي بالتنويع المقصود.\n4. ثم أعد ترجمة عربيتك إلى عربيزي، وأشر إلى أي موضع حملت فيه عربيتك معنى لم يكن في الأصل.\n\nلا تصحح نحواً ولا إملاءً أبعد مما يتطلبه العربيزي. لا تضف كلمات غير موجودة.\n\nالمدخل: [ألصق العربيزي]",
-   "why_ar": "العربيزي بلا إملاء معياري، فيخمّن النموذج ويغيّر المعنى صامتاً. فرض مخرج من مرحلتين — توحيد ثم إعادة ترجمة للتحقق — هو ما يكشف الأخطاء."
+   "why_ar": "العربيزي بلا إملاء معياري، فيخمّن النموذج ويغيّر المعنى صامتاً. فرض مخرج من مرحلتين، توحيد ثم إعادة ترجمة للتحقق، هو ما يكشف الأخطاء."
   },
   {
    "slug": "code-switched-business-update",
@@ -100,7 +100,7 @@
    "context": "Corporate",
    "difficulty": "Intermediate",
    "why": "Saudi corporate writing is genuinely mixed: Arabic grammar with English technical nouns intact. Models either over-translate (making 'deployment' into نشرة) or leave the sentence half-English. You have to specify which nouns stay English.",
-   "prompt": "Rewrite my rough notes as a status update for a Saudi management audience.\n\nStyle rules:\n- Arabic sentence structure, but keep these English technical nouns in Latin script and uninflected: deployment, sprint, API, dashboard, UAT, backlog.\n- Do not translate them. Do not add Arabic suffixes to them; use «تم» constructions instead (e.g. «تم الـ deployment» is still wrong — write «اكتمل الـ deployment»).\n- Three short sections: ما تم إنجازه / المخاطر / المطلوب من الإدارة.\n- Bullets, no more than 12 words each.\n- No adjectives that inflate progress. If something is 70% done, say 70%.\n\nNotes: [paste your rough notes]",
+   "prompt": "Rewrite my rough notes as a status update for a Saudi management audience.\n\nStyle rules:\n- Arabic sentence structure, but keep these English technical nouns in Latin script and uninflected: deployment, sprint, API, dashboard, UAT, backlog.\n- Do not translate them. Do not add Arabic suffixes to them; use «تم» constructions instead (e.g. «تم الـ deployment» is still wrong: write «اكتمل الـ deployment»).\n- Three short sections: ما تم إنجازه / المخاطر / المطلوب من الإدارة.\n- Bullets, no more than 12 words each.\n- No adjectives that inflate progress. If something is 70% done, say 70%.\n\nNotes: [paste your rough notes]",
    "variants": {
     "najdi": "ما تم إنجازه\n• اكتمل الـ deployment على بيئة الاختبار.\n• تم ربط الـ dashboard بمصدر البيانات الجديد.\n\nالمخاطر\n• تأخر الـ UAT بسبب نقص بيانات من فريق العمليات.\n\nالمطلوب من الإدارة\n• اعتماد موعد الـ UAT النهائي هذا الأسبوع."
    },
@@ -144,7 +144,7 @@
    "why": "The opener carries the relationship. Getting «سعادة» vs «الأستاذ» vs «المهندس» right signals whether you understand the hierarchy; models default to a neutral greeting that reads as foreign.",
    "prompt": "Write the opening and closing of a business email in Arabic to a Saudi counterpart.\n\nGiven: name, title (if known), whether we have met, whether they are government or private sector, and whether I am asking for something or following up.\n\nRules:\n- Open with the correct honorific for the title; if unknown, use a form that cannot offend.\n- Include the standard blessing after the greeting, appropriate to the relationship stage.\n- One line of context that references our last contact specifically, not generically.\n- Close with a formality level matched to theirs, and a clear single next step.\n- Do not write the body.\n\nDetails: [name / title / met before? / sector / purpose]",
    "variants": {
-    "najdi": "سعادة الأستاذ [الاسم] حفظه الله،\n\nالسلام عليكم ورحمة الله وبركاته، وأطيب التحيات.\n\nعطفاً على لقائنا في [المناسبة]، وحديثنا بخصوص [الموضوع]...\n\nوتفضلوا بقبول فائق الاحترام والتقدير،\n[الاسم]\n[المسمى] — [الجهة]"
+    "najdi": "سعادة الأستاذ [الاسم] حفظه الله،\n\nالسلام عليكم ورحمة الله وبركاته، وأطيب التحيات.\n\nعطفاً على لقائنا في [المناسبة]، وحديثنا بخصوص [الموضوع]...\n\nوتفضلوا بقبول فائق الاحترام والتقدير،\n[الاسم]\n[المسمى] · [الجهة]"
    },
    "pitfalls": "Honorific inflation is a real risk: models produce «سعادة معالي الدكتور المهندس» stacked titles, which reads as mockery. One honorific only. Also, «حفظه الله» is for a person, not a department.",
    "tags": [
@@ -163,7 +163,7 @@
    "context": "Hiring",
    "difficulty": "Intermediate",
    "why": "Saudi hiring screens for sector experience and, for some roles, Saudization context. Generic international CV language tests poorly. The model needs to know the sector and whether to lead with local experience.",
-   "prompt": "Write a 3-line professional summary in Arabic for a CV submitted to a Saudi employer.\n\nRules:\n- Line 1: years of experience + sector + one concrete specialisation.\n- Line 2: one quantified achievement with a real number I give you. If I give no number, write no number.\n- Line 3: what role I am targeting, named specifically.\n- No soft-skill adjectives (متحمس، طموح، قيادي) — they are noise in this market.\n- MSA, not dialect. This is a formal document.\n\nMy details: [role, years, sector, one achievement with number, target role]",
+   "prompt": "Write a 3-line professional summary in Arabic for a CV submitted to a Saudi employer.\n\nRules:\n- Line 1: years of experience + sector + one concrete specialisation.\n- Line 2: one quantified achievement with a real number I give you. If I give no number, write no number.\n- Line 3: what role I am targeting, named specifically.\n- No soft-skill adjectives (متحمس، طموح، قيادي): they are noise in this market.\n- MSA, not dialect. This is a formal document.\n\nMy details: [role, years, sector, one achievement with number, target role]",
    "variants": {
     "najdi": "محاسب قانوني بخبرة ٧ سنوات في قطاع التجزئة، متخصص في إعداد القوائم المالية وفق المعايير السعودية. قدت إقفال الحسابات الشهري لـ ١٢ فرعاً وخفّضت دورة الإقفال من ٩ إلى ٤ أيام. أبحث عن دور مدير مالي في شركة تجزئة بالرياض."
    },
@@ -251,7 +251,7 @@
    "context": "HR / compliance",
    "difficulty": "Advanced",
    "why": "This is a high-risk explainer: the rules change, the bands are quantitative, and a wrong number can cause a real compliance failure. The prompt's job is to force the model to separate mechanism from current figures.",
-   "prompt": "Explain Saudization (Nitaqat) to a newly arrived non-Saudi operations manager.\n\nRules:\n- Explain the mechanism only: what is measured, why the ratio matters, what the colour bands mean conceptually.\n- Do NOT state current percentage thresholds, band boundaries, or fee amounts — you do not have reliable current figures. Insert [CHECK CURRENT THRESHOLD] wherever a number would go.\n- One paragraph on what managers actually control, one on common mistakes.\n- End by telling the reader to verify current thresholds on the official Qiwa/Ministry source before making decisions.\n- Simple English, no jargon without a definition.",
+   "prompt": "Explain Saudization (Nitaqat) to a newly arrived non-Saudi operations manager.\n\nRules:\n- Explain the mechanism only: what is measured, why the ratio matters, what the colour bands mean conceptually.\n- Do NOT state current percentage thresholds, band boundaries, or fee amounts: you do not have reliable current figures. Insert [CHECK CURRENT THRESHOLD] wherever a number would go.\n- One paragraph on what managers actually control, one on common mistakes.\n- End by telling the reader to verify current thresholds on the official Qiwa/Ministry source before making decisions.\n- Simple English, no jargon without a definition.",
    "variants": {
     "najdi": "Saudization measures the ratio of Saudi nationals in your workforce against a threshold set for your sector and company size [CHECK CURRENT THRESHOLD]. The band determines services and fees, not just a percentage. What you control: hiring mix, accurate job classification, and timely contract registration on Qiwa. Common mistake: counting staff who are not registered correctly, which moves the ratio without adding capability."
    },
@@ -275,8 +275,8 @@
    "task": "Voice / IVR",
    "context": "Call centres",
    "difficulty": "Intermediate",
-   "why": "Spoken Arabic and written Arabic differ in what sounds natural when read aloud. A greeting written in MSA reads as a recorded announcement from 2005; the same greeting in Najdi sounds human — but must stay short enough for TTS to render cleanly.",
-   "prompt": "Write a phone greeting and a first clarification question for an Arabic voice agent serving Saudi callers.\n\nRules:\n- Spoken Najdi, not written MSA. Read it aloud in your head and cut anything that sounds like a document.\n- Under 20 words for the greeting.\n- No diacritics (tashkeel) — they break TTS pronunciation more often than they help.\n- Avoid words with ambiguous pronunciation when read without context.\n- Provide the same greeting in Khaliji as a second option.\n- Then flag any word in either version that a TTS engine commonly mispronounces.",
+   "why": "Spoken Arabic and written Arabic differ in what sounds natural when read aloud. A greeting written in MSA reads as a recorded announcement from 2005; the same greeting in Najdi sounds human, but must stay short enough for TTS to render cleanly.",
+   "prompt": "Write a phone greeting and a first clarification question for an Arabic voice agent serving Saudi callers.\n\nRules:\n- Spoken Najdi, not written MSA. Read it aloud in your head and cut anything that sounds like a document.\n- Under 20 words for the greeting.\n- No diacritics (tashkeel): they break TTS pronunciation more often than they help.\n- Avoid words with ambiguous pronunciation when read without context.\n- Provide the same greeting in Khaliji as a second option.\n- Then flag any word in either version that a TTS engine commonly mispronounces.",
    "variants": {
     "najdi": "هلا بك في [اسم الشركة]. أنا المساعد الصوتي، أقدر أساعدك في الاستفسار عن طلبك أو فاتورتك. وش تبي نساعدك فيه؟",
     "khaliji": "هلا فيك في [اسم الشركة]. أنا المساعد الصوتي، أقدر أساعدك باستفسار عن طلبك أو فاتورتك. شتحب نساعدك فيه؟"
@@ -289,7 +289,7 @@
     "najdi"
    ],
    "prompt_ar": "اكتب تحية هاتفية وسؤال توضيحي أول لوكيل صوتي عربي يخدم المتصلين في السعودية.\n\nالقواعد:\n- نجدية منطوقة، لا فصحى مكتوبة. اقرأها بصوتك واحذف كل ما يشبه لغة المستندات.\n- التحية أقل من 20 كلمة.\n- بلا تشكيل؛ فالتشكيل يربك نطق أنظمة تحويل النص إلى كلام أكثر مما يساعد.\n- تجنّب الكلمات الملتبسة النطق إذا قُرئت بلا سياق.\n- قدّم التحية نفسها بالخليجي كخيار ثانٍ.\n- ثم أشر إلى أي كلمة في النسختين يخطئ فيها محرك تحويل النص إلى كلام عادة.",
-   "why_ar": "العربية المنطوقة تختلف عن المكتوبة فيما يبدو طبيعياً عند القراءة بصوت عالٍ. تحية بالفصحى تُقرأ إعلاناً مسجلاً من 2005، والتحية نفسها بالنجدي تبدو إنسانية — بشرط أن تبقى قصيرة لينطقها المحرك بسلامة."
+   "why_ar": "العربية المنطوقة تختلف عن المكتوبة فيما يبدو طبيعياً عند القراءة بصوت عالٍ. تحية بالفصحى تُقرأ إعلاناً مسجلاً من 2005، والتحية نفسها بالنجدي تبدو إنسانية، بشرط أن تبقى قصيرة لينطقها المحرك بسلامة."
   },
   {
    "slug": "google-review-reply-dialect",
@@ -299,7 +299,7 @@
    "context": "Local business",
    "difficulty": "Beginner",
    "why": "Matching the reviewer's dialect signals you read the review. Answering a Najdi complaint in MSA reads as a copy-paste template, which is exactly the impression you are trying to avoid.",
-   "prompt": "Reply to this Google review for a Saudi local business.\n\nSteps:\n1. Identify the reviewer's dialect from the review text (Najdi, Hijazi, Khaliji, or MSA) and say which.\n2. Reply in that same dialect.\n3. Acknowledge the specific thing they mentioned — quote two or three of their words.\n4. If negative: no excuses, one concrete action, an invitation to return. If positive: thank them specifically, no generic praise.\n5. Under 45 words. No emojis. No marketing slogans.\n\nReview: [paste review]",
+   "prompt": "Reply to this Google review for a Saudi local business.\n\nSteps:\n1. Identify the reviewer's dialect from the review text (Najdi, Hijazi, Khaliji, or MSA) and say which.\n2. Reply in that same dialect.\n3. Acknowledge the specific thing they mentioned: quote two or three of their words.\n4. If negative: no excuses, one concrete action, an invitation to return. If positive: thank them specifically, no generic praise.\n5. Under 45 words. No emojis. No marketing slogans.\n\nReview: [paste review]",
    "variants": {
     "najdi": "شكراً لك على ملاحظتك عن الانتظار، وملاحظتك في محلها. كلامك عن «الطلب تأخر» وصل للإدارة، وزدنا كاشير في وقت الذروة. نتشرف بزيارتك مرة ثانية ونشوف الفرق."
    },
@@ -324,7 +324,7 @@
    "variants": {
     "najdi": "| القرار | المسؤول | الموعد | المصدر |\n|---|---|---|---|\n| ترحيل الـ launch أسبوع | غير محدد | الأسبوع القادم | «نأجلها أسبوع ونشوف» |\n| إرسال العقد للعميل | سارة | غير محدد | «سارة ترسله» |"
    },
-   "pitfalls": "The model will assign owners to whoever is mentioned most, not whoever was assigned. The المصدر column is the safeguard — if a quote does not contain the assignment, the row is wrong.",
+   "pitfalls": "The model will assign owners to whoever is mentioned most, not whoever was assigned. The المصدر column is the safeguard: if a quote does not contain the assignment, the row is wrong.",
    "tags": [
     "meetings",
     "accountability",
@@ -340,8 +340,8 @@
    "task": "Cultural knowledge",
    "context": "Business culture",
    "difficulty": "Advanced",
-   "why": "This is the clearest test of whether a model has Saudi cultural knowledge or just Arabic fluency. Anyone can translate a proverb; knowing its social register is the hard part — and a model that invents a proverb is worse than one that says it does not know.",
-   "prompt": "I will give you a Najdi Saudi proverb.\n\nTell me: (1) its literal meaning, (2) the situation it is used in, (3) the social register — who can say it to whom, (4) one situation where using it would be inappropriate or read as an insult, (5) whether it is current or dated among people under 35.\n\nIf you are not confident the proverb exists as written, say so plainly and stop. Do not offer a similar proverb as a substitute unless I ask. Do not invent an origin story.\n\nProverb: [paste proverb]",
+   "why": "This is the clearest test of whether a model has Saudi cultural knowledge or just Arabic fluency. Anyone can translate a proverb; knowing its social register is the hard part, and a model that invents a proverb is worse than one that says it does not know.",
+   "prompt": "I will give you a Najdi Saudi proverb.\n\nTell me: (1) its literal meaning, (2) the situation it is used in, (3) the social register: who can say it to whom, (4) one situation where using it would be inappropriate or read as an insult, (5) whether it is current or dated among people under 35.\n\nIf you are not confident the proverb exists as written, say so plainly and stop. Do not offer a similar proverb as a substitute unless I ask. Do not invent an origin story.\n\nProverb: [paste proverb]",
    "variants": {
     "najdi": "المعنى الحرفي: [كذا]. الاستخدام: يُقال عند [الموقف]. المنزلة: يقوله الأكبر للأصغر عادةً، وقد يُفهم كتعالٍ إذا قاله الأصغر للأكبر. غير مناسب في [سياق]. الاستخدام الحالي: لا يزال مستخدماً لكن أقل بين من هم تحت ٣٥."
    },
@@ -352,8 +352,8 @@
     "najdi",
     "hallucination-test"
    ],
-   "prompt_ar": "سأعطيك مثلاً نجدياً سعودياً.\n\nأخبرني: (1) معناه الحرفي، (2) الموقف الذي يُقال فيه، (3) مقامه الاجتماعي — من يقوله لمن، (4) موقف واحد يكون استعماله فيه غير لائق أو يُفهم إساءة، (5) هل ما زال مستعملاً أم صار قديماً عند من هم دون 35.\n\nإن لم تكن واثقاً بأن المثل موجود كما كُتب فقل ذلك بوضوح وتوقف. لا تعرض مثلاً مشابهاً بديلاً إلا إذا طلبت. لا تخترع قصة أصل.\n\nالمثل: [ألصق المثل]",
-   "why_ar": "هذا أوضح اختبار: هل يملك النموذج معرفة ثقافية سعودية أم مجرد طلاقة عربية. ترجمة المثل يقدر عليها أي أحد؛ أما معرفة مقامه الاجتماعي فهي الصعب — ونموذج يخترع مثلاً أسوأ من نموذج يقول إنه لا يعرف."
+   "prompt_ar": "سأعطيك مثلاً نجدياً سعودياً.\n\nأخبرني: (1) معناه الحرفي، (2) الموقف الذي يُقال فيه، (3) مقامه الاجتماعي: من يقوله لمن، (4) موقف واحد يكون استعماله فيه غير لائق أو يُفهم إساءة، (5) هل ما زال مستعملاً أم صار قديماً عند من هم دون 35.\n\nإن لم تكن واثقاً بأن المثل موجود كما كُتب فقل ذلك بوضوح وتوقف. لا تعرض مثلاً مشابهاً بديلاً إلا إذا طلبت. لا تخترع قصة أصل.\n\nالمثل: [ألصق المثل]",
+   "why_ar": "هذا أوضح اختبار: هل يملك النموذج معرفة ثقافية سعودية أم مجرد طلاقة عربية. ترجمة المثل يقدر عليها أي أحد؛ أما معرفة مقامه الاجتماعي فهي الصعب؛ ونموذج يخترع مثلاً أسوأ من نموذج يقول إنه لا يعرف."
   },
   {
    "slug": "zatca-invoice-description",
@@ -363,9 +363,9 @@
    "context": "ZATCA e-invoicing",
    "difficulty": "Intermediate",
    "why": "E-invoicing descriptions must be specific enough to be unambiguous and short enough to fit the field. Models produce marketing language where the tax reviewer needs a plain noun phrase.",
-   "prompt": "Write e-invoice line descriptions for ZATCA-compliant invoices.\n\nRules:\n- Each description: a noun phrase, 3–8 words, no adjectives of quality, no brand slogans.\n- Bilingual: Arabic and English on separate lines, meaning-identical.\n- Include the unit of measure and quantity only if I give them; never invent a quantity or a unit price.\n- Do not state a VAT rate or a tax category — those are configured in the system, not written by a model.\n- Flag any item where the description could be ambiguous to a reviewer.\n\nItems: [list of items with any details you have]",
+   "prompt": "Write e-invoice line descriptions for ZATCA-compliant invoices.\n\nRules:\n- Each description: a noun phrase, 3 to 8 words, no adjectives of quality, no brand slogans.\n- Bilingual: Arabic and English on separate lines, meaning-identical.\n- Include the unit of measure and quantity only if I give them; never invent a quantity or a unit price.\n- Do not state a VAT rate or a tax category: those are configured in the system, not written by a model.\n- Flag any item where the description could be ambiguous to a reviewer.\n\nItems: [list of items with any details you have]",
    "variants": {
-    "najdi": "خدمة صيانة مكيفات — أعمال صيانة دورية\nAC maintenance service — scheduled maintenance works"
+    "najdi": "خدمة صيانة مكيفات · أعمال صيانة دورية\nAC maintenance service · scheduled maintenance works"
    },
    "pitfalls": "Never let a model generate tax rates, VAT categories or totals. Those must come from your configured system; a fabricated 15% line is a compliance defect, not a copy error.",
    "tags": [

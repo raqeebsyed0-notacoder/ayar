@@ -1,0 +1,80 @@
+[
+  {
+    "candidate": "Saudi Business Center — company-name reservation",
+    "platform": "Saudi Business Center",
+    "failed_check": "source_unopenable",
+    "reason": "business.sa returns only a JavaScript shell (navigation, no service or FAQ content) and presents an invalid TLS certificate in this environment, so no official page content could be opened and read; candidate not built."
+  },
+  {
+    "candidate": "Saudi Business Center — commercial registration renewal",
+    "platform": "Saudi Business Center",
+    "failed_check": "source_unopenable",
+    "reason": "Same unopenable business.sa shell; no official page content read, so no unique_fact could be sourced."
+  },
+  {
+    "candidate": "Saudi Business Center — commercial registration amendment",
+    "platform": "Saudi Business Center",
+    "failed_check": "source_unopenable",
+    "reason": "Same unopenable business.sa shell; no official page content read, so no unique_fact could be sourced."
+  },
+  {
+    "candidate": "Saudi Business Center — business activity change",
+    "platform": "Saudi Business Center",
+    "failed_check": "source_unopenable",
+    "reason": "Same unopenable business.sa shell; no official page content read, so no unique_fact could be sourced."
+  },
+  {
+    "candidate": "Saudi Business Center — shareholder update",
+    "platform": "Saudi Business Center",
+    "failed_check": "source_unopenable",
+    "reason": "Same unopenable business.sa shell; no official page content read, so no unique_fact could be sourced."
+  },
+  {
+    "candidate": "Muqeem — exit/re-entry visa validity check (vv.muqeem.sa)",
+    "platform": "Muqeem",
+    "failed_check": "source_unopenable",
+    "reason": "Host blocked as a private/internal address and the portal rendered no text; the muqeem.sa homepage was opened and used instead for the employer passport-transaction records."
+  },
+  {
+    "candidate": "Absher — traffic violation inquiry and payment preparation",
+    "platform": "Absher",
+    "failed_check": "source_unopenable",
+    "reason": "The opened Absher Traffic guide does not state a violation-inquiry or payment service, and the dedicated inquiry page was not opened with readable content; no unique_fact could be sourced, so the record was not built."
+  },
+  {
+    "candidate": "naql-operating-card-issuance-prep-ai",
+    "platform": "Naqel / Transport (TGA)",
+    "failed_check": "one_task",
+    "reason": "Deleted in Repair 2026-12-06: its unique_fact shares the single TGA homepage catalogue blurb with the retained driver-card record (similarity 0.78), so one homepage cannot support a second distinct task."
+  },
+  {
+    "candidate": "naql-electronic-transport-certificate-prep-ai",
+    "platform": "Naqel / Transport (TGA)",
+    "failed_check": "one_task",
+    "reason": "Deleted in Repair 2026-12-06: its unique_fact shares the single TGA homepage catalogue blurb with the retained driver-card record (similarity 0.61), so one homepage cannot support a third distinct task."
+  },
+  {
+    "candidate": "momah-commercial-licence-renewal-amendment-ai",
+    "platform": "MOMAH / Balady",
+    "failed_check": "unique_fact",
+    "reason": "Deleted in Repair 2026-12-06: it quoted the same MOMAH renewal sentence as the retained renewal-types record (similarity 0.60), a duplicate fact rather than a distinct rule."
+  },
+  {
+    "candidate": "absher-traffic-request-status-check-ai",
+    "platform": "Absher",
+    "failed_check": "unique_fact",
+    "reason": "Deleted in Repair 2026-12-06 (QA pass): third record on the Absher Traffic-Services guide; its fact («تقديم طلب للمرور مع إمكانية الاستعلام عن الطلب») states no category, condition or eligibility — the vaguest blurb of the three. Kept absher-traffic-branch-appointment-prep-ai and absher-vehicle-plate-replacement-prep-ai (damaged/lost/distinctive plate categories); replaced by spl-national-address-limits-prep-ai from Saudi Post | SPL."
+  },
+  {
+    "candidate": "absher-national-id-validity-check-prep-ai",
+    "platform": "Absher",
+    "failed_check": "unique_fact",
+    "reason": "Deleted in Repair 2026-12-06 (QA pass): third record on the Absher Civil-Affairs-Services guide; its fact («التحقق إلكترونياً من صلاحية الهوية الوطنية») states no method, condition or delivery rule — the weakest blurb of the three. Kept absher-family-register-update-prep-ai (national-address delivery) and absher-national-id-renewal-face-recognition-prep-ai (face recognition); replaced by momah-occupancy-certificate-prep-ai from MOMAH/Balady."
+  },
+  {
+    "candidate": "muqeem-exit-reentry-batch-prep-ai",
+    "platform": "Muqeem",
+    "failed_check": "unique_fact",
+    "reason": "Deleted in Repair 2026-12-06 (QA pass): unique_fact_ar was identical (similarity 1.00) to the published batch-01 record muqeem-passport-transactions-queue-ai — a duplicate of a live page resting on the general Muqeem platform description. Replaced by muqeem-exit-reentry-extension-points-prep-ai anchored to the specific 450-point/90-SAR extension fee on the Muqeem packages page opened 2026-12-06."
+  }
+]

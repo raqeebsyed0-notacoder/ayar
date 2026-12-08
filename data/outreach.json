@@ -1354,5 +1354,35 @@
     "thread_id": null,
     "sent_at": "2026-12-05T04:33:34Z",
     "ok": true
+  },
+  {
+    "from": "raqeeb@euphoriaexperiences.com",
+    "to": [
+      "raqeeb@euphoriaexperiences.com"
+    ],
+    "cc": null,
+    "subject": "Ayar - L0 test edition [TEST]",
+    "chars": 2718,
+    "status": 250,
+    "provider": "proton-smtp",
+    "message_id": "<179657200928.8558.17409145706805582407@euphoriaexperiences.com>",
+    "thread_id": null,
+    "sent_at": "2026-12-06T15:46:51Z",
+    "ok": true
+  },
+  {
+    "from": "raqeeb@euphoriaexperiences.com",
+    "to": [
+      "esra.sehweil@hyperpay.com"
+    ],
+    "cc": null,
+    "subject": "HyperPay: a question on Najdi accuracy",
+    "chars": 1318,
+    "status": 250,
+    "provider": "proton",
+    "message_id": "<179670260132.655983.7881578283071602855@euphoriaexperiences.com>",
+    "thread_id": null,
+    "sent_at": "2026-12-08T04:03:26Z",
+    "ok": true
   }
 ]
