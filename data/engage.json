@@ -1,0 +1,43 @@
+{
+ "comments": {
+  "li:Arabic AI dialect:0": {
+   "platform": "li",
+   "at": "2026-12-07T22:58:22+00:00",
+   "day": "2026-12-08",
+   "text": "Which dialect did you test in, and did the model get the same result in writing and in speech?",
+   "ok": true,
+   "query": "Arabic AI dialect",
+   "index": 0
+  },
+  "li:Arabic AI dialect:1": {
+   "platform": "li",
+   "at": "2026-12-08T00:00:02+00:00",
+   "day": "2026-12-08",
+   "text": "Which dialect did you test in, and did the model get the same result in writing and in speech?",
+   "ok": true,
+   "query": "Arabic AI dialect",
+   "index": 1
+  },
+  "li:Arabic AI dialect:2": {
+   "platform": "li",
+   "at": "2026-12-08T01:00:02+00:00",
+   "day": "2026-12-08",
+   "text": "Which dialect did you test in, and did the model get the same result in writing and in speech?",
+   "ok": false,
+   "query": "Arabic AI dialect",
+   "index": 2
+  },
+  "li:Arabic LLM benchmark:0": {
+   "platform": "li",
+   "at": "2026-12-08T01:00:02+00:00",
+   "day": "2026-12-08",
+   "text": "Which dialect did you test in, and did the model get the same result in writing and in speech?",
+   "ok": true,
+   "query": "Arabic LLM benchmark",
+   "index": 0
+  }
+ },
+ "replies": {},
+ "followups": {},
+ "queries": {}
+}

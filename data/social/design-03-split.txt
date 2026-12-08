@@ -1,0 +1,9 @@
+عميلك يكتب نجدي. اللوحة تقيس فصحى.
+نفس النموذج، نتيجة مختلفة بحسب من يسأل: الفصحى في اللوحة، واللهجة في المحادثة.
+سؤال واحد يكشف الفرق: أي لهجة ستجرّبها بعد؟
+#ArabicNLP #SaudiArabic
+
+Your customer writes Najdi. The board scores MSA.
+Same model, different result depending on who asks: MSA on the board, dialect in the conversation.
+One question shows the gap: which dialect will you test next?
+#ArabicNLP #SaudiArabic

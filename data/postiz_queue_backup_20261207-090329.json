@@ -1,0 +1,342 @@
+[
+ {
+  "id": "cmx99omih0fqxo006oeaxjdeu",
+  "content": "Comparing Arabic AI? Start with your task: a dialect reply, Arabizi normalization, voice transcription, or a document question. Test it with native speakers, not only a broad Arabic average. Ayar's free directory and prompts are live.\n\n#ArabicAI #PromptEngineering",
+  "publishDate": "2026-12-10T07:00:00.000Z",
+  "releaseURL": null,
+  "releaseId": null,
+  "state": "QUEUE",
+  "error": null,
+  "intervalInDays": null,
+  "group": "fafc7375-a217-4136-b8bd-2bf7aa88e315",
+  "creationMethod": "API",
+  "settings": "{\"__type\":\"x\",\"who_can_reply_post\":\"everyone\"}",
+  "tags": [],
+  "integration": {
+   "id": "cmx4kvpl701y0n507h22ua4gp",
+   "providerIdentifier": "x",
+   "name": "Raqeeb Syed",
+   "picture": "https://uploads.postiz.com/OaE1Hmo1Kk.png"
+  }
+ },
+ {
+  "id": "cmx99p3ql009tof07aec5um7m",
+  "content": "What Ayar does not do: invented scores, paid rankings, vendor-written verdicts. 21 tools indexed, 14 carrying a date and a source, 7 queued with no number because their probes are not run yet.\n\n#AIEvaluation #ArabicNLP",
+  "publishDate": "2026-12-10T16:00:00.000Z",
+  "releaseURL": null,
+  "releaseId": null,
+  "state": "QUEUE",
+  "error": null,
+  "intervalInDays": null,
+  "group": "49c4eae7-975f-427d-bd88-3babe5642be6",
+  "creationMethod": "API",
+  "settings": "{\"__type\":\"x\",\"who_can_reply_post\":\"everyone\"}",
+  "tags": [],
+  "integration": {
+   "id": "cmx4kvpl701y0n507h22ua4gp",
+   "providerIdentifier": "x",
+   "name": "Raqeeb Syed",
+   "picture": "https://uploads.postiz.com/OaE1Hmo1Kk.png"
+  }
+ },
+ {
+  "id": "cmx99p569009uof07n7y93g0z",
+  "content": "The Watch is Ayar's short newsletter: one number, one method note, one thing to change this week. No hype, no listicles.\n\n#ArabicAI #SaudiTech",
+  "publishDate": "2026-12-09T10:00:00.000Z",
+  "releaseURL": null,
+  "releaseId": null,
+  "state": "QUEUE",
+  "error": null,
+  "intervalInDays": null,
+  "group": "05362664-6493-474a-8c83-590e7555c50b",
+  "creationMethod": "API",
+  "settings": "{\"__type\":\"x\",\"who_can_reply_post\":\"everyone\"}",
+  "tags": [],
+  "integration": {
+   "id": "cmx4kvpl701y0n507h22ua4gp",
+   "providerIdentifier": "x",
+   "name": "Raqeeb Syed",
+   "picture": "https://uploads.postiz.com/OaE1Hmo1Kk.png"
+  }
+ },
+ {
+  "id": "cmx99oikg0fpunq074zmbkzs5",
+  "content": "A trustworthy AI ranking shows its method. Ayar labels tools sourced, lab-run, or queued; untested tools get no invented number. Sponsorship never changes a score. See our methodology.\n\n#ArabicNLP #AIEvaluation",
+  "publishDate": "2026-12-09T07:00:00.000Z",
+  "releaseURL": null,
+  "releaseId": null,
+  "state": "QUEUE",
+  "error": null,
+  "intervalInDays": null,
+  "group": "5fd4d3b3-ed22-4514-b1e7-13354612ea2f",
+  "creationMethod": "API",
+  "settings": "{\"__type\":\"x\",\"who_can_reply_post\":\"everyone\"}",
+  "tags": [],
+  "integration": {
+   "id": "cmx4kvpl701y0n507h22ua4gp",
+   "providerIdentifier": "x",
+   "name": "Raqeeb Syed",
+   "picture": "https://uploads.postiz.com/OaE1Hmo1Kk.png"
+  }
+ },
+ {
+  "id": "cmx99oplf0fqyo0068rn3ueom",
+  "content": "No score, badge, rank or verdict is for sale on Ayar. Sponsored placements are labelled, and they are excluded from the benchmark and from llms.txt. A ranking that can be bought is not a ranking.\n\n#AIEvaluation #LLM",
+  "publishDate": "2026-12-07T13:00:00.000Z",
+  "releaseURL": null,
+  "releaseId": null,
+  "state": "QUEUE",
+  "error": null,
+  "intervalInDays": null,
+  "group": "4ac23a08-d012-419e-9c5b-c300e16250ed",
+  "creationMethod": "API",
+  "settings": "{\"__type\":\"x\",\"who_can_reply_post\":\"everyone\"}",
+  "tags": [],
+  "integration": {
+   "id": "cmx4kvpl701y0n507h22ua4gp",
+   "providerIdentifier": "x",
+   "name": "Raqeeb Syed",
+   "picture": "https://uploads.postiz.com/OaE1Hmo1Kk.png"
+  }
+ },
+ {
+  "id": "cmx99p6mo0fr2o006rar6n1re",
+  "content": "Every score on Ayar carries a date and a source URL or a raw run. If we cannot show where a number came from, it does not get published; it goes in the queue instead.\n\n#AIEvaluation #ArabicNLP",
+  "publishDate": "2026-12-10T10:00:00.000Z",
+  "releaseURL": null,
+  "releaseId": null,
+  "state": "QUEUE",
+  "error": null,
+  "intervalInDays": null,
+  "group": "fdaa091f-b795-4b80-b2c9-0edcbc471009",
+  "creationMethod": "API",
+  "settings": "{\"__type\":\"x\",\"who_can_reply_post\":\"everyone\"}",
+  "tags": [],
+  "integration": {
+   "id": "cmx4kvpl701y0n507h22ua4gp",
+   "providerIdentifier": "x",
+   "name": "Raqeeb Syed",
+   "picture": "https://uploads.postiz.com/OaE1Hmo1Kk.png"
+  }
+ },
+ {
+  "id": "cmx99p814009vof07hvcc6adx",
+  "content": "Sponsored placements on Ayar are labelled, capped at six, and excluded from the benchmark, the JSON API and llms.txt. Money buys a position on a page, never a verdict.\n\n#ArabicAI #AIEvaluation",
+  "publishDate": "2026-12-10T13:00:00.000Z",
+  "releaseURL": null,
+  "releaseId": null,
+  "state": "QUEUE",
+  "error": null,
+  "intervalInDays": null,
+  "group": "08d7048f-51ef-48d6-9339-59912c17786f",
+  "creationMethod": "API",
+  "settings": "{\"__type\":\"x\",\"who_can_reply_post\":\"everyone\"}",
+  "tags": [],
+  "integration": {
+   "id": "cmx4kvpl701y0n507h22ua4gp",
+   "providerIdentifier": "x",
+   "name": "Raqeeb Syed",
+   "picture": "https://uploads.postiz.com/OaE1Hmo1Kk.png"
+  }
+ },
+ {
+  "id": "cmxbsskwy00isp206jhg0u633",
+  "content": "\"Queued\" means we have not tested it, so it gets no number. That is the whole rule. Three tools sit there now because their probes need credentials we do not have yet.\n\n#ArabicNLP #LLM",
+  "publishDate": "2026-12-07T16:00:00.000Z",
+  "releaseURL": null,
+  "releaseId": null,
+  "state": "QUEUE",
+  "error": null,
+  "intervalInDays": null,
+  "group": "45c3d00f-5ab0-4428-b995-32b7720166e4",
+  "creationMethod": "API",
+  "settings": "{\"__type\":\"x\",\"who_can_reply_post\":\"everyone\"}",
+  "tags": [],
+  "integration": {
+   "id": "cmx4kvpl701y0n507h22ua4gp",
+   "providerIdentifier": "x",
+   "name": "Raqeeb Syed",
+   "picture": "https://uploads.postiz.com/OaE1Hmo1Kk.png"
+  }
+ },
+ {
+  "id": "cmxbssqgo00i4p3070wcilxsx",
+  "content": "A common failure we see in Arabic outputs: ask for Hijazi, get Egyptian. Over-representation in training data shows up as dialect drift, and it is invisible if you only test MSA.\n\n#ArabicNLP #SaudiArabic",
+  "publishDate": "2026-12-08T10:00:00.000Z",
+  "releaseURL": null,
+  "releaseId": null,
+  "state": "QUEUE",
+  "error": null,
+  "intervalInDays": null,
+  "group": "c08ffd45-dc31-4541-9700-e55b57ffac21",
+  "creationMethod": "API",
+  "settings": "{\"__type\":\"x\",\"who_can_reply_post\":\"everyone\"}",
+  "tags": [],
+  "integration": {
+   "id": "cmx4kvpl701y0n507h22ua4gp",
+   "providerIdentifier": "x",
+   "name": "Raqeeb Syed",
+   "picture": "https://uploads.postiz.com/OaE1Hmo1Kk.png"
+  }
+ },
+ {
+  "id": "cmxbssiqz00iqp206ywthzk10",
+  "content": "AI can parse, not replace official sources. For Saudi employment, ZATCA, Absher and Qiwa, treat the model's answer as a draft and open the actual portal. We say the same on every tool page.\n\n#ArabicAI #SaudiTech",
+  "publishDate": "2026-12-07T10:00:00.000Z",
+  "releaseURL": null,
+  "releaseId": null,
+  "state": "QUEUE",
+  "error": null,
+  "intervalInDays": null,
+  "group": "5ec95f80-5040-4f9f-9dcf-b5fae2edaca9",
+  "creationMethod": "API",
+  "settings": "{\"__type\":\"x\",\"who_can_reply_post\":\"everyone\"}",
+  "tags": [],
+  "integration": {
+   "id": "cmx4kvpl701y0n507h22ua4gp",
+   "providerIdentifier": "x",
+   "name": "Raqeeb Syed",
+   "picture": "https://uploads.postiz.com/OaE1Hmo1Kk.png"
+  }
+ },
+ {
+  "id": "cmxbssgji00hep307ml2eh6vg",
+  "content": "1/6 Five questions that will save you from buying the wrong Arabic AI model. None of them appear in any vendor deck. All five take under a week to answer.\n\n#ArabicAI #AIinArabic",
+  "publishDate": "2026-12-07T07:00:00.000Z",
+  "releaseURL": null,
+  "releaseId": null,
+  "state": "QUEUE",
+  "error": null,
+  "intervalInDays": null,
+  "group": "590242d5-cd79-44d5-91fd-2dab436925d1",
+  "creationMethod": "API",
+  "settings": "{\"__type\":\"x\",\"who_can_reply_post\":\"everyone\"}",
+  "tags": [],
+  "integration": {
+   "id": "cmx4kvpl701y0n507h22ua4gp",
+   "providerIdentifier": "x",
+   "name": "Raqeeb Syed",
+   "picture": "https://uploads.postiz.com/OaE1Hmo1Kk.png"
+  }
+ },
+ {
+  "id": "cmxbssn2o00itp206bb423r49",
+  "content": "Code-switching isn’t a typo. Saudi teams mix Arabic and English. Tell the model the audience and channel, preserve your terms, and ask for a concise update—not a padded memo. The Gemini run is raw and unscored.\n\n#ArabicNLP #SaudiArabic",
+  "publishDate": "2026-12-08T07:00:00.000Z",
+  "releaseURL": null,
+  "releaseId": null,
+  "state": "QUEUE",
+  "error": null,
+  "intervalInDays": null,
+  "group": "41115b5b-3d34-4d64-8045-5fed4604e1a5",
+  "creationMethod": "API",
+  "settings": "{\"__type\":\"x\",\"who_can_reply_post\":\"everyone\"}",
+  "tags": [],
+  "integration": {
+   "id": "cmx4kvpl701y0n507h22ua4gp",
+   "providerIdentifier": "x",
+   "name": "Raqeeb Syed",
+   "picture": "https://uploads.postiz.com/OaE1Hmo1Kk.png"
+  }
+ },
+ {
+  "id": "cmxbssssy00ixp206rlvgvksb",
+  "content": "Agentic workflows still need a review step. The useful pattern in Gulf teams: the model drafts, a named human approves against policy, then it sends. Skip the middle step and you have automated your worst reply.\n\n#PromptEngineering #ArabicNLP",
+  "publishDate": "2026-12-08T13:00:00.000Z",
+  "releaseURL": null,
+  "releaseId": null,
+  "state": "QUEUE",
+  "error": null,
+  "intervalInDays": null,
+  "group": "84526445-a5fb-4cbe-9ffa-0e09aa241fc4",
+  "creationMethod": "API",
+  "settings": "{\"__type\":\"x\",\"who_can_reply_post\":\"everyone\"}",
+  "tags": [],
+  "integration": {
+   "id": "cmx4kvpl701y0n507h22ua4gp",
+   "providerIdentifier": "x",
+   "name": "Raqeeb Syed",
+   "picture": "https://uploads.postiz.com/OaE1Hmo1Kk.png"
+  }
+ },
+ {
+  "id": "cmxbssuzw00izp206ohxlfuhv",
+  "content": "Arabic diglossia is the whole problem in one line: Fusha is what gets written, Najdi and Hijazi and Khaliji are what gets spoken. Benchmarks measure the first. Call centres employ the second.\n\n#ArabicNLP #SaudiArabic",
+  "publishDate": "2026-12-08T16:00:00.000Z",
+  "releaseURL": null,
+  "releaseId": null,
+  "state": "QUEUE",
+  "error": null,
+  "intervalInDays": null,
+  "group": "e7fba962-2ac1-462f-ade7-e1b45a600e2d",
+  "creationMethod": "API",
+  "settings": "{\"__type\":\"x\",\"who_can_reply_post\":\"everyone\"}",
+  "tags": [],
+  "integration": {
+   "id": "cmx4kvpl701y0n507h22ua4gp",
+   "providerIdentifier": "x",
+   "name": "Raqeeb Syed",
+   "picture": "https://uploads.postiz.com/OaE1Hmo1Kk.png"
+  }
+ },
+ {
+  "id": "cmxbssx6q00j0p206tn2cbkt4",
+  "content": "17 practical prompts for Arabic-first AI — dialect-aware, Saudi context, ready to reuse: WhatsApp replies, call-centre scripts, CV review, Arabizi cleanup.\n\n#PromptEngineering #ArabicNLP",
+  "publishDate": "2026-12-09T13:00:00.000Z",
+  "releaseURL": null,
+  "releaseId": null,
+  "state": "QUEUE",
+  "error": null,
+  "intervalInDays": null,
+  "group": "6b6e9373-11e3-4fd8-bb23-7a9314300118",
+  "creationMethod": "API",
+  "settings": "{\"__type\":\"x\",\"who_can_reply_post\":\"everyone\"}",
+  "tags": [],
+  "integration": {
+   "id": "cmx4kvpl701y0n507h22ua4gp",
+   "providerIdentifier": "x",
+   "name": "Raqeeb Syed",
+   "picture": "https://uploads.postiz.com/OaE1Hmo1Kk.png"
+  }
+ },
+ {
+  "id": "cmxbsszda00j1p206gm4045q4",
+  "content": "The test that actually predicts performance: the same prompt in MSA and in the dialect your customers use, scored separately. One averaged Arabic number hides exactly the gap you are buying into.\n\n#ArabicNLP #LLM",
+  "publishDate": "2026-12-09T16:00:00.000Z",
+  "releaseURL": null,
+  "releaseId": null,
+  "state": "QUEUE",
+  "error": null,
+  "intervalInDays": null,
+  "group": "8fbbda02-d8b0-4539-b97f-ccbab4b4dbed",
+  "creationMethod": "API",
+  "settings": "{\"__type\":\"x\",\"who_can_reply_post\":\"everyone\"}",
+  "tags": [],
+  "integration": {
+   "id": "cmx4kvpl701y0n507h22ua4gp",
+   "providerIdentifier": "x",
+   "name": "Raqeeb Syed",
+   "picture": "https://uploads.postiz.com/OaE1Hmo1Kk.png"
+  }
+ },
+ {
+  "id": "cmxcv56ol0mqxr107ue87wo7e",
+  "content": "A 3-billion-parameter open model puts Saudi Najdi in its own training card.\n\nGranite 4.0 H 3B Arabic, from IBM Research and MBZUAI, names MSA plus Egyptian, Moroccan, Levantine, Saudi Najdi and Emirati Gulf. It ships Apache 2.0, so it runs on hardware you already have.\n\nFor years the only dialect claim most model cards made was \"Arabic\", and you found out what that covered after you shipped. A vendor naming Najdi tells you what the team aimed at. It does not tell you whether the model holds up on a Najdi WhatsApp complaint about a late order, which is where buyers get burned.\n\nSo the entry sits in Queued on Ayar. Queued means we have the vendor's statement and nothing of our own. It stays there until we run it on our prompt pack and can show you the output. No number is quoted from a model card.\n\nThe 3B size is what makes it worth watching. Small enough to self-host, which is the condition that matters if customer text has to stay on your own machines.\n\nSource: IBM Research model card, card dated 2026-06-30, read 6 Dec 2026. huggingface.co/ibm-research/granite-4.0-h-3b-ar\n\n#ArabicAI #SaudiDialect #OpenWeights",
+  "publishDate": "2026-12-07T06:15:00.000Z",
+  "releaseURL": null,
+  "releaseId": null,
+  "state": "QUEUE",
+  "error": null,
+  "intervalInDays": null,
+  "group": "da6a04b1-1c65-4389-8b81-0d0d2200a8d0",
+  "creationMethod": "API",
+  "settings": "{\"__type\":\"linkedin\"}",
+  "tags": [],
+  "integration": {
+   "id": "cmx6n7joi00ngpl076uckbqdg",
+   "providerIdentifier": "linkedin",
+   "name": "Ravoof Hussain Raqeeb Syed",
+   "picture": "https://uploads.postiz.com/fnbrTFSCIN.jpg"
+  }
+ }
+]

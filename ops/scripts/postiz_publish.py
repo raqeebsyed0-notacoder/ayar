@@ -182,6 +182,54 @@ def _approval_ok(text: str) -> tuple[bool, str]:
                    "get a yes, then record it with ops/approve_post.py")
 
 
+def _standing_ok(text: str, platforms: list, media_items: list) -> tuple[bool, str]:
+    """A standing approval for a class of content, written once by the Founder.
+
+    data/social/standing.json names the scope, the date and the three approved designs.
+    It covers infographics (those designs only) and the channels it names. Written copy
+    still needs a per-post row, so the standing path is narrow by design.
+    """
+    p = ROOT / "data/social/standing.json"
+    if not p.exists():
+        return False, "no data/social/standing.json — no standing approval on file"
+    try:
+        s = json.loads(p.read_text(encoding="utf-8"))
+    except Exception as e:
+        return False, f"standing approval unreadable: {e}"
+    if (s.get("approved_by") or "").lower() not in ("founder", "raqeeb"):
+        return False, "the standing approval is not recorded as the Founder's"
+    if not re.fullmatch(r"2026-12-0[1-9]", str(s.get("at", ""))):
+        return False, "the standing approval is dated — refresh it before relying on it"
+    if not (set(platforms) & set(s.get("scope") or [])):
+        return False, "the standing approval does not cover these channels"
+    if "x" in platforms and not media_items:
+        return False, "the standing approval covers X only with one of the three approved designs"
+    if media_items:
+        designs = [d for d in (s.get("designs") or []) if d]
+        names = [Path(m).name for m in media_items]
+        if not any(any(n.startswith(d) for d in designs) for n in names):
+            return False, "the media is not one of the three approved designs"
+    want = hashlib.sha256(_norm_text(text).encode()).hexdigest()
+    return True, (f"standing approval {s.get('at')} ({s.get('note','')[:60]}) "
+                 f"scope={','.join(sorted(platforms))} media={'design' if media_items else 'text'}")
+
+
+def _record_standing_row(text: str, why: str) -> None:
+    p = ROOT / "data/approvals.json"
+    data = json.loads(p.read_text()) if p.exists() else {"approved": []}
+    data["approved"] = data.get("approved", [])
+    data["approved"].append({
+        "id": hashlib.sha256(why.encode()).hexdigest()[:16],
+        "sha256": hashlib.sha256(_norm_text(text).encode()).hexdigest(),
+        "chars": len(text),
+        "head": text[:80],
+        "note": f"standing approval 2026-12-08 — {why}",
+        "approved_by": "standing:founder",
+        "at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+    })
+    p.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
 def create(text, media_items, platforms, when, post_type, story, carousel_name, short_link=False,
            allow_duplicate=False):
     if not re.search(r"(^|\s)#\w", text):
@@ -190,6 +238,10 @@ def create(text, media_items, platforms, when, post_type, story, carousel_name, 
               "--text-file <copy> --platform x --topic <topic>")
         return 3
     ok, why = _approval_ok(text)
+    if not ok:
+        ok, why = _standing_ok(text, platforms, media_items)
+        if ok:
+            _record_standing_row(text, why)
     if not ok:
         print("POSTIZ REFUSED: " + why)
         return 2

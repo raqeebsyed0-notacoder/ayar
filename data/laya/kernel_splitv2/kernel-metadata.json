@@ -1,0 +1,22 @@
+{
+ "id": "raqeebsyed/laya-splitv2-train",
+ "title": "laya-splitv2-train",
+ "code_file": "laya-splitv2-train.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": true,
+ "enable_gpu": true,
+ "enable_tpu": false,
+ "enable_internet": true,
+ "keywords": [
+  "gpu"
+ ],
+ "dataset_sources": [
+  "raqeebsyed/euphoria-laya-splitv2",
+  "raqeebsyed/euphoria-laya-rung1"
+ ],
+ "kernel_sources": [],
+ "competition_sources": [],
+ "model_sources": [],
+ "machine_shape": "NvidiaTeslaT4"
+}

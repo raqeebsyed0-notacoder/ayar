@@ -64,6 +64,28 @@
    "date": "2026-11-30",
    "hook": "A Gulf CX platform expanding on enterprise contracts runs Arabic customer conversations at scale, so dialect accuracy is the measurable risk behind the growth story and the proof its buyers will ask for.",
    "status": "new"
+  },
+  {
+   "found_at": "2026-12-08",
+   "source": "x_search",
+   "url": "https://x.com/sonsofzayed971/status/2108112339715395984",
+   "handle": "@sonsofzayed971",
+   "company": "Technology Innovation Institute (TII)",
+   "what_they_built": "Falcon-Emirati, a 7 billion parameter model launched by TII Abu Dhabi for Emirati dialect, vocabulary, expressions, proverbs and cultural context. The post reports 84.83% on a specialized Emirati dialect test (vendor figure in the post, not an Ayar measurement) and notes speech to text and Arabic OCR models launched alongside it.",
+   "date": "2026-10-08",
+   "hook": "A dialect specific model with a vendor dialect score needs an independent dialect test before buyers treat the score as comparable.",
+   "status": "new"
+  },
+  {
+   "found_at": "2026-12-08",
+   "source": "x_search",
+   "url": "https://x.com/Arab_9world/status/2117199024860406025",
+   "handle": "@Arab_9world",
+   "company": "Inception 42 (Jais)",
+   "what_they_built": "Jais 3, described in the post as an Emirati AI model able to understand diverse dialects and cultural context. The post does not name the parent company; sponsors.csv already tracks Jais under Inception 42 (Jais) with source inception42.ai/news/Jais3-Launch, and data/tools.json lists Jais 3 as queued with no score.",
+   "date": "2026-11-02",
+   "hook": "A model marketed on understanding diverse dialects is a direct candidate for a published dialect breakdown with source and date.",
+   "status": "new"
   }
  ]
 }

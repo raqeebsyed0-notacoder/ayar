@@ -162,6 +162,15 @@ def cmd_search(query: str, limit: int) -> int:
     import urllib.parse
     page.goto(f"https://x.com/search?q={urllib.parse.quote(query)}&f=live", wait_until="domcontentloaded")
     time.sleep(5)
+    if "/account/access" in page.url or "Just a moment" in page.title():
+        body = page.evaluate("document.body ? document.body.innerText.slice(0, 400) : ''")
+        ray = " ".join(body.split()).split("Ray ID:")[-1].strip().split()[0] if "Ray ID:" in body else "unknown"
+        d = load(); d.setdefault("searches", []).append(
+            {"at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "query": query, "results": 0, "blocked": f"cloudflare ray {ray}"})
+        save(d)
+        print(f"FAIL blocked by Cloudflare verification page {page.url} Ray ID: {ray}")
+        browser.close(); pw.stop()
+        return 8
     rows = page.evaluate("""(n) => [...document.querySelectorAll('article')].slice(0, n).map(a => {
         const link = a.querySelector('a[href*="/status/"]');
         const txt = (a.innerText || '').replace(/\\s+/g, ' ').slice(0, 240);

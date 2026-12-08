@@ -64,23 +64,31 @@ def day_for(today: date, start: date) -> int:
 
 def copies(entry: dict, day: int) -> tuple[str, str]:
     q = entry["question"]
-    x = f'{entry["headline"]}\n\n{entry["sub"]}\n\n{q}'
+    tags_x = "#ArabicNLP #SaudiArabic"
+    tags_li = "#ArabicNLP #SaudiArabic #AIEvaluation #DialectAI"
+    x = f'{entry["headline"]}\n\n{entry["sub"]}\n\n{q}\n\n{tags_x}'
     li = (f'{entry["headline"]}\n\n{entry["sub"]}\n\n{q}\n\n'
           f"المصدر: معيار عيار v0.1 · ١ ديسمبر ٢٠٢٦\n"
-          f"{SITE}?utm_source=linkedin&utm_medium=social&utm_campaign=dec26&utm_content=day{day:02d}")
+          f"{SITE}?utm_source=linkedin&utm_medium=social&utm_campaign=dec26&utm_content=day{day:02d}\n\n{tags_li}")
     return x, li
 
 
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--day", type=int)
+    ap.add_argument("--tomorrow", action="store_true", help="build and ask for tomorrow's day, a day ahead")
     ap.add_argument("--publish", action="store_true")
     ap.add_argument("--force-ask", action="store_true", help="re-send even if already asked today")
+    ap.add_argument("--when", help="UTC ISO time to schedule at, e.g. 2026-12-05T12:00:00Z")
     a = ap.parse_args()
 
     plan = json.loads(PLAN.read_text(encoding="utf-8"))
     start = date.fromisoformat(plan["start"])
-    day = a.day or day_for(datetime.now().date(), start)
+    today_day = day_for(datetime.now().date(), start)
+    day = a.day or (today_day + 1 if a.tomorrow else today_day)
+    if a.day and a.tomorrow:
+        print("use one of --day or --tomorrow, not both")
+        return 2
     if day < 1 or day > len(plan["days"]):
         print(f"OUTSIDE WINDOW day={day} of {len(plan['days'])}")
         return 0
@@ -105,7 +113,10 @@ def main() -> int:
         if not approved:
             print(f"REFUSED day={day} unapproved · x:{why_x} · li:{why_l}")
             return 1
-        when = (datetime.now(timezone.utc) + timedelta(hours=3)).strftime("%Y-%m-%dT%H:00:00Z")
+        when = (a.when or
+                ((datetime.now(timezone.utc) + timedelta(hours=3)).strftime("%Y-%m-%dT%H:00:00Z")
+                 if not a.tomorrow else
+                 (datetime.now(timezone.utc) + timedelta(days=1)).strftime("%Y-%m-%dT07:00:00Z")))
         for platform, f in (("x", dx), ("linkedin", dl)):
             r = subprocess.run(
                 [sys.executable, str(ROOT / "ops/scripts/postiz_publish.py"),

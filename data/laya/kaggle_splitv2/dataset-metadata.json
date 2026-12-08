@@ -1,0 +1,10 @@
+{
+  "title": "Euphoria Laya split-v2 (leak-free)",
+  "id": "raqeebsyed/euphoria-laya-splitv2",
+  "licenses": [
+    {
+      "name": "CC0-1.0"
+    }
+  ],
+  "description": "Leak-free train/heldout split (446 train / 112 heldout, zero state overlap) of the Euphoria Laya taste corpus, built by ops/laya_dedup_split.py. Replaces the contaminated euphoria-ops-taste-pairs split."
+}

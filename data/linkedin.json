@@ -50,6 +50,66 @@
       "result": "COMMENTED",
       "verified_on_profile": true,
       "note": "logged after independent readback: the submit run printed UNVERIFIED (result card renders comments collapsed); the profile comments activity shows the comment"
+    },
+    {
+      "at": "2026-12-07T22:02:52+00:00",
+      "query": "Arabic AI Saudi",
+      "index": 1,
+      "author": "Youssouf Cherif",
+      "text": "The rule result is the finding worth sitting with. If a deterministic ordering trick can match 99.73% function selection without understanding the Arabic request, selection accuracy is measuring the dataset as much as the model, and argument extraction is the harder, more honest test. That pattern shows up at Ayar in the Dialect Gap too: Falcon H1 Arabic scores 75.4% on MSA and 51.0% on a Gulf dialect measure, same model, very different task. Did AISA-ArabicFC include any requests phrased in Saudi or Gulf dialect, or were they all fusha?",
+      "via": "search",
+      "post_head": "Feed post Youssouf Cherif • 3rd+ Building AI Systems for Saudi Arabia & GCC | AI Agents • Governance • Enterprise AI 14h",
+      "result": "COMMENTED"
+    },
+    {
+      "at": "2026-12-07T22:04:18+00:00",
+      "query": "Gulf dialect AI",
+      "index": 1,
+      "author": "Abdulrhman Kamel",
+      "text": "The Bahraini detail is the part most speech demos skip. Formal Arabic transcribing cleanly proves little if the microphone moments in a clinic, a car, or a WhatsApp voice note are in dialect. At Ayar we see the same split in text: 75.4% on MSA against 51.0% on Gulf dialect for Falcon H1 Arabic, and nothing published we have found clears 60% on Gulf dialect. Which open models did you test on the Bahraini clips, and did any handle code switching to English mid sentence?",
+      "via": "search",
+      "post_head": "Feed post Abdulrhman Kamel • 3rd+ Data Engineer & Analyst || Data Scientist 3d • Follow For the last few weeks I've been",
+      "result": "COMMENTED"
+    },
+    {
+      "at": "2026-12-07T22:55:50+00:00",
+      "query": "Arabic AI dialect",
+      "index": 0,
+      "author": "Abdulrhman Kamel",
+      "text": "Which dialect did you test in, and did the model get the same result in writing and in speech?",
+      "via": "search",
+      "post_head": "Feed post Abdulrhman Kamel • 3rd+ Data Engineer & Analyst || Data Scientist 3d • Follow For the last few weeks I've been",
+      "result": "COMMENTED"
+    },
+    {
+      "at": "2026-12-07T22:59:03+00:00",
+      "query": "Arabic AI dialect",
+      "index": 0,
+      "author": "Abdulrhman Kamel",
+      "text": "Which dialect did you test in, and did the model get the same result in writing and in speech?",
+      "via": "search",
+      "post_head": "Feed post Abdulrhman Kamel • 3rd+ Data Engineer & Analyst || Data Scientist 3d • Follow For the last few weeks I've been",
+      "result": "COMMENTED"
+    },
+    {
+      "at": "2026-12-08T00:00:44+00:00",
+      "query": "Arabic AI dialect",
+      "index": 1,
+      "author": "Mona Gajwani",
+      "text": "Which dialect did you test in, and did the model get the same result in writing and in speech?",
+      "via": "search",
+      "post_head": "Feed post Mona Gajwani • 3rd+ Project Head || AI/ML Engineer 6d • Follow URGENT DATA REQUIREMENT | ARABIC BUSINESS MEETI",
+      "result": "COMMENTED"
+    },
+    {
+      "at": "2026-12-08T01:01:41+00:00",
+      "query": "Arabic LLM benchmark",
+      "index": 0,
+      "author": "Hamed Zarzoura",
+      "text": "Which dialect did you test in, and did the model get the same result in writing and in speech?",
+      "via": "search",
+      "post_head": "Feed post Hamed Zarzoura • 1st AI Engineer | LLM & RAG Systems | Agentic AI: LangChain, LangGraph, MCP | Python & FastAP",
+      "result": "COMMENTED"
     }
   ],
   "connections": [
@@ -89,6 +149,30 @@
       "person": "https://www.linkedin.com/in/ibmali/",
       "note": "",
       "with_note": false
+    },
+    {
+      "at": "2026-12-05T04:18:01+00:00",
+      "person": "https://www.linkedin.com/in/sami-aldahlawi/",
+      "note": "مرحباً سامي، أنا من عيار، منصة اختبار مستقلة للعربية التي يتحدثها الناس فعلًا. سؤالي واحد: كيف تقيسون دقة همس في اللهجة النجدية، ومن قاسها لكم من جهة مستقلة؟",
+      "with_note": true
+    },
+    {
+      "at": "2026-12-05T04:18:24+00:00",
+      "person": "https://www.linkedin.com/in/ahmad-alessa/",
+      "note": "مرحباً أحمد، أنا من عيار، منصة اختبار مستقلة للعربية التي يتحدثها الناس فعلًا. سؤالي واحد: كيف تقيسون دقة عربوت في اللهجة النجدية، ومن قاسها لكم من جهة مستقلة؟",
+      "with_note": true
+    },
+    {
+      "at": "2026-12-05T04:19:31+00:00",
+      "person": "https://www.linkedin.com/in/abdullah-alateeq-55931059/",
+      "note": "مرحباً عبدالله، أنا من عيار، منصة اختبار مستقلة للعربية التي يتحدثها الناس فعلًا. سؤالي واحد: كيف تقيسون دقة وايتيفاي في اللهجة النجدية، ومن قاسها لكم من جهة مستقلة؟",
+      "with_note": true
+    },
+    {
+      "at": "2026-12-05T04:19:49+00:00",
+      "person": "https://www.linkedin.com/in/neveen-almasri-5471862b/",
+      "note": "مرحباً نيفين، أنا من عيار، منصة اختبار مستقلة للعربية التي يتحدثها الناس فعلًا. سؤالي واحد: كيف تقيسون دقة عربوت في اللهجة النجدية، ومن قاسها لكم من جهة مستقلة؟",
+      "with_note": true
     }
   ],
   "dms": [],
@@ -101,6 +185,51 @@
     {
       "at": "2026-12-01T23:26:11+00:00",
       "query": "Arabic AI",
+      "results": 2
+    },
+    {
+      "at": "2026-12-07T22:19:03+00:00",
+      "query": "Arabic AI dialect",
+      "results": 2
+    },
+    {
+      "at": "2026-12-07T22:19:11+00:00",
+      "query": "Arabic LLM benchmark",
+      "results": 2
+    },
+    {
+      "at": "2026-12-07T22:42:58+00:00",
+      "query": "Arabic AI dialect",
+      "results": 2
+    },
+    {
+      "at": "2026-12-07T22:43:06+00:00",
+      "query": "Arabic LLM benchmark",
+      "results": 2
+    },
+    {
+      "at": "2026-12-07T22:48:52+00:00",
+      "query": "Arabic AI dialect",
+      "results": 2
+    },
+    {
+      "at": "2026-12-07T22:48:59+00:00",
+      "query": "Arabic LLM benchmark",
+      "results": 2
+    },
+    {
+      "at": "2026-12-07T22:50:01+00:00",
+      "query": "Arabic AI dialect",
+      "results": 2
+    },
+    {
+      "at": "2026-12-07T22:50:08+00:00",
+      "query": "Arabic LLM benchmark",
+      "results": 2
+    },
+    {
+      "at": "2026-12-07T22:50:33+00:00",
+      "query": "Arabic AI dialect",
       "results": 2
     }
   ],

@@ -1,0 +1,9 @@
+رسالة عميلك تُكتب بلهجة. هل يقرأها النموذج؟
+نقيس النجدي والحجازي والخليجي والعربيزي، بمصدر وتاريخ على كل رقم ننشره.
+لا رقم بلا مصدر، ولا درجة بلا تاريخ.
+#ArabicNLP #SaudiArabic #DialectAI
+
+Your customer writes in dialect. Does the model read it?
+We test Najdi, Hijazi, Khaliji and Arabizi, with a source and a date on every figure.
+No number without a source, no score without a date.
+#ArabicNLP #SaudiArabic #DialectAI

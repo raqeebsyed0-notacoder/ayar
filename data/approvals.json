@@ -108,6 +108,141 @@
    "note": "Founder approved 2026-12-04 ('Yes on both') — LinkedIn repurpose of the 4 Dec X post, 82 words, from ops/scripts/linkedin_repurpose.py",
    "approved_by": "founder",
    "at": "2026-12-04T20:38:49+03:00"
+  },
+  {
+   "id": "3eaba41c7494007a",
+   "sha256": "3eaba41c7494007af32554620aecbe233b623de5a9ca3c70da763e366fe86cb2",
+   "chars": 161,
+   "head": "اللوحة تقيس الفصحى. عميلك يكتب بلهجته. أفضل نموذج عربي في المتوسط العام، وأداؤه ",
+   "note": "Founder: vault post approved; operator recorded 2026-12-05 per his instruction, mechanical tags added",
+   "approved_by": "founder",
+   "at": "2026-12-05T07:38:52+03:00"
+  },
+  {
+   "id": "5aec8f7620c00a71",
+   "sha256": "5aec8f7620c00a7124a78c6c3bdc9198e9528f3898336cbd5a7edc585c99c50a",
+   "chars": 345,
+   "head": "اللوحة تقيس الفصحى. عميلك يكتب بلهجته. أفضل نموذج عربي في المتوسط العام، وأداؤه ",
+   "note": "Founder: vault post approved; operator recorded 2026-12-05 per his instruction, mechanical tags added",
+   "approved_by": "founder",
+   "at": "2026-12-05T07:38:52+03:00"
+  },
+  {
+   "id": "e3eedb7e9ca0de4a",
+   "sha256": "d7136bd306e956cee7f58038b801b06dfb5a63d4191d5bfb44116764ab8a097c",
+   "chars": 450,
+   "head": "اللوحة تقيس الفصحى. عميلك يكتب بلهجته.\nأفضل نموذج عربي في المتوسط العام (٧٥.٤) ي",
+   "note": "standing approval 2026-12-08 — standing approval 2026-12-08 (Standing approval: LinkedIn articles and posts and infograph) scope=linkedin,x media=design",
+   "approved_by": "standing:founder",
+   "at": "2026-12-07T22:12:19+00:00"
+  },
+  {
+   "id": "5238568fa748e091",
+   "sha256": "ef116eb831bfe1cb3940db6735a590724c3af2bb09262451c8f24b9bf56ea508",
+   "chars": 133,
+   "head": "اللوحة تقيس الفصحى. عميلك يكتب بلهجته.\n٧٥.٤ في المتوسط العام، و٥١ في اللهجة. اخت",
+   "note": "standing approval 2026-12-08 — standing approval 2026-12-08 (Standing approval: LinkedIn articles and posts and infograph) scope=x media=design",
+   "approved_by": "standing:founder",
+   "at": "2026-12-07T22:12:37+00:00"
+  },
+  {
+   "id": "006d97d58c50150f",
+   "sha256": "bdf661ca36349273bc067ed9fd5966c04280d9432f1c8093a7e9716c4198b315",
+   "chars": 419,
+   "head": "رسالة عميلك تُكتب بلهجة. هل يقرأها النموذج؟\nنقيس النجدي والحجازي والخليجي والعرب",
+   "note": "standing approval 2026-12-08 — standing approval 2026-12-08 (Standing approval: LinkedIn articles and posts and infograph) scope=linkedin media=design",
+   "approved_by": "standing:founder",
+   "at": "2026-12-07T22:12:42+00:00"
+  },
+  {
+   "id": "e3eedb7e9ca0de4a",
+   "sha256": "61b6070ff3c65070f6500485da0723931e36f99cf6baf1052a2b043e556db183",
+   "chars": 417,
+   "head": "عميلك يكتب نجدي. اللوحة تقيس فصحى.\nنفس النموذج، نتيجة مختلفة بحسب من يسأل: الفصح",
+   "note": "standing approval 2026-12-08 — standing approval 2026-12-08 (Standing approval: LinkedIn articles and posts and infograph) scope=linkedin,x media=design",
+   "approved_by": "standing:founder",
+   "at": "2026-12-07T22:12:56+00:00"
+  },
+  {
+   "id": "5238568fa748e091",
+   "sha256": "789f8daa81521ce0771b7f1f9f6695e149dc29e89d30bc3f38511947a2dfbe0f",
+   "chars": 98,
+   "head": "عميلك يكتب نجدي. اللوحة تقيس فصحى.\nنفس النموذج، نتيجة مختلفة بحسب من يسأل.\n#Arab",
+   "note": "standing approval 2026-12-08 — standing approval 2026-12-08 (Standing approval: LinkedIn articles and posts and infograph) scope=x media=design",
+   "approved_by": "standing:founder",
+   "at": "2026-12-07T22:13:10+00:00"
+  },
+  {
+   "id": "006d97d58c50150f",
+   "sha256": "6adb26318c9f3e5f51f7f2eec010d9bd161449de3be5c31e62810398d1535b83",
+   "chars": 216,
+   "head": "ثلاث عبارات تكشف إن الرد كتبه روبوت: «نود إفادتكم»، «بناءً على»، «عليه».\n\nالفصحى",
+   "note": "standing approval 2026-12-08 — standing approval 2026-12-08 (Standing approval: LinkedIn articles and posts and infograph) scope=linkedin media=design",
+   "approved_by": "standing:founder",
+   "at": "2026-12-07T22:25:54+00:00"
+  },
+  {
+   "id": "006d97d58c50150f",
+   "sha256": "2bcf97931b3fe8460ca77c5b00101323253ae37686a79fce165f5c11e836c57d",
+   "chars": 195,
+   "head": "ما نعطي درجة بدون مصدر. هذي طريقتنا.\n\nثلاث حالات: موثّق من مصدر منشور، مختبر عند",
+   "note": "standing approval 2026-12-08 — standing approval 2026-12-08 (Standing approval: LinkedIn articles and posts and infograph) scope=linkedin media=design",
+   "approved_by": "standing:founder",
+   "at": "2026-12-07T22:26:49+00:00"
+  },
+  {
+   "id": "006d97d58c50150f",
+   "sha256": "d583fe369e1669e305a94e46e72c7d719c06ea5fcba1646a59577c4ca3ee101d",
+   "chars": 165,
+   "head": "اكتب خطاب أبشر بدون ما تعطي الذكاء الاصطناعي رمز التحقق.\n\nالمسودة نعم. تسجيل الد",
+   "note": "standing approval 2026-12-08 — standing approval 2026-12-08 (Standing approval: LinkedIn articles and posts and infograph) scope=linkedin media=design",
+   "approved_by": "standing:founder",
+   "at": "2026-12-07T22:31:26+00:00"
+  },
+  {
+   "id": "006d97d58c50150f",
+   "sha256": "2bcf97931b3fe8460ca77c5b00101323253ae37686a79fce165f5c11e836c57d",
+   "chars": 195,
+   "head": "ما نعطي درجة بدون مصدر. هذي طريقتنا.\n\nثلاث حالات: موثّق من مصدر منشور، مختبر عند",
+   "note": "standing approval 2026-12-08 — standing approval 2026-12-08 (Standing approval: LinkedIn articles and posts and infograph) scope=linkedin media=design",
+   "approved_by": "standing:founder",
+   "at": "2026-12-07T22:31:47+00:00"
+  },
+  {
+   "id": "006d97d58c50150f",
+   "sha256": "2bcf97931b3fe8460ca77c5b00101323253ae37686a79fce165f5c11e836c57d",
+   "chars": 195,
+   "head": "ما نعطي درجة بدون مصدر. هذي طريقتنا.\n\nثلاث حالات: موثّق من مصدر منشور، مختبر عند",
+   "note": "standing approval 2026-12-08 — standing approval 2026-12-08 (Standing approval: LinkedIn articles and posts and infograph) scope=linkedin media=design",
+   "approved_by": "standing:founder",
+   "at": "2026-12-07T22:32:19+00:00"
+  },
+  {
+   "id": "006d97d58c50150f",
+   "sha256": "f7902fc9a530bd76bb1de137215ad103d3d4b90ed482cfb695e79143d51390da",
+   "chars": 220,
+   "head": "الصوت أضعف حلقة: الأنظمة أخطأت في ٤٨٪ إلى ٩٣٪ من كلمات الخليجي.\n\nفي مجموعة اختبا",
+   "note": "standing approval 2026-12-08 — standing approval 2026-12-08 (Standing approval: LinkedIn articles and posts and infograph) scope=linkedin media=design",
+   "approved_by": "standing:founder",
+   "at": "2026-12-07T22:32:49+00:00"
+  },
+  {
+   "id": "006d97d58c50150f",
+   "sha256": "e3335c4d27af53b9e5d1834633db126c7afc033941a86c1459c2605d8072c51d",
+   "chars": 180,
+   "head": "سمعت الصوت المجاني يقرأ نجدي. هل يبان سعودي؟\n\nشغّلنا ٢١ مقطعاً بثلاثة أصوات مجان",
+   "note": "standing approval 2026-12-08 — standing approval 2026-12-08 (Standing approval: LinkedIn articles and posts and infograph) scope=linkedin media=design",
+   "approved_by": "standing:founder",
+   "at": "2026-12-08T01:00:16+00:00"
+  },
+  {
+   "id": "006d97d58c50150f",
+   "sha256": "e3335c4d27af53b9e5d1834633db126c7afc033941a86c1459c2605d8072c51d",
+   "chars": 180,
+   "head": "سمعت الصوت المجاني يقرأ نجدي. هل يبان سعودي؟\n\nشغّلنا ٢١ مقطعاً بثلاثة أصوات مجان",
+   "note": "standing approval 2026-12-08 — standing approval 2026-12-08 (Standing approval: LinkedIn articles and posts and infograph) scope=linkedin media=design",
+   "approved_by": "standing:founder",
+   "at": "2026-12-08T01:01:07+00:00"
   }
  ]
 }

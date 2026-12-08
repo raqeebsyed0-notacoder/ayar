@@ -1,6 +1,6 @@
 {
  "note": "Apollo sponsor-prospect runs for Marqab. Written by ops/sponsors-playbook.md. Searches are credit-free; enrichment spends lead_credit. Never invent a contact.",
- "updated": "2026-12-04",
+ "updated": "2026-12-05",
  "account": {
   "connector": "apollo",
   "label": "apollo_urde-whift",
@@ -1147,6 +1147,119 @@
     }
    ],
    "note": "Dedupe applied: person ids already recorded in this file before the run were skipped even when they carried no email. Search records from passA/passB are not stored individually."
+  },
+  {
+   "run_id": "2026-12-05T07:00+03:00",
+   "at": "2026-12-05T07:00:00+03:00",
+   "filters": {
+    "passA_tiers": {
+     "A": 18,
+     "B": 6,
+     "C": 14,
+     "D": 10
+    },
+    "passB_keywords": "fintech customer service / ecommerce customer support / telecom AI customer care (0 results); fallback q_keywords AI KSA+UAE (1,032)"
+   },
+   "total_entries": null,
+   "credits": {
+    "lead_credit_left_before": 141,
+    "lead_credit_left_after": 131,
+    "lead_credit_spent": 10,
+    "addresses_written": 9,
+    "cycle_end": "2026-12-19T00:00:01-08:00"
+   },
+   "records": [
+    {
+     "id": "695a7741509a7300016cea56",
+     "first_name": "Nader",
+     "last_name": "El-Batrawi",
+     "title": "Founder and CEO",
+     "organization": "Wittify AI",
+     "email": "nader@wittify.ai",
+     "email_status": "verified"
+    },
+    {
+     "id": "6a797830b9f42a0001fcb56e",
+     "first_name": "Ahmed",
+     "last_name": "Ibrahim",
+     "title": "moved: Intern, Dar Alkahrbaa",
+     "organization": "Nateq AI (no longer)",
+     "email": null,
+     "email_status": "unavailable"
+    },
+    {
+     "id": "5e89b57ce611020001c4969c",
+     "first_name": "Sami",
+     "last_name": "Aldahlawi",
+     "title": "CEO & Co-Founder",
+     "organization": "HAMS.AI",
+     "email": "sami@hams.ai",
+     "email_status": "verified"
+    },
+    {
+     "id": "66ed76f2600dac0001d53f6f",
+     "first_name": "Abdallah",
+     "last_name": "Faza",
+     "title": "Co-Founder & CEO",
+     "organization": "Arabot",
+     "email": "abdallah@arabot.io",
+     "email_status": "verified"
+    },
+    {
+     "id": "61d2ff73f3ef0b0001444d26",
+     "first_name": "Mohammed",
+     "last_name": "Alkhaldi",
+     "title": "Founder & CEO",
+     "organization": "dello.ai",
+     "email": "mohammed@dello.ai",
+     "email_status": "verified"
+    },
+    {
+     "id": "60f0294b84329d0001a4627f",
+     "first_name": "Ali",
+     "last_name": "Hajjaj",
+     "title": "Chief Executive Officer",
+     "organization": "Labiba for Artificial Intelligence",
+     "email": "ali@labiba.ai",
+     "email_status": "verified"
+    },
+    {
+     "id": "5e7382fd923a0a000160b3ca",
+     "first_name": "Ahmed",
+     "last_name": "Dakroury",
+     "title": "Co-Founder & CEO",
+     "organization": "Nanovate",
+     "email": "jemmy@nanovate.io",
+     "email_status": "verified"
+    },
+    {
+     "id": "54a617f07468693442bb9fc1",
+     "first_name": "Hisham",
+     "last_name": "Dakkak",
+     "title": "Founder",
+     "organization": "Grow50X.ai",
+     "email": "hisham@grow50x.ai",
+     "email_status": "verified"
+    },
+    {
+     "id": "5d67abbfa3ae61ab55f911fc",
+     "first_name": "Ayberk",
+     "last_name": "Bozkus",
+     "title": "Co-Founder",
+     "organization": "DringAI",
+     "email": "ayberk.bozkus@dring.ai",
+     "email_status": "verified"
+    },
+    {
+     "id": "5ab30a99a6da9870ab4a1957",
+     "first_name": "Mostafa",
+     "last_name": "Dahab",
+     "title": "VP of Growth",
+     "organization": "Salla",
+     "email": "m.dahab@salla.sa",
+     "email_status": "verified"
+    }
+   ]
   }
  ]
 }

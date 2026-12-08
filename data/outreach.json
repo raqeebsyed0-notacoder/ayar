@@ -1204,5 +1204,155 @@
     "thread_id": null,
     "sent_at": "2026-12-04T07:02:25Z",
     "ok": true
+  },
+  {
+    "from": "raqeeb@euphoriaexperiences.com",
+    "to": [
+      "m.dahab@salla.sa"
+    ],
+    "cc": null,
+    "subject": "Salla: a question on Najdi accuracy",
+    "chars": 1232,
+    "status": 250,
+    "provider": "proton",
+    "message_id": "<179644367184.147657.3619470338713154656@euphoriaexperiences.com>",
+    "thread_id": null,
+    "sent_at": "2026-12-05T04:07:56Z",
+    "ok": true
+  },
+  {
+    "from": "raqeeb@euphoriaexperiences.com",
+    "to": [
+      "support@gabster.ai"
+    ],
+    "cc": null,
+    "subject": "Gabster: a question on Najdi accuracy",
+    "chars": 1405,
+    "status": 250,
+    "provider": "proton",
+    "message_id": "<179644397449.168471.2350216304699059707@euphoriaexperiences.com>",
+    "thread_id": null,
+    "sent_at": "2026-12-05T04:12:59Z",
+    "ok": true
+  },
+  {
+    "from": "raqeeb@euphoriaexperiences.com",
+    "to": [
+      "nader@wittify.ai"
+    ],
+    "cc": null,
+    "subject": "Wittify AI: a question on Najdi accuracy",
+    "chars": 1433,
+    "status": 250,
+    "provider": "proton",
+    "message_id": "<179644397990.169132.18339285788456802764@euphoriaexperiences.com>",
+    "thread_id": null,
+    "sent_at": "2026-12-05T04:13:02Z",
+    "ok": true
+  },
+  {
+    "from": "raqeeb@euphoriaexperiences.com",
+    "to": [
+      "mohammed@dello.ai"
+    ],
+    "cc": null,
+    "subject": "Dello AI: a question on Najdi accuracy",
+    "chars": 1437,
+    "status": 250,
+    "provider": "proton",
+    "message_id": "<179644398301.169263.5123988458151992375@euphoriaexperiences.com>",
+    "thread_id": null,
+    "sent_at": "2026-12-05T04:13:05Z",
+    "ok": true
+  },
+  {
+    "from": "raqeeb@euphoriaexperiences.com",
+    "to": [
+      "sami@hams.ai"
+    ],
+    "cc": null,
+    "subject": "Hams.AI: a question on Najdi accuracy",
+    "chars": 1435,
+    "status": 250,
+    "provider": "proton",
+    "message_id": "<179644398555.169397.9663217516728398893@euphoriaexperiences.com>",
+    "thread_id": null,
+    "sent_at": "2026-12-05T04:13:08Z",
+    "ok": true
+  },
+  {
+    "from": "raqeeb@euphoriaexperiences.com",
+    "to": [
+      "abdallah@arabot.io"
+    ],
+    "cc": null,
+    "subject": "Arabot: a question on Najdi accuracy",
+    "chars": 1445,
+    "status": 250,
+    "provider": "proton",
+    "message_id": "<179644398847.169800.17220119057419828108@euphoriaexperiences.com>",
+    "thread_id": null,
+    "sent_at": "2026-12-05T04:13:10Z",
+    "ok": true
+  },
+  {
+    "from": "raqeeb@euphoriaexperiences.com",
+    "to": [
+      "hisham@grow50x.ai"
+    ],
+    "cc": null,
+    "subject": "Grow50X.ai: a question on Najdi accuracy",
+    "chars": 1419,
+    "status": 250,
+    "provider": "proton",
+    "message_id": "<179644519098.251203.17307621626187595926@euphoriaexperiences.com>",
+    "thread_id": null,
+    "sent_at": "2026-12-05T04:33:16Z",
+    "ok": true
+  },
+  {
+    "from": "raqeeb@euphoriaexperiences.com",
+    "to": [
+      "ali@labiba.ai"
+    ],
+    "cc": null,
+    "subject": "Labiba: a question on Najdi accuracy",
+    "chars": 1404,
+    "status": 250,
+    "provider": "proton",
+    "message_id": "<179644519661.251720.17413541649679203413@euphoriaexperiences.com>",
+    "thread_id": null,
+    "sent_at": "2026-12-05T04:33:22Z",
+    "ok": true
+  },
+  {
+    "from": "raqeeb@euphoriaexperiences.com",
+    "to": [
+      "ayberk.bozkus@dring.ai"
+    ],
+    "cc": null,
+    "subject": "DRING: a question on Najdi accuracy",
+    "chars": 1430,
+    "status": 250,
+    "provider": "proton",
+    "message_id": "<179644520267.252229.17909692034266685748@euphoriaexperiences.com>",
+    "thread_id": null,
+    "sent_at": "2026-12-05T04:33:28Z",
+    "ok": true
+  },
+  {
+    "from": "raqeeb@euphoriaexperiences.com",
+    "to": [
+      "jemmy@nanovate.io"
+    ],
+    "cc": null,
+    "subject": "Nanovate: a question on Najdi accuracy",
+    "chars": 1410,
+    "status": 250,
+    "provider": "proton",
+    "message_id": "<179644520829.252519.13384077381692978764@euphoriaexperiences.com>",
+    "thread_id": null,
+    "sent_at": "2026-12-05T04:33:34Z",
+    "ok": true
   }
 ]

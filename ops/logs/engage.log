@@ -1,0 +1,51 @@
+2026-12-07T22:17:15+00:00 OUT OF WINDOW day=2026-12-07 — lane closed for the 24-day run
+2026-12-07T22:17:57+00:00 LI search failed (Arabic AI dialect): ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/euphoria/ayar/ops/scripts/linkedin_bot.py", line 229, in cmd_search
+    }""", [limit, company])
+                  ^^^^^^^
+NameError: name 'company' is not defined
+
+2026-12-07T22:18:04+00:00 LI search failed (Arabic LLM benchmark): ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/euphoria/ayar/ops/scripts/linkedin_bot.py", line 229, in cmd_search
+    }""", [limit, company])
+                  ^^^^^^^
+NameError: name 'company' is not defined
+
+2026-12-07T22:18:04+00:00 candidates x=2 li=0
+2026-12-07T22:18:04+00:00 DRY x comment https://x.com/vsachar/status/2129993843366097172
+2026-12-07T22:18:04+00:00 DRY x comment https://x.com/vsachar/status/2129960357414527034
+2026-12-07T22:18:10+00:00 DRY x reply https://x.com/airindia/status/2113663398873620562
+2026-12-07T22:18:10+00:00 DRY x reply https://x.com/airindia/status/2113616473671479479
+2026-12-07T22:19:11+00:00 candidates x=2 li=0
+2026-12-07T22:19:11+00:00 DRY x comment https://x.com/vsachar/status/2129993843366097172
+2026-12-07T22:19:11+00:00 DRY x comment https://x.com/vsachar/status/2129960357414527034
+2026-12-07T22:19:16+00:00 DRY x reply https://x.com/airindia/status/2113663398873620562
+2026-12-07T22:19:16+00:00 DRY x reply https://x.com/airindia/status/2113616473671479479
+2026-12-07T22:43:06+00:00 candidates x=0 li=0
+2026-12-07T22:48:59+00:00 candidates x=0 li=0 budgets x=2 li=2 replies=2
+2026-12-07T22:50:08+00:00 candidates x=0 li=0 budgets x=2 li=2 replies=2 search_hits={'x': 0, 'li': 0}
+2026-12-07T22:50:08+00:00 STALL: every search returned zero URLs. The lane is not quiet, it is blind. Not enabling the cron.
+2026-12-07T22:54:39+00:00 candidates x=0 li_cards=4 budgets x=2 li=2 replies=2 search_hits={'x': 0, 'li': 4}
+2026-12-07T22:54:39+00:00 DRY li comment [0] on Arabic AI dialect
+2026-12-07T22:54:39+00:00 DRY li comment [1] on Arabic AI dialect
+2026-12-07T22:55:31+00:00 candidates x=0 li_cards=4 budgets x=2 li=2 replies=2 search_hits={'x': 0, 'li': 4}
+2026-12-07T22:55:50+00:00 COMMENTED li [0] Arabic AI dialect ok=True
+2026-12-07T22:56:51+00:00 FAILED li [1] Arabic AI dialect ok=False
+2026-12-07T22:58:45+00:00 candidates x=0 li_cards=3 budgets x=2 li=1 replies=2 search_hits={'x': 0, 'li': 3}
+2026-12-07T22:59:03+00:00 COMMENTED li [0] Arabic AI dialect ok=True
+2026-12-07T23:02:38+00:00 candidates x=0 li_cards=3 budgets x=2 li=1 replies=2 search_hits={'x': 0, 'li': 3}
+2026-12-07T23:02:54+00:00 FAILED li [1] Arabic AI dialect ok=False
+2026-12-08T00:00:25+00:00 candidates x=0 li_cards=4 budgets x=2 li=2 replies=2 search_hits={'x': 0, 'li': 4}
+2026-12-08T00:00:44+00:00 COMMENTED li [1] Arabic AI dialect ok=True
+2026-12-08T00:01:45+00:00 FAILED li [2] Arabic AI dialect ok=False
+2026-12-08T01:00:08+00:00 X search failed (Arabic AI model dialect): FAIL blocked by Cloudflare verification page https://x.com/account/access Ray ID: a667d4ba7a5eedcf
+
+2026-12-08T01:00:14+00:00 X search failed (Arabic LLM benchmark): FAIL blocked by Cloudflare verification page https://x.com/account/access Ray ID: a667d4e13c2dedcf
+
+2026-12-08T01:00:21+00:00 X search failed (الذكاء الاصطناعي اللهجة): FAIL blocked by Cloudflare verification page https://x.com/account/access Ray ID: a667d5081e30edcf
+
+2026-12-08T01:00:21+00:00 candidates x=0 li_cards=4 budgets x=2 li=2 replies=2 search_hits={'li': 4}
+2026-12-08T01:00:37+00:00 FAILED li [2] Arabic AI dialect ok=False
+2026-12-08T01:01:41+00:00 COMMENTED li [0] Arabic LLM benchmark ok=True
+2026-12-08T01:02:33+00:00 X reply search failed: FAIL blocked by Cloudflare verification page https://x.com/account/access Ray ID: a667d8407ec4723e
+

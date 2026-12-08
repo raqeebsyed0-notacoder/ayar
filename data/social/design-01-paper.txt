@@ -1,0 +1,9 @@
+اللوحة تقيس الفصحى. عميلك يكتب بلهجته.
+أفضل نموذج عربي في المتوسط العام (٧٥.٤) يقيس اللهجة قريباً من التخمين (٥١).
+رقمان من اختبارين مختلفين، وليسا ترتيباً. الرقم العام لا يخبرك بما سيحدث في مكالمة من جدة.
+#ArabicNLP #SaudiArabic
+
+The board scores MSA. Your customer writes dialect.
+The best Arabic model on the general average (75.4) scores about guessing on dialect (51).
+Two numbers from two different tests, not a ranking.
+#ArabicNLP #SaudiArabic

@@ -34,3 +34,18 @@
 [2026-12-04T09:20:00+03:00] sent 16/17 -> deep@deep.sa (Deep.SA)
 [2026-12-04T09:20:04+03:00] sent 17/17 -> info@newera.ai (Newera.ai)
 [2026-12-04T09:20:04+03:00] finished: 17 sent, 0 failed, 0 left in the queue
+[2026-12-05T07:12:54+03:00] queue 2026-12-05.jsonl: 9 rows; sending 9 in bursts of 5 with a 20 min gap
+[2026-12-05T07:12:54+03:00] 24 known dead address(es) will be refused, not retried
+[2026-12-05T07:12:59+03:00] sent 1/9 -> support@gabster.ai (Gabster)
+[2026-12-05T07:13:02+03:00] sent 2/9 -> nader@wittify.ai (Wittify AI)
+[2026-12-05T07:13:05+03:00] sent 3/9 -> mohammed@dello.ai (Dello AI)
+[2026-12-05T07:13:08+03:00] sent 4/9 -> sami@hams.ai (Hams.AI)
+[2026-12-05T07:13:10+03:00] sent 5/9 -> abdallah@arabot.io (Arabot)
+[2026-12-05T07:13:10+03:00] burst done (5/9); waiting 20 min
+[2026-12-05T07:13:18+03:00] queue 2026-12-05.jsonl: 4 rows; sending 4 in bursts of 5 with a 20 min gap
+[2026-12-05T07:13:18+03:00] another sender is running (pid 168369); exiting
+[2026-12-05T07:33:16+03:00] sent 6/9 -> hisham@grow50x.ai (Grow50X.ai)
+[2026-12-05T07:33:22+03:00] sent 7/9 -> ali@labiba.ai (Labiba)
+[2026-12-05T07:33:28+03:00] sent 8/9 -> ayberk.bozkus@dring.ai (DRING)
+[2026-12-05T07:33:34+03:00] sent 9/9 -> jemmy@nanovate.io (Nanovate)
+[2026-12-05T07:33:34+03:00] finished: 9 sent, 0 failed, 0 left in the queue

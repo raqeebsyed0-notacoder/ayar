@@ -1,0 +1,207 @@
+{
+  "date": "2026-12-06",
+  "checked": 22,
+  "up": 0,
+  "down": 22,
+  "changed": 0,
+  "results": [
+    {
+      "slug": "falcon-h1-arabic",
+      "name": "Falcon-H1 Arabic",
+      "url": "https://falconllm.tii.ae/",
+      "scan": "content",
+      "ok": false,
+      "status": null,
+      "error": "URLError: <urlopen error [Errno -3] Temporary failure in name resolution>"
+    },
+    {
+      "slug": "allam",
+      "name": "ALLaM",
+      "url": "https://huggingface.co/humain-ai/ALLaM-7B-Instruct-preview",
+      "scan": "hf",
+      "ok": false,
+      "status": null,
+      "error": "URLError: <urlopen error [Errno -3] Temporary failure in name resolution>"
+    },
+    {
+      "slug": "jais-2",
+      "name": "Jais 2",
+      "url": "https://huggingface.co/inception42/Jais-2-8B-Chat",
+      "scan": "hf",
+      "ok": false,
+      "status": null,
+      "error": "URLError: <urlopen error [Errno -3] Temporary failure in name resolution>"
+    },
+    {
+      "slug": "fanar-2",
+      "name": "Fanar 2.0",
+      "url": "https://chat.fanar.qa/",
+      "scan": "content",
+      "ok": false,
+      "status": null,
+      "error": "URLError: <urlopen error [Errno -3] Temporary failure in name resolution>"
+    },
+    {
+      "slug": "silma-9b",
+      "name": "SILMA 9B",
+      "url": "https://huggingface.co/silma-ai/SILMA-9B-Instruct-v1.0",
+      "scan": "hf",
+      "ok": false,
+      "status": null,
+      "error": "URLError: <urlopen error [Errno -3] Temporary failure in name resolution>"
+    },
+    {
+      "slug": "acegpt",
+      "name": "AceGPT",
+      "url": "https://huggingface.co/FreedomIntelligence/AceGPT-7B-chat",
+      "scan": "hf",
+      "ok": false,
+      "status": null,
+      "error": "URLError: <urlopen error [Errno -3] Temporary failure in name resolution>"
+    },
+    {
+      "slug": "command-r7b-arabic",
+      "name": "Command R7B Arabic",
+      "url": "https://huggingface.co/CohereLabs/c4ai-command-r7b-arabic-02-2025",
+      "scan": "hf",
+      "ok": false,
+      "status": null,
+      "error": "URLError: <urlopen error [Errno -3] Temporary failure in name resolution>"
+    },
+    {
+      "slug": "mistral-saba",
+      "name": "Mistral Saba",
+      "url": "https://mistral.ai/news/mistral-saba",
+      "scan": "content",
+      "ok": false,
+      "status": null,
+      "error": "URLError: <urlopen error [Errno -3] Temporary failure in name resolution>"
+    },
+    {
+      "slug": "chatgpt",
+      "name": "ChatGPT (GPT-5.6)",
+      "url": "https://chatgpt.com/",
+      "scan": "status",
+      "ok": false,
+      "status": null,
+      "error": "URLError: <urlopen error [Errno -3] Temporary failure in name resolution>"
+    },
+    {
+      "slug": "claude",
+      "name": "Claude (Opus 5)",
+      "url": "https://claude.ai/",
+      "scan": "status",
+      "ok": false,
+      "status": null,
+      "error": "URLError: <urlopen error [Errno -3] Temporary failure in name resolution>"
+    },
+    {
+      "slug": "gemini",
+      "name": "Gemini",
+      "url": "https://gemini.google.com/",
+      "scan": "status",
+      "ok": false,
+      "status": null,
+      "error": "URLError: <urlopen error [Errno -3] Temporary failure in name resolution>"
+    },
+    {
+      "slug": "whisper-arabic",
+      "name": "Whisper & Falcon-ASR (Arabic speech)",
+      "url": "https://github.com/openai/whisper",
+      "scan": "status",
+      "ok": false,
+      "status": null,
+      "error": "URLError: <urlopen error [Errno -3] Temporary failure in name resolution>"
+    },
+    {
+      "slug": "elevenlabs-arabic",
+      "name": "ElevenLabs Arabic TTS",
+      "url": "https://elevenlabs.io/",
+      "scan": "content",
+      "ok": false,
+      "status": null,
+      "error": "URLError: <urlopen error [Errno -3] Temporary failure in name resolution>"
+    },
+    {
+      "slug": "deepl-arabic",
+      "name": "DeepL Arabic",
+      "url": "https://www.deepl.com/",
+      "scan": "status",
+      "ok": false,
+      "status": null,
+      "error": "URLError: <urlopen error [Errno -3] Temporary failure in name resolution>"
+    },
+    {
+      "slug": "humain-chat",
+      "name": "HUMAIN Chat",
+      "url": "https://humain.ai/",
+      "scan": "status",
+      "ok": false,
+      "status": null,
+      "error": "URLError: <urlopen error [Errno -3] Temporary failure in name resolution>"
+    },
+    {
+      "slug": "edge-tts",
+      "name": "Edge TTS (free Arabic voices)",
+      "url": "https://github.com/rany2/edge-tts",
+      "scan": "status",
+      "ok": false,
+      "status": null,
+      "error": "URLError: <urlopen error [Errno -3] Temporary failure in name resolution>"
+    },
+    {
+      "slug": "jais-3",
+      "name": "Jais 3",
+      "url": "https://huggingface.co/inception42/Jais-3-7B",
+      "scan": "hf",
+      "ok": false,
+      "status": null,
+      "error": "URLError: <urlopen error [Errno -3] Temporary failure in name resolution>"
+    },
+    {
+      "slug": "humain-voice",
+      "name": "HUMAIN Voice",
+      "url": "https://www.humain.com/ar/news/humain-launches-humain-voice",
+      "scan": "content",
+      "ok": false,
+      "status": null,
+      "error": "URLError: <urlopen error [Errno -3] Temporary failure in name resolution>"
+    },
+    {
+      "slug": "humain-m3",
+      "name": "humain-m3",
+      "url": "https://www.humain.com/news/humain-unveils-humain-m3--a-frontier-arabic-language",
+      "scan": "content",
+      "ok": false,
+      "status": null,
+      "error": "URLError: <urlopen error [Errno -3] Temporary failure in name resolution>"
+    },
+    {
+      "slug": "rawa-omani-asr",
+      "name": "RAWA (Omani dialect ASR)",
+      "url": "https://huggingface.co/Rihal-om/rawa-omani-transcribe",
+      "scan": "hf",
+      "ok": false,
+      "status": null,
+      "error": "URLError: <urlopen error [Errno -3] Temporary failure in name resolution>"
+    },
+    {
+      "slug": "falcon-emirati",
+      "name": "Falcon-Emirati",
+      "url": "https://falconllm.tii.ae/tii-launches-falcon-emirati-alongside-new-arabic-ai-models-for-speech-and-visual-text-understanding.html",
+      "scan": "content",
+      "ok": false,
+      "status": null,
+      "error": "URLError: <urlopen error [Errno -3] Temporary failure in name resolution>"
+    },
+    {
+      "slug": "granite-4-3b-ar",
+      "name": "Granite 4.0 H 3B Arabic",
+      "url": "https://huggingface.co/ibm-research/granite-4.0-h-3b-ar",
+      "scan": "hf",
+      "ok": false,
+      "status": null,
+      "error": "URLError: <urlopen error [Errno -3] Temporary failure in name resolution>"
+    }
+  ]
+}

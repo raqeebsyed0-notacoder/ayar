@@ -1,11 +1,11 @@
 {
- "started_at": "2026-12-04T08:19:06+03:00",
- "queue": "/home/euphoria/ayar/data/queue/2026-12-04.jsonl",
- "total": 17,
- "sent": 17,
+ "started_at": "2026-12-05T07:12:54+03:00",
+ "queue": "/home/euphoria/ayar/data/queue/2026-12-05.jsonl",
+ "total": 9,
+ "sent": 9,
  "failed": 0,
  "status": "done",
- "updated_at": "2026-12-04T09:20:04+03:00",
- "last_sent_to": "info@newera.ai",
- "finished_at": "2026-12-04T09:20:04+03:00"
+ "updated_at": "2026-12-05T07:33:34+03:00",
+ "last_sent_to": "jemmy@nanovate.io",
+ "finished_at": "2026-12-05T07:33:34+03:00"
 }

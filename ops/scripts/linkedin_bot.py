@@ -211,7 +211,7 @@ def cmd_search(query: str, limit: int = 10) -> int:
            + urllib.parse.quote(query) + "&datePosted=%22past-week%22&sortBy=%22date_posted%22")
     page.goto(url, wait_until="domcontentloaded")
     time.sleep(6)
-    rows = page.evaluate(r"""([n, company]) => {
+    rows = page.evaluate(r"""([n]) => {
       const seen = new Set(), out = [];
       const links = [...document.querySelectorAll('a[href*="/feed/update/"], a[href*="urn:li:activity"]')];
       for (const a of links) {
@@ -226,7 +226,7 @@ def cmd_search(query: str, limit: int = 10) -> int:
         out.push({url: href, text: text.slice(0, 260)});
       }
       return {count: links.length, items: out};
-    }""", [limit, company])
+    }""", [limit])
     d = load()
     d.setdefault("searches", []).append({"at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
                                          "query": query, "results": len(rows)})
@@ -256,25 +256,33 @@ def cmd_connect(person_url: str, note: str, dry: bool) -> int:
     # the "People you may know" sidebar and invites a stranger. The profile has no h1 on
     # this layout, so anchor on the "Follow <name>" control and walk up to its action bar.
     CLICK_CONNECT = r"""() => {
+      // Anchor on the invitation's own aria-label, which names the person: "Invite Sami Aldahlawi
+      // to connect". The old Follow-walk scope missed profiles whose Follow sits in a sidebar card
+      // and reported "no Connect control" on a page that plainly had one.
+      const title = (document.title || "").split("|")[0].trim();
+      const first = (title.split(/\s+/)[0] || "").toLowerCase();
       const vis = [...document.querySelectorAll('button, a')].filter(el => el.offsetParent !== null);
-      const follow = vis.find(el => /^follow\s/i.test(el.getAttribute('aria-label') || ''));
-      let bar = follow ? follow.parentElement : null;
-      for (let i = 0; i < 3 && bar && bar.parentElement; i++) bar = bar.parentElement;
-      const scope = bar || document.querySelector('main') || document.body;
-      const isConnect = el => {
-        const t = (el.innerText || '').trim().toLowerCase();
-        const a = (el.getAttribute('aria-label') || '').toLowerCase();
-        return t === 'connect' || /invite .* to connect/.test(a);
-      };
-      const direct = [...scope.querySelectorAll('button, a')]
-        .filter(el => el.offsetParent !== null && isConnect(el));
-      if (direct.length) {
-        direct[0].scrollIntoView({block: 'center'});
-        direct[0].click();
+      const invite = vis.filter(el => /^invite .* to connect$/i.test((el.getAttribute('aria-label') || '').trim()));
+      let target = invite.find(el => first && (el.getAttribute('aria-label') || "").toLowerCase().includes(first)) || null;
+      if (!target) {
+        const follow = vis.find(el => /^follow\s/i.test(el.getAttribute('aria-label') || ''));
+        let bar = follow ? follow.parentElement : null;
+        for (let i = 0; i < 3 && bar && bar.parentElement; i++) bar = bar.parentElement;
+        const scope = bar || document.querySelector('main') || document.body;
+        const isConnect = el => {
+          const t = (el.innerText || '').trim().toLowerCase();
+          const a = (el.getAttribute('aria-label') || '').toLowerCase();
+          return t === 'connect' || /invite .* to connect/.test(a);
+        };
+        target = [...scope.querySelectorAll('button, a')].filter(el => el.offsetParent !== null && isConnect(el))[0] || null;
+      }
+      if (target) {
+        target.scrollIntoView({block: 'center'});
+        target.click();
         return 'clicked';
       }
       // Connect hides under the profile's "More" menu (aria-label "More") on many profiles
-      const more = [...scope.querySelectorAll('button')].filter(el => el.offsetParent !== null &&
+      const more = vis.filter(el =>
         (/^(more|more actions|more options)$/i.test((el.getAttribute('aria-label') || '').trim()) ||
          (el.innerText || '').trim() === '…'));
       if (!more.length) return 'none';

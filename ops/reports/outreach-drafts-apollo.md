@@ -293,3 +293,261 @@ If this is not for you, reply "no" and I will remove your address.
 - Cycle ends 2026-12-19. Requests used today: 4 of 600.
 - Searches: Pass A pages 1 and 2, Pass B pages 1 to 3, five calls, 0 credits.
 - Sends: **1** (Nakhla AI, message id `<179635702320.878977.11012568297805093608@euphoriaexperiences.com>`).
+
+
+---
+
+## Run 2026-12-05 (07:00 Riyadh)
+
+Pass A across tiers A to D found no new companies (all 48 tier domains are already in `ops/reports/sponsors.csv`);
+the Pass B keyword pass returned zero, so the measured Pass B (`q_keywords: AI`, KSA and UAE) was used and
+yielded 1,032 matches. Ten enrichments spent ten lead credits and returned nine addresses (141 to 131).
+Nine addresses are verified; `jemmy@nanovate.io` does not match the contact name and is on hold.
+
+Counts read live from `data/`: **22 tools and 17 prompts**, zero scored. Price quoted from the live
+`/sponsor/` page: three founding placements, 40 percent off list, three-month commitment, per placement,
+SAR 500 to 750 a month.
+
+## 1. Salla: Mostafa Dahab, VP of Growth: SENT 2026-12-05
+- Message id: `<179644367184.147657.3619470338713154656@euphoriaexperiences.com>` (status 250)
+- Email: `m.dahab@salla.sa`: Apollo status **verified**
+- Fit: Saudi e-commerce platform; merchants live on WhatsApp
+- Subject: `Salla: a question on Najdi accuracy`
+
+مرحباً مصطفى،
+
+أكتب إليك من عيار، منصة اختبار مستقلة للعربية التي يتحدثها الناس فعلًا. سؤالي واحد: كيف تقيسون دقة Salla في اللهجة النجدية، ومن قاسها لكم من جهة مستقلة؟
+
+أغلب لوحات الترتيب تقيس الفصحى، وعملاء الخليج لا يتحدثون بها. لذلك نجمع ما نختبره في مكان واحد: 22 أداة و17 أمرًا، وكل رقم ننشره يحمل تاريخه ومصدره، وما لم يثبت يبقى قيد الانتظار بلا درجة.
+
+لدينا ثلاثة مواضع رعاية تأسيسية، بخصم 40 بالمئة عن السعر، والتزام ثلاثة أشهر لكل موضع:
+https://ayar-orpin.vercel.app/sponsor/
+
+إن لم يكن هذا مناسبًا لكم، ردّ بكلمة «لا» وأزيل عنوانك من القائمة.
+
+Hello Mostafa,
+
+I write from Ayar, an independent test bench for the Arabic people actually speak. One question: how do you measure Salla's accuracy on Najdi Arabic, and who measured it independently?
+
+Most leaderboards rank Modern Standard Arabic, and Gulf customers do not speak it. So we keep what we test in one place: 22 tools and 17 prompts so far, every number dated and sourced, and anything unproven left queued with no score.
+
+We hold three founding placements at 40 percent off list, each on a three-month commitment:
+https://ayar-orpin.vercel.app/sponsor/
+
+If this is not for you, reply "no" and I will remove your address.
+
+## 2. Wittify AI: Nader El-Batrawi, Founder & CEO: HELD: prior LinkedIn invite on wittify.com 2026-12-02
+- Email: `nader@wittify.ai`: Apollo status **verified**
+- Fit: Saudi dialect AI agents, 25 Arabic dialects, text and voice
+- Subject: `Wittify: a question on Najdi accuracy`
+
+مرحباً نادر،
+
+أكتب إليك من عيار، منصة اختبار مستقلة للعربية التي يتحدثها الناس فعلًا. سؤالي واحد: كيف تقيسون دقة Wittify AI في اللهجة النجدية، ومن قاسها لكم من جهة مستقلة؟
+
+أغلب لوحات الترتيب تقيس الفصحى، وعملاء الخليج لا يتحدثون بها. لذلك نجمع ما نختبره في مكان واحد: 22 أداة و17 أمرًا، وكل رقم ننشره يحمل تاريخه ومصدره، وما لم يثبت يبقى قيد الانتظار بلا درجة.
+
+لدينا ثلاثة مواضع رعاية تأسيسية، بخصم 40 بالمئة عن السعر، والتزام ثلاثة أشهر لكل موضع:
+https://ayar-orpin.vercel.app/sponsor/
+
+إن لم يكن هذا مناسبًا لكم، ردّ بكلمة «لا» وأزيل عنوانك من القائمة.
+
+Hello Nader,
+
+I write from Ayar, an independent test bench for the Arabic people actually speak. One question: how do you measure Wittify AI's accuracy on Najdi Arabic, and who measured it independently?
+
+Most leaderboards rank Modern Standard Arabic, and Gulf customers do not speak it. So we keep what we test in one place: 22 tools and 17 prompts so far, every number dated and sourced, and anything unproven left queued with no score.
+
+We hold three founding placements at 40 percent off list, each on a three-month commitment:
+https://ayar-orpin.vercel.app/sponsor/
+
+If this is not for you, reply "no" and I will remove your address.
+
+## 3. Hams.AI: Sami Aldahlawi, CEO & Co-Founder: drafted
+- Email: `sami@hams.ai`: Apollo status **verified**
+- Fit: Saudi Arabic voice AI
+- Subject: `Hams: a question on Najdi accuracy`
+
+مرحباً سامي،
+
+أكتب إليك من عيار، منصة اختبار مستقلة للعربية التي يتحدثها الناس فعلًا. سؤالي واحد: كيف تقيسون دقة Hams.AI في اللهجة النجدية، ومن قاسها لكم من جهة مستقلة؟
+
+أغلب لوحات الترتيب تقيس الفصحى، وعملاء الخليج لا يتحدثون بها. لذلك نجمع ما نختبره في مكان واحد: 22 أداة و17 أمرًا، وكل رقم ننشره يحمل تاريخه ومصدره، وما لم يثبت يبقى قيد الانتظار بلا درجة.
+
+لدينا ثلاثة مواضع رعاية تأسيسية، بخصم 40 بالمئة عن السعر، والتزام ثلاثة أشهر لكل موضع:
+https://ayar-orpin.vercel.app/sponsor/
+
+إن لم يكن هذا مناسبًا لكم، ردّ بكلمة «لا» وأزيل عنوانك من القائمة.
+
+Hello Sami,
+
+I write from Ayar, an independent test bench for the Arabic people actually speak. One question: how do you measure Hams.AI's accuracy on Najdi Arabic, and who measured it independently?
+
+Most leaderboards rank Modern Standard Arabic, and Gulf customers do not speak it. So we keep what we test in one place: 22 tools and 17 prompts so far, every number dated and sourced, and anything unproven left queued with no score.
+
+We hold three founding placements at 40 percent off list, each on a three-month commitment:
+https://ayar-orpin.vercel.app/sponsor/
+
+If this is not for you, reply "no" and I will remove your address.
+
+## 4. Arabot: Abdallah Faza, Co-Founder & CEO: drafted
+- Email: `abdallah@arabot.io`: Apollo status **verified**
+- Fit: Arabic conversational AI for Gulf enterprises
+- Subject: `Arabot: a question on Najdi accuracy`
+
+مرحباً عبدالله،
+
+أكتب إليك من عيار، منصة اختبار مستقلة للعربية التي يتحدثها الناس فعلًا. سؤالي واحد: كيف تقيسون دقة Arabot في اللهجة النجدية، ومن قاسها لكم من جهة مستقلة؟
+
+أغلب لوحات الترتيب تقيس الفصحى، وعملاء الخليج لا يتحدثون بها. لذلك نجمع ما نختبره في مكان واحد: 22 أداة و17 أمرًا، وكل رقم ننشره يحمل تاريخه ومصدره، وما لم يثبت يبقى قيد الانتظار بلا درجة.
+
+لدينا ثلاثة مواضع رعاية تأسيسية، بخصم 40 بالمئة عن السعر، والتزام ثلاثة أشهر لكل موضع:
+https://ayar-orpin.vercel.app/sponsor/
+
+إن لم يكن هذا مناسبًا لكم، ردّ بكلمة «لا» وأزيل عنوانك من القائمة.
+
+Hello Abdallah,
+
+I write from Ayar, an independent test bench for the Arabic people actually speak. One question: how do you measure Arabot's accuracy on Najdi Arabic, and who measured it independently?
+
+Most leaderboards rank Modern Standard Arabic, and Gulf customers do not speak it. So we keep what we test in one place: 22 tools and 17 prompts so far, every number dated and sourced, and anything unproven left queued with no score.
+
+We hold three founding placements at 40 percent off list, each on a three-month commitment:
+https://ayar-orpin.vercel.app/sponsor/
+
+If this is not for you, reply "no" and I will remove your address.
+
+## 5. Dello AI: Mohammed Alkhaldi, Founder & CEO: drafted
+- Email: `mohammed@dello.ai`: Apollo status **verified**
+- Fit: UAE AI agents for customer service
+- Subject: `Dello: a question on Khaliji accuracy`
+
+مرحباً محمد،
+
+أكتب إليك من عيار، منصة اختبار مستقلة للعربية التي يتحدثها الناس فعلًا. سؤالي واحد: كيف تقيسون دقة Dello AI في اللهجة الخليجية، ومن قاسها لكم من جهة مستقلة؟
+
+أغلب لوحات الترتيب تقيس الفصحى، وعملاء الخليج لا يتحدثون بها. لذلك نجمع ما نختبره في مكان واحد: 22 أداة و17 أمرًا، وكل رقم ننشره يحمل تاريخه ومصدره، وما لم يثبت يبقى قيد الانتظار بلا درجة.
+
+لدينا ثلاثة مواضع رعاية تأسيسية، بخصم 40 بالمئة عن السعر، والتزام ثلاثة أشهر لكل موضع:
+https://ayar-orpin.vercel.app/sponsor/
+
+إن لم يكن هذا مناسبًا لكم، ردّ بكلمة «لا» وأزيل عنوانك من القائمة.
+
+Hello Mohammed,
+
+I write from Ayar, an independent test bench for the Arabic people actually speak. One question: how do you measure Dello AI's accuracy on Khaliji Arabic, and who measured it independently?
+
+Most leaderboards rank Modern Standard Arabic, and Gulf customers do not speak it. So we keep what we test in one place: 22 tools and 17 prompts so far, every number dated and sourced, and anything unproven left queued with no score.
+
+We hold three founding placements at 40 percent off list, each on a three-month commitment:
+https://ayar-orpin.vercel.app/sponsor/
+
+If this is not for you, reply "no" and I will remove your address.
+
+## 6. Labiba: Ali Hajjaj, Chief Executive Officer: drafted
+- Email: `ali@labiba.ai`: Apollo status **verified**
+- Fit: Arabic conversational AI, Gulf bank and telecom deployments
+- Subject: `Labiba: a question on Khaliji accuracy`
+
+مرحباً علي،
+
+أكتب إليك من عيار، منصة اختبار مستقلة للعربية التي يتحدثها الناس فعلًا. سؤالي واحد: كيف تقيسون دقة Labiba في اللهجة الخليجية، ومن قاسها لكم من جهة مستقلة؟
+
+أغلب لوحات الترتيب تقيس الفصحى، وعملاء الخليج لا يتحدثون بها. لذلك نجمع ما نختبره في مكان واحد: 22 أداة و17 أمرًا، وكل رقم ننشره يحمل تاريخه ومصدره، وما لم يثبت يبقى قيد الانتظار بلا درجة.
+
+لدينا ثلاثة مواضع رعاية تأسيسية، بخصم 40 بالمئة عن السعر، والتزام ثلاثة أشهر لكل موضع:
+https://ayar-orpin.vercel.app/sponsor/
+
+إن لم يكن هذا مناسبًا لكم، ردّ بكلمة «لا» وأزيل عنوانك من القائمة.
+
+Hello Ali,
+
+I write from Ayar, an independent test bench for the Arabic people actually speak. One question: how do you measure Labiba's accuracy on Khaliji Arabic, and who measured it independently?
+
+Most leaderboards rank Modern Standard Arabic, and Gulf customers do not speak it. So we keep what we test in one place: 22 tools and 17 prompts so far, every number dated and sourced, and anything unproven left queued with no score.
+
+We hold three founding placements at 40 percent off list, each on a three-month commitment:
+https://ayar-orpin.vercel.app/sponsor/
+
+If this is not for you, reply "no" and I will remove your address.
+
+## 7. Grow50X.ai: Hisham Dakkak, Founder: drafted
+- Email: `hisham@grow50x.ai`: Apollo status **verified**
+- Fit: UAE growth AI platform selling into the Gulf
+- Subject: `Grow50X: a question on Khaliji accuracy`
+
+مرحباً هشام،
+
+أكتب إليك من عيار، منصة اختبار مستقلة للعربية التي يتحدثها الناس فعلًا. سؤالي واحد: كيف تقيسون دقة Grow50X.ai في اللهجة الخليجية، ومن قاسها لكم من جهة مستقلة؟
+
+أغلب لوحات الترتيب تقيس الفصحى، وعملاء الخليج لا يتحدثون بها. لذلك نجمع ما نختبره في مكان واحد: 22 أداة و17 أمرًا، وكل رقم ننشره يحمل تاريخه ومصدره، وما لم يثبت يبقى قيد الانتظار بلا درجة.
+
+لدينا ثلاثة مواضع رعاية تأسيسية، بخصم 40 بالمئة عن السعر، والتزام ثلاثة أشهر لكل موضع:
+https://ayar-orpin.vercel.app/sponsor/
+
+إن لم يكن هذا مناسبًا لكم، ردّ بكلمة «لا» وأزيل عنوانك من القائمة.
+
+Hello Hisham,
+
+I write from Ayar, an independent test bench for the Arabic people actually speak. One question: how do you measure Grow50X.ai's accuracy on Khaliji Arabic, and who measured it independently?
+
+Most leaderboards rank Modern Standard Arabic, and Gulf customers do not speak it. So we keep what we test in one place: 22 tools and 17 prompts so far, every number dated and sourced, and anything unproven left queued with no score.
+
+We hold three founding placements at 40 percent off list, each on a three-month commitment:
+https://ayar-orpin.vercel.app/sponsor/
+
+If this is not for you, reply "no" and I will remove your address.
+
+## 8. DRING: Ayberk Bozkus, Co-Founder: drafted
+- Email: `ayberk.bozkus@dring.ai`: Apollo status **verified**
+- Fit: AI voice calling built for Arabic-speaking markets
+- Subject: `DRING: a question on Najdi accuracy`
+
+مرحباً أيبرك،
+
+أكتب إليك من عيار، منصة اختبار مستقلة للعربية التي يتحدثها الناس فعلًا. سؤالي واحد: كيف تقيسون دقة DRING في اللهجة النجدية، ومن قاسها لكم من جهة مستقلة؟
+
+أغلب لوحات الترتيب تقيس الفصحى، وعملاء الخليج لا يتحدثون بها. لذلك نجمع ما نختبره في مكان واحد: 22 أداة و17 أمرًا، وكل رقم ننشره يحمل تاريخه ومصدره، وما لم يثبت يبقى قيد الانتظار بلا درجة.
+
+لدينا ثلاثة مواضع رعاية تأسيسية، بخصم 40 بالمئة عن السعر، والتزام ثلاثة أشهر لكل موضع:
+https://ayar-orpin.vercel.app/sponsor/
+
+إن لم يكن هذا مناسبًا لكم، ردّ بكلمة «لا» وأزيل عنوانك من القائمة.
+
+Hello Ayberk,
+
+I write from Ayar, an independent test bench for the Arabic people actually speak. One question: how do you measure DRING's accuracy on Najdi Arabic, and who measured it independently?
+
+Most leaderboards rank Modern Standard Arabic, and Gulf customers do not speak it. So we keep what we test in one place: 22 tools and 17 prompts so far, every number dated and sourced, and anything unproven left queued with no score.
+
+We hold three founding placements at 40 percent off list, each on a three-month commitment:
+https://ayar-orpin.vercel.app/sponsor/
+
+If this is not for you, reply "no" and I will remove your address.
+
+## 9. Nanovate: Ahmed Dakroury, Co-Founder & CEO: HELD: Apollo address local-part does not match the contact name
+- Email: `jemmy@nanovate.io`: Apollo status **verified**
+- Fit: AI and data products for Gulf enterprises
+- Subject: `Nanovate: a question on Khaliji accuracy`
+
+مرحباً أحمد،
+
+أكتب إليك من عيار، منصة اختبار مستقلة للعربية التي يتحدثها الناس فعلًا. سؤالي واحد: كيف تقيسون دقة Nanovate في اللهجة الخليجية، ومن قاسها لكم من جهة مستقلة؟
+
+أغلب لوحات الترتيب تقيس الفصحى، وعملاء الخليج لا يتحدثون بها. لذلك نجمع ما نختبره في مكان واحد: 22 أداة و17 أمرًا، وكل رقم ننشره يحمل تاريخه ومصدره، وما لم يثبت يبقى قيد الانتظار بلا درجة.
+
+لدينا ثلاثة مواضع رعاية تأسيسية، بخصم 40 بالمئة عن السعر، والتزام ثلاثة أشهر لكل موضع:
+https://ayar-orpin.vercel.app/sponsor/
+
+إن لم يكن هذا مناسبًا لكم، ردّ بكلمة «لا» وأزيل عنوانك من القائمة.
+
+Hello Ahmed,
+
+I write from Ayar, an independent test bench for the Arabic people actually speak. One question: how do you measure Nanovate's accuracy on Khaliji Arabic, and who measured it independently?
+
+Most leaderboards rank Modern Standard Arabic, and Gulf customers do not speak it. So we keep what we test in one place: 22 tools and 17 prompts so far, every number dated and sourced, and anything unproven left queued with no score.
+
+We hold three founding placements at 40 percent off list, each on a three-month commitment:
+https://ayar-orpin.vercel.app/sponsor/
+
+If this is not for you, reply "no" and I will remove your address.

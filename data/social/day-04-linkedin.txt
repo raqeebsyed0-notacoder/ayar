@@ -1,0 +1,10 @@
+ما نعطي درجة بدون مصدر. هذي طريقتنا.
+
+ثلاث حالات: موثّق من مصدر منشور، مختبر عندنا، وقيد الاختبار بلا درجة. لا نجمع درجتين من اختبارين.
+
+هل تفضّل أن ترى الدليل قبل الرقم؟
+
+المصدر: معيار عيار v0.1 · ١ ديسمبر ٢٠٢٦
+https://ayar-orpin.vercel.app/ar/benchmark/?utm_source=linkedin&utm_medium=social&utm_campaign=dec26&utm_content=day04
+
+#ArabicNLP #SaudiArabic #AIEvaluation #DialectAI

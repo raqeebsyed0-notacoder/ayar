@@ -273,6 +273,78 @@
       "author": "PlaneMiserable9632",
       "text": "جرّب تقلب الأدوار: بدل ما تسأله يجاوب، جاوب أنت وأعطه إجابتك وقل له صحّح. هذا يكشف فهمك أسرع من إعادة القراءة. الثاني، أعطيه محتوى المادة نفسه وأطلب منه أسئلة على نمط الدكتور، مو أسئلة عامة، وخلّه يلتزم بالمصدر. الثالث، أي رقم أو تعريف تشك فيه رجع للكتاب قبل ما تثبته، لأن النموذج يكمّل بثقة حتى وهو غلط. الرابع، اطلب الشرح باللهجة اللي تفكر فيها، والفصحى خلها للمراجعة النهائية.",
       "posted_at": "2026-12-05T03:34:40Z"
+    },
+    {
+      "platform": "reddit",
+      "kind": "comment",
+      "thread": "https://www.reddit.com/r/Saudi_Ai/comments/1ye99v8/",
+      "permalink": "https://www.reddit.com/r/Saudi_Ai/comments/1ye99v8/comment/19tqyx7h8xfsw/",
+      "id": "t1_19tqyx7h8xfsw",
+      "author": "PlaneMiserable9632",
+      "text": "أهم شي في حالتك إن عنق الزجاجة مو المودل نفسه، بل حدود الملفات والسياق في الاشتراك. ألف صفحة في اليوم تعني تقريبا ثلاث مئة إلى أربع مئة ألف كلمة، وهذا ما يمرر مرة وحدة في أي باقة. الطريقة العملية: قسّم الكتاب فصول، وخلّ كل فصل يقابل ملف ملاحظات واحد تكمله مع الفصول الجاية، واطلب رقم الصفحة مع كل ملاحظة عشان ترجع تتحقق.\n\nعلى الجانب العربي تحديدا، الثنتين كويسين بالفصحى لكن فيهم مشكلة وحدة: يعيدون صياغة النص بلغة أنظف من الأصل، فتنزاح المعاني بدون ما تحس. اطلب منه صراحة: اقتبس حرفيا ولا تحسن الأسلوب، واكتب الصفحة مع كل استشهاد.\n\nللعروض، كلاود أضبط في التزام الشكل، وشات جبت أوسع في الأدوات. لو ميزانيتك محدودة كطالب، جرّب الخيارات المجانية أولا على أقسى ملف عندك، مطبوع أو مصور، قبل ما تشترك، لأن جودة قراءة ملفات بي دي إف العربي تفرق أكثر من فرق الموديلات.\n\nواحدة أخيرة: رسالة «ابعث لي دعوة مجانية» في التعليقات نمط معروف لجمع الحسابات، لا تدخل حسابك من رابط أحد.",
+      "posted_at": "2026-12-07T05:29:42Z"
+    },
+    {
+      "platform": "reddit",
+      "kind": "comment",
+      "thread": "https://www.reddit.com/r/learnarabic/comments/1yeo4xp/",
+      "permalink": "https://www.reddit.com/r/learnarabic/comments/1yeo4xp/comment/19tqyxwytmrhd/",
+      "id": "t1_19tqyxwytmrhd",
+      "author": "PlaneMiserable9632",
+      "text": "My reason came from work: I test Arabic language AI tools to see whether they handle the Arabic people actually speak, not just textbook MSA. Gulf and Najdi dialect is where most of them break.\n\nWhat I noticed is that learners and models make the same mistake in the same order. Everyone starts with MSA because it is the safe default, then meets real conversation and finds that half the everyday vocabulary is different. If your goal is reading, news or work documents, MSA first is right. If your goal is family or daily conversation in the Gulf, pick one dialect early, learn phrases before grammar, and watch shows in that dialect with the Arabic subtitles off.\n\nI had to restart once, and the restart was worth it.",
+      "posted_at": "2026-12-07T05:30:08Z"
+    },
+    {
+      "platform": "reddit",
+      "kind": "comment",
+      "thread": "https://www.reddit.com/r/Arabic_Games/comments/1yacmzw/",
+      "permalink": "https://www.reddit.com/r/Arabic_Games/comments/1yacmzw/comment/19tqyyrk0ctk3/",
+      "id": "t1_19tqyyrk0ctk3",
+      "author": "PlaneMiserable9632",
+      "text": "الرقم صحيح، لكن «تدعم العربية» غير «عربي مريح للاعب سعودي يقرأه». في التعريب الآلي أغلب المشاكل تجي في ثلاث أماكن:\n\n١. الطول: الجملة العربية تطلع أطول من الإنجليزية فتنقص في الأزرار والقوائم.\n٢. المخاطبة: يخلط بين «اضغط» و«دوس»، وبين المذكر والمؤنث في نفس الشاشة.\n٣. التعبيرات: النكت والأمثال تترجم حرفيا وتطلع بلا معنى.\n\nقبل ما ينحسب أي عنوان «معرب»، الأنفع تشوف صور المتجر ولقطة من اللعب، وتفرق بين واجهة معربة فقط وترجمة كاملة مع النصوص. لو القائمة تفصل بين النوعين تصير أنفع بكثير من رقم واحد كبير.",
+      "posted_at": "2026-12-07T05:30:40Z"
+    },
+    {
+      "platform": "reddit",
+      "kind": "comment",
+      "entry_id": "eval-method-en",
+      "thread": "https://www.reddit.com/r/artificial/comments/1yf5aj9/ai_benchmark_announcements_should_show_score/",
+      "permalink": "https://www.reddit.com/r/artificial/comments/1yf5aj9/comment/19ts75x53p3b8/",
+      "id": "t1_19ts75x53p3b8",
+      "author": "PlaneMiserable9632",
+      "text": "A benchmark is only as useful as its disclosure. Minimum bar: sample size, prompt set, model version, date, and who scored it. Without those, a ranking is marketing. We publish raw runs and mark unscored tools as queued rather than inferring a number — that is the only way a ranking stays checkable six months later.",
+      "posted_at": "2026-12-07T22:01:37Z"
+    },
+    {
+      "platform": "reddit",
+      "kind": "comment",
+      "entry_id": "prompt-language",
+      "thread": "https://www.reddit.com/r/Saudi_Ai/comments/1yfcp75/ببرومبت_واحد_بدون_كلود_ومن_الجوال/",
+      "permalink": "https://www.reddit.com/r/Saudi_Ai/comments/1yfcp75/comment/19ts7b81ildz4/",
+      "id": "t1_19ts7b81ildz4",
+      "author": "PlaneMiserable9632",
+      "text": "نصيحة عملية: اكتب الطلب بالعربي بالطريقة اللي تتكلم بها، وحدد المطلوب بدقة (الطول، الجمهور، اللهجة). النماذج تفهم اللهجة، لكن إذا كان الطلب مبهم بتعبيه افتراضات من الفصحى. وإذا الناتج جاء فصيح زيادة عن اللزوم، اطلب منه صراحة: «بلهجتي، وبنفس أسلوبي».",
+      "posted_at": "2026-12-07T22:04:55Z"
+    },
+    {
+      "platform": "reddit",
+      "kind": "comment",
+      "thread": "https://www.reddit.com/r/learnarabic/comments/1yficfw/",
+      "permalink": "https://www.reddit.com/r/learnarabic/comments/1yficfw/comment/19tsfktqtvfyc/",
+      "id": "t1_19tsfktqtvfyc",
+      "author": "PlaneMiserable9632",
+      "text": "Heritage learner path that works: your ear is ahead of your tongue right now, so build on comprehension first. Listen to Palestinian dialect content daily (series, podcasts, family voice notes, and send your own voice notes back), and shadow short phrases out loud rather than drilling grammar. A tutor helps most when you bring them real clips and ask why a phrase is said that way, instead of starting from a textbook. Keep MSA as a side track for reading later. Spoken dialect first, reply to family in Arabic even when the reply is short. Thirty percent comprehension is a real base, most classroom learners would happily trade for it.",
+      "posted_at": "2026-12-08T01:10:15Z"
+    },
+    {
+      "platform": "reddit",
+      "kind": "comment",
+      "thread": "https://www.reddit.com/r/Arabic_Games/comments/1yfj15f/",
+      "permalink": "https://www.reddit.com/r/Arabic_Games/comments/1yfj15f/comment/19tsflld0q2ed/",
+      "id": "t1_19tsflld0q2ed",
+      "author": "PlaneMiserable9632",
+      "text": "اختبار الترجمة العكسية قوي، بس له حد واحد. بعض الجمل في الأصل مقصود بها الغموض نفسه، ولو رجعتها كما هي خسرت المقصود. الفرق العملي أظنه في ثلاث أسئلة: هل وصلت المعلومة، وهل بقي صوت الشخصية، وهل السطر ينقال بصوت عال بلسان اللاعب. مثالك مع «لست متأكدًا أنها أفضل فكرة» يجتاز الثلاثة، و«أظن أنها فكرة سيئة» يخسر الثاني حتى لو وصلت المعلومة. وفي التعريب عندنا زيادة لا تظهر في لغات ثانية: اختيار الفصحى أو اللهجة مو حيادي. لعبة كاجوال سعودية بفصحى مدرسية تبدو غريبة حتى لو الترجمة العكسية سليمة كلمة كلمة.",
+      "posted_at": "2026-12-08T01:10:44Z"
     }
   ]
 }

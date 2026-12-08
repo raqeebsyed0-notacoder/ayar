@@ -1,0 +1,10 @@
+ثلاث عبارات تكشف إن الرد كتبه روبوت: «نود إفادتكم»، «بناءً على»، «عليه».
+
+الفصحى الرسمية ليست أسلوب عميلك. النموذج يرجع لها لأنها أكثر ما رآه في التدريب.
+
+أي عبارة تراها أكثر في ردود أدواتكم؟
+
+المصدر: معيار عيار v0.1 · ١ ديسمبر ٢٠٢٦
+https://ayar-orpin.vercel.app/ar/benchmark/?utm_source=linkedin&utm_medium=social&utm_campaign=dec26&utm_content=day03
+
+#ArabicNLP #SaudiArabic #AIEvaluation #DialectAI

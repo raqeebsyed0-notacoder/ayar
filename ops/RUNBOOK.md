@@ -127,6 +127,12 @@ Deliberately **not** doing: display ads (destroys the reading experience and the
   first and the Founder only for his own decisions or a fault open past six hours.
 - Skill pins: every agent cron and every delegated lane carries its `skills` list. An agent job with
   none is a defect, listed by the 10-minute watch until pinned.
+- NEVER delete a Postiz schedule. "Stop the crons" means pause the cron registry and nothing else; the
+  queue is the Founder's calendar and only he removes a row. Restore route if one is lost:
+  `data/postiz_queue_backup_*.json` recreated at the same publishDate and integration id.
+- LinkedIn invites: 4 to 5 a day, spaced. After four invites inside twenty minutes the note dialog
+  stopped opening (Saud Alrasheed, Ibrahim Marghalani), so the daily script caps at 5 and the
+  invitation manager is the proof, not the script's stdout.
 
 ## Escalate to the founder (do not decide alone)
 
