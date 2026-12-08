@@ -251,3 +251,13 @@ the footer tagline and the corrections line. The copy law rejects dash punctuati
 dash is the documented title pattern in this runbook, so the separator is a copy decision rather
 than a typo. Owner: the 06:45 daily website pass, action: pick one separator and apply it to the
 title template, the footer and the corrections line in one change.
+
+## 2026-12-08 daily scan and operator pass
+
+**Pulse.** 22/22 vendor URLs reachable, 0 failing. Claude answers 403, the documented bot wall, and is recorded as alive. Site QA on the 22 tool build: 115 pages, 2,727 links, 0 errors, 0 warnings.
+
+**Three changed pages, each read.** Mistral Saba is the same 17 Feb 2025 launch page: 24B, API plus local deployment inside customer premises, proprietary terms unchanged, so only `tested_on` moved to 2026-12-08. ElevenLabs reorganised its homepage around Creative, Agents and API and lists Eleven v4; the page states no price and no Arabic specific terms, so the entry stays queued with no tested date. HUMAIN Voice repeats its 19 Nov 2026 launch claims: Najdi and Hijazi support, HUMAIN-Voice-Lite-80M under Apache 2.0, and no published platform pricing, so its entry is unchanged and stays queued.
+
+**Queued add.** Voho Saudi Chat 4B is now in the directory as queued. It is a 4B fine tune of Qwen3 4B Instruct published 20 September 2026, Apache 2.0 including its training data, tuned to answer in spoken Najdi at phone call length. The model card reports 89.8% of 400 held out replies classified as Gulf by MARBERTv2 against 62.3% for the base model. That figure is the vendor measurement, it lives in evidence only, and the tool carries no Ayar score.
+
+**Deployed.** This entry ships with the tools change through `ops/publish.sh`. The live build is read back after the deploy in the run report.

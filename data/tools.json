@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updated": "2026-12-05",
+    "updated": "2026-12-08",
     "note": "Every score is either Sourced (published evidence with URL/date), Lab-tested (Ayar run with raw outputs archived), or Untested. A Lab-tested status does not imply a numeric score: scores wait for native review. Untested means untested, not bad. Ayar does not invent numbers."
   },
   "tools": [
@@ -421,7 +421,7 @@
       "access": "API; local deployment inside a customer's premises",
       "price_sar": "Per token, USD pricing",
       "status": "sourced",
-      "tested_on": "2026-12-05",
+      "tested_on": "2026-12-08",
       "confidence": "medium",
       "summary": "A 24B model tuned for Arabic and South Asian languages, sold as an API and offered for deployment inside a customer's own premises under a commercial agreement. Notable because it is one of very few Western vendors to name the region as a first-class target rather than a translation afterthought.",
       "verdict": "Interesting latency and cost profile for Arabic chat. This page corrects a reading we published earlier: the vendor states the model can run locally inside a customer's premises, so residency is a commercial and contractual question, not a technical dead end. The weights stay closed.",
@@ -1122,6 +1122,59 @@
         "queued"
       ],
       "scan": "hf"
+    },
+    {
+      "slug": "voho-saudi-chat-4b",
+      "name": "Voho Saudi Chat 4B",
+      "name_ar": "فوهو السعودي للدردشة 4B",
+      "vendor": "Voho",
+      "country": "Germany",
+      "category": "Saudi dialect chat model (Najdi)",
+      "url": "https://huggingface.co/VohoAI/voho-saudi-chat-4b",
+      "licence": "Apache 2.0, including the training data",
+      "access": "Open weights on Hugging Face; Voho API for production voice",
+      "price_sar": "Free weights; production API pricing not stated on the model card",
+      "status": "queued",
+      "tested_on": null,
+      "confidence": "none",
+      "summary": "A 4B chat model fine tuned from Qwen3 4B Instruct to answer in spoken Najdi at phone call length. Voho published it on 20 September 2026 with two sibling speech models and a Najdi dialogue corpus of 13,156 conversations under Apache 2.0. The card reports held out replies classified as Gulf at 89.8%, against 62.3% for the base model, measured by the MARBERTv2 dialect classifier. That is the vendor measurement, not an Ayar run.",
+      "verdict": "Queued for testing. It is one of the rare open models that publishes its own limits: Najdi mostly, with Hijazi and Khaleeji replies drifting toward Najdi or formal Arabic, and no knowledge claim. The number to test first is whether the Gulf classification survives native review on Saudi phone calls.",
+      "verdict_ar": "قيد الاختبار. هو من النماذج المفتوحة القليلة التي تنشر حدودها بنفسها: نجدي في الغالب، مع انحراف الردود بالحجازي والخليجي نحو النجدي أو الفصحى، وبلا ادعاء معرفي. الرقم الأول للاختبار هو بقاء التصنيف الخليجي بعد مراجعة متحدثين سعوديين أصليين على مكالمات حقيقية.",
+      "best_for": "Saudi voice agents that need short Najdi replies between speech recognition and speech synthesis, dialect research on a fully Apache 2.0 stack.",
+      "avoid_for": "Knowledge questions without retrieval grounding, Hijazi or Khaleeji production replies, formal MSA writing.",
+      "scores": {
+        "msa": null,
+        "gulf_dialect": null,
+        "saudi_context": null
+      },
+      "evidence": [
+        {
+          "claim": "Licence, base model and held out dialect classification",
+          "value": "Apache 2.0 including training data; Qwen3 4B Instruct base; MARBERTv2 classified 89.8% of 400 held out replies as Gulf against 62.3% for the base and a 94.5% reference ceiling",
+          "source": "Voho model card, Hugging Face",
+          "source_url": "https://huggingface.co/VohoAI/voho-saudi-chat-4b",
+          "date": "2026-12-08",
+          "claim_ar": "الترخيص والنموذج الأساسي وتصنيف اللهجة على مجموعة محجوبة",
+          "value_ar": "Apache 2.0 شاملة بيانات التدريب؛ الأساس Qwen3 بأربعة مليارات معامل؛ صنف MARBERTv2 نسبة 89.8% من 400 رد محجوب على أنها خليجية مقابل 62.3% للنموذج الأساسي وسقف مرجعي 94.5%"
+        },
+        {
+          "claim": "Release of the Saudi model set and its limits",
+          "value": "20 September 2026; three open Saudi models plus 13,156 Najdi dialogues; card states Najdi mostly and not a knowledge model",
+          "source": "Voho launch post",
+          "source_url": "https://voho.ai/blog/open-saudi-arabic-models-launch",
+          "date": "2026-09-20",
+          "claim_ar": "إطلاق مجموعة النماذج السعودية وحدودها",
+          "value_ar": "20 سبتمبر 2026؛ ثلاثة نماذج سعودية مفتوحة و13,156 حواراً نجدياً؛ البطاقة تذكر أنه نجدي في الغالب وليس نموذجاً معرفياً"
+        }
+      ],
+      "scan": "hf",
+      "tags": [
+        "saudi",
+        "dialect",
+        "najdi",
+        "open-weights",
+        "queued"
+      ]
     }
   ]
 }

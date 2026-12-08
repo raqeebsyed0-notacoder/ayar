@@ -110,6 +110,26 @@
       "via": "search",
       "post_head": "Feed post Hamed Zarzoura • 1st AI Engineer | LLM & RAG Systems | Agentic AI: LangChain, LangGraph, MCP | Python & FastAP",
       "result": "COMMENTED"
+    },
+    {
+      "at": "2026-12-08T02:01:41+00:00",
+      "query": "Arabic LLM benchmark",
+      "index": 1,
+      "author": "Mohamed Adel",
+      "text": "Which dialect did you test in, and did the model get the same result in writing and in speech?",
+      "via": "search",
+      "post_head": "Feed post Mohamed Adel • 3rd+ Backend .NET Developer | C# · ASP.NET Core Web API · EF Core · SQL | Open Source Contribut",
+      "result": "COMMENTED"
+    },
+    {
+      "at": "2026-12-08T03:01:41+00:00",
+      "query": "Arabic LLM benchmark",
+      "index": 2,
+      "author": "Yousra Chtouki Phd",
+      "text": "Which dialect did you test in, and did the model get the same result in writing and in speech?",
+      "via": "search",
+      "post_head": "Feed post Yousra Chtouki Phd • 2nd Speaker, an Author and a Professor of AI, Machine Learning, TinyMl at Al Akhawayn Uni",
+      "result": "COMMENTED"
     }
   ],
   "connections": [

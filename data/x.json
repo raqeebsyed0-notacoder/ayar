@@ -422,6 +422,78 @@
       "query": "to:zombie_1810 -from:zombie_1810",
       "results": 0,
       "blocked": "cloudflare ray a667d8407ec4723e"
+    },
+    {
+      "at": "2026-12-08T02:00:08+00:00",
+      "query": "Arabic AI model dialect",
+      "results": 0,
+      "blocked": "cloudflare ray a6682c9f6f3ebb1d"
+    },
+    {
+      "at": "2026-12-08T02:00:14+00:00",
+      "query": "Arabic LLM benchmark",
+      "results": 0,
+      "blocked": "cloudflare ray a6682cc59a9fbb1d"
+    },
+    {
+      "at": "2026-12-08T02:00:21+00:00",
+      "query": "الذكاء الاصطناعي اللهجة",
+      "results": 0,
+      "blocked": "cloudflare ray a6682cec7dd0bb1d"
+    },
+    {
+      "at": "2026-12-08T02:02:32+00:00",
+      "query": "to:zombie_1810 -from:zombie_1810",
+      "results": 0,
+      "blocked": "cloudflare ray a668302299444bed"
+    },
+    {
+      "at": "2026-12-08T03:00:08+00:00",
+      "query": "Arabic AI model dialect",
+      "results": 0,
+      "blocked": "cloudflare ray a6688481ce8a6d36"
+    },
+    {
+      "at": "2026-12-08T03:00:14+00:00",
+      "query": "Arabic LLM benchmark",
+      "results": 0,
+      "blocked": "cloudflare ray a66884a809636d36"
+    },
+    {
+      "at": "2026-12-08T03:00:20+00:00",
+      "query": "الذكاء الاصطناعي اللهجة",
+      "results": 0,
+      "blocked": "cloudflare ray a66884ce6c756d36"
+    },
+    {
+      "at": "2026-12-08T03:02:32+00:00",
+      "query": "to:zombie_1810 -from:zombie_1810",
+      "results": 0,
+      "blocked": "cloudflare ray a6688804695b0e57"
+    },
+    {
+      "at": "2026-12-08T04:00:09+00:00",
+      "query": "Arabic AI model dialect",
+      "results": 0,
+      "blocked": "cloudflare ray a668dc68fb3c4c5b"
+    },
+    {
+      "at": "2026-12-08T04:00:15+00:00",
+      "query": "Arabic LLM benchmark",
+      "results": 0,
+      "blocked": "cloudflare ray a668dc8f5fed4c5b"
+    },
+    {
+      "at": "2026-12-08T04:00:21+00:00",
+      "query": "الذكاء الاصطناعي اللهجة",
+      "results": 0,
+      "blocked": "cloudflare ray a668dcb63a6f4c5b"
+    },
+    {
+      "at": "2026-12-08T04:01:29+00:00",
+      "query": "to:zombie_1810 -from:zombie_1810",
+      "results": 0,
+      "blocked": "cloudflare ray a668de5e7c165268"
     }
   ]
 }
