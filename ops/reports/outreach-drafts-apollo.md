@@ -551,3 +551,45 @@ We hold three founding placements at 40 percent off list, each on a three-month 
 https://ayar-orpin.vercel.app/sponsor/
 
 If this is not for you, reply "no" and I will remove your address.
+
+
+## Run 2026-12-08 — tiers C and D, Apollo verified
+
+Price read from the live sponsor page on 2026-12-08: sitewide placement SAR 500 a month, first three sponsors, three months by default, monthly available on request at the same rate. Each placement separate. Sponsored placements are labelled and never scored or ranked.
+
+### 1. HyperPay — Esra Sehweil, Marketing Director
+- Email: `esra.sehweil@hyperpay.com` — Apollo status **verified**
+- Placement fit: Saudi payment gateway for MENA
+- Subject: Ayar — founding sponsor slot for HyperPay
+
+> Esra, I write from Ayar, an independent test bench for the Arabic people actually speak. HyperPay merchants hear customers in dialect daily. One question: how do you measure HyperPay accuracy on Najdi Arabic, and who measured it independently? We test 22 tools and 17 prompts, dated and sourced. The sitewide founding placement is SAR 500 a month for the first three sponsors, three months by default, labelled sponsored and never scored. Shall I send details?
+
+### 2. Lean Technologies — Omar Hamada, Vice President of Sales & Partnerships
+- Email: `omar.hamada@leantech.me` — Apollo status **verified**
+- Placement fit: MENA open banking and payments data
+- Subject: Ayar — founding sponsor slot for Lean Technologies
+
+> Omar, I write from Ayar, an independent test bench for the Arabic people actually speak. Lean clients reconcile payments while customers write in dialect. One question: how do you measure Lean accuracy on Najdi Arabic, and who measured it independently? We test 22 tools and 17 prompts, dated and sourced. The sitewide founding placement is SAR 500 a month for the first three sponsors, three months by default, labelled sponsored and never scored. Shall I send details?
+
+### 3. Tabby — Arpit Jain, Director, Collection, Merchant Excellence and Offline Growth
+- Email: `arpit.jain@tabby.ai` — Apollo status **verified**
+- Placement fit: Large consumer fintech with heavy support volume
+- Subject: Ayar — founding sponsor slot for Tabby
+
+> Arpit, I write from Ayar, an independent test bench for the Arabic people actually speak. Tabby support reads high volume consumer messages in dialect daily. One question: how do you measure Tabby accuracy on Najdi Arabic, and who measured it independently? We test 22 tools and 17 prompts, dated and sourced. The sitewide founding placement is SAR 500 a month for the first three sponsors, three months by default, labelled sponsored and never scored. Shall I send details?
+
+### 4. XEBO.ai — Harshit Sabharwal, Chief Growth Officer
+- Email: `harshit.s@xebo.ai` — Apollo status **verified**
+- Placement fit: AI experience management and CX analytics
+- Subject: Ayar — founding sponsor slot for XEBO.ai
+
+> Harshit, I write from Ayar, an independent test bench for the Arabic people actually speak. XEBO sells CX analytics built on Arabic quality buyers question. One question: how do you measure XEBO accuracy on Najdi Arabic, and who measured it independently? We test 22 tools and 17 prompts, dated and sourced. The sitewide founding placement is SAR 500 a month for the first three sponsors, three months by default, labelled sponsored and never scored. Shall I send details?
+
+### 5. Stake — Liam Hecht, Vice President, Growth & Operations
+- Email: `liam@stake.rent` — Apollo status **verified**
+- Placement fit: UAE rent cashback platform
+- Subject: Ayar — founding sponsor slot for Stake
+
+> Liam, I write from Ayar, an independent test bench for the Arabic people actually speak. Stake renters write in Gulf dialect through support every week. One question: how do you measure Stake accuracy on Gulf Arabic, and who measured it independently? We test 22 tools and 17 prompts, dated and sourced. The sitewide founding placement is SAR 500 a month for the first three sponsors, three months by default, labelled sponsored and never scored. Shall I send details?
+
+- Tamara — Haitham Alturaigi, Marketing Director: Apollo returned **unavailable**, no address written, no draft, no send. Never re-enrich.

@@ -299,7 +299,7 @@ def main() -> int:
         key = f"li:{query}:{idx}"
         d["comments"][key] = {"platform": "li", "at": now.isoformat(timespec="seconds"), "day": today,
                              "text": text, "ok": ok, "query": query, "index": idx}
-        log(f"{'COMMENTED' if ok else 'FAILED'} li [{idx}] {query} ok={ok}")
+        log(f"{'COMMENTED' if ok else 'FAILED'} li [{idx}] {query} ok={ok}" + ("" if ok else f" :: {out[-200:].strip()}"))
         save(d)
         time.sleep(45)
 
