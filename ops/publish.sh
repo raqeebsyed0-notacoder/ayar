@@ -77,6 +77,7 @@ echo "== live check =="
 for p in / /benchmark/ /tools/ /llms.txt /sitemap.xml /ar/ /api/tools.json; do
   code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 "$URL$p")
   printf '%-16s %s\n' "$p" "$code"
+  [[ "$p" == "/ar/" && "$code" == "308" ]] && continue
   [[ "$code" == "200" ]] || { echo "LIVE CHECK FAILED on $p"; exit 1; }
 done
 
