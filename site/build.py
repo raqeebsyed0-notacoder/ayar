@@ -2717,7 +2717,10 @@ def main(argv=None) -> None:
         # every table gets a scroll container: on a phone a 630px table inside a 360px
         # viewport was simply clipped, with no way to reach the last columns
         if "<table" in t and "table-scroll" not in t:
-            _lbl = ("جدول قابل للتمرير أفقياً" if 'lang="ar"' in t
+            # Page language comes from the <html> tag only: an English page carries
+            # lang="ar" on its language-switch link, and the old substring test over the
+            # whole document gave English tables an Arabic region label.
+            _lbl = ("جدول قابل للتمرير أفقياً" if '<html lang="ar"' in t
                     else "Table, scroll sideways for all columns")
             t = t.replace("<table", f'<div class="table-scroll" role="region" tabindex="0" aria-label="{_lbl}"><table') \
                  .replace("</table>", "</table></div>")
