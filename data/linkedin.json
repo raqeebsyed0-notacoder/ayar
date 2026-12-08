@@ -200,6 +200,16 @@
       "via": "search",
       "post_head": "Feed post Yasser Shokry • 3rd+ Egyptian Arabic Voice Actor | AI Training & Data Annotation | Arabic Content Writer & Tra",
       "result": "COMMENTED"
+    },
+    {
+      "at": "2026-12-08T16:07:05+00:00",
+      "query": "Arabic LLM benchmark",
+      "index": 4,
+      "author": "Yassien Wasfy",
+      "text": "Which dialect did you test in, and did the model get the same result in writing and in speech?",
+      "via": "search",
+      "post_head": "Feed post Yassien Wasfy • 3rd+ AI Engineer ⦿ @Keras · vLLM · ONNX Contributor ⦿ @Ex-Cegedim AI Intern ⦿ @NAID AI & Full-",
+      "result": "COMMENTED"
     }
   ],
   "connections": [

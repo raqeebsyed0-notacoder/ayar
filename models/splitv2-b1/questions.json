@@ -1,0 +1,10 @@
+{
+  "pick": {
+    "type": "choice",
+    "instructions": "Which option was the approved Euphoria decision?",
+    "criteria": [
+      "old",
+      "new"
+    ]
+  }
+}

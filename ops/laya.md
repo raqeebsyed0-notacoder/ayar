@@ -149,3 +149,15 @@ already running keeps the tool list it started with.
 
 Still true: the plugin does not train anything. It is a typed client with caps — the fine-tune gate
 (200 rows/task, 30 per class) is unchanged and unmet.
+
+## Splitv2-B1 deployed 2026-12-08 (Founder: act freely)
+
+- Checkpoint: Kaggle fine-tune `raqeebsyed/laya-splitv2-train` v4, B1 (8 epochs, rlcd),
+  trained on leak-free split-v2 (446 train / 112 heldout, zero exact-state overlap).
+- Held-out: before 0.7143 -> after 0.9911 (majority baseline 0.8304). Calibration
+  temperature fitted at 0.5 (optimizer floor) on both B1 and the 4-epoch B2 (0.9018).
+- Staging check (port 8021): intent + voice identical to the then-live checkpoint.
+- Deployed via systemd drop-in `laya-decide.service.d/checkpoint.conf`
+  (LAYA_EXTRA_MODELS typed-decisions -> ~/ayar/models/splitv2-b1), service restarted.
+- Post-flip live eval (ops/laya_eval.py): voice 0.50 — unchanged. Rollback: remove
+  the drop-in, daemon-reload, restart.

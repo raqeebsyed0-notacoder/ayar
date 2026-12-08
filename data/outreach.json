@@ -1384,5 +1384,95 @@
     "thread_id": null,
     "sent_at": "2026-12-08T04:03:26Z",
     "ok": true
+  },
+  {
+    "from": "raqeeb@euphoriaexperiences.com",
+    "to": [
+      "arpit.jain@tabby.ai"
+    ],
+    "cc": null,
+    "subject": "Tabby: a question on Najdi accuracy",
+    "chars": 1421,
+    "status": 250,
+    "provider": "proton",
+    "message_id": "<179670696477.745038.7995251800151678384@euphoriaexperiences.com>",
+    "thread_id": null,
+    "sent_at": "2026-12-08T05:16:11Z",
+    "ok": true
+  },
+  {
+    "from": "raqeeb@euphoriaexperiences.com",
+    "to": [
+      "omar.hamada@leantech.me"
+    ],
+    "cc": null,
+    "subject": "Lean Technologies: a question on Najdi accuracy",
+    "chars": 1444,
+    "status": 250,
+    "provider": "proton",
+    "message_id": "<179670697181.745226.340467980029122383@euphoriaexperiences.com>",
+    "thread_id": null,
+    "sent_at": "2026-12-08T05:16:17Z",
+    "ok": true
+  },
+  {
+    "from": "raqeeb@euphoriaexperiences.com",
+    "to": [
+      "liam@stake.rent"
+    ],
+    "cc": null,
+    "subject": "Stake: a question on Najdi accuracy",
+    "chars": 1422,
+    "status": 250,
+    "provider": "proton",
+    "message_id": "<179670697745.745736.17774195152615742488@euphoriaexperiences.com>",
+    "thread_id": null,
+    "sent_at": "2026-12-08T05:16:23Z",
+    "ok": true
+  },
+  {
+    "from": "raqeeb@euphoriaexperiences.com",
+    "to": [
+      "harshit.s@xebo.ai"
+    ],
+    "cc": null,
+    "subject": "XEBO.ai: a question on Najdi accuracy",
+    "chars": 1423,
+    "status": 250,
+    "provider": "proton",
+    "message_id": "<179670698403.746033.12549851478682995630@euphoriaexperiences.com>",
+    "thread_id": null,
+    "sent_at": "2026-12-08T05:16:31Z",
+    "ok": true
+  },
+  {
+    "from": "raqeeb@euphoriaexperiences.com",
+    "to": [
+      "carl@mozn.sa"
+    ],
+    "cc": null,
+    "subject": "Mozn: following up on one question",
+    "chars": 525,
+    "status": 250,
+    "provider": "proton",
+    "message_id": "<179670714549.750140.15723661237889520881@euphoriaexperiences.com>",
+    "thread_id": null,
+    "sent_at": "2026-12-08T05:19:09Z",
+    "ok": true
+  },
+  {
+    "from": "raqeeb@euphoriaexperiences.com",
+    "to": [
+      "kinda@lableb.com"
+    ],
+    "cc": null,
+    "subject": "Lableb AI: following up on one question",
+    "chars": 538,
+    "status": 250,
+    "provider": "proton",
+    "message_id": "<179670714971.750278.377398935074909067@euphoriaexperiences.com>",
+    "thread_id": null,
+    "sent_at": "2026-12-08T05:19:13Z",
+    "ok": true
   }
 ]

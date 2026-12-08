@@ -145,6 +145,31 @@
    "index": 3,
    "match": "Arabic",
    "post_key": "li:Yasser Shokry • 3rd+ Egyptian Arabic Voice Actor | AI Training & Data Annotation"
+  },
+  "https://x.com/voiceaispace/status/2129852140080210419": {
+   "platform": "x",
+   "at": "2026-12-08T16:00:02+00:00",
+   "day": "2026-12-08",
+   "text": "Which dialect did you test in, and did the model get the same result in writing and in speech?",
+   "ok": true
+  },
+  "https://x.com/mohshaheen/status/2129138709937246545": {
+   "platform": "x",
+   "at": "2026-12-08T16:00:02+00:00",
+   "day": "2026-12-08",
+   "text": "Which dialect did you test in, and did the model get the same result in writing and in speech?",
+   "ok": true
+  },
+  "li:Arabic LLM benchmark:4": {
+   "platform": "li",
+   "at": "2026-12-08T16:00:02+00:00",
+   "day": "2026-12-08",
+   "text": "Which dialect did you test in, and did the model get the same result in writing and in speech?",
+   "ok": true,
+   "query": "Arabic LLM benchmark",
+   "index": 4,
+   "match": "Arabic",
+   "post_key": "li:Yassien Wasfy • 3rd+ AI Engineer ⦿ @Keras · vLLM · ONNX Contributor ⦿ @Ex-Cegedi"
   }
  },
  "replies": {

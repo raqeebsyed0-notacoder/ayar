@@ -269,3 +269,11 @@ FAIL — index out of range
 2026-12-08T15:23:32+00:00 SKIP x reply https://x.com/airindia/status/2113663398873620562 — not an Arabic AI thread: Air India @airindia · Oct 23 Replying to @zombie_1810 Dear Mr. Syed, we've writt
 2026-12-08T15:23:32+00:00 SKIP x reply https://x.com/airindia/status/2113616473671479479 — not an Arabic AI thread: Air India @airindia · Oct 23 Replying to @zombie_1810 Dear Mr. Syed, we have rev
 2026-12-08T15:23:32+00:00 SKIP x reply https://x.com/airindia/status/2113601018214891635 — not an Arabic AI thread: Air India @airindia · Oct 23 Replying to @zombie_1810 Dear Mr. Syed, we hear you
+2026-12-08T16:02:56+00:00 candidates x=4 li_cards=3 budgets x=2 li=1 replies=1 search_hits={'x': 10, 'li': 18}
+2026-12-08T16:03:57+00:00 COMMENTED x https://x.com/voiceaispace/status/2129852140080210419
+2026-12-08T16:05:34+00:00 COMMENTED x https://x.com/mohshaheen/status/2129138709937246545
+2026-12-08T16:07:05+00:00 COMMENTED li [4] Arabic LLM benchmark ok=True
+2026-12-08T16:08:24+00:00 SKIP x reply https://x.com/vsachar/status/2130320271097897021 — already replied to @vsachar today
+2026-12-08T16:08:24+00:00 SKIP x reply https://x.com/airindia/status/2113663398873620562 — not an Arabic AI thread: Air India @airindia · Oct 23 Replying to @zombie_1810 Dear Mr. Syed, we've writt
+2026-12-08T16:08:24+00:00 SKIP x reply https://x.com/airindia/status/2113616473671479479 — not an Arabic AI thread: Air India @airindia · Oct 23 Replying to @zombie_1810 Dear Mr. Syed, we have rev
+2026-12-08T16:08:24+00:00 SKIP x reply https://x.com/airindia/status/2113601018214891635 — not an Arabic AI thread: Air India @airindia · Oct 23 Replying to @zombie_1810 Dear Mr. Syed, we hear you

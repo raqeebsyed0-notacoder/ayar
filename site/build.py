@@ -389,6 +389,7 @@ def layout(title: str, desc: str, path: str, body: str, schema: list | None = No
 <header class="site"><div class="wrap">
   <a class="brand" href="{"/en/" if lang == "en" else "/"}" aria-label="عيار"><img class="brand-logo" src="/static/ayar-logo.svg" alt="عيار" height="46"></a>
   <nav class="main">{nav_html}</nav>
+  <a class="lang-toggle" href="{'/' if lang == 'en' else '/en/'}" data-locale="{'ar' if lang == 'en' else 'en'}" aria-label="{'العربية' if lang == 'en' else 'English'}" style="font-size:13px;padding:8px 10px;border:1px solid currentColor;border-radius:6px;text-decoration:none;white-space:nowrap">{'العربية' if lang == 'en' else 'English'}</a>
   <form class="nav-search" role="search" action="{"/en/tools/" if lang == "en" else "/tools/"}" method="get">
     <input id="site-search-input" type="search" name="q" placeholder="{"ابحث عن أداة أو نموذج…" if lang == "ar" else "Search tools, models, prompts…"}" aria-label="{"ابحث في الدليل" if lang == "ar" else "Search the directory"}" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="site-search-results" aria-haspopup="listbox">
     <button type="submit" aria-label="{"بحث" if lang == "ar" else "Search"}"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><circle cx="7" cy="7" r="4.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10.4 10.4L14 14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
@@ -396,6 +397,7 @@ def layout(title: str, desc: str, path: str, body: str, schema: list | None = No
   </form>
   <noscript><a href="/tools/">{"تصفح كل الأدوات" if lang == "ar" else "Browse all tools"}</a></noscript>
   <script defer src="/static/search.js"></script>
+  <script>document.querySelectorAll('[data-locale]').forEach(function(a){{a.addEventListener('click',function(e){{e.preventDefault();document.cookie='ayar_locale='+a.getAttribute('data-locale')+';path=/;max-age=31536000;SameSite=Lax';location.href=a.getAttribute('href');}});}});</script>
 </div></header>
 <main>
 {_dates_for(body, lang)}

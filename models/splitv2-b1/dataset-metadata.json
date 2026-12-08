@@ -1,0 +1,10 @@
+{
+  "title": "Euphoria Laya splitv2-b1 checkpoint",
+  "id": "raqeebsyed/euphoria-laya-splitv2-b1",
+  "licenses": [
+    {
+      "name": "CC0-1.0"
+    }
+  ],
+  "description": "Fine-tuned Laya typed-decisions checkpoint (splitv2 B1, 8 epochs rlcd) trained on the leak-free split-v2 taste corpus. Held-out accuracy 0.7143 -> 0.9911. Deployed 2026-12-08 via LAYA_EXTRA_MODELS."
+}

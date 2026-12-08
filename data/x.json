@@ -50,6 +50,18 @@
       "at": "2026-12-08T15:05:20+00:00",
       "url": "https://x.com/airindia/status/2113616473671479479",
       "text": "Thanks — that is the useful part. If you have the test set, the same question applies to your numbers."
+    },
+    {
+      "at": "2026-12-08T16:03:56+00:00",
+      "url": "https://x.com/voiceaispace/status/2129852140080210419",
+      "text": "Which dialect did you test in, and did the model get the same result in writing and in speech?",
+      "permalink": "https://x.com/zombie_1810/status/2130332506465657261"
+    },
+    {
+      "at": "2026-12-08T16:05:34+00:00",
+      "url": "https://x.com/mohshaheen/status/2129138709937246545",
+      "text": "Which dialect did you test in, and did the model get the same result in writing and in speech?",
+      "permalink": "https://x.com/zombie_1810/status/2130332934280565155"
     }
   ],
   "searches": [
@@ -965,6 +977,26 @@
     },
     {
       "at": "2026-12-08T15:23:32+00:00",
+      "query": "to:zombie_1810 -from:zombie_1810",
+      "results": 5
+    },
+    {
+      "at": "2026-12-08T16:00:36+00:00",
+      "query": "Arabic AI model dialect",
+      "results": 5
+    },
+    {
+      "at": "2026-12-08T16:00:57+00:00",
+      "query": "Arabic LLM benchmark",
+      "results": 5
+    },
+    {
+      "at": "2026-12-08T16:01:25+00:00",
+      "query": "الذكاء الاصطناعي اللهجة",
+      "results": 0
+    },
+    {
+      "at": "2026-12-08T16:08:24+00:00",
       "query": "to:zombie_1810 -from:zombie_1810",
       "results": 5
     }

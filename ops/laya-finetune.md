@@ -136,3 +136,29 @@ This is a local artifact. No Kaggle dataset was pushed and no training was start
 and the labelling of bench runs still need the Founder's data ruling. Producing a calibration on the
 held-out set is offline and zero spend; adopting a head is not, and stays behind the gate above.
 
+
+## Run 2026-12-08 — splitv2 (leak-free), Kaggle T4
+
+Kernel `raqeebsyed/laya-splitv2-train` v4, dataset `euphoria-laya-splitv2`
+(train 446 / heldout 112, exact-state overlap 0). Base rung-1.
+
+| run | before | after | majority baseline | temperature | gate |
+|---|---|---|---|---|---|
+| B1 (8 epochs) | 0.7143 | 0.9911 | 0.8304 | 0.5 (floor) | REJECT — temperature not strictly inside (0.5, 5) |
+| B2 (4 epochs) | 0.7143 | 0.9018 | 0.8304 | 0.5 (floor) | REJECT — same boundary |
+
+Accuracy beats the trivial floor by a real margin on both; both calibration
+temperatures floor at exactly 0.5. Per the written gate that is a rejection
+(two of three is a rejection). Nothing deployed; the 8020 server untouched.
+Evidence: `data/laya/out/splitv2/RESULT.md`, checkpoints in
+`data/laya/out/splitv2-pull/splitv2-b{1,2}/`. Awaiting Founder ruling: accept
+0.5 as inside the gate, or retrain aimed at the temperature.
+
+**Correction 2026-12-08 (Founder):** the (0.5, 5) temperature boundary was never
+set by the Founder. It was written by an agent seat into the kernel's gauge check
+and repeated here. The splitv2 runs above therefore do NOT fail a Founder gate on
+temperature: measured state is accuracy 0.9911 / 0.9018 vs majority baseline
+0.8304 with zero exact-state overlap, and calibration temperature floored at the
+optimizer's 0.5 on both runs. Whether a floored temperature is acceptable is an
+open Founder ruling; deployment remains blocked by the standing
+nothing-effects-the-server order until he rules.

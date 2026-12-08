@@ -144,3 +144,29 @@ Signature: `Raqeeb · Ayar · ayar-orpin.vercel.app`
 ## Sending gate
 
 Each of the 15 leads has a public source for the named role in `sponsors.csv`, but no recipient email is treated as verified unless it appears on an official company page. No message has been sent. The Resend connector requires the founder to provide/confirm the sender address. Once confirmed, send only to verified business contact addresses, one personalized message at a time, with a clear opt-out line and a follow-up cap of one.
+
+---
+
+## Apollo run 2026-12-08 (09:00 Riyadh)
+
+## 16. Arjun Prasad — Co-Founder, UltraSafe AI
+**Subject:** A dated dialect check for sovereign AI deployments
+
+> Hi Arjun, I run Ayar, an independent test bench for AI in Saudi and Gulf Arabic. UltraSafe AI sells secure sovereign AI for regulated settings, where Arabic users still judge every answer. We publish dated dialect results, not vendor claims. Would a labelled founding placement at SAR 500 to 750 monthly for three months help your Gulf buyers? ayar-orpin.vercel.app/sponsor/one-pager/ Raqeeb, Ayar
+
+---
+
+## 17. Ola El-Shiekh — Founder, AI-ROS
+**Subject:** RAG over Arabic documents written in dialect
+
+> Hi Ola, I run Ayar, an independent test bench for AI in Saudi and Gulf Arabic. AI-ROS works on RAG across MENA, where dialect variation in Arabic documents often changes the answer. We publish dated prompts and sources, with no score for sale. Would a labelled founding placement at SAR 500 to 750 monthly for three months be useful? ayar-orpin.vercel.app/sponsor/one-pager/ Raqeeb, Ayar
+
+---
+
+## 18. Abdullah Abdullah — Co-Founder, Aliph AI
+**Subject:** Arabic first claims meet Najdi customer text
+
+> Hi Abdullah, I run Ayar, an independent test bench for AI in Saudi and Gulf Arabic. Aliph AI describes an Arabic first compliant platform built in Riyadh, and buyers will ask about Najdi customer text. We publish dated dialect evidence, placements labelled and separate from scores. Would a founding placement at SAR 500 to 750 monthly for three months interest you? ayar-orpin.vercel.app/sponsor/one-pager/ Raqeeb, Ayar
+
+---
+

@@ -126,6 +126,14 @@ OBS = {
                          "Saudi government AI procurement runs through you."),
     "COGNNA": ("تعملون على الأمن السيبراني بالذكاء الاصطناعي، والهجمات العربية تبدأ من اللهجة.",
                "You work on AI cybersecurity, and Arabic attacks start with dialect."),
+    "Tabby": ("خدمة مستهلكيكم تأتي بلهجات محلية وحجم دعم مرتفع.",
+              "You support consumers in local dialect at high volume."),
+    "Lean Technologies": ("تبنون بيانات مصرفية مفتوحة ومدفوعات في المنطقة.",
+                          "You build open banking and payments data for the region."),
+    "Stake": ("منصتكم تعيد كاش الإيجار للمستأجرين في الإمارات.",
+              "Your platform returns rent cashback to renters in the UAE."),
+    "XEBO.ai": ("تبنون تحليلات تجربة عملاء بالذكاء الاصطناعي.",
+                "You build AI experience management and CX analytics."),
 }
 
 SUBJECT = "{company}: a question on Najdi accuracy"
