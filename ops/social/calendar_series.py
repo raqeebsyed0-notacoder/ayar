@@ -32,7 +32,15 @@ def load(p: pathlib.Path, default: dict) -> dict:
 
 def _queue_has_day(date_iso: str) -> bool:
     """The Postiz queue is a second engine; a date it already holds cannot take a second post."""
-    import subprocess
+    return _slot_taken(date_iso[:16], "")
+
+
+def _slot_taken(when_iso: str, provider: str) -> bool:
+    """True when a row already sits at this exact minute (and provider, when given).
+
+    A re-run of a failed job used to add a second card to a slot that already held one,
+    because the day-level helper was written and never called. Guard at the slot.
+    """
     try:
         r = subprocess.run(["postiz", "posts:list"], capture_output=True, text=True, timeout=90)
         t = r.stdout or ""
@@ -40,7 +48,13 @@ def _queue_has_day(date_iso: str) -> bool:
         if i < 0:
             return False
         rows = json.loads(t[i:]).get("posts") or []
-        return any((p.get("publishDate") or "").startswith(date_iso) for p in rows)
+        for p in rows:
+            if (p.get("publishDate") or "")[:16] != when_iso[:16]:
+                continue
+            prov = (p.get("integration") or {}).get("providerIdentifier") or ""
+            if not provider or prov == provider:
+                return True
+        return False
     except Exception:
         return False
 
@@ -82,6 +96,9 @@ def main() -> int:
     ar = ROOT / "ops" / "brand" / "social" / "out" / f"{VAULT[design]}-cal-day{day:02d}-ar.png"
     en = ROOT / "ops" / "brand" / "social" / "out" / f"{VAULT[design]}-cal-day{day:02d}-en.png"
     when = (datetime.now(timezone.utc) + timedelta(days=1)).replace(hour=4, minute=0, second=0, microsecond=0).strftime("%Y-%m-%dT%H:%M:%SZ")
+    if _slot_taken(when, "linkedin"):
+        print(f"SLOT TAKEN {when} (linkedin) — no second card, nothing to do")
+        return 0
     p = subprocess.run([sys.executable, str(ROOT / "ops" / "scripts" / "postiz_publish.py"),
                         "--text-file", str(ROOT / "data" / "social" / f"cal-day{day:02d}.txt"),
                         "--media", str(ar.relative_to(ROOT)) + "," + str(en.relative_to(ROOT)),
