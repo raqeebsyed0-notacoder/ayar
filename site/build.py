@@ -2792,6 +2792,22 @@ def main(argv=None) -> None:
             f.write_text(t3, encoding="utf-8")
 
     # Client-side search index over the final built HTML (see _build_search_index).
+    # Meta descriptions below the floor are padded from the page's own text, never from new claims.
+    _padded = 0
+    for _p in DIST.rglob("*.html"):
+        if _p.name == "404.html":
+            continue
+        _t = _p.read_text(encoding="utf-8", errors="ignore")
+        _m = re.search(r'(<meta name="description" content=")([^"]*)(")', _t)
+        if not _m or len(_m.group(2)) >= 110:
+            continue
+        _sent = _page_text(_t).split(". ")[0]
+        if len(_sent) >= 110:
+            _t = _t[:_m.start(2)] + _sent[:160].rsplit(" ", 1)[0] + "." + _t[_m.end(2):]
+            _p.write_text(_t, encoding="utf-8")
+            _padded += 1
+    print(f"padded {_padded} descriptions to the 110-char floor")
+
     _search_n = _build_search_index()
 
     # Post-build rewrite above runs against DIST, which in dry-run mode is the
