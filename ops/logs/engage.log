@@ -436,3 +436,11 @@ ModuleNotFoundError: No module named 'playwright'
 2026-12-09T01:03:56+00:00 SKIP x https://x.com/_ArabicNLP/status/2115797190664663416 — every comment text already went out today
 2026-12-09T01:03:56+00:00 SKIP x https://x.com/IFM_AI/status/2114962042125971895 — every comment text already went out today
 2026-12-09T01:08:01+00:00 X reply search failed: Command '['/usr/bin/python3', '/home/euphoria/ayar/ops/scripts/x_bot.py', 'search', '--query', 'to:zombie_1810 -from:zombie_1810', '--limit', '10']' timed out after 180 seconds
+2026-12-09T02:01:23+00:00 candidates x=4 li_cards=2 budgets x=2 li=0 replies=2 search_hits={'x': 17, 'li': 18}
+2026-12-09T02:01:23+00:00 SKIP x https://x.com/_ArabicNLP/status/2115797190664663416 — every comment text already went out today
+2026-12-09T02:01:23+00:00 SKIP x https://x.com/IFM_AI/status/2114962042125971895 — every comment text already went out today
+2026-12-09T02:01:29+00:00 SKIP x reply https://x.com/vsachar/status/2130410188331208732 — already replied to @vsachar today
+2026-12-09T02:01:29+00:00 SKIP x reply https://x.com/vsachar/status/2130320271097897021 — already replied to @vsachar today
+2026-12-09T02:01:29+00:00 SKIP x reply https://x.com/airindia/status/2113663398873620562 — not an Arabic AI thread: Air India @airindia · Oct 23 Replying to @zombie_1810 Dear Mr. Syed, we've writt
+2026-12-09T02:01:29+00:00 SKIP x reply https://x.com/airindia/status/2113616473671479479 — not an Arabic AI thread: Air India @airindia · Oct 23 Replying to @zombie_1810 Dear Mr. Syed, we have rev
+2026-12-09T02:01:29+00:00 SKIP x reply https://x.com/airindia/status/2113601018214891635 — not an Arabic AI thread: Air India @airindia · Oct 23 Replying to @zombie_1810 Dear Mr. Syed, we hear you

@@ -406,6 +406,36 @@
       "author": "PlaneMiserable9632",
       "text": "One thing I would change: treat the Arabic side as its own pipeline, not a translation step bolted on the end. When the chunk is already Arabic, generate the question from it directly instead of normalising to English and translating back. On a 3B model that round trip is exactly where the register drifts, English leaks into Arabic fields, and spacing gets squeezed when a template joins a translated fragment to the rest of a sentence.\n\nKeep a per course glossary of technical terms with one approved Arabic equivalent, pass it into every call, and check the output in code: no Latin letters in Arabic fields, glossary terms present in the approved form, numbers and names unchanged. That removes most of what you are patching by hand now.\n\nFor duplicates, stop using text similarity as the gate. At ingest, make one pass per chunk that lists its testable concepts, cache that list, then give every slot its own concept and question type before generating. Two slots that never saw the same concept rarely collide, and your similarity check stops rejecting questions that are genuinely different.\n\nOn the 8 GB CPU laptop the win is fewer calls, not a bigger model: short outputs bound to the JSON schema, one concept extraction per chunk reused across exams, and a retry that appends the validation error to the prompt instead of regenerating blind. And for your last question, I would keep one model and run generation and translation as sequential stages so only one is loaded at a time.",
       "posted_at": "2026-12-08T22:44:03Z"
+    },
+    {
+      "platform": "reddit",
+      "kind": "comment",
+      "thread": "https://www.reddit.com/r/Saudi_Ai/comments/1ye99v8/",
+      "permalink": "https://www.reddit.com/r/Saudi_Ai/comments/1ye99v8/comment/19tu9qu40ojsx/",
+      "id": "t1_19tu9qu40ojsx",
+      "author": "PlaneMiserable9632",
+      "text": "ما فيه «أفضل» واحد، فيه الأنسب لشغلك. نقاط عملية قبل تشترك:\n\n1) الملفات الطويلة: شوف حد رفع الملفات وطول السياق في الخطة اللي تفكر فيها. ألف صفحة يومياً تحتاج تخطيط للتقسيم والرفع، مو بس زر «ارفع».\n2) عروض البوربوينت: الاثنان يعطونك نص وهيكل، والتصميم غالباً يحتاج أداة ثانية. خل النموذج يكتب لك مخطط السلايدات وعناصرها، وصمّمها بعدها.\n3) الفيديو: إذا هو مصدر دخل، اقرأ شروط الاستخدام والترخيص قبل ما تعتمد على مخرجات النموذج.\n4) الأهم: اختبر النموذج على نصوصك أنت. في الفصحى الرسمية يتفوقون، وفي اللهجة والمصطلحات المحلية يبان الفرق. وإذا ملفاتك PDF ممسوح بالعربي، تأكد أول إن النموذج يقرأ النص مو مجرد صورة.\n\nما تحتاج تشترك في الاثنين: جرّب واحد شهر على نفس الملفات، سجّل الوقت والأخطاء، بعدها قرر.",
+      "posted_at": "2026-12-09T01:53:43Z"
+    },
+    {
+      "platform": "reddit",
+      "kind": "comment",
+      "thread": "https://www.reddit.com/r/learnmachinelearning/comments/1yg5n3n/",
+      "permalink": "https://www.reddit.com/r/learnmachinelearning/comments/1yg5n3n/comment/19tu9w30mzhhd/",
+      "id": "t1_19tu9w30mzhhd",
+      "author": "PlaneMiserable9632",
+      "text": "Useful write-up, and leading with where the test fails is the part most people skip.\n\nTwo things I would check before trusting the headline numbers:\n\n1) Where the 150 questions came from. If they were written while the model was being tuned, the set drifts toward what the model already handles. The cleaner design is a set written before training, plus a sealed set from a different source (radio, forum posts, a different governorate) that never touches prompt tuning.\n\n2) The scorer. At 150 items one item is 0.67 points, so 86.5 against 89.6 is a handful of questions. If the sealed set is smaller, 96% can be one or two items. Reporting n per set and a confidence interval would stop the percentages from reading as more precise than the sample allows.\n\nOn invented Derja expressions: keep a list of plausible but wrong ones and test whether the model accepts them. A model that validates invented Derja will also produce it confidently.\n\nCurious how labelling was done: one annotator or several, and was the judge human or a model?",
+      "posted_at": "2026-12-09T01:57:00Z"
+    },
+    {
+      "platform": "reddit",
+      "kind": "comment",
+      "thread": "https://www.reddit.com/r/learnarabic/comments/1yfzo2m/",
+      "permalink": "https://www.reddit.com/r/learnarabic/comments/1yfzo2m/comment/19tua1dt3jhk5/",
+      "id": "t1_19tua1dt3jhk5",
+      "author": "PlaneMiserable9632",
+      "text": "الله يعطيك العافية، الفكرة حلوة والحركات بالأحمر مع الصوت تفيد المبتدئ فعلاً. ثلاث ملاحظات من زاوية سعودية:\n\n1) «شلونك» مفهومة في الخليج، لكن في النجدي الأكثر «كيفك» أو «وش أخبارك» أو «عساك بخير»، وفي الشرقية «شلونك» شائعة. لو الوحدة السعودية تعرض النجدي والشرقي كخيارين، هذي تفرق مع المتعلم.\n2) نفس الموضوع لكلمات مثل «الحين» و«الآن»، و«أبغى» و«أبا»، و«وش» و«إيش» و«شو». علم الدولة على الكلمة ممتاز، بس الأفضل توضيح إن الاستخدام لمنطقة مو لكل البلد.\n3) التشكيل الكامل في الدروس مفيد للنطق، بس ضيف تنبيه إن الكتابة اليومية غالباً بلا تشكيل، عشان ما يتعود المتعلم على نص مشكول بس.\n\nسؤال: التسجيلات بأصوات متحدثين أصليين لكل دولة، ولا صوت واحد؟ هذا أكثر شي يفرق في تطبيق لهجات.\n\nبالتوفيق، والشغل يبان متعوب عليه.",
+      "posted_at": "2026-12-09T02:00:18Z"
     }
   ]
 }

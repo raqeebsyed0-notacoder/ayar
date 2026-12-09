@@ -225,7 +225,7 @@ for name, why in hdr_bad[:6]:
     fail(f"{name}: {why}")
 
 # ---------------------------------------------------------------- 10. hreflang under Arabic-at-root
-# Arabic pages: ar (self) + x-default (self) only, no English alternate.
+# Arabic pages: ar (self) + x-default (self), plus en when an English counterpart exists.
 # The 7 English pages: en (self) + ar (Arabic counterpart) + x-default (counterpart).
 built_routes = set()
 for _p in DIST.rglob("*.html"):
@@ -250,11 +250,18 @@ for p in pages:
         if EN_PAGES[route] not in built_routes and route not in built_routes:
             alt_bad.append((route, "Arabic counterpart does not exist in the build"))
     else:
-        if set(tags) != {"ar", "x-default"}:
-            alt_bad.append((route, f"hreflang keys {sorted(tags)} != [ar, x-default] (no English alternate allowed)"))
-        for k, href in tags.items():
-            if (href.rstrip("/") or "/") != (route.rstrip("/") or "/"):
-                alt_bad.append((route, f"hreflang {k} -> {href} is not self {route}"))
+        # Arabic page: self tags, plus en when an English counterpart exists.
+        want = {"ar": route.rstrip("/") or "/", "x-default": route.rstrip("/") or "/"}
+        if route == "/":
+            en_route = "/en/"
+        else:
+            en_route = "/en/" + route.lstrip("/")
+        if en_route in built_routes:
+            want["en"] = en_route.rstrip("/")
+        norm = {k: (v.rstrip("/") or "/") for k, v in tags.items()}
+        want_n = {k: (v.rstrip("/") or "/") for k, v in want.items()}
+        if norm != want_n:
+            alt_bad.append((route, f"hreflang {norm} != expected {want_n}"))
 print(f"{'PASS' if not alt_bad else 'FAIL'}  hreflang follows Arabic-at-root rules on {alt_checked - len(alt_bad)}/{alt_checked} tags")
 for name, why in alt_bad[:8]:
     print("   ", name, why)

@@ -306,16 +306,39 @@ def _dates_for(html: str, lang: str) -> str:
 AR_ISO_BDI = re.compile(r'<bdi dir="ltr">(\d{4}-\d{2}-\d{2})</bdi>')
 
 
+def _page_text(body: str) -> str:
+    txt = re.sub(r"<script.*?</script>|<style.*?</style>", " ", body, flags=re.S | re.I)
+    txt = re.sub(r"<[^>]+>", " ", txt)
+    txt = html.unescape(re.sub(r"\s+", " ", txt)).strip()
+    return txt
+
+
+def _desc_floor(desc: str, body: str) -> str:
+    """A meta description below the 110-char floor is padded from the page's own
+    first substantive sentence, never from new claims."""
+    if len(desc) >= 110:
+        return desc
+    text = _page_text(body)
+    if not text:
+        return desc
+    first = text.split(". ")[0]
+    if len(first) >= 90:
+        return first[:160].rsplit(" ", 1)[0] + "."
+    return desc
+
 def layout(title: str, desc: str, path: str, body: str, schema: list | None = None,
            lang: str = "en", extra_head: str = "", canonical_path: str | None = None) -> str:
     canonical = SITE_URL + (canonical_path if canonical_path is not None else path)
+    desc = _desc_floor(desc, body)
     # hreflang rules (L1 inversion):
     # - Arabic pages: ar (self) + x-default (self) only. No English alternate.
     # - The 7 English pages: en (self) + ar (Arabic counterpart) + x-default (counterpart).
     _self = SITE_URL + path
     if lang == "ar":
-        ar_alt = (f'<link rel="alternate" hreflang="ar" href="{_self}">\n'
-                  f'<link rel="alternate" hreflang="x-default" href="{_self}">')
+        ar_alt = f'<link rel="alternate" hreflang="ar" href="{_self}">\n'
+        if path in AR_COUNTERPARTS:
+            ar_alt += (f'<link rel="alternate" hreflang="en" href="{SITE_URL}{AR_COUNTERPARTS[path]}">\n')
+        ar_alt += f'<link rel="alternate" hreflang="x-default" href="{_self}">'
     else:
         _counter = SITE_URL + EN_PAGES.get(path, "/")
         ar_alt = (f'<link rel="alternate" hreflang="en" href="{_self}">\n'
@@ -1328,9 +1351,9 @@ def build_ar_static_pages() -> dict[str,str]:
 <h2>حالات الدليل</h2><ul><li><strong>موثّق:</strong> رقم منشور مع رابط وتاريخ.</li><li><strong>مختبر:</strong> مخرجات حزمة عيار محفوظة، وقد تكون الدرجة معلقة للمراجعة.</li><li><strong>قيد الاختبار:</strong> لا توجد مخرجات موثقة ولا درجة.</li></ul>
 <h2>الأبعاد</h2><p>النجدي، الحجازي، الخليجي، العربيزي، المزج بين العربية والإنجليزية، السياق السعودي، والالتزام بالتعليمات وعدم الاختلاق.</p>
 <p><a href="/lab/gemini-web-auto-2026-12-01/">نتائج التشغيل الخام لجيميناي · بلا درجة حتى الآن</a> · <a href="/lab/edge-tts-2026-12-01/">تشغيل صوت عربي مجاني: ٢١ مقطعاً</a> · <a href="/lab/">كل التشغيلات</a></p><p><a href="/en/methodology/">المنهجية بالإنجليزية ↗</a></p></div>"""
-    pages['methodology']=layout("منهجية عيار لتقييم الذكاء الاصطناعي | عيار","مصادر، تشغيل موثق، ومراجعة بشرية قبل نشر درجة للهجات السعودية.","/methodology/",meth_body,lang="ar")
+    pages['methodology']=layout("منهجية عيار لتقييم الذكاء الاصطناعي | عيار","كل درجة مصدرها مكتوب وتاريخها معلوم، والتشغيل موثق، والمراجعة البشرية شرط قبل نشر أي رقم لهجات السعودية. اقرأ القواعد قبل أن تقيّم أي أداة.","/methodology/",meth_body,lang="ar")
     about_body="""<div class="wrap"><div class="crumbs"><a href="/">الرئيسية</a> / عن عيار</div><h1>عن عيار</h1><p class="answer">عيار دليل واختبار مستقل لأدوات الذكاء الاصطناعي في السعودية والخليج. نركّز على النجدي والحجازي والخليجي والعربيزي والمزج بين العربية والإنجليزية والسياق المحلي.</p><p>كل رقم له مصدر وتاريخ أو تشغيل موثق. لا نبيع الدرجات، والرعاية تُعلَّم بوضوح ولا تغيّر التقييم.</p><p><a href="/methodology/">اقرأ المنهجية</a></p></div>"""
-    pages['about']=layout("عن عيار | دليل الذكاء الاصطناعي العربي","عيار دليل مستقل لأدوات الذكاء الاصطناعي في العربية السعودية والخليج.","/about/",about_body,lang="ar")
+    pages['about']=layout("عن عيار | دليل الذكاء الاصطناعي العربي","عيار دليل مستقل لأدوات الذكاء الاصطناعي في العربية السعودية والخليج: نختبر النماذج على اللهجة نفسها التي يتحدثها المستخدمون، وننشر النتائج بتاريخها ومصدرها.","/about/",about_body,lang="ar")
     sponsor_body=f"""<div class="wrap"><div class="crumbs"><a href="/">الرئيسية</a> / الرعاية</div><h1>رعاية عيار · الأسعار التأسيسية</h1>
 <p class="answer">موضع واحد أولاً: الموضع الأول على الموقع كاملاً (run-of-site) بـ٥٠٠ ريال/شهر. الأجل الافتراضي ثلاثة أشهر، والشهري متاح عند الطلب بالسعر الشهري نفسه. لا تشتري الرعاية درجة أو ترتيباً أو رأياً إيجابياً؛ وتظهر بوضوح بوسم «إعلان»، ومستثناة من المعيار وواجهة البيانات وملف الفهرس.</p>
 <div class="tablewrap"><table><thead><tr><th>الموضع</th><th>ريال/شهر لأول ثلاثة رعاة</th></tr></thead><tbody>
@@ -1368,7 +1391,7 @@ def build_ar_static_pages() -> dict[str,str]:
 <p>إذا ثبت أن رقماً خاطئ، تتغيّر الصفحة ويظهر التغيير هنا بتاريخ اليوم مع وصف ما تغيّر. وإذا لم نستطع التحقق من التصحيح نقول ذلك على الصفحة بدل تغيير صامت. نصحّح الخطأ الواقعي؛ ولا نُخفف حكماً لمجرد اختلاف مورد معه.</p>
 <h2>كيف ترسل تصحيحاً</h2><p>أرسل التصحيح عبر <a href="/submit/">صفحة الإرسال</a>، أو افتح تصحيحاً من أي صفحة أداة. اذكر الصفحة والرقم أو الادعاء الخاطئ والمصدر الذي يثبت الخطأ.</p>
 <h2>سجل التصحيحات المنشورة</h2><div class="note"><p><strong>لا توجد تصحيحات منشورة بعد.</strong> سيظهر أي تصحيح هنا بتاريخه مع وصف ما تغيّر، ولن نعدّل الصفحات بصمت.</p></div></div>"""
-    pages['corrections']=layout("التصحيحات | عيار","سياسة تصحيح عيار: ماذا يُصحّح، وكيف يُنشر التصحيح بتاريخه، وسجل التصحيحات المنشورة.","/corrections/",corrections_body,[crumbs([("الرئيسية","/"),("التصحيحات","/corrections/")])],lang="ar")
+    pages['corrections']=layout("التصحيحات | عيار","سياسة تصحيح عيار: ما يُصحّح، وكيف يُنشر التصحيح بتاريخه ومن يملك حق التصحيح، وسجل كل تصحيح منشور ونتيجته.","/corrections/",corrections_body,[crumbs([("الرئيسية","/"),("التصحيحات","/corrections/")])],lang="ar")
     onepager_body=f"""<div class="wrap"><div class="crumbs"><a href="/">الرئيسية</a> / <a href="/sponsor/">للرعاة</a> / ورقة الرعاية في صفحة واحدة</div>
 <h1>رعاية عيار · ورقة في صفحة واحدة</h1><p class="updated">تحديث {ar_date(TODAY)}</p>
 <p class="answer">عيار دليل اختبار مستقل لأدوات الذكاء الاصطناعي المستخدمة في العربية السعودية والخليجية. ينشر أحكاماً مؤرخة ومصدرية عن كيفية تعامل الأدوات مع النجدي والحجازي والخليجي والعربيزي والمزج بين العربية والإنجليزية، إضافة إلى مكتبة أوامر ونشرة أسبوعية.</p>
@@ -2077,7 +2100,7 @@ def build_ar_use_cases(published=None) -> str:
 <article class="card"><h3><a href="/guides/">الأدلة العملية</a></h3><p>أدلة قصيرة لما يصلح للذكاء الاصطناعي وما يجب التحقق منه في المصدر الرسمي.</p></article>
 </div></div>"""
     return layout("حالات استخدام الذكاء الاصطناعي في السعودية | عيار",
-                  "قسم حالات الاستخدام في عيار يبدأ الآن: ابدأ من مكتبة الأوامر والأدلة العملية المنشورة فعلاً.",
+                  "حالات استخدام منشورة فعلاً في عيار: كل حالة تبدأ من أمر أو أداة على الموقع نفسه، وتقول ما قيس وما لم يُقس بعد.",
                   "/use-cases/", body,
                   [crumbs([("الرئيسية", "/"), ("حالات الاستخدام", "/use-cases/")])], lang="ar")
 
@@ -2752,8 +2775,10 @@ def main(argv=None) -> None:
         elif _route == "/404.html":
             _want_tags = None
         else:
-            _want_tags = (f'<link rel="alternate" hreflang="ar" href="{SITE_URL}{_route}">\n'
-                          f'<link rel="alternate" hreflang="x-default" href="{SITE_URL}{_route}">')
+            _want_tags = f'<link rel="alternate" hreflang="ar" href="{SITE_URL}{_route}">\n'
+            if _route in AR_COUNTERPARTS:
+                _want_tags += (f'<link rel="alternate" hreflang="en" href="{SITE_URL}{AR_COUNTERPARTS[_route]}">\n')
+            _want_tags += f'<link rel="alternate" hreflang="x-default" href="{SITE_URL}{_route}">'
         if _want_tags is not None:
             t3, _n = re.subn(r'<link rel="alternate" hreflang="[a-z-]+" href="[^"]+">', "", t2)
             # insert before the robots meta (hreflang tags were emitted right before it)
