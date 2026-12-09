@@ -1,6 +1,6 @@
 {
   "note": "Apollo sponsor-prospect runs for Marqab. Written by ops/sponsors-playbook.md. Searches are credit-free; enrichment spends lead_credit. Never invent a contact.",
-  "updated": "2026-12-08",
+  "updated": "2026-12-09",
   "account": {
     "connector": "apollo",
     "label": "apollo_urde-whift",
@@ -1643,6 +1643,183 @@
         "Aliph AI"
       ],
       "verdict": "Pass A yielded 0 new companies (all already in sponsors.csv; SDAIA is do-not-solicit). Pass B kept 3 fresh companies not in sponsors.csv and not previously recorded by person id: UltraSafe AI, AI-ROS, Aliph AI. 3 enrichments, 3 verified addresses written, 0 sends."
+    },
+    {
+      "run_id": "2026-12-09T07:00+03:00",
+      "at": "2026-12-09T07:00:00+03:00",
+      "pass": "A (tier A/B/C/D from data/sponsor-domains.json, every returned company already contacted or enriched) + B (fintech/ecommerce/telecom keywords 0 results; fallback q_keywords AI, KSA/UAE, pages 1-3, 94 matches)",
+      "filters": {
+        "passA_tiers": {
+          "A": 18,
+          "B": 6,
+          "C": 14,
+          "D": 10
+        },
+        "passA_results": {
+          "A_total_entries": 5,
+          "B_total_entries": 2,
+          "C_total_entries": 5,
+          "D_total_entries": 7
+        },
+        "passB_keywords": {
+          "fintech customer service": 0,
+          "ecommerce customer support": 0,
+          "telecom AI customer care": 0
+        },
+        "passB_fallback": {
+          "q_keywords": "AI",
+          "locations": [
+            "Saudi Arabia",
+            "United Arab Emirates"
+          ],
+          "pages": [
+            1,
+            2,
+            3
+          ],
+          "total_entries": 94
+        },
+        "person_titles": [
+          "marketing",
+          "growth",
+          "communications",
+          "brand",
+          "partnerships",
+          "developer relations"
+        ],
+        "seniorities": [
+          "founder",
+          "c_suite",
+          "director",
+          "vp"
+        ],
+        "per_page": 10
+      },
+      "credits": {
+        "lead_credit_left_before": 122,
+        "lead_credit_left_after": 112,
+        "lead_credit_spent": 10,
+        "addresses_written": 10,
+        "cycle_end": "2026-12-19T00:00:01-08:00"
+      },
+      "records": [
+        {
+          "id": "6114c0dc9204c10001800cb4",
+          "name": "Rodina Khoury",
+          "title": "Marketing & Communications Director",
+          "organization": "Open Innovation AI",
+          "domain": "openinnovation.ai",
+          "email": "rodina.khoury@openinnovation.ai",
+          "email_status": "verified",
+          "country": "United Arab Emirates"
+        },
+        {
+          "id": "54a436c474686936765e8935",
+          "name": "Sari Saadi",
+          "title": "Co-Founder & Head of Partnerships",
+          "organization": "Ranger AI",
+          "domain": "rangerx.ai",
+          "email": "sari@rangerrfx.com",
+          "email_status": "verified",
+          "country": "United Arab Emirates",
+          "note": "email domain rangerrfx.com differs from org domain rangerx.ai"
+        },
+        {
+          "id": "6113f452066d200001f0c71a",
+          "name": "Mosab Alawad",
+          "title": "Director of Growth / Co-Founder",
+          "organization": "Ebtikar AI",
+          "domain": "ebtikarai.com",
+          "email": "mosab@ebtikarai.com",
+          "email_status": "verified",
+          "country": "United Arab Emirates"
+        },
+        {
+          "id": "69140fb99bc0d20001bdb4f0",
+          "name": "Sonket Mangrulkur",
+          "title": "Chief Growth & Finance Officer",
+          "organization": "Elile AI",
+          "domain": "elile.ai",
+          "email": "sonket@elile.ai",
+          "email_status": "verified",
+          "country": "United Arab Emirates"
+        },
+        {
+          "id": "63a8660ebab7830001b6946e",
+          "name": "Vernon Cruz",
+          "title": "Chief Strategy and Growth Officer",
+          "organization": "Brahma AI Systems",
+          "domain": "brahmasystems.ai",
+          "email": "vernondcruz@brahmasystems.ai",
+          "email_status": "verified",
+          "country": "United Arab Emirates"
+        },
+        {
+          "id": "6486b0d2581b940001b0d048",
+          "name": "Ashwin Bhatia",
+          "title": "Sr. Director, Client Partnerships",
+          "organization": "DataPhi-AI",
+          "domain": "dataphimmjs.com",
+          "email": "ashwin.b@mmjs.co",
+          "email_status": "verified",
+          "country": "United Arab Emirates",
+          "note": "email domain mmjs.co differs from org domain dataphimmjs.com"
+        },
+        {
+          "id": "5570ab457369647dc7ee0100",
+          "name": "Amola Naraain",
+          "title": "Director of Business Development & Partnerships",
+          "organization": "Enquire AI",
+          "domain": "enquire.ai",
+          "email": "amola.naraain@enquire.ai",
+          "email_status": "verified",
+          "country": "United Arab Emirates"
+        },
+        {
+          "id": "6769f473d42a5a000170eef6",
+          "name": "Max Celebi",
+          "title": "VP Growth & GTM",
+          "organization": "Bedu AI",
+          "domain": "bedu.io",
+          "email": "max@bedu.io",
+          "email_status": "verified",
+          "country": "United Arab Emirates"
+        },
+        {
+          "id": "6103d86b8e0b2a00011fbaee",
+          "name": "Zohare Haider",
+          "title": "Chief Growth Officer",
+          "organization": "CrossVal AI",
+          "domain": "crossval.com",
+          "email": "zohare@crossval.com",
+          "email_status": "verified",
+          "country": "United Arab Emirates"
+        },
+        {
+          "id": "61e5aad90e4d02000168a1ba",
+          "name": "Julian Walker",
+          "title": "Director of Communications",
+          "organization": "Digital Energy AI",
+          "domain": "digitalenergy.ai",
+          "email": "julian@digitalenergy.ai",
+          "email_status": "verified",
+          "country": "United Arab Emirates"
+        }
+      ],
+      "messages_sent": [],
+      "send_blocked": "No send: the only Founder-approved cold-mail template (ops/reports/mail-ab-en-v1.md, approved 2026-12-03) quotes 18 tools, but data/tools.json now holds 44 (41 at last commit; changed 2026-12-09 07:03 by the daily scan). A prospect-facing number is substance, not mechanics, so it needs Founder re-approval before the next send.",
+      "csv_rows_added": [
+        "Open Innovation AI",
+        "Ranger AI",
+        "Ebtikar AI",
+        "Elile AI",
+        "Brahma AI Systems",
+        "DataPhi-AI",
+        "Enquire AI",
+        "Bedu AI",
+        "CrossVal AI",
+        "Digital Energy AI"
+      ]
     }
   ]
 }

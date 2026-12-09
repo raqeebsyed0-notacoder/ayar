@@ -654,10 +654,10 @@
       "category": "Text to speech",
       "url": "https://elevenlabs.io/",
       "licence": "Proprietary",
-      "access": "API + studio",
-      "price_sar": "From ~SAR 19/mo; per-character API",
+      "access": "API + studio + voice agents",
+      "price_sar": "Starter $6/mo, Creator $22/mo (annual $18.33), Pro $99/mo; TTS 1 credit per character (USD on the pricing page, SAR not published)",
       "status": "queued",
-      "tested_on": null,
+      "tested_on": "2026-12-09",
       "confidence": "none",
       "summary": "The most-used commercial Arabic voice stack, with Saudi and Gulf voice options. Competes with Saudi-built TTS from SILMA, which is the more interesting option if you need a Najdi accent.",
       "verdict": "Queued for testing: accent authenticity in Najdi, Hijazi and Khaliji is the exact thing we need to score before recommending it. No score yet, by policy.",
@@ -669,7 +669,17 @@
         "gulf_dialect": null,
         "saudi_context": null
       },
-      "evidence": [],
+      "evidence": [
+        {
+          "claim": "Price and access, re-checked",
+          "value": "Free $0; Starter $6/mo; Creator $22/mo ($18.33 annual); Pro $99/mo; Scale $299; Business $990. TTS 1 credit per character",
+          "source": "ElevenLabs pricing page",
+          "source_url": "https://elevenlabs.io/pricing",
+          "date": "2026-12-09",
+          "claim_ar": "السعر والوصول، أعيد التحقق",
+          "value_ar": "مجاني 0$؛ ستارتر 6$ شهرياً؛ كرييتور 22$ شهرياً (18.33$ سنوياً)؛ برو 99$ شهرياً؛ سكيل 299$؛ بزنس 990$. تحويل النص لصوت: رصيد واحد لكل حرف"
+        }
+      ],
       "tags": [
         "tts",
         "voice",
@@ -1974,6 +1984,141 @@
         "dialect",
         "najdi",
         "open-weights",
+        "queued"
+      ]
+    },
+    {
+      "slug": "asl-4b-saai",
+      "name": "ASL 4B (SAAI)",
+      "name_ar": "أصل 4B (SAAI)",
+      "vendor": "SAAI",
+      "country": "Saudi Arabia",
+      "category": "Saudi-context Arabic chat model",
+      "url": "https://huggingface.co/saai-sa/ASL-4B-v1",
+      "licence": "Apache 2.0",
+      "access": "Open weights on Hugging Face; self-host",
+      "price_sar": "Free weights (Apache 2.0); you pay for GPU",
+      "status": "queued",
+      "tested_on": null,
+      "confidence": "none",
+      "summary": "A 4B Arabic model from SAAI built on Qwen3.5, tuned with emphasis on Saudi dialect and local institutional context. Trained on open data plus proprietary Saudi books, literary works and journalism contributed by partners. The card reports its own benchmark table against Qwen3.5 4B, Fanar 1 9B, Fanar 2 27B and ALLaM 7B, including Absher Saudi dialect word and phrase scores.",
+      "verdict": "Queued for testing. This is a Saudi-built model that names Saudi dialect as a training target and publishes its comparisons, which is the honest baseline to test. All of the numbers are the publisher's own and no independent evaluation exists.",
+      "verdict_ar": "قيد الاختبار. نموذج سعودي يذكر اللهجة السعودية هدفاً تدريبياً وينشر مقارناته، وهذه نقطة بداية صادقة للاختبار. كل الأرقام من الناشر نفسه ولا يوجد تقييم مستقل.",
+      "best_for": "Saudi-context chat, small-footprint self-hosting, dialect-aware assistants on local hardware.",
+      "avoid_for": "Treating the card's benchmark table as independent evidence: it was run by the publisher.",
+      "scores": {
+        "msa": null,
+        "gulf_dialect": null,
+        "saudi_context": null
+      },
+      "evidence": [
+        {
+          "claim": "Licence, size and base model",
+          "value": "Apache 2.0; 4B parameters; built on Qwen3.5; card created 26 August 2026",
+          "source": "SAAI model card, Hugging Face",
+          "source_url": "https://huggingface.co/saai-sa/ASL-4B-v1",
+          "date": "2026-12-09",
+          "claim_ar": "الترخيص والحجم والنموذج الأساسي",
+          "value_ar": "Apache 2.0؛ 4 مليارات معامل؛ مبني على Qwen3.5؛ أُنشئت البطاقة في 26 أغسطس 2026"
+        }
+      ],
+      "scan": "hf",
+      "tags": [
+        "saudi",
+        "dialect",
+        "chat",
+        "open-weights",
+        "queued"
+      ]
+    },
+    {
+      "slug": "namaa-saudi-tts",
+      "name": "NAMAA Saudi TTS",
+      "name_ar": "نَماء للصوت السعودي",
+      "vendor": "NAMAA Community",
+      "country": "Saudi Arabia (community)",
+      "category": "Saudi dialect text to speech",
+      "url": "https://huggingface.co/NAMAA-Space/NAMAA-Saudi-TTS",
+      "licence": "MIT",
+      "access": "Open weights on Hugging Face; public demo Space",
+      "price_sar": "Free weights (MIT); you pay for GPU",
+      "status": "queued",
+      "tested_on": null,
+      "confidence": "none",
+      "summary": "A Saudi dialect TTS model from NAMAA Community built on the Chatterbox multilingual architecture, tuned for everyday spoken Saudi rather than MSA. Supports reference audio prompting for speaker similarity and style transfer. The card states its limits: missing tashkeel affects pronunciation and number normalisation is unfinished.",
+      "verdict": "Queued for testing. A rare openly licensed Saudi dialect voice rather than an MSA voice with a Saudi accent claim, and the card names its own weaknesses. Whether the prosody holds on Najdi numerals and names is the first thing to listen for.",
+      "verdict_ar": "قيد الاختبار. صوت سعودي مفتوح الترخيص، لا صوت فصحى بادعاء لهجة سعودية، والبطاقة تذكر نقاط ضعفها. أول ما يُستمع إليه هو ثبات الإيقاع في الأرقام والأسماء النجدية.",
+      "best_for": "Saudi dialect voiceover prototypes, conversational agents that need short spoken Saudi replies.",
+      "avoid_for": "Production narration of numbers and dates until normalisation is fixed, and any copy without tashkeel where pronunciation matters.",
+      "scores": {
+        "msa": null,
+        "gulf_dialect": null,
+        "saudi_context": null
+      },
+      "evidence": [
+        {
+          "claim": "Licence, architecture and stated limits",
+          "value": "MIT; Chatterbox multilingual base; card lists tashkeel-related pronunciation risk and unfinished numeric normalisation; created 27 January 2026",
+          "source": "NAMAA model card, Hugging Face",
+          "source_url": "https://huggingface.co/NAMAA-Space/NAMAA-Saudi-TTS",
+          "date": "2026-12-09",
+          "claim_ar": "الترخيص والبنية والحدود المعلنة",
+          "value_ar": "MIT؛ أساس Chatterbox متعدد اللغات؛ البطاقة تذكر خطر التشكيل على النطق وعدم اكتمال تطبيع الأرقام؛ أُنشئت في 27 يناير 2026"
+        }
+      ],
+      "scan": "hf",
+      "tags": [
+        "saudi",
+        "dialect",
+        "tts",
+        "voice",
+        "open-weights",
+        "queued"
+      ]
+    },
+    {
+      "slug": "bayan-inception42",
+      "name": "Bayan (Inception42)",
+      "name_ar": "بيان من إنسبشن 42",
+      "vendor": "Inception42 (G42)",
+      "country": "UAE",
+      "category": "Arabic and English voice AI (ASR + TTS)",
+      "url": "https://tbreak.com/inception42-bayan-voice-ai-arabic-english/",
+      "licence": "Proprietary (not published)",
+      "access": "Enterprise; on-premises option; contact sales",
+      "price_sar": "Not published; sold to organisations through a contact page",
+      "status": "queued",
+      "tested_on": null,
+      "confidence": "none",
+      "summary": "A voice suite for Arabic and English launched at GITEX Global on 8 December 2026, aimed at government and enterprise. Its Listen models transcribe MSA, Emirati and other Gulf dialects, plus Levantine and Maghrebi, and can handle a conversation that switches from Emirati Arabic to English mid-sentence. Organisations can run it on their own premises. The vendor reports 97% of maximum on its own blind Emirati listening test and 84.71% accuracy in its own six-system comparison, with the panel size and the benchmark unnamed.",
+      "verdict": "Queued for testing. The mid-sentence Emirati to English switch is the exact behaviour this bench is built to measure, and the vendor numbers are vendor numbers: an unnamed panel and an unnamed benchmark cannot be checked. The vendor site answers a Cloudflare block page to this network, so the launch facts here come from a dated press report.",
+      "verdict_ar": "قيد الاختبار. التحول داخل الجملة من الإماراتي إلى الإنجليزية هو السلوك الذي بُني هذا المختبر لقياسه، والأرقام أرقام المزوّد: لجنة بلا حجم ومعيار بلا اسم لا يمكن التحقق منهما. موقع المزوّد يحجب شبكتنا بصفحة كلاودفلير، لذا جاءت وقائع الإطلاق من تقرير صحفي مؤرخ.",
+      "best_for": "Government and bank voice agents serving Emirati and Gulf callers who code-switch to English.",
+      "avoid_for": "Quoting its accuracy figures as evidence: the vendor did not name the panel or the benchmark.",
+      "scores": {
+        "msa": null,
+        "gulf_dialect": null,
+        "saudi_context": null
+      },
+      "evidence": [
+        {
+          "claim": "Launch, dialect coverage and vendor-reported scores",
+          "value": "Launched 8 December 2026 at GITEX; Emirati, Gulf, Levantine and Maghrebi Arabic plus English; 97% of maximum on a blind Emirati listening test and 84.71% in a six-system transcription comparison, panel size and benchmark unnamed",
+          "source": "tbreak report on the GITEX launch",
+          "source_url": "https://tbreak.com/inception42-bayan-voice-ai-arabic-english/",
+          "date": "2026-12-08",
+          "claim_ar": "الإطلاق وتغطية اللهجات وأرقام المزوّد",
+          "value_ar": "أُطلق في 8 ديسمبر 2026 في جيتكس؛ العربية الإماراتية والخليجية والشامية والمغاربية والإنجليزية؛ 97% من الحد الأقصى في اختبار استماع إماراتي معزول و84.71% في مقارنة ستة أنظمة، دون ذكر حجم اللجنة أو اسم المعيار"
+        }
+      ],
+      "scan": "content",
+      "tags": [
+        "uae",
+        "gulf",
+        "voice",
+        "asr",
+        "tts",
+        "enterprise",
         "queued"
       ]
     }

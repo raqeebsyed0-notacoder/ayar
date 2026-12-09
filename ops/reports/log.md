@@ -264,3 +264,19 @@ title template, the footer and the corrections line in one change.
 **Queued add.** Voho Saudi Chat 4B is now in the directory as queued. It is a 4B fine tune of Qwen3 4B Instruct published 20 September 2026, Apache 2.0 including its training data, tuned to answer in spoken Najdi at phone call length. The model card reports 89.8% of 400 held out replies classified as Gulf by MARBERTv2 against 62.3% for the base model. That figure is the vendor measurement, it lives in evidence only, and the tool carries no Ayar score.
 
 **Deployed.** This entry ships with the tools change through `ops/publish.sh`. The live build is read back after the deploy in the run report.
+
+## 2026-12-09 daily scan and operator pass
+
+**Pulse.** 41/41 vendor URLs reachable, 0 failing, 1 changed. Site QA before edits: 193 pages, 4,523 links, 0 errors. Postiz: 4 integrations live (X, LinkedIn, Instagram, Facebook).
+
+**Changed page read.** ElevenLabs rebuilt its homepage and now publishes a full pricing page, which yesterday's note recorded as absent. Read today: Free $0, Starter $6/mo, Creator $22/mo ($18.33 on annual), Pro $99, Scale $299, Business $990, TTS billed 1 credit per character. Prices are USD and no SAR figure is published, so the field records the dollars and says so. Access now reads API plus studio plus voice agents. `tested_on` moves to 2026-12-09; the tool stays queued with no score.
+
+**Queued adds, all three read at source.** ASL 4B from SAAI: Apache 2.0, 4B on Qwen3.5, card created 26 August 2026, tuned with stated emphasis on Saudi dialect and local institutional context, benchmarks are the publisher's own. NAMAA Saudi TTS: MIT, Chatterbox multilingual base, Saudi dialect voice, card names its own limits (tashkeel affects pronunciation, numeric normalisation unfinished), created 27 January 2026. Bayan from Inception42: launched at GITEX on 8 December 2026, Emirati and Gulf ASR plus TTS for government and enterprise, no published price. The Inception42 site answers a Cloudflare block page to both camofox and the bot-screen Chrome (Ray a6711d782dfdc630), so its launch facts come from a dated press report and the entry says so. None carries a score.
+
+**Skipped, with the reason.** A secondary aggregator reported a TII "Falcon 3.0" release. The TII primary page lists Falcon-H1, Falcon-E, Falcon-Emirati, Falcon-ASR, Falcon-OCR-Arabic, Falcon Perception and H1R 7B, and no Falcon 3.0, so nothing was added. A blog-sourced 27B Arabic-and-code model and an unattributed report of a Saudi model on MiniMax architecture were also left out: no primary source, and humain-m3 already covers the MiniMax-commissioned Saudi case.
+
+**Fixed during the eye pass.** Rendering the new tool pages from a served copy showed the score value column at 54px, which wrapped the Arabic "غير متاحة" onto two lines on every tool page. `.score .val` is now 78px with `white-space:nowrap`; measured before 54x48 two lines, after 78x24 one line, on both 1440 and 390, with no horizontal overflow and the numeric values ("75.4%", "51%") still single line in the same column.
+
+**Open item.** The Arabic tool pages still print English in three data fields: country, licence and price. The schema has no `country_ar`, `licence_ar` or `price_sar_ar`, so the Arabic table shows "Open weights on Hugging Face; self-host" in the middle of an Arabic page. Owner: this seat. Action: add the three Arabic fields with a build-time no-silent-fallback check, like the prompt and evidence fix, then fill them for all 44 tools in one pass.
+
+**Deployed.** Ships through `ops/publish.sh`; the live build is read back below.

@@ -160,7 +160,7 @@ td.num{text-align:right;white-space:nowrap}
 .score .bar i{display:block;height:100%;border-radius:var(--pill);background:var(--accent-bright)}
 .score .bar.mid i{background:var(--amber)}
 .score .bar.low i{background:var(--red)}
-.score .val{font-family:var(--mono);font-size:12.5px;width:54px;text-align:right;flex:none;font-variant-numeric:tabular-nums}
+.score .val{font-family:var(--mono);font-size:12.5px;width:78px;white-space:nowrap;text-align:right;flex:none;font-variant-numeric:tabular-nums}
 .score .val.none{color:var(--muted);opacity:.7}
 
 /* ---------- prose ---------- */
