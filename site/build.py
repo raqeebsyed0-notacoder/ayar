@@ -349,16 +349,19 @@ def layout(title: str, desc: str, path: str, body: str, schema: list | None = No
         f'<a href="{href}"{" class=\'on\'" if path.startswith(href) else ""}>{esc(label)}</a>'
         for href, label in nav_items
     )
-    # Language switch (anchor only, no hreflang attribute): always resolves.
+    # Language switch: ONE control per page, the lang-toggle below, which also records the
+    # choice in the ayar_locale cookie. A second switch inside nav duplicated the same link
+    # (two visible "English" controls, and the nav copy skipped the cookie, so a returning
+    # English-leading visitor was bounced back). Target: the counterpart page when it exists.
     # Arabic -> English counterpart when one exists, else /en/. English -> Arabic counterpart.
     if lang == "ar":
-        _en = AR_COUNTERPARTS.get(path, "/en/")
-        nav_html += ('<a href="/sponsor/">للرعاة</a>'
-                     f'<a class="cta" href="{_en}" lang="en" aria-label="Switch to English">English</a>')
+        switch_href = AR_COUNTERPARTS.get(path, "/en/")
+        switch_label, switch_locale, switch_aria = "English", "en", "English"
+        nav_html += '<a href="/sponsor/">للرعاة</a>'
     else:
-        _ar = EN_PAGES.get(path, "/")
-        nav_html += ('<a href="/sponsor/">Advertise</a>'
-                     f'<a class="cta" href="{_ar}" lang="ar" aria-label="التبديل إلى العربية">العربية</a>')
+        switch_href = EN_PAGES.get(path, "/")
+        switch_label, switch_locale, switch_aria = "العربية", "ar", "التبديل إلى العربية"
+        nav_html += '<a href="/sponsor/">Advertise</a>'
     schema = list(schema or [])
     if not any(x.get("@type") == "Organization" for x in schema):
         schema = [org_schema()] + schema
@@ -412,7 +415,7 @@ def layout(title: str, desc: str, path: str, body: str, schema: list | None = No
 <header class="site"><div class="wrap">
   <a class="brand" href="{"/en/" if lang == "en" else "/"}" aria-label="عيار"><img class="brand-logo" src="/static/ayar-logo.svg" alt="عيار" height="46"></a>
   <nav class="main">{nav_html}</nav>
-  <a class="lang-toggle" href="{'/' if lang == 'en' else '/en/'}" data-locale="{'ar' if lang == 'en' else 'en'}" aria-label="{'العربية' if lang == 'en' else 'English'}" style="font-size:13px;padding:8px 10px;border:1px solid currentColor;border-radius:6px;text-decoration:none;white-space:nowrap">{'العربية' if lang == 'en' else 'English'}</a>
+  <a class="lang-toggle" href="{switch_href}" data-locale="{switch_locale}" lang="{switch_locale}" aria-label="{switch_aria}" style="font-size:13px;padding:8px 10px;border:1px solid currentColor;border-radius:6px;text-decoration:none;white-space:nowrap">{switch_label}</a>
   <form class="nav-search" role="search" action="{"/en/tools/" if lang == "en" else "/tools/"}" method="get">
     <input id="site-search-input" type="search" name="q" placeholder="{"ابحث عن أداة أو نموذج…" if lang == "ar" else "Search tools, models, prompts…"}" aria-label="{"ابحث في الدليل" if lang == "ar" else "Search the directory"}" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="site-search-results" aria-haspopup="listbox">
     <button type="submit" aria-label="{"بحث" if lang == "ar" else "Search"}"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><circle cx="7" cy="7" r="4.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10.4 10.4L14 14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>

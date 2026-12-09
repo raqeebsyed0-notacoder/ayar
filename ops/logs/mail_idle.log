@@ -3545,3 +3545,9 @@
 2026-12-09 05:14:54 reconnect after error: OSError: cannot read from timed out object
 2026-12-09 05:14:59 connected; 65 addresses, 64 domains in the reply set
 2026-12-09 05:14:59 caught up on 0 message(s)
+2026-12-09 05:39:59 reconnect after error: OSError: cannot read from timed out object
+2026-12-09 05:40:04 connected; 65 addresses, 64 domains in the reply set
+2026-12-09 05:40:04 caught up on 0 message(s)
+2026-12-09 06:05:04 reconnect after error: OSError: cannot read from timed out object
+2026-12-09 06:05:09 connected; 65 addresses, 64 domains in the reply set
+2026-12-09 06:05:09 caught up on 0 message(s)

@@ -70,16 +70,19 @@ def check_http() -> None:
 
 
 def check_switches() -> None:
-    """Every page's language switch must resolve, and must not point back at itself."""
+    """Every page carries exactly ONE language switch, it resolves, and it is not the page itself."""
     for p in PAGES:
         st, html = get(p)
         if st != 200:
             continue
-        m = re.search(r'<a class="cta" href="([^"]+)"', html)
-        if not m:
+        toggles = re.findall(r'<a[^>]*class="lang-toggle"[^>]*href="([^"]+)"', html)
+        if not toggles:
             problems.append(f"no language switch on {p}")
             continue
-        tgt = m.group(1)
+        if len(toggles) > 1:
+            problems.append(f"{len(toggles)} language switches on {p} — one control per page")
+            continue
+        tgt = toggles[0]
         norm = lambda u: u.rstrip("/") or "/"
         if norm(tgt) == norm(p):
             problems.append(f"switch on {p} points at itself ({tgt})")

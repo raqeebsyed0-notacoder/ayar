@@ -118,17 +118,22 @@ for p in pages:
             fail(f"{p.relative_to(DIST)}: {w} missing")
 print("PASS  lang/dir on all pages")
 
-# ---------------------------------------------------------------- 5. switcher resolves
+# ------------------------------------------------------- 5. switcher resolves (exactly one)
 for p in pages:
     t = p.read_text(encoding="utf-8", errors="ignore")
-    m = re.search(r'<a class="cta" href="([^"]+)"', t)
-    if not m:
+    toggles = re.findall(r'<a[^>]*class="lang-toggle"[^>]*href="([^"]+)"', t)
+    if not toggles:
         fail(f"{p.relative_to(DIST)}: no language switch")
         continue
-    href = m.group(1)
+    if len(toggles) > 1:
+        fail(f"{p.relative_to(DIST)}: {len(toggles)} language switches — one control per page")
+        continue
+    href = toggles[0]
     if not ((DIST / href.lstrip("/")).exists() or (DIST / href.lstrip("/") / "index.html").exists()):
         fail(f"{p.relative_to(DIST)}: switch -> {href} does not exist")
-print("PASS  language switch resolves on every page")
+    if href.rstrip("/") == ("/" + str(p.relative_to(DIST)).replace("index.html", "")).rstrip("/"):
+        fail(f"{p.relative_to(DIST)}: switch -> itself")
+print("PASS  one language switch per page, and it resolves")
 
 # ---------------------------------------------------------------- 6. Arabic leakage
 ALLOW = {
