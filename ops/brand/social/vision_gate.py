@@ -41,6 +41,8 @@ CARDS = {
                                    ".row b": ("left", 990)}},
     "article_2026_12_08.html": {"blocks": {"h1": ("right", "band"), ".sub": ("right", "band")}},
     "article_2026_12_08_en.html": {"blocks": {"h1": ("left", "band"), ".sub": ("left", "band")}},
+    "article_2026_12_09.html": {"blocks": {"h1": ("right", "band"), ".sub": ("right", "band")}},
+    "article_2026_12_09_en.html": {"blocks": {"h1": ("left", "band"), ".sub": ("left", "band")}},
 }
 
 # measured patches for text-over-photography (x0,y0,x1,y1), ink colour, required ratio
