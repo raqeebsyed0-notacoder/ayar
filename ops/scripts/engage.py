@@ -21,6 +21,7 @@ posts nothing.
 from __future__ import annotations
 
 import json
+import os
 import pathlib
 import random
 import re
@@ -263,12 +264,46 @@ def choose_reply_text(d: dict, today: str) -> str | None:
     return None
 
 
-def run(cmd: list[str], timeout: int = 180) -> tuple[int, str]:
+CHROME_GUARD = os.environ.get(
+    "AYAR_CHROME_GUARD",
+    os.path.expanduser("~/euphoria-v2/.hermes/profiles/dialectai/scripts/ayar_chrome_guard.sh"),
+)
+CONN_ERROR = re.compile(r"connect_over_cdp|ECONNREFUSED|browser has been closed|"
+                        r"Browser closed|Target page, context or browser has been closed|"
+                        r"websocket url from", re.I)
+
+
+def ensure_screen() -> None:
+    """Bring the bot screen back after Chrome dies mid-run (2026-12-09: a 9h-old Chrome
+    closed during the lane, every later search answered ECONNREFUSED 127.0.0.1:9333).
+    Read-only callers may retry after this; posting callers must never retry."""
+    if not os.path.exists(CHROME_GUARD):
+        return
+    try:
+        subprocess.run(["bash", CHROME_GUARD, "--ensure"], capture_output=True,
+                       text=True, timeout=90)
+    except Exception:
+        return
+
+
+def run(cmd: list[str], timeout: int = 180, retry_conn: bool = False) -> tuple[int, str]:
     try:
         r = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout, cwd=str(ROOT))
-        return r.returncode, (r.stdout or "") + (r.stderr or "")
+        rc, out = r.returncode, (r.stdout or "") + (r.stderr or "")
     except Exception as e:
-        return 99, str(e)[:200]
+        rc, out = 99, str(e)[:200]
+    # A dead browser is infrastructure, not a result: restart it and retry READS once.
+    # Only search/cards pass retry_conn=True; a comment or reply is never retried.
+    if rc != 0 and retry_conn and CONN_ERROR.search(out or ""):
+        log("bot screen down — restarting Chrome and retrying the read once")
+        ensure_screen()
+        time.sleep(3)
+        try:
+            r2 = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout, cwd=str(ROOT))
+            return r2.returncode, (r2.stdout or "") + (r2.stderr or "")
+        except Exception as e:
+            return 99, str(e)[:200]
+    return rc, out
 
 
 def parse_urls(out: str) -> list[str]:
@@ -300,7 +335,8 @@ def x_candidates(d: dict, limit: int) -> list[tuple[str, str]]:
     found: list[str] = []
     texts: dict[str, str] = {}
     for q in CONFIG["x_queries"]:
-        rc, out = run([sys.executable, str(HERE / "x_bot.py"), "search", "--query", q, "--limit", "8"])
+        rc, out = run([sys.executable, str(HERE / "x_bot.py"), "search", "--query", q, "--limit", "8"],
+                      retry_conn=True)
         if rc != 0:
             log(f"X search failed ({q}): {out[-200:]}")
             continue
@@ -327,7 +363,8 @@ def li_cards(d: dict, limit: int) -> list[tuple[str, int, str, str, str]]:
     out: list[tuple[str, int, str, str, str]] = []
     seen: set[str] = set()
     for q in CONFIG["li_queries"]:
-        rc, raw = run([sys.executable, str(HERE / "linkedin_bot.py"), "cards", "--query", q, "--limit", "8"])
+        rc, raw = run([sys.executable, str(HERE / "linkedin_bot.py"), "cards", "--query", q, "--limit", "8"],
+                      retry_conn=True)
         payload = None
         for line in raw.splitlines():
             line = line.strip()
@@ -464,7 +501,7 @@ def main() -> int:
     # X replies: a post that mentions us and is on the Arabic AI topic.
     if x_reply_budget > 0:
         rc, out = run([sys.executable, str(HERE / "x_bot.py"), "search",
-                       "--query", f"to:{X_HANDLE} -from:{X_HANDLE}", "--limit", "10"])
+                       "--query", f"to:{X_HANDLE} -from:{X_HANDLE}", "--limit", "10"], retry_conn=True)
         if rc != 0:
             log(f"X reply search failed: {out[-200:]}")
         else:
