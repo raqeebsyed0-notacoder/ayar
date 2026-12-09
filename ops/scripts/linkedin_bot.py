@@ -649,7 +649,10 @@ def cmd_comment_search(query: str, index: int, text: str, dry: bool, match: str 
             print(f"FAIL — card [{index}] does not contain {match!r}; result order moved, not commenting")
             return 8
 
-        ok = page.evaluate("""(idx) => {
+        # LinkedIn's 2026 search feed ignores a synthetic .click() from page.evaluate: the
+        # button reports enabled and nothing opens (measured 2026-12-09, the 11:00 run failed
+        # all four editor retries while a real pointer click opened "Add a comment…").
+        geo = page.evaluate("""(idx) => {
           const cands = [...document.querySelectorAll('div')].filter(el => {
             const t = (el.innerText || '');
             if (!t.startsWith('Feed post') || t.length < 300) return false;
@@ -658,29 +661,36 @@ def cmd_comment_search(query: str, index: int, text: str, dry: bool, match: str 
               && c.innerText.length > 300 && c.querySelector('button[aria-label*="Comment" i]'));
           });
           const el = cands[idx];
-          if (!el) return false;
-          el.scrollIntoView({block: 'center'});
-          el.querySelector('button[aria-label*="Comment" i]').click();
-          return true;
+          if (!el) return null;
+          const b = el.querySelector('button[aria-label*="Comment" i]');
+          b.scrollIntoView({block: 'center'});
+          const r = b.getBoundingClientRect();
+          return {x: r.x + r.width / 2, y: r.y + r.height / 2};
         }""", index)
-        if not ok:
-            print("FAIL — could not open the comment box")
+        if not geo:
+            print("FAIL — could not find the comment button")
             return 5
-        time.sleep(2.5)
-        # The comment box re-renders while LinkedIn loads the card, so an ElementHandle goes
-        # stale between query_selector and click. A locator re-resolves on every action.
+        time.sleep(1.2)
+        page.mouse.click(geo["x"], geo["y"])
+        time.sleep(3)
+        # Focus the editor with a real click too; the selector is the one LinkedIn renders
+        # ("Text editor for creating comment") and the last visible contenteditable is it.
         focused = False
         for _ in range(4):
-            try:
-                loc = page.locator('[contenteditable="true"]')
-                n = loc.count()
-                if n:
-                    loc.nth(n - 1).scroll_into_view_if_needed(timeout=4000)
-                    loc.nth(n - 1).click(timeout=4000)
-                    focused = True
-                    break
-            except Exception as e:
-                print(f"  editor retry: {str(e)[:90]}")
+            box = page.evaluate("""() => {
+              const eds = [...document.querySelectorAll('[contenteditable="true"]')]
+                .filter(e => e.getClientRects().length > 0);
+              if (!eds.length) return null;
+              const e = eds[eds.length - 1];
+              e.scrollIntoView({block: 'center'});
+              const r = e.getBoundingClientRect();
+              return {x: r.x + r.width / 2, y: r.y + r.height / 2};
+            }""")
+            if box:
+                time.sleep(0.3)
+                page.mouse.click(box["x"], box["y"])
+                focused = True
+                break
             time.sleep(1.5)
         if not focused:
             print("FAIL — no comment editor")
