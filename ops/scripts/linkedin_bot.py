@@ -18,13 +18,18 @@ within 20 minutes. LinkedIn flags accounts that publish in bursts.
 from __future__ import annotations
 
 import argparse, json, os, sys, time
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 CDP = "http://127.0.0.1:9333"
 LOG = Path(__file__).resolve().parents[2] / "data" / "linkedin.json"
 MAX_PER_DAY = 2
 MIN_GAP_SECONDS = 20 * 60
+# Skill cap (ayar-publishing-lanes): 6 LinkedIn comments per Riyadh day. It went unenforced
+# while an hourly lane posted up to 2 a run, and 2026-12-08 logged 16. Counted off the ledger
+# so a restart, a re-run or a second tab cannot spend the day twice; dry runs still pass.
+DAILY_COMMENT_CAP = 6
+RIYADH = timezone(timedelta(hours=3))
 
 DEEP_EDITOR_JS = """(() => {
   function deep(root, sel, out){ root.querySelectorAll('*').forEach(e=>{ if(e.matches && e.matches(sel)) out.push(e); if(e.shadowRoot) deep(e.shadowRoot, sel, out); }); return out; }
@@ -57,6 +62,22 @@ def load() -> dict:
 def save(d: dict) -> None:
     LOG.parent.mkdir(parents=True, exist_ok=True)
     LOG.write_text(json.dumps(d, ensure_ascii=False, indent=2))
+
+
+def comments_today(d: dict | None = None) -> int:
+    """Count COMMENTED rows inside the current Riyadh calendar day."""
+    d = d if d is not None else load()
+    today = datetime.now(RIYADH).date()
+    n = 0
+    for c in d.get("comments", []):
+        if c.get("result") != "COMMENTED" or not c.get("at"):
+            continue
+        try:
+            if datetime.fromisoformat(c["at"]).astimezone(RIYADH).date() == today:
+                n += 1
+        except ValueError:
+            continue
+    return n
 
 
 def pace_ok(d: dict) -> tuple[bool, str]:
@@ -405,10 +426,54 @@ def cmd_connect(person_url: str, note: str, dry: bool) -> int:
         if click_label("^add a note$") == 'none':
             print("FAIL — Add a note control vanished")
             browser.close(); pw.stop(); return 5
-        time.sleep(1.5)
-        ed = page.query_selector('textarea, div[contenteditable="true"]')
+        ed = None
+        for _ in range(4):
+            time.sleep(1.5)
+            ed = page.query_selector(
+                'textarea, div[contenteditable="true"], div[contenteditable=""], [role=textbox][contenteditable]')
+            if ed:
+                break
         if not ed:
-            print("FAIL — note field did not open")
+            # LinkedIn rations free personalised notes per month. Once they are spent,
+            # "Add a note" opens a Premium upsell ("You're out of free custom notes")
+            # instead of the editor. Dismiss it and fall back to a free bare invitation,
+            # which still reaches the decision maker; the one question can be sent as a
+            # message once they accept. Buying Premium is a spend, so it is not done here.
+            body = page.evaluate("() => (document.body.innerText||'').toLowerCase()")
+            walled = ("out of free custom notes" in body) or ("personalized invites with premium" in body)
+            page.keyboard.press("Escape"); time.sleep(1.5)
+            # The upsell displaced the invite dialog, so Escape closed the flow. Reopen the
+            # invitation from the profile Connect control and take the free bare path.
+            reclicked = page.evaluate(CLICK_CONNECT)
+            if reclicked == 'more-opened':
+                time.sleep(2.0)
+                reclicked = page.evaluate(r"""() => {
+                  const items = [...document.querySelectorAll('[role=menuitem], .artdeco-dropdown__item, .artdeco-dropdown__content li, .artdeco-dropdown__content a')]
+                    .filter(el => el.offsetParent !== null && /^connect$/i.test((el.innerText || '').trim()));
+                  if (!items.length) return 'none';
+                  items[0].click();
+                  return 'clicked';
+                }""")
+            time.sleep(2.5)
+            labels2 = visible_buttons()
+            if any(l.lower() == "send without a note" for l in labels2):
+                if dry:
+                    print("DRY RUN — free note limit reached; would send a bare invitation")
+                    page.keyboard.press("Escape"); time.sleep(1)
+                    browser.close(); pw.stop(); return 0
+                if click_label("^send without a note$") == 'none':
+                    print("FAIL — Send without a note control vanished after the note limit")
+                    browser.close(); pw.stop(); return 6
+                time.sleep(3)
+                d = load(); d.setdefault("connections", []).append(
+                    {"at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                     "person": person_url, "note": "", "with_note": False,
+                     "path": "note-limit" if walled else "no-editor"})
+                save(d)
+                print("SENT — bare invitation (free note limit reached; question sent after accept)"
+                      if walled else "SENT — bare invitation (editor unavailable)")
+                browser.close(); pw.stop(); return 0
+            print("FAIL — note field did not open" + (" (free note limit reached)" if walled else ""))
             browser.close(); pw.stop(); return 5
         ed.click(); time.sleep(0.3)
         page.keyboard.type(note, delay=12)
@@ -551,6 +616,11 @@ def cmd_comment_search(query: str, index: int, text: str, dry: bool, match: str 
     navigates the existing LinkedIn tab mid-run and destroys the page context underneath us.
     """
     import urllib.parse
+    used = comments_today()
+    if not dry and used >= DAILY_COMMENT_CAP:
+        print(f"SKIP — daily LinkedIn comment cap reached ({used}/{DAILY_COMMENT_CAP} in the "
+              f"Riyadh day); nothing submitted. A dry run is still allowed.")
+        return 9
     pw, browser, page = connect()
     # Reuse the signed-in context with a NEW TAB. A fresh context reseeded from cookies was
     # measured on 2026-12-04 answering the sign-in page or rendering zero cards on most loads,
