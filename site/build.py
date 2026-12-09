@@ -573,12 +573,13 @@ def build_home(tools, prompts, path="/") -> str:
         "mainEntity": [{"@type": "Question", "name": q,
                         "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faqs],
     }
+    # No potentialAction: the previous SearchAction advertised "/tools/?q={search_term_string}",
+    # and that URL returns byte-identical HTML to /tools/ (measured 2026-12-09), so the markup
+    # claimed a site search that does not exist. Google retired the sitelinks search box in
+    # Nov 2024, so nothing is lost by dropping the false claim.
     website = {
         "@context": "https://schema.org", "@type": "WebSite",
         "name": SITE_NAME, "url": SITE_URL,
-        "potentialAction": {"@type": "SearchAction",
-                            "target": SITE_URL + "/tools/?q={search_term_string}",
-                            "query-input": "required name=search_term_string"},
     }
 
     body = f"""

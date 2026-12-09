@@ -79,8 +79,8 @@ def main() -> int:
         print(f"STALL: render failed for day {day} (exit {r.returncode})")
         return r.returncode
 
-    ar = ROOT / "ops" / "brand" / "social" / f"{VAULT[design]}-cal-day{day:02d}-ar.png"
-    en = ROOT / "ops" / "brand" / "social" / f"{VAULT[design]}-cal-day{day:02d}-en.png"
+    ar = ROOT / "ops" / "brand" / "social" / "out" / f"{VAULT[design]}-cal-day{day:02d}-ar.png"
+    en = ROOT / "ops" / "brand" / "social" / "out" / f"{VAULT[design]}-cal-day{day:02d}-en.png"
     when = (datetime.now(timezone.utc) + timedelta(days=1)).replace(hour=4, minute=0, second=0, microsecond=0).strftime("%Y-%m-%dT%H:%M:%SZ")
     p = subprocess.run([sys.executable, str(ROOT / "ops" / "scripts" / "postiz_publish.py"),
                         "--text-file", str(ROOT / "data" / "social" / f"cal-day{day:02d}.txt"),

@@ -46,8 +46,13 @@ def strip_data(html: str) -> str:
 def content_for(entry: dict, lang: str, template_keys: list) -> dict:
     en = lang == "en"
     label = "MEASURED BY AYAR" if en else "من قياس عيار"
+    # Each card is authored in its own language. A day carries `headline_en` / `sub_en`
+    # when English copy exists; without them the English card would repeat the Arabic
+    # verbatim, which is a translation artefact, not an English card.
+    headline = (entry.get("headline_en") if en else None) or entry["headline"]
+    sub = (entry.get("sub_en") if en else None) or entry["sub"]
     base = {
-        "eyebrow": label, "kicker": label, "h1": entry["headline"], "sub": entry["sub"],
+        "eyebrow": label, "kicker": label, "h1": headline, "sub": sub,
         "lab1": "", "lab2": "", "note": "", "h1_size": 110 if lang == "ar" else 84,
         "sub_size": 42 if lang == "ar" else 34, "sub_max": 1400 if lang == "ar" else 1600,
         "num_size": 96,
@@ -77,16 +82,27 @@ def main() -> int:
         (HERE / f"_tmp{'' if lang == 'ar' else '_en'}.html").write_text(html, encoding="utf-8")
         from playwright.sync_api import sync_playwright
         with sync_playwright() as p:
-            b = p.chromium.launch()
+            b = p.chromium.launch(args=["--disable-dev-shm-usage", "--disable-gpu"])
             pg = b.new_page(viewport={"width": mod.SIZE, "height": mod.SIZE}, device_scale_factor=1)
-            pg.set_content(html, wait_until="load")
-            pg.wait_for_timeout(700)
+            # The document is fully inline (photo and mark embedded), so the 'load' event
+            # can stall on a large data-URI decode while the host is under memory pressure.
+            # domcontentloaded plus a settle window renders the same pixels in seconds.
+            pg.set_content(html, wait_until="domcontentloaded", timeout=120000)
+            pg.wait_for_timeout(1200)
             pg.screenshot(path=str(OUT / name))
             b.close()
         made[lang] = str(OUT / name)
 
+    # Tags come from the channel set, never hand-typed: LinkedIn needs 3–5, X 2–4
+    # (Founder ruling 2026-12-04). Adding them here means the written file and its
+    # approval hash are always the string that ships.
+    try:
+        tagcfg = json.loads((ROOT / "data" / "hashtags.json").read_text(encoding="utf-8"))
+        tags = " ".join(tagcfg["linkedin"]["sets"]["dialect"])
+    except Exception:
+        tags = "#ArabicNLP #SaudiArabic #LanguageTechnology"
     copy = (f"{entry['headline']}\n\n{entry['sub']}\n\n{entry['question']}\n\n"
-            f"#ArabicNLP #SaudiArabic")
+            f"{tags}")
     (ROOT / "data" / "social" / f"cal-day{a.day:02d}.txt").write_text(copy + "\n", encoding="utf-8")
 
     rot = json.loads(STATE.read_text(encoding="utf-8")) if STATE.exists() else {}

@@ -1,0 +1,7 @@
+One thing I would change: treat the Arabic side as its own pipeline, not a translation step bolted on the end. When the chunk is already Arabic, generate the question from it directly instead of normalising to English and translating back. On a 3B model that round trip is exactly where the register drifts, English leaks into Arabic fields, and spacing gets squeezed when a template joins a translated fragment to the rest of a sentence.
+
+Keep a per course glossary of technical terms with one approved Arabic equivalent, pass it into every call, and check the output in code: no Latin letters in Arabic fields, glossary terms present in the approved form, numbers and names unchanged. That removes most of what you are patching by hand now.
+
+For duplicates, stop using text similarity as the gate. At ingest, make one pass per chunk that lists its testable concepts, cache that list, then give every slot its own concept and question type before generating. Two slots that never saw the same concept rarely collide, and your similarity check stops rejecting questions that are genuinely different.
+
+On the 8 GB CPU laptop the win is fewer calls, not a bigger model: short outputs bound to the JSON schema, one concept extraction per chunk reused across exams, and a retry that appends the validation error to the prompt instead of regenerating blind. And for your last question, I would keep one model and run generation and translation as sequential stages so only one is loaded at a time.

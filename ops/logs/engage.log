@@ -277,3 +277,162 @@ FAIL — index out of range
 2026-12-08T16:08:24+00:00 SKIP x reply https://x.com/airindia/status/2113663398873620562 — not an Arabic AI thread: Air India @airindia · Oct 23 Replying to @zombie_1810 Dear Mr. Syed, we've writt
 2026-12-08T16:08:24+00:00 SKIP x reply https://x.com/airindia/status/2113616473671479479 — not an Arabic AI thread: Air India @airindia · Oct 23 Replying to @zombie_1810 Dear Mr. Syed, we have rev
 2026-12-08T16:08:24+00:00 SKIP x reply https://x.com/airindia/status/2113601018214891635 — not an Arabic AI thread: Air India @airindia · Oct 23 Replying to @zombie_1810 Dear Mr. Syed, we hear you
+2026-12-08T17:00:49+00:00 candidates x=4 li_cards=4 budgets x=2 li=2 replies=2 search_hits={'x': 15, 'li': 18}
+2026-12-08T17:01:18+00:00 COMMENTED x https://x.com/Sifalm0x/status/2128761229888164024
+2026-12-08T17:02:32+00:00 COMMENTED x https://x.com/withdavidai/status/2122780827939639429
+2026-12-08T17:03:17+00:00 SKIP li [1] Arabic AI dialect already commented today
+2026-12-08T17:03:17+00:00 SKIP li [2] Arabic AI dialect already commented today
+2026-12-08T17:03:23+00:00 SKIP x reply https://x.com/vsachar/status/2130320271097897021 — already replied to @vsachar today
+2026-12-08T17:03:23+00:00 SKIP x reply https://x.com/airindia/status/2113663398873620562 — not an Arabic AI thread: Air India @airindia · Oct 23 Replying to @zombie_1810 Dear Mr. Syed, we've writt
+2026-12-08T17:03:23+00:00 SKIP x reply https://x.com/airindia/status/2113616473671479479 — not an Arabic AI thread: Air India @airindia · Oct 23 Replying to @zombie_1810 Dear Mr. Syed, we have rev
+2026-12-08T17:03:23+00:00 SKIP x reply https://x.com/airindia/status/2113601018214891635 — not an Arabic AI thread: Air India @airindia · Oct 23 Replying to @zombie_1810 Dear Mr. Syed, we hear you
+2026-12-08T18:00:44+00:00 X search failed (Arabic LLM benchmark): {error}") from None
+playwright._impl._errors.Error: BrowserType.connect_over_cdp: connect ECONNREFUSED 127.0.0.1:9333
+Call log:
+  - <ws preparing> retrieving websocket url from http://127.0.0.1:9333
+
+
+2026-12-08T18:00:44+00:00 X search failed (الذكاء الاصطناعي اللهجة): {error}") from None
+playwright._impl._errors.Error: BrowserType.connect_over_cdp: connect ECONNREFUSED 127.0.0.1:9333
+Call log:
+  - <ws preparing> retrieving websocket url from http://127.0.0.1:9333
+
+
+2026-12-08T18:00:44+00:00 LI cards failed (Arabic AI dialect): {error}") from None
+playwright._impl._errors.Error: BrowserType.connect_over_cdp: connect ECONNREFUSED 127.0.0.1:9333
+Call log:
+  - <ws preparing> retrieving websocket url from http://127.0.0.1:9333
+
+
+2026-12-08T18:00:44+00:00 LI cards failed (Arabic LLM benchmark): {error}") from None
+playwright._impl._errors.Error: BrowserType.connect_over_cdp: connect ECONNREFUSED 127.0.0.1:9333
+Call log:
+  - <ws preparing> retrieving websocket url from http://127.0.0.1:9333
+
+
+2026-12-08T18:00:45+00:00 LI cards failed (Arabic speech model): {error}") from None
+playwright._impl._errors.Error: BrowserType.connect_over_cdp: connect ECONNREFUSED 127.0.0.1:9333
+Call log:
+  - <ws preparing> retrieving websocket url from http://127.0.0.1:9333
+
+
+2026-12-08T18:00:45+00:00 candidates x=0 li_cards=0 budgets x=2 li=2 replies=2 search_hits={'x': 5}
+2026-12-08T18:00:45+00:00 X reply search failed: {error}") from None
+playwright._impl._errors.Error: BrowserType.connect_over_cdp: connect ECONNREFUSED 127.0.0.1:9333
+Call log:
+  - <ws preparing> retrieving websocket url from http://127.0.0.1:9333
+
+
+2026-12-08T18:03:12+00:00 candidates x=4 li_cards=4 budgets x=2 li=2 replies=2 search_hits={'x': 16, 'li': 18}
+2026-12-08T18:03:35+00:00 COMMENTED x https://x.com/LOGODES2/status/2122438284638847279
+2026-12-08T18:04:44+00:00 COMMENTED x https://x.com/LOGODES2/status/2122418691925221469
+2026-12-08T18:05:29+00:00 SKIP li [4] Arabic AI dialect already commented today
+2026-12-08T18:05:29+00:00 SKIP li [1] Arabic AI dialect already commented today
+2026-12-08T18:05:35+00:00 SKIP x reply https://x.com/vsachar/status/2130320271097897021 — already replied to @vsachar today
+2026-12-08T18:05:35+00:00 SKIP x reply https://x.com/airindia/status/2113663398873620562 — not an Arabic AI thread: Air India @airindia · Oct 23 Replying to @zombie_1810 Dear Mr. Syed, we've writt
+2026-12-08T18:05:35+00:00 SKIP x reply https://x.com/airindia/status/2113616473671479479 — not an Arabic AI thread: Air India @airindia · Oct 23 Replying to @zombie_1810 Dear Mr. Syed, we have rev
+2026-12-08T18:05:35+00:00 SKIP x reply https://x.com/airindia/status/2113601018214891635 — not an Arabic AI thread: Air India @airindia · Oct 23 Replying to @zombie_1810 Dear Mr. Syed, we hear you
+2026-12-08T18:08:40+00:00 candidates x=2 li_cards=2 budgets x=0 li=0 replies=2 search_hits={'x': 16, 'li': 18}
+2026-12-08T18:08:46+00:00 SKIP x reply https://x.com/vsachar/status/2130320271097897021 — already replied to @vsachar today
+2026-12-08T18:08:46+00:00 SKIP x reply https://x.com/airindia/status/2113663398873620562 — not an Arabic AI thread: Air India @airindia · Oct 23 Replying to @zombie_1810 Dear Mr. Syed, we've writt
+2026-12-08T18:08:46+00:00 SKIP x reply https://x.com/airindia/status/2113616473671479479 — not an Arabic AI thread: Air India @airindia · Oct 23 Replying to @zombie_1810 Dear Mr. Syed, we have rev
+2026-12-08T18:08:46+00:00 SKIP x reply https://x.com/airindia/status/2113601018214891635 — not an Arabic AI thread: Air India @airindia · Oct 23 Replying to @zombie_1810 Dear Mr. Syed, we hear you
+2026-12-08T18:11:24+00:00 candidates x=2 li_cards=2 budgets x=0 li=0 replies=2 search_hits={'x': 16, 'li': 18}
+2026-12-08T18:11:30+00:00 SKIP x reply https://x.com/vsachar/status/2130320271097897021 — already replied to @vsachar today
+2026-12-08T18:11:30+00:00 SKIP x reply https://x.com/airindia/status/2113663398873620562 — not an Arabic AI thread: Air India @airindia · Oct 23 Replying to @zombie_1810 Dear Mr. Syed, we've writt
+2026-12-08T18:11:30+00:00 SKIP x reply https://x.com/airindia/status/2113616473671479479 — not an Arabic AI thread: Air India @airindia · Oct 23 Replying to @zombie_1810 Dear Mr. Syed, we have rev
+2026-12-08T18:11:30+00:00 SKIP x reply https://x.com/airindia/status/2113601018214891635 — not an Arabic AI thread: Air India @airindia · Oct 23 Replying to @zombie_1810 Dear Mr. Syed, we hear you
+2026-12-08T19:01:16+00:00 candidates x=2 li_cards=2 budgets x=0 li=0 replies=2 search_hits={'x': 16, 'li': 18}
+2026-12-08T19:01:21+00:00 SKIP x reply https://x.com/vsachar/status/2130320271097897021 — already replied to @vsachar today
+2026-12-08T19:01:21+00:00 SKIP x reply https://x.com/airindia/status/2113663398873620562 — not an Arabic AI thread: Air India @airindia · Oct 23 Replying to @zombie_1810 Dear Mr. Syed, we've writt
+2026-12-08T19:01:21+00:00 SKIP x reply https://x.com/airindia/status/2113616473671479479 — not an Arabic AI thread: Air India @airindia · Oct 23 Replying to @zombie_1810 Dear Mr. Syed, we have rev
+2026-12-08T19:01:21+00:00 SKIP x reply https://x.com/airindia/status/2113601018214891635 — not an Arabic AI thread: Air India @airindia · Oct 23 Replying to @zombie_1810 Dear Mr. Syed, we hear you
+2026-12-08T19:01:32+00:00 X search failed (Arabic AI model dialect):                  ~~~~~~~^^
+  File "/home/euphoria/ayar/ops/scripts/x_bot.py", line 51, in connect
+    from playwright.sync_api import sync_playwright
+ModuleNotFoundError: No module named 'playwright'
+
+2026-12-08T19:01:32+00:00 X search failed (Arabic LLM benchmark):                  ~~~~~~~^^
+  File "/home/euphoria/ayar/ops/scripts/x_bot.py", line 51, in connect
+    from playwright.sync_api import sync_playwright
+ModuleNotFoundError: No module named 'playwright'
+
+2026-12-08T19:01:32+00:00 X search failed (الذكاء الاصطناعي اللهجة):                  ~~~~~~~^^
+  File "/home/euphoria/ayar/ops/scripts/x_bot.py", line 51, in connect
+    from playwright.sync_api import sync_playwright
+ModuleNotFoundError: No module named 'playwright'
+
+2026-12-08T19:01:32+00:00 LI cards failed (Arabic AI dialect):           ~~~~~~~^^
+  File "/home/euphoria/ayar/ops/scripts/linkedin_bot.py", line 76, in connect
+    from playwright.sync_api import sync_playwright
+ModuleNotFoundError: No module named 'playwright'
+
+2026-12-08T19:01:32+00:00 LI cards failed (Arabic LLM benchmark):           ~~~~~~~^^
+  File "/home/euphoria/ayar/ops/scripts/linkedin_bot.py", line 76, in connect
+    from playwright.sync_api import sync_playwright
+ModuleNotFoundError: No module named 'playwright'
+
+2026-12-08T19:01:32+00:00 LI cards failed (Arabic speech model):           ~~~~~~~^^
+  File "/home/euphoria/ayar/ops/scripts/linkedin_bot.py", line 76, in connect
+    from playwright.sync_api import sync_playwright
+ModuleNotFoundError: No module named 'playwright'
+
+2026-12-08T19:01:32+00:00 candidates x=0 li_cards=0 budgets x=0 li=0 replies=2 search_hits={}
+2026-12-08T19:01:32+00:00 STALL: no X URLs and no LinkedIn cards. The lane is not quiet, it is blind.
+2026-12-08T19:05:32+00:00 candidates x=2 li_cards=2 budgets x=0 li=0 replies=2 search_hits={'x': 16, 'li': 18}
+2026-12-08T19:05:38+00:00 SKIP x reply https://x.com/vsachar/status/2130320271097897021 — already replied to @vsachar today
+2026-12-08T19:05:38+00:00 SKIP x reply https://x.com/airindia/status/2113663398873620562 — not an Arabic AI thread: Air India @airindia · Oct 23 Replying to @zombie_1810 Dear Mr. Syed, we've writt
+2026-12-08T19:05:38+00:00 SKIP x reply https://x.com/airindia/status/2113616473671479479 — not an Arabic AI thread: Air India @airindia · Oct 23 Replying to @zombie_1810 Dear Mr. Syed, we have rev
+2026-12-08T19:05:38+00:00 SKIP x reply https://x.com/airindia/status/2113601018214891635 — not an Arabic AI thread: Air India @airindia · Oct 23 Replying to @zombie_1810 Dear Mr. Syed, we hear you
+2026-12-08T19:07:00+00:00 NOTE: the 19:01:32 STALL above was a manual run under an interpreter without playwright (ModuleNotFoundError on every search), not a blind lane. Live searches at 19:01:16 and 19:05:32 returned 16 X and 18 LinkedIn hits; the false data/engage_blind.json marker was removed. Lane done for the day on caps: X 8/8, LinkedIn 12 visible.
+2026-12-08T20:01:17+00:00 candidates x=2 li_cards=2 budgets x=0 li=0 replies=2 search_hits={'x': 15, 'li': 18}
+2026-12-08T20:01:23+00:00 SKIP x reply https://x.com/vsachar/status/2130320271097897021 — already replied to @vsachar today
+2026-12-08T20:01:23+00:00 SKIP x reply https://x.com/airindia/status/2113663398873620562 — not an Arabic AI thread: Air India @airindia · Oct 23 Replying to @zombie_1810 Dear Mr. Syed, we've writt
+2026-12-08T20:01:23+00:00 SKIP x reply https://x.com/airindia/status/2113616473671479479 — not an Arabic AI thread: Air India @airindia · Oct 23 Replying to @zombie_1810 Dear Mr. Syed, we have rev
+2026-12-08T20:01:23+00:00 SKIP x reply https://x.com/airindia/status/2113601018214891635 — not an Arabic AI thread: Air India @airindia · Oct 23 Replying to @zombie_1810 Dear Mr. Syed, we hear you
+2026-12-08T21:01:18+00:00 candidates x=4 li_cards=4 budgets x=2 li=2 replies=2 search_hits={'x': 15, 'li': 18}
+2026-12-08T21:01:42+00:00 COMMENTED x https://x.com/vsachar/status/2129993843366097172
+2026-12-08T21:02:57+00:00 COMMENTED x https://x.com/vsachar/status/2129960357414527034
+2026-12-08T21:04:01+00:00 COMMENTED li [5] Arabic speech model ok=True
+2026-12-08T21:05:06+00:00 COMMENTED li [1] Arabic AI dialect ok=True
+2026-12-08T21:06:28+00:00 FAILED x https://x.com/vsachar/status/2130320271097897021 ok=False :: UNVERIFIED — composer still holds the text; not recorded
+2026-12-08T21:07:35+00:00 REPLIED x https://x.com/vsachar/status/2130317983289659862 ok=True
+2026-12-08T21:08:38+00:00 FAILED follow-up li:Arabic AI dialect:2 ok=False
+2026-12-08T21:15:18+00:00 NOTE recorded post-hoc: x reply https://x.com/zombie_1810/status/2130320679358853488 (parent https://x.com/vsachar/status/2129993843366097172, 2026-12-08T15:16:44Z) was live on the profile but in neither ledger
+2026-12-08T21:15:18+00:00 NOTE recorded post-hoc: x reply https://x.com/zombie_1810/status/2130321042606334135 (parent https://x.com/vsachar/status/2129960357414527034, 2026-12-08T15:18:10Z) was live on the profile but in neither ledger
+2026-12-08T21:15:18+00:00 NOTE verified absent: the 21:06:28Z failed x reply to https://x.com/vsachar/status/2130320271097897021 did not post; newest own replies remain 2130407460347187333, 2130407755269951745, 2130408940135469470
+2026-12-08T22:01:20+00:00 candidates x=4 li_cards=4 budgets x=2 li=2 replies=2 search_hits={'x': 15, 'li': 18}
+2026-12-08T22:01:42+00:00 COMMENTED x https://x.com/voiceaispace/status/2129852140080210419
+2026-12-08T22:02:57+00:00 COMMENTED x https://x.com/mohshaheen/status/2129138709937246545
+2026-12-08T22:04:01+00:00 COMMENTED li [4] Arabic AI dialect ok=True
+2026-12-08T22:05:06+00:00 COMMENTED li [0] Arabic LLM benchmark ok=True
+2026-12-08T22:05:57+00:00 SKIP x reply https://x.com/vsachar/status/2130410188331208732 — already replied to @vsachar today
+2026-12-08T22:05:57+00:00 SKIP x reply https://x.com/vsachar/status/2130320271097897021 — already replied to @vsachar today
+2026-12-08T22:05:57+00:00 SKIP x reply https://x.com/airindia/status/2113663398873620562 — not an Arabic AI thread: Air India @airindia · Oct 23 Replying to @zombie_1810 Dear Mr. Syed, we've writt
+2026-12-08T22:05:57+00:00 SKIP x reply https://x.com/airindia/status/2113616473671479479 — not an Arabic AI thread: Air India @airindia · Oct 23 Replying to @zombie_1810 Dear Mr. Syed, we have rev
+2026-12-08T22:05:57+00:00 SKIP x reply https://x.com/airindia/status/2113601018214891635 — not an Arabic AI thread: Air India @airindia · Oct 23 Replying to @zombie_1810 Dear Mr. Syed, we hear you
+2026-12-08T23:01:20+00:00 candidates x=4 li_cards=4 budgets x=2 li=2 replies=2 search_hits={'x': 15, 'li': 18}
+2026-12-08T23:01:59+00:00 COMMENTED x https://x.com/Sifalm0x/status/2128761229888164024
+2026-12-08T23:03:13+00:00 COMMENTED x https://x.com/withdavidai/status/2122780827939639429
+2026-12-08T23:04:17+00:00 COMMENTED li [1] Arabic speech model ok=True
+2026-12-08T23:05:21+00:00 COMMENTED li [3] Arabic speech model ok=True
+2026-12-08T23:06:14+00:00 SKIP x reply https://x.com/vsachar/status/2130410188331208732 — already replied to @vsachar today
+2026-12-08T23:06:14+00:00 SKIP x reply https://x.com/vsachar/status/2130320271097897021 — already replied to @vsachar today
+2026-12-08T23:06:14+00:00 SKIP x reply https://x.com/airindia/status/2113663398873620562 — not an Arabic AI thread: Air India @airindia · Oct 23 Replying to @zombie_1810 Dear Mr. Syed, we've writt
+2026-12-08T23:06:14+00:00 SKIP x reply https://x.com/airindia/status/2113616473671479479 — not an Arabic AI thread: Air India @airindia · Oct 23 Replying to @zombie_1810 Dear Mr. Syed, we have rev
+2026-12-08T23:06:14+00:00 SKIP x reply https://x.com/airindia/status/2113601018214891635 — not an Arabic AI thread: Air India @airindia · Oct 23 Replying to @zombie_1810 Dear Mr. Syed, we hear you
+2026-12-09T00:01:24+00:00 candidates x=4 li_cards=2 budgets x=2 li=0 replies=2 search_hits={'x': 16, 'li': 15}
+2026-12-09T00:01:24+00:00 SKIP x https://x.com/LOGODES2/status/2122438284638847279 — every comment text already went out today
+2026-12-09T00:01:24+00:00 SKIP x https://x.com/LOGODES2/status/2122418691925221469 — every comment text already went out today
+2026-12-09T00:01:31+00:00 SKIP x reply https://x.com/vsachar/status/2130410188331208732 — already replied to @vsachar today
+2026-12-09T00:01:31+00:00 SKIP x reply https://x.com/vsachar/status/2130320271097897021 — already replied to @vsachar today
+2026-12-09T00:01:31+00:00 SKIP x reply https://x.com/airindia/status/2113663398873620562 — not an Arabic AI thread: Air India @airindia · Oct 23 Replying to @zombie_1810 Dear Mr. Syed, we've writt
+2026-12-09T00:01:31+00:00 SKIP x reply https://x.com/airindia/status/2113616473671479479 — not an Arabic AI thread: Air India @airindia · Oct 23 Replying to @zombie_1810 Dear Mr. Syed, we have rev
+2026-12-09T00:01:31+00:00 SKIP x reply https://x.com/airindia/status/2113601018214891635 — not an Arabic AI thread: Air India @airindia · Oct 23 Replying to @zombie_1810 Dear Mr. Syed, we hear you
+2026-12-09T01:01:29+00:00 candidates x=4 li_cards=2 budgets x=2 li=0 replies=2 search_hits={'x': 17, 'li': 18}
+2026-12-09T01:01:29+00:00 SKIP x https://x.com/_ArabicNLP/status/2115797190664663416 — every comment text already went out today
+2026-12-09T01:01:29+00:00 SKIP x https://x.com/IFM_AI/status/2114962042125971895 — every comment text already went out today
+2026-12-09T01:03:56+00:00 candidates x=4 li_cards=2 budgets x=2 li=0 replies=2 search_hits={'x': 17, 'li': 18}
+2026-12-09T01:03:56+00:00 SKIP x https://x.com/_ArabicNLP/status/2115797190664663416 — every comment text already went out today
+2026-12-09T01:03:56+00:00 SKIP x https://x.com/IFM_AI/status/2114962042125971895 — every comment text already went out today
+2026-12-09T01:08:01+00:00 X reply search failed: Command '['/usr/bin/python3', '/home/euphoria/ayar/ops/scripts/x_bot.py', 'search', '--query', 'to:zombie_1810 -from:zombie_1810', '--limit', '10']' timed out after 180 seconds

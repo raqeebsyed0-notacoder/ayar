@@ -48,7 +48,10 @@
    "date": "2026-12-12",
    "headline": "ليش سوّيت عيار؟",
    "sub": "لأن الأرقام التي تُنشر تقيس الفصحى، والقرارات التي تُبنى عليها تخص كلاماً آخر.",
-   "question": "ما الذي كنت تريد معرفته قبل أن تختار أداة؟"
+   "question": "ما الذي كنت تريد معرفته قبل أن تختار أداة؟",
+   "headline_en": "Why I built Ayar",
+   "sub_en": "Because the numbers being published measure Modern Standard Arabic, and the decisions built on them are about a different language.",
+   "question_en": "What did you want to know before you chose a tool?"
   },
   {
    "day": 8,

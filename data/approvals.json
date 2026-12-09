@@ -342,6 +342,15 @@
    "note": "mechanical hashtag addition (benchmark set) to the already-approved queued copy — Founder ruling 2026-12-04 (tags are operator-added, approval covers the final string) and Founder instruction 2026-12-06 (hashtags on X and LinkedIn always)",
    "approved_by": "founder",
    "at": "2026-12-06T12:08:55+00:00"
+  },
+  {
+   "id": "006d97d58c50150f",
+   "sha256": "f376b0ee0bfc951c588c12b4526d0ad7bacb8f15b8bdddad835deea530741082",
+   "chars": 184,
+   "head": "ليش سوّيت عيار؟\n\nلأن الأرقام التي تُنشر تقيس الفصحى، والقرارات التي تُبنى عليها ",
+   "note": "standing approval 2026-12-08 — standing approval 2026-12-08 (Standing approval: LinkedIn articles and posts and infograph) scope=linkedin media=design",
+   "approved_by": "standing:founder",
+   "at": "2026-12-09T01:03:38+00:00"
   }
  ]
 }

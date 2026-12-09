@@ -11,12 +11,14 @@
   },
   "li:Arabic AI dialect:1": {
    "platform": "li",
-   "at": "2026-12-08T00:00:02+00:00",
-   "day": "2026-12-08",
-   "text": "Which dialect did you test in, and did the model get the same result in writing and in speech?",
+   "at": "2026-12-08T21:00:27+00:00",
+   "day": "2026-12-09",
+   "text": "The number only means something with the test behind it. Which set was it, and was dialect in the same score or a separate one?",
    "ok": true,
    "query": "Arabic AI dialect",
-   "index": 1
+   "index": 1,
+   "match": "Arabic",
+   "post_key": "li:Mona Gajwani • 3rd+ Project Head || AI/ML Engineer 1w • Follow URGENT DATA REQUI"
   },
   "li:Arabic AI dialect:2": {
    "platform": "li",
@@ -29,12 +31,14 @@
   },
   "li:Arabic LLM benchmark:0": {
    "platform": "li",
-   "at": "2026-12-08T01:00:02+00:00",
-   "day": "2026-12-08",
-   "text": "Which dialect did you test in, and did the model get the same result in writing and in speech?",
+   "at": "2026-12-08T22:00:27+00:00",
+   "day": "2026-12-09",
+   "text": "When the model drafts the reply in dialect, who checks it before it is sent?",
    "ok": true,
    "query": "Arabic LLM benchmark",
-   "index": 0
+   "index": 0,
+   "match": "Arabic",
+   "post_key": "li:Hamed Zarzoura • 1st AI Engineer | LLM & RAG Systems | Agentic AI: LangChain, La"
   },
   "li:Arabic LLM benchmark:1": {
    "platform": "li",
@@ -74,12 +78,14 @@
   },
   "li:Arabic AI dialect:4": {
    "platform": "li",
-   "at": "2026-12-08T13:00:02+00:00",
-   "day": "2026-12-08",
-   "text": "Which dialect did you test in, and did the model get the same result in writing and in speech?",
+   "at": "2026-12-08T22:00:27+00:00",
+   "day": "2026-12-09",
+   "text": "Where does the review step sit in your flow: before the answer reaches the customer, or after?",
    "ok": true,
    "query": "Arabic AI dialect",
-   "index": 4
+   "index": 4,
+   "match": "Arabic",
+   "post_key": "li:Startup Researcher Visit website 7h • Follow Inception42, G42's agentic AI compa"
   },
   "li:Arabic speech model:4": {
    "platform": "li",
@@ -92,30 +98,28 @@
   },
   "li:Arabic speech model:5": {
    "platform": "li",
-   "at": "2026-12-08T14:00:02+00:00",
-   "day": "2026-12-08",
-   "text": "Which dialect did you test in, and did the model get the same result in writing and in speech?",
+   "at": "2026-12-08T21:00:27+00:00",
+   "day": "2026-12-09",
+   "text": "How did it hold up when the same sentence was said in Najdi instead of MSA?",
    "ok": true,
    "query": "Arabic speech model",
-   "index": 5
+   "index": 5,
+   "match": "Arabic",
+   "post_key": "li:Saleh Ibrahim • 3rd+ Arabic Speech Data & Dialect Datasets for Voice AI, ASR and"
   },
   "https://x.com/vsachar/status/2129993843366097172": {
    "platform": "x",
-   "at": "2026-12-08T15:00:02+00:00",
-   "day": "2026-12-08",
+   "at": "2026-12-08T21:00:27+00:00",
+   "day": "2026-12-09",
    "text": "Which dialect did you test in, and did the model get the same result in writing and in speech?",
-   "ok": true,
-   "verified_by": "profile reply 2130316607503393195",
-   "note": "x_bot recorded a false negative (page-body check); reply is live"
+   "ok": true
   },
   "https://x.com/vsachar/status/2129960357414527034": {
    "platform": "x",
-   "at": "2026-12-08T15:00:02+00:00",
-   "day": "2026-12-08",
-   "text": "Which dialect did you test in, and did the model get the same result in writing and in speech?",
-   "ok": true,
-   "verified_by": "profile reply 2130316845332779283",
-   "note": "x_bot recorded a false negative (page-body check); reply is live"
+   "at": "2026-12-08T21:00:27+00:00",
+   "day": "2026-12-09",
+   "text": "Is that score for spoken Gulf Arabic, or for written text? The two pull apart quickly.",
+   "ok": true
   },
   "li:Arabic LLM benchmark:3": {
    "platform": "li",
@@ -148,16 +152,16 @@
   },
   "https://x.com/voiceaispace/status/2129852140080210419": {
    "platform": "x",
-   "at": "2026-12-08T16:00:02+00:00",
-   "day": "2026-12-08",
-   "text": "Which dialect did you test in, and did the model get the same result in writing and in speech?",
+   "at": "2026-12-08T22:00:27+00:00",
+   "day": "2026-12-09",
+   "text": "What was in the test set, and did it include dialect or only formal Arabic?",
    "ok": true
   },
   "https://x.com/mohshaheen/status/2129138709937246545": {
    "platform": "x",
-   "at": "2026-12-08T16:00:02+00:00",
-   "day": "2026-12-08",
-   "text": "Which dialect did you test in, and did the model get the same result in writing and in speech?",
+   "at": "2026-12-08T22:00:27+00:00",
+   "day": "2026-12-09",
+   "text": "Was that a closed set you published, or one we would have to take on trust?",
    "ok": true
   },
   "li:Arabic LLM benchmark:4": {
@@ -170,6 +174,56 @@
    "index": 4,
    "match": "Arabic",
    "post_key": "li:Yassien Wasfy • 3rd+ AI Engineer ⦿ @Keras · vLLM · ONNX Contributor ⦿ @Ex-Cegedi"
+  },
+  "https://x.com/Sifalm0x/status/2128761229888164024": {
+   "platform": "x",
+   "at": "2026-12-08T23:00:27+00:00",
+   "day": "2026-12-09",
+   "text": "Does the prompt carry a dialect example, or only an instruction to sound natural?",
+   "ok": true
+  },
+  "https://x.com/withdavidai/status/2122780827939639429": {
+   "platform": "x",
+   "at": "2026-12-08T23:00:27+00:00",
+   "day": "2026-12-09",
+   "text": "Did you measure this on Arabic as it is spoken, or on written text first?",
+   "ok": true
+  },
+  "https://x.com/LOGODES2/status/2122438284638847279": {
+   "platform": "x",
+   "at": "2026-12-08T18:02:25+00:00",
+   "day": "2026-12-08",
+   "text": "Which dialect did you test in, and did the model get the same result in writing and in speech?",
+   "ok": true
+  },
+  "https://x.com/LOGODES2/status/2122418691925221469": {
+   "platform": "x",
+   "at": "2026-12-08T18:02:25+00:00",
+   "day": "2026-12-08",
+   "text": "Which dialect did you test in, and did the model get the same result in writing and in speech?",
+   "ok": true
+  },
+  "li:Arabic speech model:1": {
+   "platform": "li",
+   "at": "2026-12-08T23:00:27+00:00",
+   "day": "2026-12-09",
+   "text": "Which register was the input: spoken Gulf Arabic, or edited text?",
+   "ok": true,
+   "query": "Arabic speech model",
+   "index": 1,
+   "match": "Arabic",
+   "post_key": "li:Som Nath • 3rd+ Staff / Forward Deployed Engineer at AI71 | Ex-Meta 12h • Follow"
+  },
+  "li:Arabic speech model:3": {
+   "platform": "li",
+   "at": "2026-12-08T23:00:27+00:00",
+   "day": "2026-12-09",
+   "text": "Spoken and written Arabic behave like two different tasks here. Was both measured?",
+   "ok": true,
+   "query": "Arabic speech model",
+   "index": 3,
+   "match": "Arabic",
+   "post_key": "li:Ben Sapirstein • 3rd+ Founder, Alef Alif | MSc MLDS 7h • Follow Cohere Transcrib"
   }
  },
  "replies": {
@@ -190,19 +244,35 @@
   },
   "https://x.com/vsachar/status/2130320271097897021": {
    "platform": "x",
-   "at": "2026-12-08T15:13:59+00:00",
-   "day": "2026-12-08",
+   "at": "2026-12-08T21:00:27+00:00",
+   "day": "2026-12-09",
    "text": "Fair point. Which test set was it, and did the same result hold in speech as in writing?",
    "ok": false
   },
   "https://x.com/vsachar/status/2130317983289659862": {
    "platform": "x",
-   "at": "2026-12-08T15:13:59+00:00",
+   "at": "2026-12-08T21:00:27+00:00",
+   "day": "2026-12-09",
+   "text": "Fair point. Was dialect in that number, or scored separately?",
+   "ok": true
+  },
+  "https://x.com/vsachar/status/2129993843366097172": {
+   "platform": "x",
+   "at": "2026-12-08T15:16:44+00:00",
    "day": "2026-12-08",
    "text": "Fair point. Which test set was it, and did the same result hold in speech as in writing?",
    "ok": true,
    "permalink": "https://x.com/zombie_1810/status/2130320679358853488",
-   "verified_by": "profile with_replies 15:21Z"
+   "note": "post-hoc record by the 00:09 hourly turn: visible on /zombie_1810/with_replies, absent from engage.json and x.json"
+  },
+  "https://x.com/vsachar/status/2129960357414527034": {
+   "platform": "x",
+   "at": "2026-12-08T15:18:10+00:00",
+   "day": "2026-12-08",
+   "text": "Fair point. Which test set was it, and did the same result hold in speech as in writing?",
+   "ok": true,
+   "permalink": "https://x.com/zombie_1810/status/2130321042606334135",
+   "note": "post-hoc record by the 00:09 hourly turn: visible on /zombie_1810/with_replies, absent from engage.json and x.json"
   }
  },
  "followups": {
@@ -210,6 +280,11 @@
    "at": "2026-12-08T05:00:02+00:00",
    "day": "2026-12-08",
    "ok": true
+  },
+  "li:Arabic AI dialect:2": {
+   "at": "2026-12-08T21:00:27+00:00",
+   "day": "2026-12-09",
+   "ok": false
   }
  },
  "queries": {}

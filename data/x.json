@@ -62,6 +62,72 @@
       "url": "https://x.com/mohshaheen/status/2129138709937246545",
       "text": "Which dialect did you test in, and did the model get the same result in writing and in speech?",
       "permalink": "https://x.com/zombie_1810/status/2130332934280565155"
+    },
+    {
+      "at": "2026-12-08T17:01:18+00:00",
+      "url": "https://x.com/Sifalm0x/status/2128761229888164024",
+      "text": "Which dialect did you test in, and did the model get the same result in writing and in speech?",
+      "permalink": "https://x.com/zombie_1810/status/2130346939669475392"
+    },
+    {
+      "at": "2026-12-08T17:02:32+00:00",
+      "url": "https://x.com/withdavidai/status/2122780827939639429",
+      "text": "Which dialect did you test in, and did the model get the same result in writing and in speech?",
+      "permalink": "https://x.com/zombie_1810/status/2130347251784626652"
+    },
+    {
+      "at": "2026-12-08T18:03:35+00:00",
+      "url": "https://x.com/LOGODES2/status/2122438284638847279",
+      "text": "Which dialect did you test in, and did the model get the same result in writing and in speech?",
+      "permalink": "https://x.com/zombie_1810/status/2130362634742685749"
+    },
+    {
+      "at": "2026-12-08T18:04:44+00:00",
+      "url": "https://x.com/LOGODES2/status/2122418691925221469",
+      "text": "Which dialect did you test in, and did the model get the same result in writing and in speech?",
+      "permalink": "https://x.com/zombie_1810/status/2130362925810622577"
+    },
+    {
+      "at": "2026-12-08T21:01:42+00:00",
+      "url": "https://x.com/vsachar/status/2129993843366097172",
+      "text": "Which dialect did you test in, and did the model get the same result in writing and in speech?",
+      "permalink": "https://x.com/zombie_1810/status/2130407460347187333"
+    },
+    {
+      "at": "2026-12-08T21:02:57+00:00",
+      "url": "https://x.com/vsachar/status/2129960357414527034",
+      "text": "Is that score for spoken Gulf Arabic, or for written text? The two pull apart quickly.",
+      "permalink": "https://x.com/zombie_1810/status/2130407755269951745"
+    },
+    {
+      "at": "2026-12-08T21:07:35+00:00",
+      "url": "https://x.com/vsachar/status/2130317983289659862",
+      "text": "Fair point. Was dialect in that number, or scored separately?",
+      "permalink": "https://x.com/zombie_1810/status/2130408940135469470"
+    },
+    {
+      "at": "2026-12-08T22:01:42+00:00",
+      "url": "https://x.com/voiceaispace/status/2129852140080210419",
+      "text": "What was in the test set, and did it include dialect or only formal Arabic?",
+      "permalink": "https://x.com/zombie_1810/status/2130422559355052196"
+    },
+    {
+      "at": "2026-12-08T22:02:57+00:00",
+      "url": "https://x.com/mohshaheen/status/2129138709937246545",
+      "text": "Was that a closed set you published, or one we would have to take on trust?",
+      "permalink": "https://x.com/zombie_1810/status/2130422853430636870"
+    },
+    {
+      "at": "2026-12-08T23:01:59+00:00",
+      "url": "https://x.com/Sifalm0x/status/2128761229888164024",
+      "text": "Does the prompt carry a dialect example, or only an instruction to sound natural?",
+      "permalink": "https://x.com/zombie_1810/status/2130437668559560818"
+    },
+    {
+      "at": "2026-12-08T23:03:13+00:00",
+      "url": "https://x.com/withdavidai/status/2122780827939639429",
+      "text": "Did you measure this on Arabic as it is spoken, or on written text first?",
+      "permalink": "https://x.com/zombie_1810/status/2130438022147777021"
     }
   ],
   "searches": [
@@ -999,6 +1065,266 @@
       "at": "2026-12-08T16:08:24+00:00",
       "query": "to:zombie_1810 -from:zombie_1810",
       "results": 5
+    },
+    {
+      "at": "2026-12-08T17:00:07+00:00",
+      "query": "Arabic AI model dialect",
+      "results": 5
+    },
+    {
+      "at": "2026-12-08T17:00:15+00:00",
+      "query": "Arabic LLM benchmark",
+      "results": 5
+    },
+    {
+      "at": "2026-12-08T17:00:23+00:00",
+      "query": "الذكاء الاصطناعي اللهجة",
+      "results": 5
+    },
+    {
+      "at": "2026-12-08T17:03:23+00:00",
+      "query": "to:zombie_1810 -from:zombie_1810",
+      "results": 5
+    },
+    {
+      "at": "2026-12-08T18:00:41+00:00",
+      "query": "Arabic AI model dialect",
+      "results": 5
+    },
+    {
+      "at": "2026-12-08T18:02:31+00:00",
+      "query": "Arabic AI model dialect",
+      "results": 5
+    },
+    {
+      "at": "2026-12-08T18:02:38+00:00",
+      "query": "Arabic LLM benchmark",
+      "results": 5
+    },
+    {
+      "at": "2026-12-08T18:02:46+00:00",
+      "query": "الذكاء الاصطناعي اللهجة",
+      "results": 6
+    },
+    {
+      "at": "2026-12-08T18:05:35+00:00",
+      "query": "to:zombie_1810 -from:zombie_1810",
+      "results": 5
+    },
+    {
+      "at": "2026-12-08T18:07:59+00:00",
+      "query": "Arabic AI model dialect",
+      "results": 5
+    },
+    {
+      "at": "2026-12-08T18:08:06+00:00",
+      "query": "Arabic LLM benchmark",
+      "results": 5
+    },
+    {
+      "at": "2026-12-08T18:08:14+00:00",
+      "query": "الذكاء الاصطناعي اللهجة",
+      "results": 6
+    },
+    {
+      "at": "2026-12-08T18:08:46+00:00",
+      "query": "to:zombie_1810 -from:zombie_1810",
+      "results": 5
+    },
+    {
+      "at": "2026-12-08T18:10:43+00:00",
+      "query": "Arabic AI model dialect",
+      "results": 5
+    },
+    {
+      "at": "2026-12-08T18:10:50+00:00",
+      "query": "Arabic LLM benchmark",
+      "results": 5
+    },
+    {
+      "at": "2026-12-08T18:10:58+00:00",
+      "query": "الذكاء الاصطناعي اللهجة",
+      "results": 6
+    },
+    {
+      "at": "2026-12-08T18:11:30+00:00",
+      "query": "to:zombie_1810 -from:zombie_1810",
+      "results": 5
+    },
+    {
+      "at": "2026-12-08T19:00:33+00:00",
+      "query": "Arabic AI model dialect",
+      "results": 5
+    },
+    {
+      "at": "2026-12-08T19:00:40+00:00",
+      "query": "Arabic LLM benchmark",
+      "results": 5
+    },
+    {
+      "at": "2026-12-08T19:00:48+00:00",
+      "query": "الذكاء الاصطناعي اللهجة",
+      "results": 6
+    },
+    {
+      "at": "2026-12-08T19:01:21+00:00",
+      "query": "to:zombie_1810 -from:zombie_1810",
+      "results": 5
+    },
+    {
+      "at": "2026-12-08T19:04:50+00:00",
+      "query": "Arabic AI model dialect",
+      "results": 5
+    },
+    {
+      "at": "2026-12-08T19:04:58+00:00",
+      "query": "Arabic LLM benchmark",
+      "results": 5
+    },
+    {
+      "at": "2026-12-08T19:05:06+00:00",
+      "query": "الذكاء الاصطناعي اللهجة",
+      "results": 6
+    },
+    {
+      "at": "2026-12-08T19:05:38+00:00",
+      "query": "to:zombie_1810 -from:zombie_1810",
+      "results": 5
+    },
+    {
+      "at": "2026-12-08T20:00:33+00:00",
+      "query": "Arabic AI model dialect",
+      "results": 5
+    },
+    {
+      "at": "2026-12-08T20:00:41+00:00",
+      "query": "Arabic LLM benchmark",
+      "results": 5
+    },
+    {
+      "at": "2026-12-08T20:00:49+00:00",
+      "query": "الذكاء الاصطناعي اللهجة",
+      "results": 5
+    },
+    {
+      "at": "2026-12-08T20:01:23+00:00",
+      "query": "to:zombie_1810 -from:zombie_1810",
+      "results": 5
+    },
+    {
+      "at": "2026-12-08T21:00:33+00:00",
+      "query": "Arabic AI model dialect",
+      "results": 5
+    },
+    {
+      "at": "2026-12-08T21:00:42+00:00",
+      "query": "Arabic LLM benchmark",
+      "results": 5
+    },
+    {
+      "at": "2026-12-08T21:00:50+00:00",
+      "query": "الذكاء الاصطناعي اللهجة",
+      "results": 5
+    },
+    {
+      "at": "2026-12-08T21:05:57+00:00",
+      "query": "to:zombie_1810 -from:zombie_1810",
+      "results": 5
+    },
+    {
+      "at": "2026-12-08T22:00:34+00:00",
+      "query": "Arabic AI model dialect",
+      "results": 5
+    },
+    {
+      "at": "2026-12-08T22:00:42+00:00",
+      "query": "Arabic LLM benchmark",
+      "results": 5
+    },
+    {
+      "at": "2026-12-08T22:00:50+00:00",
+      "query": "الذكاء الاصطناعي اللهجة",
+      "results": 5
+    },
+    {
+      "at": "2026-12-08T22:05:57+00:00",
+      "query": "to:zombie_1810 -from:zombie_1810",
+      "results": 6
+    },
+    {
+      "at": "2026-12-08T23:00:34+00:00",
+      "query": "Arabic AI model dialect",
+      "results": 5
+    },
+    {
+      "at": "2026-12-08T23:00:42+00:00",
+      "query": "Arabic LLM benchmark",
+      "results": 5
+    },
+    {
+      "at": "2026-12-08T23:00:51+00:00",
+      "query": "الذكاء الاصطناعي اللهجة",
+      "results": 5
+    },
+    {
+      "at": "2026-12-08T23:06:14+00:00",
+      "query": "to:zombie_1810 -from:zombie_1810",
+      "results": 6
+    },
+    {
+      "at": "2026-12-09T00:00:35+00:00",
+      "query": "Arabic AI model dialect",
+      "results": 5
+    },
+    {
+      "at": "2026-12-09T00:00:44+00:00",
+      "query": "Arabic LLM benchmark",
+      "results": 5
+    },
+    {
+      "at": "2026-12-09T00:00:53+00:00",
+      "query": "الذكاء الاصطناعي اللهجة",
+      "results": 6
+    },
+    {
+      "at": "2026-12-09T00:01:31+00:00",
+      "query": "to:zombie_1810 -from:zombie_1810",
+      "results": 6
+    },
+    {
+      "at": "2026-12-09T01:00:35+00:00",
+      "query": "Arabic AI model dialect",
+      "results": 5
+    },
+    {
+      "at": "2026-12-09T01:00:44+00:00",
+      "query": "Arabic LLM benchmark",
+      "results": 6
+    },
+    {
+      "at": "2026-12-09T01:00:53+00:00",
+      "query": "الذكاء الاصطناعي اللهجة",
+      "results": 6
+    },
+    {
+      "at": "2026-12-09T01:02:22+00:00",
+      "query": "to:zombie_1810 -from:zombie_1810",
+      "results": 0
+    },
+    {
+      "at": "2026-12-09T01:03:00+00:00",
+      "query": "Arabic AI model dialect",
+      "results": 5
+    },
+    {
+      "at": "2026-12-09T01:03:10+00:00",
+      "query": "Arabic LLM benchmark",
+      "results": 6
+    },
+    {
+      "at": "2026-12-09T01:03:19+00:00",
+      "query": "الذكاء الاصطناعي اللهجة",
+      "results": 6
     }
   ]
 }
