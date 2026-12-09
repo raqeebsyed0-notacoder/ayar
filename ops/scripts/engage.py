@@ -39,11 +39,15 @@ CONFIG = {
     "window_days": 24,
     "start": "2026-12-08",
     "end": "2026-12-31",          # start + 23 days, inclusive
-    "x_hourly": 2,
-    "li_hourly": 2,
+    "x_hourly": 1,
+    "li_hourly": 1,
     "x_daily": 8,
     "li_daily": 6,
     "x_reply_hourly": 2,
+    # Comments only inside the Gulf working day. Measured 2026-12-09: with a 24/7 schedule the
+    # hourly budget spent the whole daily cap between 00:00 and 02:05 Riyadh, so every working
+    # hour after that was capped out and the day's six comments reached nobody awake.
+    "active_hours_riyadh": [8, 23],
     "followups_per_day": 1,
     "x_queries": [
         "Arabic AI model dialect",
@@ -414,6 +418,12 @@ def main() -> int:
     now = datetime.now(timezone.utc)
     if not in_window(now):
         log(f"OUT OF WINDOW day={riyadh(now).date()} — lane closed for the 24-day run")
+        return 0
+    hour = riyadh(now).hour
+    lo, hi = CONFIG["active_hours_riyadh"]
+    if not (lo <= hour < hi):
+        log(f"QUIET {hour:02d}:00 Riyadh — outside the {lo:02d}:00-{hi:02d}:00 window; "
+            "the day's caps stay for Gulf working hours")
         return 0
     d = load()
     today = _day(None, now)
