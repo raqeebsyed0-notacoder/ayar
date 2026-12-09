@@ -1,149 +1,153 @@
 {
- "updated": "2026-12-03T09:04:46+03:00",
+ "updated": "2026-12-09T10:03:11+03:00",
+ "cooling_days": 2,
  "bounces": [
-  {
-   "recipient": "stress@example.invalid",
-   "status": "5.4.4",
-   "diagnostic": "",
-   "date": "Sat, 03 Oct 2026 00:24:30 +0000"
-  },
   {
    "recipient": "a.alismail@jenan.com.sa",
    "status": "5.0.0",
+   "class": "dead",
    "diagnostic": "smtp; 550 permanent failure for one or more recipients",
    "date": "Thu, 30 Jul 2026 10:10:57 +0000"
   },
   {
    "recipient": "exemple@exemple.com",
    "status": "4.4.1",
+   "class": "temporary",
    "diagnostic": "",
-   "date": "Sun, 12 Jul 2026 19:09:19 +0000"
+   "date": "Sun, 12 Jul 2026 19:09:19 +0000",
+   "retry_after": "2026-12-11"
   },
   {
    "recipient": "info@fitness-solutions.com",
    "status": "4.4.1",
+   "class": "temporary",
    "diagnostic": "",
-   "date": "Sat, 11 Jul 2026 12:39:00 +0000"
+   "date": "Sat, 11 Jul 2026 12:39:00 +0000",
+   "retry_after": "2026-12-11"
   },
   {
    "recipient": "info@carlton-hotel.com.sa",
    "status": "4.4.4",
+   "class": "temporary",
    "diagnostic": "smtp; 451 4.4.4 Mail received as unauthenticated, incoming to",
-   "date": "Sat, 11 Jul 2026 06:41:04 +0000"
-  },
-  {
-   "recipient": "you@example.com",
-   "status": "5.1.0",
-   "diagnostic": "",
-   "date": "Fri, 10 Jul 2026 09:02:00 +0000"
-  },
-  {
-   "recipient": "new-clnd-img@2x.webp",
-   "status": "5.4.4",
-   "diagnostic": "",
-   "date": "Fri, 10 Jul 2026 06:02:47 +0000"
+   "date": "Sat, 11 Jul 2026 06:41:04 +0000",
+   "retry_after": "2026-12-11"
   },
   {
    "recipient": "samar.ramadan@movenpick.com",
    "status": "5.7.1",
+   "class": "blocked",
    "diagnostic": "smtp; 554 5.7.1 <samar.ramadan@movenpick.com>: Recipient",
    "date": "Thu, 09 Jul 2026 15:01:44 +0000"
   },
   {
-   "recipient": "your.email@example.com",
-   "status": "5.1.0",
-   "diagnostic": "",
-   "date": "Thu, 09 Jul 2026 07:45:36 +0000"
-  },
-  {
    "recipient": "info@artcode.sa",
    "status": "5.0.0",
+   "class": "dead",
    "diagnostic": "smtp; 550 No Such User Here",
    "date": "Thu, 09 Jul 2026 00:01:54 +0000"
   },
   {
    "recipient": "hello@fazildigital.com",
    "status": "4.4.1",
+   "class": "temporary",
    "diagnostic": "",
-   "date": "Sun, 05 Jul 2026 03:37:52 +0000"
+   "date": "Sun, 05 Jul 2026 03:37:52 +0000",
+   "retry_after": "2026-12-11"
   },
   {
    "recipient": "info@aseelclinic.com",
    "status": "5.4.4",
+   "class": "dead",
    "diagnostic": "",
    "date": "Sat, 04 Jul 2026 09:03:34 +0000"
   },
   {
-   "recipient": "name@example.com",
-   "status": "5.1.0",
-   "diagnostic": "",
-   "date": "Sat, 04 Jul 2026 06:00:06 +0000"
-  },
-  {
    "recipient": "info@riyadhresidential.com",
    "status": "4.4.1",
+   "class": "temporary",
    "diagnostic": "",
-   "date": "Thu, 02 Jul 2026 03:38:58 +0000"
+   "date": "Thu, 02 Jul 2026 03:38:58 +0000",
+   "retry_after": "2026-12-11"
   },
   {
    "recipient": "help@anushtechnology.com",
    "status": "5.4.4",
+   "class": "dead",
    "diagnostic": "",
    "date": "Thu, 02 Jul 2026 03:06:42 +0000"
   },
   {
    "recipient": "info@almikiallaw.com",
    "status": "5.4.4",
+   "class": "dead",
    "diagnostic": "",
    "date": "Mon, 29 Jun 2026 03:04:23 +0000"
   },
   {
    "recipient": "info@ksckosmetik.de",
    "status": "4.4.1",
+   "class": "temporary",
    "diagnostic": "",
-   "date": "Thu, 18 Jun 2026 04:51:07 +0000"
+   "date": "Thu, 18 Jun 2026 04:51:07 +0000",
+   "retry_after": "2026-12-11"
   },
   {
    "recipient": "info@markasti.com",
    "status": "5.4.1",
+   "class": "dead",
    "diagnostic": "smtp; 550 5.4.1 Recipient address rejected: Access denied. For",
    "date": "Thu, 18 Jun 2026 04:04:44 +0000"
   },
   {
    "recipient": "doe@gmail.com",
    "status": "5.2.1",
+   "class": "dead",
    "diagnostic": "smtp; 550-5.2.1 The email account that you tried to reach is",
    "date": "Thu, 18 Jun 2026 04:01:37 +0000"
   },
   {
    "recipient": "sales@altunajewelry.com",
    "status": "5.7.1",
+   "class": "blocked",
    "diagnostic": "smtp; 554 5.7.1 <sales@altunajewelry.com>: Relay access denied",
    "date": "Tue, 16 Jun 2026 04:09:40 +0000"
   },
   {
    "recipient": "infra.jalalholding@gmail.com",
    "status": "5.7.26",
+   "class": "blocked",
    "diagnostic": "smtp; 550-5.7.26 Unauthenticated email from typeform.io is not",
    "date": "Tue, 17 Nov 2026 07:11:03 +0000"
   },
   {
    "recipient": "sales@fusionai.sa",
    "status": "5.4.1",
+   "class": "dead",
    "diagnostic": "smtp; 550 5.4.1 Recipient address rejected: Access denied. For",
    "date": "Thu, 03 Dec 2026 05:42:05 +0000"
   },
   {
    "recipient": "main@aila.sa",
    "status": "5.1.1",
+   "class": "dead",
    "diagnostic": "smtp; 550-5.1.1 The email account that you tried to reach does",
    "date": "Thu, 03 Dec 2026 06:02:25 +0000"
   },
   {
    "recipient": "salbarrak@elm.sa",
    "status": "5.1.1",
+   "class": "dead",
    "diagnostic": "smtp; 550 5.1.1 User Unknown",
    "date": "Thu, 03 Dec 2026 06:02:56 +0000"
+  },
+  {
+   "recipient": "soltane@caascom.com",
+   "status": "4.4.1",
+   "class": "temporary",
+   "diagnostic": "",
+   "date": "Fri, 04 Dec 2026 18:56:15 +0000",
+   "retry_after": "2026-12-11"
   }
  ]
 }

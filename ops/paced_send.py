@@ -23,6 +23,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 STATE = ROOT / "data/paced_send_state.json"
 LOCK = ROOT / "data/paced_send.lock"
 DEAD: set[str] = set()   # filled from data/bounces.json before the first burst
+COOLING: dict[str, str] = {}  # temporary bounces: address -> retry_after date
 MAIL = ROOT / "ops/mail.py"
 
 
@@ -88,21 +89,41 @@ def save_state(**kw) -> None:
 
 
 def dead_addresses() -> set[str]:
-    """Every address a mail server has already refused. Sending to one again burns the quota."""
+    """Every address a mail server has refused for good. Sending again burns the quota.
+
+    Only `dead` and `blocked` are refused forever. A 4.x temporary delay keeps its address
+    and is held until the cooling date passes, so a greylisted prospect is not written off.
+    """
+    global COOLING
     p = ROOT / "data/bounces.json"
+    COOLING = {}
     if not p.exists():
         return set()
     try:
         data = json.loads(p.read_text())
     except Exception:
         return set()
-    return {b["recipient"].strip().lower() for b in data.get("bounces", []) if b.get("recipient")}
+    out: set[str] = set()
+    for b in data.get("bounces", []):
+        addr = (b.get("recipient") or "").strip().lower()
+        if not addr:
+            continue
+        cls = b.get("class")
+        if cls is None:                     # ledger written before classes existed
+            cls = "dead" if (b.get("status") or "").startswith(("5.1.", "5.2.")) else "temporary"
+        if cls == "temporary":
+            COOLING[addr] = b.get("retry_after", "")
+        else:
+            out.add(addr)
+    return out
 
 
 def send(row: dict) -> tuple[bool, str]:
     to = str(row.get("to", "")).strip().lower()
     if to and to in DEAD:
         return False, f"{to} is a known dead address (data/bounces.json) — refusing to send"
+    if to and to in COOLING:
+        return False, f"{to} had a temporary bounce, cooling until {COOLING[to] or 'the retry window closes'}"
     cmd = [sys.executable, str(MAIL), "send", "--to", row["to"], "--subject", row["subject"]]
     if row.get("body_file"):
         cmd += ["--body-file", str((ROOT / row["body_file"]) if not str(row["body_file"]).startswith("/") else row["body_file"])]
@@ -114,6 +135,16 @@ def send(row: dict) -> tuple[bool, str]:
     out = (p.stdout + p.stderr).strip()
     ok = p.returncode == 0 and "SENT via" in out
     return ok, out[-300:]
+
+
+def sync_csv() -> None:
+    """Write this run's sends back to sponsors.csv (channel, sender, date). Best effort."""
+    try:
+        import subprocess
+        subprocess.run(["python3", str(ROOT / "ops/sync_send_status.py")],
+                       cwd=ROOT, timeout=60, capture_output=True, text=True)
+    except Exception as e:  # never let bookkeeping break the sender
+        log(f"sync_send_status skipped: {e}")
 
 
 def main() -> int:
@@ -166,6 +197,7 @@ def main() -> int:
                     save_state(sent=sent, failed=failed, last_error=detail, status="stopped_on_failure")
                     log(f"FAILED -> {row['to']}: {detail}")
                     log("stopping the day: a bounce or refusal is a signal, not noise")
+                    sync_csv()
                     return 3
                 if sent >= total:
                     break
@@ -174,6 +206,7 @@ def main() -> int:
                 time.sleep(a.gap_min * 60)
         save_state(sent=sent, failed=failed, status="done", finished_at=now())
         log(f"finished: {sent} sent, {failed} failed, {len(rows)} left in the queue")
+        sync_csv()
         return 0
     finally:
         release_lock()
