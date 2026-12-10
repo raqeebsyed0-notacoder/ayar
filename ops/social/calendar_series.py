@@ -95,10 +95,28 @@ def main() -> int:
 
     ar = ROOT / "ops" / "brand" / "social" / "out" / f"{VAULT[design]}-cal-day{day:02d}-ar.png"
     en = ROOT / "ops" / "brand" / "social" / "out" / f"{VAULT[design]}-cal-day{day:02d}-en.png"
-    when = (datetime.now(timezone.utc) + timedelta(days=1)).replace(hour=4, minute=0, second=0, microsecond=0).strftime("%Y-%m-%dT%H:%M:%SZ")
+    floor = PLAN.stat().st_mtime
+    if ar.exists() and en.exists() and ar.stat().st_mtime >= floor and en.stat().st_mtime >= floor:
+        print(f"reuse existing card for day {day} (render newer than plan)")
+    else:
+        r = subprocess.run([sys.executable, str(HERE / "calendar_render.py"),
+                            "--day", str(day), "--design", design],
+                           capture_output=True, text=True, timeout=420, cwd=str(ROOT))
+        print(r.stdout.strip()[-400:] or r.stderr[-400:])
+        if r.returncode != 0:
+            if r.stderr.strip():
+                print("render stderr: " + r.stderr.strip()[-400:])
+            print(f"STALL: render failed for day {day} (exit {r.returncode})")
+            return r.returncode
+    day_entry = plan["days"][day - 1]
+    when_dt = datetime.fromisoformat(day_entry["date"] + "T04:00:00+00:00")
+    if when_dt <= datetime.now(timezone.utc):
+        print(f"STALL: day {day} plan date {day_entry['date']} is in the past; not scheduling")
+        return 3
+    when = when_dt.strftime("%Y-%m-%dT%H:%M:%SZ")
     if _slot_taken(when, "linkedin"):
-        print(f"SLOT TAKEN {when} (linkedin) — no second card, nothing to do")
-        return 0
+        print(f"STALL: day {day} slot {when} (linkedin) is already taken; ledger and queue disagree")
+        return 3
     p = subprocess.run([sys.executable, str(ROOT / "ops" / "scripts" / "postiz_publish.py"),
                         "--text-file", str(ROOT / "data" / "social" / f"cal-day{day:02d}.txt"),
                         "--media", str(ar.relative_to(ROOT)) + "," + str(en.relative_to(ROOT)),

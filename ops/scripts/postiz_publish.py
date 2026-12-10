@@ -198,7 +198,7 @@ def _standing_ok(text: str, platforms: list, media_items: list) -> tuple[bool, s
         return False, f"standing approval unreadable: {e}"
     if (s.get("approved_by") or "").lower() not in ("founder", "raqeeb"):
         return False, "the standing approval is not recorded as the Founder's"
-    if not re.fullmatch(r"2026-12-0[1-9]", str(s.get("at", ""))):
+    if str(s.get("at", "")) != datetime.now(RIYADH).date().isoformat():
         return False, "the standing approval is dated — refresh it before relying on it"
     if not (set(platforms) & set(s.get("scope") or [])):
         return False, "the standing approval does not cover these channels"
