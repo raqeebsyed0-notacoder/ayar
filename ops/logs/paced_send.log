@@ -90,3 +90,11 @@
 rows to update: 8
 wrote /home/euphoria/ayar/ops/reports/sponsors.csv (8 rows updated, backup .bak-20261209-085838)
 [finisher] sync done 2026-12-09T08:58:38+03:00
+[2026-12-10T08:30:10+03:00] queue 2026-12-10.jsonl: 5 rows; sending 5 in bursts of 5 with a 20 min gap
+[2026-12-10T08:30:10+03:00] 13 known dead address(es) will be refused, not retried
+[2026-12-10T08:30:16+03:00] sent 1/5 -> krish@neuwork.ai (neuwork)
+[2026-12-10T08:30:20+03:00] sent 2/5 -> yulia@pebblybeach.ai (Pebbly Beach AI)
+[2026-12-10T08:30:23+03:00] sent 3/5 -> connect@humain.ai (HUMAIN)
+[2026-12-10T08:30:26+03:00] sent 4/5 -> carl@mozn.sa (Mozn)
+[2026-12-10T08:30:30+03:00] sent 5/5 -> kinda@lableb.com (Lableb AI)
+[2026-12-10T08:30:30+03:00] finished: 5 sent, 0 failed, 0 left in the queue

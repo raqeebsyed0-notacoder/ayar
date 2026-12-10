@@ -109,8 +109,8 @@
   },
   "https://x.com/vsachar/status/2129993843366097172": {
    "platform": "x",
-   "at": "2026-12-08T21:00:27+00:00",
-   "day": "2026-12-09",
+   "at": "2026-12-10T05:00:38+00:00",
+   "day": "2026-12-10",
    "text": "Which dialect did you test in, and did the model get the same result in writing and in speech?",
    "ok": true
   },
@@ -205,14 +205,14 @@
   },
   "li:Arabic speech model:1": {
    "platform": "li",
-   "at": "2026-12-08T23:00:27+00:00",
-   "day": "2026-12-09",
-   "text": "Which register was the input: spoken Gulf Arabic, or edited text?",
+   "at": "2026-12-10T05:00:38+00:00",
+   "day": "2026-12-10",
+   "text": "The number only means something with the test behind it. Which set was it, and was dialect in the same score or a separate one?",
    "ok": true,
    "query": "Arabic speech model",
    "index": 1,
    "match": "Arabic",
-   "post_key": "li:Som Nath • 3rd+ Staff / Forward Deployed Engineer at AI71 | Ex-Meta 12h • Follow"
+   "post_key": "li:Som Nath • 3rd+ Staff / Forward Deployed Engineer at AI71 | Ex-Meta 1d • Follow"
   },
   "li:Arabic speech model:3": {
    "platform": "li",
@@ -244,10 +244,10 @@
   },
   "https://x.com/vsachar/status/2130320271097897021": {
    "platform": "x",
-   "at": "2026-12-08T21:00:27+00:00",
-   "day": "2026-12-09",
-   "text": "Fair point. Which test set was it, and did the same result hold in speech as in writing?",
-   "ok": false
+   "at": "2026-12-10T05:00:38+00:00",
+   "day": "2026-12-10",
+   "text": "Fair point. Was dialect in that number, or scored separately?",
+   "ok": true
   },
   "https://x.com/vsachar/status/2130317983289659862": {
    "platform": "x",
@@ -273,6 +273,13 @@
    "ok": true,
    "permalink": "https://x.com/zombie_1810/status/2130321042606334135",
    "note": "post-hoc record by the 00:09 hourly turn: visible on /zombie_1810/with_replies, absent from engage.json and x.json"
+  },
+  "https://x.com/vsachar/status/2130410188331208732": {
+   "platform": "x",
+   "at": "2026-12-10T05:00:38+00:00",
+   "day": "2026-12-10",
+   "text": "Fair point. Which test set was it, and did the same result hold in speech as in writing?",
+   "ok": true
   }
  },
  "followups": {
@@ -285,6 +292,11 @@
    "at": "2026-12-08T21:00:27+00:00",
    "day": "2026-12-09",
    "ok": false
+  },
+  "li:Arabic AI dialect:1": {
+   "at": "2026-12-10T05:00:38+00:00",
+   "day": "2026-12-10",
+   "ok": true
   }
  },
  "queries": {}

@@ -270,6 +270,26 @@
       "via": "search",
       "post_head": "Feed post Ben Sapirstein • 3rd+ Founder, Alef Alif | MSc MLDS 7h • Follow Cohere Transcribe 2 just took #1 on the SHAMS ",
       "result": "COMMENTED"
+    },
+    {
+      "at": "2026-12-10T05:03:00+00:00",
+      "query": "Arabic speech model",
+      "index": 1,
+      "author": "Som Nath",
+      "text": "The number only means something with the test behind it. Which set was it, and was dialect in the same score or a separate one?",
+      "via": "search",
+      "post_head": "Feed post Som Nath • 3rd+ Staff / Forward Deployed Engineer at AI71 | Ex-Meta 1d • Follow Introducing Sirocco, our open-",
+      "result": "COMMENTED"
+    },
+    {
+      "at": "2026-12-10T05:06:38+00:00",
+      "query": "Arabic AI dialect",
+      "index": 1,
+      "author": "Yousef Baitalmal",
+      "text": "One more thing: the same question applies to every number in the test set.",
+      "via": "search",
+      "post_head": "Feed post Yousef Baitalmal • 3rd+ ML Systems & Research Engineer | Training Bilingual LLMs from Scratch | PyTorch, GPU E",
+      "result": "COMMENTED"
     }
   ],
   "connections": [
@@ -344,6 +364,27 @@
     {
       "at": "2026-12-09T05:24:37+00:00",
       "person": "https://www.linkedin.com/in/akhtar-amir/",
+      "note": "",
+      "with_note": false,
+      "path": "note-limit"
+    },
+    {
+      "at": "2026-12-10T05:31:45+00:00",
+      "person": "https://www.linkedin.com/in/abdulrahimbajaber/",
+      "note": "",
+      "with_note": false,
+      "path": "note-limit"
+    },
+    {
+      "at": "2026-12-10T05:33:01+00:00",
+      "person": "https://www.linkedin.com/in/abdulrahman-almarshedi/",
+      "note": "",
+      "with_note": false,
+      "path": "note-limit"
+    },
+    {
+      "at": "2026-12-10T05:33:31+00:00",
+      "person": "https://www.linkedin.com/in/barashid/",
       "note": "",
       "with_note": false,
       "path": "note-limit"

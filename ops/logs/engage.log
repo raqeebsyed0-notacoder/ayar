@@ -629,3 +629,11 @@ Call log:
 2026-12-10T03:00:38+00:00 QUIET 06:00 Riyadh — outside the 08:00-23:00 window; the day's caps stay for Gulf working hours
 2026-12-10T04:00:38+00:00 QUIET 07:00 Riyadh — outside the 08:00-23:00 window; the day's caps stay for Gulf working hours
 2026-12-10T04:02:50+00:00 QUIET 07:00 Riyadh — outside the 08:00-23:00 window; the day's caps stay for Gulf working hours
+2026-12-10T05:01:26+00:00 candidates x=3 li_cards=3 budgets x=1 li=1 replies=2 search_hits={'x': 19, 'li': 17}
+2026-12-10T05:01:54+00:00 COMMENTED x https://x.com/vsachar/status/2129993843366097172
+2026-12-10T05:03:00+00:00 COMMENTED li [1] Arabic speech model ok=True
+2026-12-10T05:04:19+00:00 REPLIED x https://x.com/vsachar/status/2130410188331208732 ok=True
+2026-12-10T05:05:33+00:00 REPLIED x https://x.com/vsachar/status/2130320271097897021 ok=True
+2026-12-10T05:06:38+00:00 FOLLOWED follow-up li:Arabic AI dialect:1 ok=True
+2026-12-10T05:24:49+00:00 bot screen down — restarting Chrome and retrying the read once
+2026-12-10T05:25:09+00:00 candidates x=2 li_cards=2 budgets x=0 li=0 replies=0 search_hits={'x': 19, 'li': 17}
