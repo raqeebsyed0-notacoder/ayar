@@ -656,7 +656,7 @@
       "licence": "Proprietary",
       "access": "API + studio + voice agents",
       "price_sar": "Starter $6/mo, Creator $22/mo (annual $18.33), Pro $99/mo; TTS 1 credit per character (USD on the pricing page, SAR not published)",
-      "status": "queued",
+      "status": "sourced",
       "tested_on": "2026-12-10",
       "confidence": "none",
       "summary": "The most-used commercial Arabic voice stack, with Saudi and Gulf voice options. Competes with Saudi-built TTS from SILMA, which is the more interesting option if you need a Najdi accent.",
@@ -687,6 +687,15 @@
           "date": "2026-12-10",
           "claim_ar": "نطاق المنصة وعائلات النماذج، أعيد القراءة",
           "value_ar": "الصفحة الرئيسية تنظّم المنتج الآن عبر ElevenCreative وElevenAgents وElevenAPI؛ كلام قابل للتحكم عبر أكثر من 90 لغة، ووكلاء بأكثر من 90 لغة، ونماذج النص إلى كلام تدعم أكثر من 29 لغة؛ وأحدث نموذج صوت مذكور هو Eleven v4 (سبتمبر 2026)؛ وأضيف توليد الصور والفيديو ونماذج الموسيقى إلى المنصة. لا ادعاء عربي محدد في الصفحة."
+        },
+        {
+          "claim": "Habibi benchmark: Arabic TTS subjective evaluation (DMOS out of 5): MSA 4.12, SAU 3.70, UAE 4.01, ALG 3.79, IRQ 3.97, EGY 4.21, MAR 3.41. ASR WER scores: MSA 6.77, SAU 18.94, UAE 7.61, ALG 29.39, IRQ 14.95, EGY 17.60, MAR 35.79. Source: Habibi: Laying the Open-Source Foundation of Unified-Dialectal Arabic Speech Synthesis (arxiv 2601.13802).",
+          "source_url": "https://arxiv.org/html/2601.13802",
+          "date": "2026-01",
+          "claim_ar": "تقييم عربيsubjective benchmark Habibi: تقييم TTS صوتي عربي (DMOS من 5): MSA 4.12, SAU 3.70, UAE 4.01, ALG 3.79, IRQ 3.97, EGY 4.21, MAR 3.41. درجات WER ASR: MSA 6.77, SAU 18.94, UAE 7.61, ALG 29.39, IRQ 14.95, EGY 17.60, MAR 35.79. المصدر: Habibi: Laying the Open-Source Foundation of Unified-Dialectal Arabic Speech Synthesis (arxiv 2601.13802).",
+          "value_ar": "MSA 4.12, SAU 3.70, UAE 4.01, ALG 3.79, IRQ 3.97, EGY 4.21, MAR 3.41",
+          "source": "Habibi benchmark",
+          "value": "DMOS out of 5: MSA 4.12, SAU 3.70, UAE 4.01, ALG 3.79, IRQ 3.97, EGY 4.21, MAR 3.41. ASR WER: MSA 6.77, SAU 18.94, UAE 7.61, ALG 29.39, IRQ 14.95, EGY 17.60, MAR 35.79"
         }
       ],
       "tags": [

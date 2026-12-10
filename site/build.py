@@ -1927,6 +1927,11 @@ coverage for its own sake.</p>
 <h2>Subscribe</h2>
 <p>Free. Weekly on Sundays, Riyadh time. One email, readable in two minutes, and it always lists what we tested
 that week and what we could not.</p>
+  <article class="card">
+    <div class="meta" style="margin:0 0 8px">Issue 002 · {TODAY}</div>
+    <h3><a href="/newsletter/issue-002/">The 75.4% MSA threshold: why dialect scores matter</a></h3>
+    <p>Falcon-H1 Arabic hits 75.4% on MSA benchmark (measured 1 December 2026). Below that, models guess on the Arabic your customers speak. Verify before integrating.</p>
+  </article>
 {subscribe_block()}
 </div>"""
     return layout("The Watch · Ayar newsletter on Arabic AI",
