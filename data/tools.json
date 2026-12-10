@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updated": "2026-12-08",
+    "updated": "2026-12-10",
     "note": "Every score is either Sourced (published evidence with URL/date), Lab-tested (Ayar run with raw outputs archived), or Untested. A Lab-tested status does not imply a numeric score: scores wait for native review. Untested means untested, not bad. Ayar does not invent numbers."
   },
   "tools": [
@@ -421,7 +421,7 @@
       "access": "API; local deployment inside a customer's premises",
       "price_sar": "Per token, USD pricing",
       "status": "sourced",
-      "tested_on": "2026-12-08",
+      "tested_on": "2026-12-10",
       "confidence": "medium",
       "summary": "A 24B model tuned for Arabic and South Asian languages, sold as an API and offered for deployment inside a customer's own premises under a commercial agreement. Notable because it is one of very few Western vendors to name the region as a first-class target rather than a translation afterthought.",
       "verdict": "Interesting latency and cost profile for Arabic chat. This page corrects a reading we published earlier: the vendor states the model can run locally inside a customer's premises, so residency is a commercial and contractual question, not a technical dead end. The weights stay closed.",
@@ -657,7 +657,7 @@
       "access": "API + studio + voice agents",
       "price_sar": "Starter $6/mo, Creator $22/mo (annual $18.33), Pro $99/mo; TTS 1 credit per character (USD on the pricing page, SAR not published)",
       "status": "queued",
-      "tested_on": "2026-12-09",
+      "tested_on": "2026-12-10",
       "confidence": "none",
       "summary": "The most-used commercial Arabic voice stack, with Saudi and Gulf voice options. Competes with Saudi-built TTS from SILMA, which is the more interesting option if you need a Najdi accent.",
       "verdict": "Queued for testing: accent authenticity in Najdi, Hijazi and Khaliji is the exact thing we need to score before recommending it. No score yet, by policy.",
@@ -678,6 +678,15 @@
           "date": "2026-12-09",
           "claim_ar": "السعر والوصول، أعيد التحقق",
           "value_ar": "مجاني 0$؛ ستارتر 6$ شهرياً؛ كرييتور 22$ شهرياً (18.33$ سنوياً)؛ برو 99$ شهرياً؛ سكيل 299$؛ بزنس 990$. تحويل النص لصوت: رصيد واحد لكل حرف"
+        },
+        {
+          "claim": "Platform scope and model families, re-read",
+          "value": "Homepage now organises the product as ElevenCreative, ElevenAgents and ElevenAPI; controllable speech across 90+ languages, agents in 90+ languages, and TTS API models that support 29+ languages; the newest voice model listed is Eleven v4 (Sep 2026); image and video generation plus music models are now part of the platform. No Arabic-specific claim on the homepage.",
+          "source": "ElevenLabs homepage",
+          "source_url": "https://elevenlabs.io/",
+          "date": "2026-12-10",
+          "claim_ar": "نطاق المنصة وعائلات النماذج، أعيد القراءة",
+          "value_ar": "الصفحة الرئيسية تنظّم المنتج الآن عبر ElevenCreative وElevenAgents وElevenAPI؛ كلام قابل للتحكم عبر أكثر من 90 لغة، ووكلاء بأكثر من 90 لغة، ونماذج النص إلى كلام تدعم أكثر من 29 لغة؛ وأحدث نموذج صوت مذكور هو Eleven v4 (سبتمبر 2026)؛ وأضيف توليد الصور والفيديو ونماذج الموسيقى إلى المنصة. لا ادعاء عربي محدد في الصفحة."
         }
       ],
       "tags": [
@@ -1145,7 +1154,7 @@
       "access": "Web, apps and API platform",
       "price_sar": "Free to use per official site; API charged separately (SAR price not published on the opened page)",
       "status": "sourced",
-      "tested_on": null,
+      "tested_on": "2026-12-10",
       "confidence": "medium",
       "summary": "Alibaba's Qwen site describes an AI assistant powered by the Qwen series models, free to use, with web/app/API access and features including deep research, image/video generation and multimodal understanding of text, images, audio and video. The opened page makes no Arabic-specific claim, so Arabic quality is untested here.",
       "verdict": "A broad free entry point with multimodal features documented on the official page. Arabic and Saudi dialect quality remain unmeasured by Ayar, so no score is shown.",
@@ -1168,6 +1177,16 @@
           "note": "Official Qwen homepage opened 2026-12-06; describes deep research and multimodal understanding, no Arabic-specific claim on the page.",
           "claim_ar": "المساعد والوصول والاستخدام المجاني",
           "value_ar": "يعمل بنماذج سلسلة Qwen؛ مجاني الاستخدام؛ ويب وتطبيقات وواجهة برمجية"
+        },
+        {
+          "claim": "Qwen4-Max release and API format, re-read",
+          "value": "Homepage lists Qwen4-Max, released 2026/11/16, built on the new Qwen4 architecture with a 2.4-trillion-parameter backbone, native vision and a one-million-token context window; the API platform uses a format compatible with the OpenAI API; product features listed are image generation (Qwen VLo), deep research, web dev, search and multimodal understanding of text, images, audio and video. No Arabic-specific claim on the page.",
+          "source": "Qwen official site",
+          "source_url": "https://qwen.ai/",
+          "date": "2026-12-10",
+          "claim_ar": "إصدار Qwen4-Max وصياغة الواجهة البرمجية، أعيد القراءة",
+          "value_ar": "الصفحة الرئيسية تذكر Qwen4-Max الصادر في 16 نوفمبر 2026 على معمارية Qwen4 الجديدة بعمود فقري من 2.4 تريليون معامل وقدرة بصرية أصلية ونافذة سياق بمليون توكن؛ ومنصة الواجهة البرمجية تستخدم صياغة متوافقة مع واجهة OpenAI؛ والميزات المذكورة هي توليد الصور (Qwen VLo) والبحث العميق وتطوير الويب والبحث والفهم متعدد الوسائط للنص والصور والصوت والفيديو. لا ادعاء عربي محدد في الصفحة.",
+          "note": "The plain extractor answered HTTP 500 for qwen.ai; read through the camoufox route (ops/fetch_blocked.py) on 2026-12-10."
         }
       ],
       "tags": [
@@ -1189,7 +1208,7 @@
       "access": "Open weights on Hugging Face after licence acceptance; self-host",
       "price_sar": "Free weights under the Community License; you pay for hosting",
       "status": "sourced",
-      "tested_on": null,
+      "tested_on": "2026-12-10",
       "confidence": "medium",
       "summary": "Meta's Llama 4 Scout is a mixture-of-experts model whose Hugging Face card lists Arabic among its 12 supported languages and describes multilingual text and image capability. Access is gated: users must accept the Llama 4 Community License.",
       "verdict": "One of the few open-weight records here where the official model card explicitly names Arabic as a supported language. Licence terms and dialect quality still need checking; no Ayar score yet.",
@@ -1212,6 +1231,16 @@
           "note": "Official Meta model page opened 2026-12-06; card lists Arabic explicitly and the Scout MoE architecture.",
           "claim_ar": "اللغات المدعومة والترخيص",
           "value_ar": "تشمل اللغات المدعومة العربية؛ ترخيص Llama 4 المجتمعي مع وصول مشروط بالقبول"
+        },
+        {
+          "claim": "Model card metadata, re-read through the Hugging Face API",
+          "value": "Licence tag reads license:other with the Llama 4 Community License Agreement (version effective 5 April 2025) in the gated prompt; access is gated: manual; lastModified 2025-05-22; cardData languages include ar; pipeline_tag image-text-to-text.",
+          "source": "Hugging Face model API",
+          "source_url": "https://huggingface.co/meta-llama/Llama-4-Scout-17B-16E-Instruct",
+          "date": "2026-12-10",
+          "claim_ar": "بيانات بطاقة النموذج، أعيد القراءة عبر واجهة Hugging Face",
+          "value_ar": "وسم الترخيص license:other مع اتفاقية ترخيص Llama 4 المجتمعي (النسخة السارية 5 أبريل 2025) في نص البوابة؛ الوصول gated: manual؛ آخر تعديل 2025-05-22؛ ولغات cardData include ar؛ ونوع المعالجة image-text-to-text.",
+          "note": "Metadata read through the Hugging Face model API on 2026-12-10."
         }
       ],
       "tags": [
@@ -1233,7 +1262,7 @@
       "access": "Web, apps and API; plans start free per the product page",
       "price_sar": "Free tier with limits shown on the pricing page; paid tiers by subscription (SAR price not published on the opened page)",
       "status": "sourced",
-      "tested_on": null,
+      "tested_on": "2026-12-10",
       "confidence": "medium",
       "summary": "xAI's Grok product page describes chat answering over your own documents and the live web with sources, plus agent, code, voice and image/video features, with plans that start free. The opened page makes no Arabic-specific claim.",
       "verdict": "A wide assistant-plus-agent bundle worth shortlisting for bilingual Saudi work, but Arabic dialect behaviour is untested here and no score is shown.",
@@ -1256,6 +1285,15 @@
           "note": "Official product page opened 2026-12-06 (x.ai/grok redirected here).",
           "claim_ar": "نطاق المنتج والباقات",
           "value_ar": "محادثة فوق المستندات والويب الحي مع المصادر؛ وكلاء وكود وصوت وصورة وفيديو؛ باقات تبدأ مجاناً"
+        },
+        {
+          "claim": "Publisher, plans and work scope, re-read",
+          "value": "Page footer reads 2026 SpaceX Super Intelligence LLC; plans list Grok Chat, Grok Build and Grok API access across Premium, Super and Ultra tiers with X features; third-party models inside Grok Build are billed separately; document work is demonstrated over Excel, Word, PowerPoint, Outlook and Google Workspace; Bots are described as proactive. No Arabic-specific claim on the page.",
+          "source": "xAI Grok product page",
+          "source_url": "https://grok.com/product/grok",
+          "date": "2026-12-10",
+          "claim_ar": "الناشر والباقات ونطاق العمل، أعيد القراءة",
+          "value_ar": "تذييل الصفحة يحمل 2026 SpaceX Super Intelligence LLC؛ والباقات تذكر Grok Chat وGrok Build وGrok API access في مستويات Premium وSuper وUltra مع ميزات X؛ والنماذج الخارجية داخل Grok Build تُحاسب بشكل منفصل؛ والعمل على المستندات موضح عبر Excel وWord وPowerPoint وOutlook وGoogle Workspace؛ وBots موصوفة بأنها استباقية. لا ادعاء عربي محدد في الصفحة."
         }
       ],
       "tags": [
@@ -1320,7 +1358,7 @@
       "access": "API; cloud or containers/edge deployment per the product page",
       "price_sar": "Paid (Azure consumption pricing; SAR price not published on the opened page)",
       "status": "sourced",
-      "tested_on": null,
+      "tested_on": "2026-12-10",
       "confidence": "medium",
       "summary": "Microsoft's Azure Speech page describes multilingual speech-to-text, text-to-speech (including custom voices) and speech translation, deployable in cloud or containers. Microsoft Learn's language tables list the ar-SA locale for speech-to-text and ar-SA neural voices (Zariyah, Hamed) for text-to-speech.",
       "verdict": "The most directly documented Saudi-locale speech option among the new records: ar-SA appears in Microsoft's own support tables. Dialect accuracy (Najdi, Hijazi, Khaliji) is still unmeasured by Ayar, so test on your own audio first.",
@@ -1354,6 +1392,15 @@
           "note": "Microsoft Learn language-support page opened 2026-12-06; tables checked for ar-SA rows.",
           "claim_ar": "دعم لوحة ar-SA",
           "value_ar": "تدرج الجداول ar-SA للنص إلى كلام وللأصوات Zariyah وHamed"
+        },
+        {
+          "claim": "Capabilities and language claim, re-read",
+          "value": "Page describes transcription of call centre or meeting conversations with audio captioning in more than 100 languages, text to speech with custom neural voices, a Voice Live API for agents, Whisper inside Azure Speech, deployment in cloud or containers at the edge, and voice agents now generally available with expressive HD v3 voices; the FAQ records the rename from Azure AI Speech to Azure Speech in Foundry Tools. The ar-SA locale rows remain sourced to the Microsoft Learn language tables read 2026-12-06.",
+          "source": "Microsoft Azure product page",
+          "source_url": "https://azure.microsoft.com/en-us/products/ai-foundry/tools/speech",
+          "date": "2026-12-10",
+          "claim_ar": "القدرات وادعاء اللغات، أعيد القراءة",
+          "value_ar": "تذكر الصفحة نسخ محادثات مراكز الاتصال أو الاجتماعات مع تسميع صوتي بأكثر من 100 لغة، وتحويل النص إلى كلام بأصوات عصبية مخصصة، وVoice Live API للوكلاء، وWhisper داخل Azure Speech، والنشر سحابياً أو بحاويات محلية، وتوفر وكلاء الصوت الآن بشكل عام مع أصوات HD v3 معبّرة؛ ويسجل قسم الأسئلة الشائعة تغيير الاسم من Azure AI Speech إلى Azure Speech in Foundry Tools. وتبقى صفوف لوحة ar-SA مستندة إلى جداول Microsoft Learn المقروءة في 2026-12-06."
         }
       ],
       "tags": [
@@ -1376,7 +1423,7 @@
       "access": "API: batch, streaming and real-time transcription; on-prem option described",
       "price_sar": "Paid per minute (opened page shows $0.016/min for V2); new-customer free credits advertised on the page",
       "status": "sourced",
-      "tested_on": null,
+      "tested_on": "2026-12-10",
       "confidence": "medium",
       "summary": "Google Cloud Speech-to-Text converts audio to text via API with batch and streaming recognition, model adaptation, noise robustness and a V2 API offering regional data residency. The page claims support for 85+ languages and variants and Chirp 3 models trained across 100+ languages.",
       "verdict": "A strong shortlist candidate for an Arabic speech-to-text pilot because languages, adaptation and residency options are documented. Ayar has measured no word-error rate for it yet, so no score is shown.",
@@ -1399,6 +1446,15 @@
           "note": "Official Google Cloud page opened 2026-12-06.",
           "claim_ar": "اللغات والأنماط وسعر V2",
           "value_ar": "أكثر من 85 لغة ولهجة؛ بث وتفريغ دفعي؛ V2 بـ 0.016 دولار للدقيقة مع إقامة بيانات إقليمية"
+        },
+        {
+          "claim": "Language claim, pricing and free credits, re-read",
+          "value": "Product highlights state support for over 125 languages while the body describes support for 85+ languages and variants; Chirp 3 transcription is described as trained on millions of hours of audio and 28 billion sentences spanning 100+ languages; the pricing table shows Speech-to-Text V2 at $0.016 per minute with data residency, audit logging and customer-managed encryption keys; new customers are advertised up to $300 in free credits.",
+          "source": "Google Cloud",
+          "source_url": "https://cloud.google.com/speech-to-text",
+          "date": "2026-12-10",
+          "claim_ar": "ادعاء اللغات والسعر والرصيد المجاني، أعيد القراءة",
+          "value_ar": "تذكر أبرز نقاط المنتج دعماً لأكثر من 125 لغة بينما يذكر النص دعماً لأكثر من 85 لغة ولهجة؛ ويوصف Chirp 3 بأنه مدرَّب على ملايين ساعات الصوت و28 مليار جملة عبر أكثر من 100 لغة؛ وجدول التسعير يظهر Speech-to-Text V2 بسعر 0.016 دولار للدقيقة مع إقامة البيانات وسجلات التدقيق ومفاتيح التشفير المدارة من العميل؛ ويُعلن عن رصيد مجاني يصل إلى 300 دولار للعملاء الجدد."
         }
       ],
       "tags": [
@@ -1420,7 +1476,7 @@
       "access": "API with REST/gRPC; voice demo on the page",
       "price_sar": "Free monthly tiers shown on the page (first 1M characters WaveNet / 4M Standard free per month), then paid per million characters",
       "status": "sourced",
-      "tested_on": null,
+      "tested_on": "2026-12-10",
       "confidence": "medium",
       "summary": "Google Cloud Text-to-Speech offers 380+ voices across 75+ languages and variants, explicitly including Arabic, plus custom voices and SSML control. Its pricing section publishes free monthly character tiers before per-character charges.",
       "verdict": "One of the few new speech records where the official page explicitly includes Arabic in the voice selection. Saudi accent authenticity is still untested by Ayar, so listen before you build a brand voice on it.",
@@ -1443,6 +1499,15 @@
           "note": "Official Google Cloud page opened 2026-12-06.",
           "claim_ar": "الأصوات العربية والحدود المجانية",
           "value_ar": "أكثر من 380 صوتاً في أكثر من 75 لغة منها العربية؛ أول مليون/4 ملايين حرف مجاناً شهرياً"
+        },
+        {
+          "claim": "Voices, model families and free tiers, re-read",
+          "value": "380+ voices across 75+ languages and variants including Arabic; Gemini-TTS is described as steerable through natural-language prompts in 75+ locales; Chirp 3 HD voices and instant custom voices from 10 seconds of audio in more than 30 locales are listed; the first 1 million WaveNet and 4 million Standard characters each month are free; new customers are advertised up to $300 in free credits.",
+          "source": "Google Cloud",
+          "source_url": "https://cloud.google.com/text-to-speech",
+          "date": "2026-12-10",
+          "claim_ar": "الأصوات وعائلات النماذج والحدود المجانية، أعيد القراءة",
+          "value_ar": "أكثر من 380 صوتاً عبر أكثر من 75 لغة ولهجة منها العربية؛ ويوصف Gemini-TTS بأنه قابل للاستدلال بأوامر بلغة طبيعية في أكثر من 75 بيئة لغوية؛ وتُسرد أصوات Chirp 3 HD والأصوات المخصصة الفورية من 10 ثوانٍ من الصوت في أكثر من 30 بيئة لغوية؛ والمليون الأول من حروف WaveNet وأربعة ملايين حرف Standard شهرياً مجانية؛ ويُعلن عن رصيد مجاني يصل إلى 300 دولار للعملاء الجدد."
         }
       ],
       "tags": [
@@ -1464,7 +1529,7 @@
       "access": "Free web translator (text, files and images per the opened page)",
       "price_sar": "Free (web translator)",
       "status": "sourced",
-      "tested_on": null,
+      "tested_on": "2026-12-10",
       "confidence": "medium",
       "summary": "Google Translate's web page lists Arabic in its language picker alongside the other supported languages and accepts text, document files and images for translation, free to use in the browser.",
       "verdict": "The free baseline most Saudi users will reach for first. Treat dialect and Arabizi input as flattening risks until a native reviewer has rated the output; no score is shown here.",
@@ -1487,6 +1552,15 @@
           "note": "Official web translator opened 2026-12-06.",
           "claim_ar": "العربية في قائمة اللغات ومدخلات الترجمة",
           "value_ar": "تظهر العربية في منتقي اللغات؛ وخيارات نص وملف وصورة للترجمة"
+        },
+        {
+          "claim": "Input modes confirmed, re-read",
+          "value": "The web page presents four input modes: text translation, document translation, website translation and image translation. The language picker renders client-side and was not readable in this extraction, so the Arabic language-list claim remains sourced to the 2026-12-06 browser read.",
+          "source": "Google Translate",
+          "source_url": "https://translate.google.com/",
+          "date": "2026-12-10",
+          "claim_ar": "تأكيد أنماط الإدخال، أعيد القراءة",
+          "value_ar": "تعرض صفحة الويب أربعة أنماط للإدخال: ترجمة النص، وترجمة المستندات، وترجمة المواقع، وترجمة الصور. ومنتقي اللغات يُرسم في المتصفح ولم يكن قابلاً للقراءة في هذا الاستخراج، لذلك يبقى ادعاء وجود العربية في قائمة اللغات مستنداً إلى قراءة المتصفح بتاريخ 2026-12-06."
         }
       ],
       "tags": [
@@ -1507,7 +1581,7 @@
       "access": "API for text and document translation, custom models",
       "price_sar": "Paid (Azure flexible pricing; SAR price not published on the opened page)",
       "status": "sourced",
-      "tested_on": null,
+      "tested_on": "2026-12-10",
       "confidence": "low",
       "summary": "Microsoft's Azure Translator page describes instant text and document translation across more than 100 languages through a single API, custom terminology models, and the same engine Microsoft uses across Word, Outlook, Teams and Edge. The opened page does not name Arabic specifically, so check its language list before relying on it for Arabic.",
       "verdict": "An enterprise translation API to shortlist for in-app and document localisation. Arabic coverage is not named on the opened page, so confirm the language table first; no Ayar test yet.",
@@ -1530,6 +1604,15 @@
           "note": "Official Azure Translator page opened 2026-12-06 (product path now under Foundry Tools).",
           "claim_ar": "ادعاء تغطية اللغات",
           "value_ar": "ترجمة نصوص ومستندات في أكثر من 100 لغة عبر واجهة واحدة"
+        },
+        {
+          "claim": "Engine and pricing model, re-read",
+          "value": "Instant and batch translation of text and documents across more than 100 languages through a single API; the page now describes flexible translation powered by neural machine translation and foundation models such as GPT-4o for tone, gender and style customisation; the FAQ states a consumption-based model with a free tier for light usage; no Arabic-specific claim on the opened page.",
+          "source": "Microsoft Azure product page",
+          "source_url": "https://azure.microsoft.com/en-us/products/ai-foundry/tools/translator",
+          "date": "2026-12-10",
+          "claim_ar": "المحرك ونموذج التسعير، أعيد القراءة",
+          "value_ar": "ترجمة فورية ودفعية للنصوص والمستندات عبر أكثر من 100 لغة بواجهة واحدة؛ وتصف الصفحة الآن ترجمة مرنة تعمل بالترجمة الآلية العصبية ونماذج أساسية مثل GPT-4o لتخصيص النبرة والجنس والأسلوب؛ وتذكر الأسئلة الشائعة نموذجاً استهلاكياً مع مستوى مجاني للاستخدام الخفيف؛ ولا ادعاء عربي محدد في الصفحة المفتوحة."
         }
       ],
       "tags": [
@@ -1549,9 +1632,9 @@
       "url": "https://www.microsoft.com/en-us/copilot",
       "licence": "Proprietary",
       "access": "App and Microsoft 365-embedded assistant (Chat, Cowork, Code and Autopilot features per the page)",
-      "price_sar": "Consumer app entry as shown on the page; enterprise bundle shown from $30/user/month (paid yearly). Market availability varies per the page",
+      "price_sar": "Free consumer app entry; paid plans are linked from the page (no price appeared in the content opened 2026-12-10; the 2026-12-06 read showed an enterprise bundle from $30/user/month paid yearly)",
       "status": "sourced",
-      "tested_on": null,
+      "tested_on": "2026-12-10",
       "confidence": "medium",
       "summary": "Microsoft's Copilot page describes an assistant that connects with your work content and the apps you already use, adding Chat grounded in your work, multi-step Cowork across apps, code-building features and an always-on agent (Autopilot) in preview/Frontier programmes. It makes no Arabic-specific claim on the opened page.",
       "verdict": "Relevant mainly where a Saudi organisation already runs Microsoft 365, because the value is the connected work context rather than the chat box. Arabic output quality in that setting is untested here.",
@@ -1574,6 +1657,15 @@
           "note": "Official Copilot page opened 2026-12-06 (microsoft-365-copilot path redirects here).",
           "claim_ar": "المساعد المتصل بالعمل وسعر المؤسسات",
           "value_ar": "يتصل كوبايلوت بمحتوى العمل وتطبيقاته؛ والمؤسسات من 30 دولاراً للمستخدم شهرياً عند الدفع السنوي"
+        },
+        {
+          "claim": "Feature set and availability, re-read",
+          "value": "Home presents Chat and Cowork in one place (Microsoft Frontier); Copilot Code builds dashboards, trackers and apps from a description (Microsoft Frontier); Copilot Autopilot is described as an always-on cloud-hosted agent with its own identity and memory, rolling out in Microsoft Frontier and available in Private Preview; Agent Builder creates work-grounded agents; integration is in Word, Excel, PowerPoint, Outlook and Teams. No price appeared in the opened content.",
+          "source": "Microsoft",
+          "source_url": "https://www.microsoft.com/en-us/copilot",
+          "date": "2026-12-10",
+          "claim_ar": "مجموعة الميزات والتوفر، أعيد القراءة",
+          "value_ar": "يعرض Home ميزتي Chat وCowork في مكان واحد (Microsoft Frontier)؛ ويبني Copilot Code لوحات المعلومات والمتتبعات والتطبيقات من وصف (Microsoft Frontier)؛ ويوصف Copilot Autopilot بأنه وكيل سحابي دائم العمل له هوية وذاكرة خاصتان، يُطرح في Microsoft Frontier ومتوفر في المعاينة الخاصة؛ وينشئ Agent Builder وكلاء متصلين بعمل المستخدم؛ والتكامل في Word وExcel وPowerPoint وOutlook وTeams. لم يظهر أي سعر في المحتوى المفتوح."
         }
       ],
       "tags": [
@@ -1593,9 +1685,9 @@
       "url": "https://www.notion.com/product/ai",
       "licence": "Proprietary",
       "access": "Workspace app with AI agents, enterprise search and AI meeting notes",
-      "price_sar": "Free plan $0/member/month with trial AI; Business $20/member/month shown on the opened page (USD)",
+      "price_sar": "Free plan $0 with trial AI; the page opened 2026-12-10 shows per-seat credit allowances rather than a dollar price (1,500 Standard and 500 Select credits per seat each month); the 2026-12-06 read showed Business at $20 per member per month",
       "status": "sourced",
-      "tested_on": null,
+      "tested_on": "2026-12-10",
       "confidence": "medium",
       "summary": "Notion's AI page describes agents that complete multi-step tasks, enterprise search across connected apps, and AI meeting notes. Its pricing section shows a free plan with trial AI capabilities and a Business plan at $20 per member per month, with AI usage metered in credits.",
       "verdict": "A credible workspace option for teams whose knowledge already lives in Notion, including bilingual Gulf teams. Arabic interface and output quality are not claimed on the opened page and remain untested here.",
@@ -1618,6 +1710,15 @@
           "note": "Official Notion AI page opened 2026-12-06.",
           "claim_ar": "الوكلاء والبحث والأسعار",
           "value_ar": "وكيل Notion وبحث مؤسسي وملاحظات اجتماعات بالذكاء الاصطناعي؛ مجاني، ثم Business بـ 20 دولاراً للعضو شهرياً"
+        },
+        {
+          "claim": "Plans, credits and data terms, re-read",
+          "value": "The Business plan is documented per seat with 1,500 Standard and 500 Select Notion AI credits each month; features listed include Notion Agent, Custom Agents, AI Meeting Notes, Enterprise Search (beta), SAML SSO, granular database permissions, verified pages, private teamspaces, domain verification and Workers (beta); the page states model-agnostic workflows, no training on customer data, SOC 2 Type 2 and ISO 27001, GDPR and CCPA mapping, and HIPAA compliance for Enterprise. No dollar price appeared in the opened content.",
+          "source": "Notion",
+          "source_url": "https://www.notion.com/product/ai",
+          "date": "2026-12-10",
+          "claim_ar": "الباقات والأرصدة وشروط البيانات، أعيد القراءة",
+          "value_ar": "باقة Business موثقة لكل مقعد مع 1,500 رصيد Standard و500 رصيد Select شهرياً؛ والميزات المذكورة تشمل Notion Agent وCustom Agents وAI Meeting Notes وEnterprise Search (تجريبي) وSSO من نوع SAML وتصاريح دقيقة لقواعد البيانات وصفحات موثقة ومساحات عمل خاصة وتوثيق النطاق وWorkers (تجريبي)؛ وتذكر الصفحة سير عمل محايدة للنماذج، وعدم التدريب على بيانات العملاء، وSOC 2 Type 2 وISO 27001، وملاءمة GDPR وCCPA، وملاءمة HIPAA للمؤسسات. ولم يظهر أي سعر بالدولار في المحتوى المفتوح."
         }
       ],
       "tags": [
@@ -1637,9 +1738,9 @@
       "url": "https://www.grammarly.com/",
       "licence": "Proprietary",
       "access": "Browser/app writing assistant; free signup shown on the homepage",
-      "price_sar": "Free signup shown on the opened page; paid-tier prices not shown there",
+      "price_sar": "Free plan shown; Pro $12 per month on the homepage (USD); Enterprise delivered through Superhuman Go (price not shown)",
       "status": "queued",
-      "tested_on": null,
+      "tested_on": "2026-12-10",
       "confidence": "low",
       "summary": "Grammarly's homepage offers free signup with paragraph rewrites, tone suggestions, proofreading and AI-detection features. The opened homepage makes no Arabic support claim, so Arabic behaviour is queued for testing rather than sourced.",
       "verdict": "Queued for Arabic testing: useful for English writing in bilingual Saudi teams today, but do not rely on it for Arabic proofreading until Ayar has run it on Arabic text.",
@@ -1662,6 +1763,15 @@
           "note": "Official homepage opened 2026-12-06. No Arabic claim was found on the page, hence status queued for Arabic.",
           "claim_ar": "ميزات الكتابة والتسجيل المجاني",
           "value_ar": "إعادة كتابة فقرات واقتراحات نبرة وتدقيق لغوي؛ التسجيل مجاني"
+        },
+        {
+          "claim": "Plans, price and ownership, re-read",
+          "value": "Homepage shows Free and Pro at $12 with Enterprise available through Superhuman Go; the page states Grammarly is now part of Superhuman and carries a 2026 Superhuman Platform copyright; listed features are paragraph rewrites, tone suggestions, proofreading, a Humanizer agent and an AI Detector agent; the page states that user content is not sold, not monetised for advertising, and not used by third-party providers to train models. No Arabic claim on the page.",
+          "source": "Grammarly homepage",
+          "source_url": "https://www.grammarly.com/",
+          "date": "2026-12-10",
+          "claim_ar": "الباقات والسعر والملكية، أعيد القراءة",
+          "value_ar": "تعرض الصفحة الرئيسية Free وPro بسعر 12 دولاراً مع Enterprise عبر Superhuman Go؛ وتذكر الصفحة أن Grammarly أصبحت جزءاً من Superhuman وتحمل حقوق 2026 Superhuman Platform؛ والميزات المذكورة هي إعادة كتابة الفقرات واقتراحات النبرة والتدقيق اللغوي ووكيل Humanizer ووكيل AI Detector؛ وتذكر الصفحة أن محتوى المستخدم لا يُباع ولا يُستغل للإعلانات ولا تستخدمه مزودات الطرف الثالث لتدريب النماذج. لا ادعاء عربي في الصفحة."
         }
       ],
       "tags": [
@@ -1726,7 +1836,7 @@
       "access": "Library plus LangSmith deployment options (cloud, hybrid or self-hosted per the FAQ)",
       "price_sar": "Free (MIT library); deployment on LangSmith Plus/Enterprise per the FAQ",
       "status": "sourced",
-      "tested_on": null,
+      "tested_on": "2026-12-10",
       "confidence": "medium",
       "summary": "LangGraph is presented as a low-level agent runtime and orchestration framework for reliable agents handling complex tasks. Its FAQ states it is MIT-licensed and free to use, with deployment options including fully self-hosted agents on your own infrastructure.",
       "verdict": "The developer-grade option on this list for teams that want explicit control over agent flow. Like CrewAI, Arabic quality depends on the model underneath, so no Arabic score is claimed.",
@@ -1749,6 +1859,15 @@
           "note": "Official LangGraph page opened 2026-12-06.",
           "claim_ar": "إطار التنسيق والترخيص",
           "value_ar": "إطار تنسيق منخفض المستوى لوكلاء موثوقين؛ مرخّص MIT ومجاني وفق الأسئلة الشائعة"
+        },
+        {
+          "claim": "Deployment options and data plane, re-read",
+          "value": "The FAQ confirms LangGraph is an MIT-licensed open-source library and free to use; LangSmith Agent Server, on LangSmith Plus and Enterprise plans, offers three deployment options: Cloud (fully managed), Hybrid (SaaS control plane with a self-hosted data plane, stated as no data leaving the customer VPC), and fully self-hosted on the customer's own infrastructure.",
+          "source": "LangChain official page",
+          "source_url": "https://www.langchain.com/langgraph",
+          "date": "2026-12-10",
+          "claim_ar": "خيارات النشر ومستوى البيانات، أعيد القراءة",
+          "value_ar": "تؤكد الأسئلة الشائعة أن LangGraph مكتبة مفتوحة بترخيص MIT ومجانية؛ ويوفر LangSmith Agent Server في خطتي Plus وEnterprise ثلاثة خيارات للنشر: Cloud مدارة بالكامل، وHybrid بمستوى تحكم سحابي ومستوى بيانات مستضاف ذاتياً مع ذكر أن البيانات لا تخرج من VPC العميل، واستضافة ذاتية كاملة على بنية العميل."
         }
       ],
       "tags": [
@@ -1768,9 +1887,9 @@
       "url": "https://github.com/features/copilot",
       "licence": "Proprietary",
       "access": "Desktop app, CLI and IDE integrations (VS Code, JetBrains, Visual Studio and more per the page)",
-      "price_sar": "Paid plans linked from the page; exact prices were not in the opened page content",
+      "price_sar": "Free $0; Pro $10/user/month; Pro+ $39/user/month; Max $100/user/month (USD, shown on the opened page); agent usage billed in GitHub AI Credits at 1 credit = $0.01",
       "status": "sourced",
-      "tested_on": null,
+      "tested_on": "2026-12-10",
       "confidence": "medium",
       "summary": "GitHub Copilot's page presents an AI coding agent spanning desktop app, CLI and IDEs, moving from single tasks to projects across repositories. Its FAQ warns plainly that Copilot will likely work less well when natural-language prompts are not in English, which matters for Arabic-speaking developers.",
       "verdict": "The vendor's own non-English caveat is the most useful line on the page for Arabic-speaking teams: expect to review harder when prompting in Arabic, and keep code and comments English-first where it counts.",
@@ -1793,6 +1912,15 @@
           "note": "Official GitHub Copilot page opened 2026-12-06; FAQ checked.",
           "claim_ar": "نطاق وكيل البرمجة وتحذير اللغة",
           "value_ar": "وكيل عبر التطبيق وسطر الأوامر وبيئات التطوير؛ وتقول الأسئلة الشائعة إن الجودة قد تقل مع الموجهات غير الإنجليزية"
+        },
+        {
+          "claim": "Plans, prices and credit model, re-read",
+          "value": "The pricing section shows Free $0, Pro $10 USD per user per month, Pro+ $39 USD and Max $100 USD; GitHub AI Credits meter agent usage at 1 credit = $0.01 USD while code completions and next edit suggestions remain unlimited on paid plans; Free is limited to 2,000 completions per month and entry-level models; models can be connected from cloud providers with your own key or run locally with Ollama and Foundry Local; the FAQ retains the warning that Copilot will likely work less well when prompts are not in English.",
+          "source": "GitHub",
+          "source_url": "https://github.com/features/copilot",
+          "date": "2026-12-10",
+          "claim_ar": "الباقات والأسعار ونموذج الأرصدة، أعيد القراءة",
+          "value_ar": "يظهر قسم التسعير Free بـ 0 دولار وPro بـ 10 دولارات للمستخدم شهرياً وPro+ بـ 39 دولاراً وMax بـ 100 دولار؛ وأرصدة GitHub AI Credits تحاسب استخدام الوكلاء برصيد واحد = 0.01 دولار بينما تبقى إكمالات الكود والاقتراحات التالية غير محدودة في الباقات المدفوعة؛ وFree محدود بـ 2,000 إكمال شهرياً ونماذج للمبتدئين؛ ويمكن ربط النماذج من مزودات سحابية بمفتاحك أو تشغيلها محلياً بـ Ollama وFoundry Local؛ وتبقى الأسئلة الشائعة على تحذيرها بأن Copilot قد يعمل بجودة أقل عندما لا تكون الموجهات بالإنجليزية."
         }
       ],
       "tags": [
@@ -1806,7 +1934,7 @@
       "slug": "cursor",
       "name": "Cursor",
       "name_ar": "كيرسر",
-      "vendor": "Cursor (now under SpaceX/Grok Build per its homepage)",
+      "vendor": "Cursor",
       "country": "USA",
       "category": "AI coding agent",
       "url": "https://cursor.com/",
@@ -1814,11 +1942,11 @@
       "access": "Editor/app and cloud agents; terminal, Slack and GitHub PR surfaces per the homepage",
       "price_sar": "Unknown on the opened homepage (no price taken from it)",
       "status": "queued",
-      "tested_on": null,
+      "tested_on": "2026-12-10",
       "confidence": "low",
-      "summary": "Cursor's homepage, opened 2026-12-06, presents Cursor as a coding agent whose agents build, test and demo features in parallel across editor, terminal, Slack and GitHub pull requests. The same page announces 'Cursor is now Grok Build' and lists Cursor as part of SpaceX, so branding and plans should be re-verified before any purchase.",
-      "verdict": "Queued: the coding-agent claim is documented, but the homepage's own rebrand announcement and the absence of pricing on the opened page mean Ayar should re-check what product and plans are actually on sale before recommending it.",
-      "verdict_ar": "قيد التحقق: ادعاء وكيل البرمجة موثّق، لكن إعلان إعادة التسمية في الصفحة نفسها وغياب الأسعار منها يستوجبان إعادة التحقق مما يُباع فعلاً قبل التوصية.",
+      "summary": "Cursor's homepage, opened 2026-12-10, presents Cursor as a coding agent whose agents build, test and demo features end to end across terminal, Slack and GitHub pull requests, with a changelog through 6 November 2026 and a model picker spanning OpenAI, Anthropic, Gemini, SpaceXAI and Cursor models. A 2026-12-06 read recorded an in-page Grok Build rebrand announcement that did not appear in the text read today, so branding and plans should be re-verified before any purchase.",
+      "verdict": "Queued: the page read on 2026-12-10 presents Cursor branding with no visible pricing, and the rebrand notice recorded on 2026-12-06 was not re-confirmed; confirm the current branding and plans before recommending it.",
+      "verdict_ar": "قيد التحقق: الصفحة المقروءة في 10 ديسمبر 2026 تعرض علامة Cursor بلا أسعار ظاهرة، ولم يُعَد تأكيد إشعار إعادة التسمية المسجل في 6 ديسمبر 2026؛ تحقق من العلامة والباقات الحالية قبل التوصية.",
       "best_for": "Teams evaluating agentic coding after confirming the current Grok Build branding and plans.",
       "avoid_for": "Buying on old Cursor branding or pricing assumptions.",
       "scores": {
@@ -1837,6 +1965,15 @@
           "note": "Official Cursor homepage opened 2026-12-06; rebrand wording is on the page itself, hence queued.",
           "claim_ar": "وكيل البرمجة وإشعار إعادة التسمية",
           "value_ar": "وكلاء يبنون ويختبرون ويعرضون الميزات كاملة؛ وتعلن الصفحة أيضاً أن كيرسر أصبح Grok Build وجزءاً من SpaceX"
+        },
+        {
+          "claim": "Branding, model lineup and changelog, re-read",
+          "value": "The homepage opened 2026-12-10 presents Cursor as the product (page title: AI Coding Agent for Building Ambitious Software) with a changelog through 6 November 2026 and a model picker listing Grok 4.7, GPT-5.6 Sol, Fable 5.2, Max Opus 5.5, Gemini 3.1 Pro and Composer 2.5; the providers named on the page are OpenAI, Anthropic, Gemini, SpaceXAI and Cursor. The in-page Grok Build rebrand announcement recorded on 2026-12-06 did not appear in the text read today. No price appeared on the opened page.",
+          "source": "Cursor homepage",
+          "source_url": "https://cursor.com/",
+          "date": "2026-12-10",
+          "claim_ar": "العلامة وتشكيلة النماذج وسجل التغييرات، أعيد القراءة",
+          "value_ar": "الصفحة الرئيسية المقروءة في 10 ديسمبر 2026 تعرض Cursor كمنتج (عنوان الصفحة: AI Coding Agent for Building Ambitious Software) مع سجل تغييرات حتى 6 نوفمبر 2026 ومنتقي نماذج يذكر Grok 4.7 وGPT-5.6 Sol وFable 5.2 وMax Opus 5.5 وGemini 3.1 Pro وComposer 2.5؛ والمزودات المذكورة هي OpenAI وAnthropic وGemini وSpaceXAI وCursor. إشعار إعادة التسمية إلى Grok Build المسجل في 6 ديسمبر 2026 لم يظهر في النص المقروء اليوم. ولم يظهر أي سعر في الصفحة المفتوحة."
         }
       ],
       "tags": [
@@ -1858,7 +1995,7 @@
       "access": "Web design suite: presentations, social posts, video and documents",
       "price_sar": "Free start shown on the homepage ('Get started for free'); Pro pricing not taken from the opened page",
       "status": "sourced",
-      "tested_on": null,
+      "tested_on": "2026-12-10",
       "confidence": "low",
       "summary": "Canva's homepage presents a visual suite for presentations, social posts, videos and documents, with AI features including Magic Layers, Magic Eraser and Magic Write, and a free start. The opened homepage makes no Arabic-specific claim.",
       "verdict": "The fastest template route for Arabic social and presentation drafts in Gulf marketing teams, but Arabic text behaviour inside templates must be checked in the editor itself; no Arabic score is claimed.",
@@ -1881,6 +2018,16 @@
           "note": "Official Canva homepage opened 2026-12-06 (the /magic-studio/ path returned 404, so the homepage was used).",
           "claim_ar": "الحزمة البصرية وميزات الذكاء الاصطناعي",
           "value_ar": "أنشئ عروضاً ومنشورات وفيديوهات ومستندات؛ مع Magic Layers وMagic Eraser وMagic Write؛ والبدء مجاني"
+        },
+        {
+          "claim": "Homepage re-read through the camoufox route",
+          "value": "The page presents Cora as the assistant alongside Magic Eraser, Magic Layers, Magic Resize, Brand Kit and Image Upscaler, with a free start and a free download; the plans listed are Pro, Business and Nonprofits. No Arabic claim on the page.",
+          "source": "Canva homepage",
+          "source_url": "https://www.canva.com/",
+          "date": "2026-12-10",
+          "claim_ar": "إعادة قراءة الصفحة الرئيسية عبر مسار camoufox",
+          "value_ar": "تعرض الصفحة Cora كمساعد إلى جانب Magic Eraser وMagic Layers وMagic Resize وBrand Kit وImage Upscaler، مع بدء مجاني وتنزيل مجاني؛ والخطط المذكورة هي Pro وBusiness وNonprofits. لا ادعاء عربي في الصفحة.",
+          "note": "The direct fetch answers 403 from this network; read through ops/fetch_blocked.py with the camoufox engine on 2026-12-10."
         }
       ],
       "tags": [
@@ -2119,6 +2266,61 @@
         "asr",
         "tts",
         "enterprise",
+        "queued"
+      ]
+    },
+    {
+      "slug": "qwen4-35b-a3b",
+      "name": "Qwen4-35B-A3B",
+      "name_ar": "كوين 4 (35B-A3B)",
+      "vendor": "Alibaba (Qwen)",
+      "country": "China",
+      "category": "Open-weight multimodal LLM",
+      "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+      "licence": "Apache 2.0 (Hugging Face licence tag; not gated)",
+      "access": "Open weights on Hugging Face; API through the Qwen platform",
+      "price_sar": "Free weights (Apache 2.0); hardware cost only",
+      "status": "queued",
+      "tested_on": "2026-12-10",
+      "confidence": "none",
+      "summary": "Alibaba's open-weights Qwen4 model, created on Hugging Face on 3 December 2026 and last modified 8 December 2026, tagged apache-2.0 and open to all, with an image-text-to-text pipeline. An independent third-party run on 6 December 2026 put it through eight Arabic tasks, including Gulf and Saudi dialect prompts, on a 36 GB Mac.",
+      "verdict": "Queued for testing. The third-party run is the honest part: formal Arabic, VAT maths, an Arabic receipt and regional facts held up, while dialect prompts with thinking mode on mixed English and non-Arabic words into Arabic replies across nine repeats, and switching thinking off cleaned most of that up. The model card lists no supported languages, so there is no vendor Arabic claim to check. No Ayar run, no score.",
+      "verdict_ar": "قيد الاختبار. الجزء الصادق هو التجربة المستقلة: العربية الفصحى وحسابات الضريبة وقراءة فاتورة عربية والمعلومات الإقليمية كانت سليمة، بينما خلطت ردود اللهجة كلمات أجنبية داخل الجمل العربية عند تشغيل وضع التفكير في تسع مرات إعادة، وأصلح إيقاف التفكير معظم ذلك. وبطاقة النموذج لا تذكر اللغات المدعومة، فلا يوجد ادعاء عربي من المزوّد للتحقق منه. لا توجد جولة اختبار لنا ولا درجة.",
+      "best_for": "Self-hosted Arabic work that needs Apache 2.0 weights, multimodal input, and a vendor card that does not overclaim language support.",
+      "best_for_ar": "العمل العربي المستضاف ذاتياً الذي يحتاج أوزاناً بترخيص Apache 2.0 ومدخلات متعددة الوسائط، مع بطاقة لا تبالغ في ادعاء دعم اللغات.",
+      "avoid_for": "Dialect replies in default settings, or any quality claim until Ayar runs its own prompt pack.",
+      "avoid_for_ar": "ردود اللهجة بالإعدادات الافتراضية، أو أي ادعاء جودة قبل تشغيل Ayar لحزمة أوامره الخاصة.",
+      "scores": {
+        "msa": null,
+        "gulf_dialect": null,
+        "saudi_context": null
+      },
+      "evidence": [
+        {
+          "claim": "Licence, dates and access, read through the Hugging Face API",
+          "value": "apache-2.0 licence tag; not gated; created 3 December 2026, last modified 8 December 2026; 185,717 downloads at the API read; pipeline_tag image-text-to-text.",
+          "source": "Hugging Face model API",
+          "source_url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+          "date": "2026-12-10",
+          "claim_ar": "الترخيص والتواريخ والوصول، مقروءة عبر واجهة Hugging Face",
+          "value_ar": "وسم ترخيص apache-2.0؛ وغير مقيّد؛ أُنشئ في 3 ديسمبر 2026 وآخر تعديث 8 ديسمبر 2026؛ و185,717 تنزيلاً عند قراءة الواجهة؛ ونوع المعالجة image-text-to-text."
+        },
+        {
+          "claim": "Independent Arabic and Gulf dialect test (third party, not an Ayar run)",
+          "value": "Eight prompts plus twelve repeats on a 36 GB MacBook Pro at about 28 tokens per second with a 5-bit compressed build: formal Arabic, VAT maths, an Arabic café receipt and four regional facts were right; Gulf and Saudi dialect prompts with thinking on mixed English, French, Chinese and Georgian words into Arabic replies in all nine dialect repeats; with thinking off the shoe-return answer came back in clean Gulf Arabic. The model card does not list supported languages.",
+          "source": "Scota (sccc.si) test report",
+          "source_url": "https://sccc.si/en/news/qwen-4-35b-a3b-mac-arabic-test",
+          "date": "2026-12-06",
+          "claim_ar": "اختبار عربي وخليجي مستقل (طرف ثالث، وليس جولة Ayar)",
+          "value_ar": "ثمانية أوامر واثنتا عشرة إعادة على ماك بسعة 36 غيغابايت بنحو 28 توكن في الثانية بنسخة مضغوطة 5-bit: العربية الفصحى وحسابات الضريبة وقراءة فاتورة مقهى عربية وأربعة معلومات إقليمية كانت صحيحة؛ ومهام اللهجة الخليجية والسعودية مع تشغيل التفكير خلطت كلمات إنجليزية وفرنسية وصينية وجورجية داخل الردود العربية في تسع مرات إعادة؛ ومع إيقاف التفكير عاد رد إرجاع الحذاء بعربية خليجية نظيفة. وبطاقة النموذج لا تذكر اللغات المدعومة."
+        }
+      ],
+      "scan": "hf",
+      "tags": [
+        "open-weights",
+        "apache",
+        "multimodal",
+        "dialect",
         "queued"
       ]
     }
