@@ -1068,7 +1068,7 @@
       "access": "Falcon Chat platform; weights to be confirmed",
       "price_sar": "Not recorded",
       "status": "queued",
-      "tested_on": null,
+      "tested_on": "2026-12-10",
       "confidence": "none",
       "summary": "A 7B model built for Emirati vocabulary, idioms and cultural context, announced by TII in October 2026. The vendor reports 84.83% on Alyah, its own native Emirati benchmark.",
       "verdict": "Queued for testing. The Emirati dialect angle is exactly what this bench measures, but the headline number is the vendor's own benchmark and no independent check exists yet.",
@@ -1089,6 +1089,15 @@
           "date": "2026-10-06",
           "claim_ar": "الحجم والقياس الإماراتي",
           "value_ar": "7 مليارات معامل، 84.83% على Alyah (قياس المزوّد)"
+        },
+        {
+          "claim": "Independent press read of the launch and its scores",
+          "value": "Rest of World (7 December 2026) reports the model was released on 6 October after a January test found Qwen and Llama struggling on Emirati questions, puts the institute chatbot at 82%, a small Saudi model at 77%, Alibaba at 75% and Meta at 70% on the Alyah set with systems about ten times larger, and records the institute's own almost 85% claim for Falcon-Emirati. The report also quotes an independent researcher warning that when the funder of the model also funds the benchmark, the score is not independent.",
+          "source": "Rest of World",
+          "source_url": "https://restofworld.org/2026/gulf-labs-arabic-ai-chatbots/",
+          "date": "2026-12-07",
+          "claim_ar": "قراءة صحفية مستقلة للإطلاق ونتائجه",
+          "value_ar": "تذكر Rest of World في 7 ديسمبر 2026 أن النموذج صدر في 6 أكتوبر بعد اختبار يناير وجد أن Qwen وLlama يواجهان صعوبة في الأسئلة الإماراتية، وتضع روبوت الدردشة الصغير للمعهد عند 82% ونموذجاً سعودياً صغيراً عند 77% وAlibaba عند 75% وMeta عند 70% على مجموعة Alyah مع أنظمة أكبر نحو عشر مرات، وتسجل ادعاء المعهد نفسه بنحو 85% لفالكون الإماراتي. وينقل التقرير أيضاً تحذير باحث مستقل بأنه عندما يمول جهاز النموذج أيضاً المعيار الذي يقيّمه، لا تكون النتيجة مستقلة."
         }
       ],
       "tags": [
