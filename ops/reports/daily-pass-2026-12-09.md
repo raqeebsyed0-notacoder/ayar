@@ -50,3 +50,24 @@ Evidence (local, gitignored): `ops/state/sponsor_before_m.png`, `sponsor_before_
   Founder's to set, not the clock's.
 - The phone type floor is 12 px for meta labels (the rule asks 12.5 px). A 0.5 px change is taste,
   not a measured defect, so it waits for a real failing ratio.
+
+## Calendar series job — 04:00 run failed, rerun by hand (09:00)
+
+`fdb41906809f` (Ayar calendar series, daily, 04:00 Riyadh) failed twice: the agent wrapper reported
+`RuntimeError: agent reported failure` while the job's own command is a single script call. Running it
+by hand (`/usr/bin/python3 ops/social/calendar_series.py`) exited 0 and scheduled a LinkedIn row,
+`readback matched 1/1`, id `cmxfq0dtt00dppi072w46qvil`.
+
+That rerun added a second LinkedIn row at `2026-12-10T04:00Z`, beside the row already there
+(`cmxdttp1700pyo507vkl1pnjq`). Only the Founder removes a Postiz row, so both stand until he rules.
+
+Fixed: `ops/social/calendar_series.py` now calls the slot guard it already shipped and never used
+(`_slot_taken(when, "linkedin")`). Measured after the patch: `2026-12-10T04:00` linkedin -> True,
+`2026-12-11T04:00` linkedin -> False, `2026-12-10T04:00` x -> False. Commit `ebfba76`.
+
+Also measured: the day-to-slot mapping drifts, because the skip test reads `rotation.json` (days
+rendered in the 2026-12-07 experiment) instead of `posted.json`. Today it picked day 7 (plan date
+2026-12-12) and scheduled it into the 2026-12-10 slot.
+Closure for that, next pass: choose the first plan day whose own date carries no LinkedIn row in
+`postiz posts:list`, and set `when` to that date at 04:00Z, so copy and slot cannot disagree. Not
+applied in this run, because it also needs the two 2026-12-10 rows reconciled first.

@@ -32,3 +32,12 @@ Before each daily post, check `postiz integrations:list` and `postiz posts:list`
 - Three more X top-level rows are queued today (10:00Z, 13:00Z, 16:00Z = 13:00, 16:00, 19:00 Riyadh): `cmxcvd7gd0r0ho6077ki4kpqt` (211), `cmxcvd8eq0r0jo607olfchbfa` (215), `cmxcvd9ec0r0lo607zi0prte0` (184). The day's one-post minimum was already met and the 2/day cap in `ops/reports/2026-12-02-x-botscreen.md` was already exceeded by the queue, so this run published nothing rather than add a fifth top-level post.
 - The published root was written into `data/x.json` with its real readback text, id and state.
 
+## 2026-12-09 — queue filled to 18 Dec, dedupe fixed, bank exhausted, 32 rows unapproved
+
+- 08:00 run created 4 X rows for 18 Dec (`cmxfntr5j…` 07:00Z, `cmxfntrqp…` 10:00Z, `cmxfntsaa…` 13:00Z, `cmxfntsuf…` 16:00Z), all state QUEUE on readback.
+- All four repeat text already queued: dialect-column (also 3, 11, 17 Dec), newsletter-cta (13, 17 Dec), prompt-library (13 Dec), ar-tools-list (15 Dec). Cause: `x_queue.py` compared the bank text (with URL) to the stored body, and X strips URLs, so a used text read as unused. Fixed with `_cmp()` (NFKC, URLs and hashtag runs stripped, whitespace collapsed); `x_queue.py plan` now reports spare 0 and creates nothing.
+- Same fix gates creation on tagged copy with an approval row: fill prints `STALL <day>` and exits 3 when a day falls short, instead of posting untagged or unapproved text.
+- Bank is exhausted: 30 texts, 0 unused, 0 tagged, 0 approved. 19 Dec needs 4 new texts; 10 more are needed to hold the full 10-day window at 4/day.
+- Measured on `postiz posts:list`: 32 X rows for 11–18 Dec carry 0 hashtags and 0 approval rows; `data/social/standing.json` covers X only with one of the three approved designs. They will publish unapproved unless the Founder approves the block or directs removal.
+
+

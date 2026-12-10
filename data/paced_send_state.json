@@ -1,11 +1,11 @@
 {
- "started_at": "2026-12-08T08:19:05+03:00",
- "queue": "/home/euphoria/ayar/data/queue/2026-12-08.jsonl",
- "total": 2,
- "sent": 2,
+ "started_at": "2026-12-09T08:17:22+03:00",
+ "queue": "/home/euphoria/ayar/data/queue/2026-12-09.jsonl",
+ "total": 13,
+ "sent": 13,
  "failed": 0,
  "status": "done",
- "updated_at": "2026-12-08T08:19:13+03:00",
- "last_sent_to": "kinda@lableb.com",
- "finished_at": "2026-12-08T08:19:13+03:00"
+ "updated_at": "2026-12-09T08:58:25+03:00",
+ "last_sent_to": "julian@digitalenergy.ai",
+ "finished_at": "2026-12-09T08:58:25+03:00"
 }

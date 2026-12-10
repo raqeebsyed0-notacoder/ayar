@@ -235,6 +235,7 @@ NAV_AR = [
     ("/guides/", "أدلة"),
     ("/careers/", "المسارات المهنية"),
     ("/local/", "المدن"),
+    ("/context/", "السياق السعودي"),
 ]
 # The complete English set: exactly these 7 HTML pages exist under /en/.
 # Each maps to its Arabic counterpart at root. Nothing else is generated under /en/.

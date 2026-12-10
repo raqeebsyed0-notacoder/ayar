@@ -333,6 +333,20 @@
       "person": "https://www.linkedin.com/in/neveen-almasri-5471862b/",
       "note": "مرحباً نيفين، أنا من عيار، منصة اختبار مستقلة للعربية التي يتحدثها الناس فعلًا. سؤالي واحد: كيف تقيسون دقة عربوت في اللهجة النجدية، ومن قاسها لكم من جهة مستقلة؟",
       "with_note": true
+    },
+    {
+      "at": "2026-12-09T05:23:42+00:00",
+      "person": "https://www.linkedin.com/in/ibrahim-marghalani-07702b114/",
+      "note": "",
+      "with_note": false,
+      "path": "note-limit"
+    },
+    {
+      "at": "2026-12-09T05:24:37+00:00",
+      "person": "https://www.linkedin.com/in/akhtar-amir/",
+      "note": "",
+      "with_note": false,
+      "path": "note-limit"
     }
   ],
   "dms": [],

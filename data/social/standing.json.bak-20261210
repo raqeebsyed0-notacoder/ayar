@@ -1,0 +1,7 @@
+{
+  "scope": ["linkedin", "x", "infographic"],
+  "approved_by": "Founder",
+  "at": "2026-12-08",
+  "note": "Standing approval: LinkedIn articles and posts and infographics need no per-post approval. Infographics use the three approved designs only (01-paper, 02-photo, 03-split), rotated 01 -> 02 -> 03. X stays approval-gated for written copy; this covers infographics on X and posts on LinkedIn. One line per copy is still written to data/approvals.json so the audit trail stays intact.",
+  "designs": ["01-paper", "02-photo", "03-split"]
+}

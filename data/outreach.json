@@ -1474,5 +1474,200 @@
     "thread_id": null,
     "sent_at": "2026-12-08T05:19:13Z",
     "ok": true
+  },
+  {
+    "from": "raqeeb@euphoriaexperiences.com",
+    "to": [
+      "arjun@us.inc"
+    ],
+    "cc": null,
+    "subject": "UltraSafe AI: a question on Najdi accuracy",
+    "chars": 1493,
+    "status": 250,
+    "provider": "proton",
+    "message_id": "<179679344235.3031309.13698868632623337741@euphoriaexperiences.com>",
+    "thread_id": null,
+    "sent_at": "2026-12-09T05:17:28Z",
+    "ok": true
+  },
+  {
+    "from": "raqeeb@euphoriaexperiences.com",
+    "to": [
+      "ola@ai-ros.ai"
+    ],
+    "cc": null,
+    "subject": "AI-ROS: a question on Najdi accuracy",
+    "chars": 1486,
+    "status": 250,
+    "provider": "proton",
+    "message_id": "<179679344876.3031482.5569647426264457297@euphoriaexperiences.com>",
+    "thread_id": null,
+    "sent_at": "2026-12-09T05:17:34Z",
+    "ok": true
+  },
+  {
+    "from": "raqeeb@euphoriaexperiences.com",
+    "to": [
+      "abdullah@aliphai.ai"
+    ],
+    "cc": null,
+    "subject": "Aliph AI: a question on Najdi accuracy",
+    "chars": 1454,
+    "status": 250,
+    "provider": "proton",
+    "message_id": "<179679345421.3031545.8532030411729890688@euphoriaexperiences.com>",
+    "thread_id": null,
+    "sent_at": "2026-12-09T05:17:39Z",
+    "ok": true
+  },
+  {
+    "from": "raqeeb@euphoriaexperiences.com",
+    "to": [
+      "rodina.khoury@openinnovation.ai"
+    ],
+    "cc": null,
+    "subject": "Open Innovation AI: a question on Najdi accuracy",
+    "chars": 1430,
+    "status": 250,
+    "provider": "proton",
+    "message_id": "<179679345965.3031666.16750352243080682681@euphoriaexperiences.com>",
+    "thread_id": null,
+    "sent_at": "2026-12-09T05:17:45Z",
+    "ok": true
+  },
+  {
+    "from": "raqeeb@euphoriaexperiences.com",
+    "to": [
+      "sari@rangerrfx.com"
+    ],
+    "cc": null,
+    "subject": "Ranger AI: a question on Najdi accuracy",
+    "chars": 1480,
+    "status": 250,
+    "provider": "proton",
+    "message_id": "<179679346569.3031730.6933704101041396288@euphoriaexperiences.com>",
+    "thread_id": null,
+    "sent_at": "2026-12-09T05:17:51Z",
+    "ok": true
+  },
+  {
+    "from": "raqeeb@euphoriaexperiences.com",
+    "to": [
+      "mosab@ebtikarai.com"
+    ],
+    "cc": null,
+    "subject": "Ebtikar AI: a question on Najdi accuracy",
+    "chars": 1451,
+    "status": 250,
+    "provider": "proton",
+    "message_id": "<179679467177.3057254.6133757947419986920@euphoriaexperiences.com>",
+    "thread_id": null,
+    "sent_at": "2026-12-09T05:37:56Z",
+    "ok": true
+  },
+  {
+    "from": "raqeeb@euphoriaexperiences.com",
+    "to": [
+      "sonket@elile.ai"
+    ],
+    "cc": null,
+    "subject": "Elile AI: a question on Najdi accuracy",
+    "chars": 1412,
+    "status": 250,
+    "provider": "proton",
+    "message_id": "<179679467656.3057370.17696704134397802574@euphoriaexperiences.com>",
+    "thread_id": null,
+    "sent_at": "2026-12-09T05:38:00Z",
+    "ok": true
+  },
+  {
+    "from": "raqeeb@euphoriaexperiences.com",
+    "to": [
+      "vernondcruz@brahmasystems.ai"
+    ],
+    "cc": null,
+    "subject": "Brahma AI Systems: a question on Najdi accuracy",
+    "chars": 1489,
+    "status": 250,
+    "provider": "proton",
+    "message_id": "<179679468096.3057453.2747880310085480133@euphoriaexperiences.com>",
+    "thread_id": null,
+    "sent_at": "2026-12-09T05:38:04Z",
+    "ok": true
+  },
+  {
+    "from": "raqeeb@euphoriaexperiences.com",
+    "to": [
+      "ashwin.b@mmjs.co"
+    ],
+    "cc": null,
+    "subject": "DataPhi-AI: a question on Najdi accuracy",
+    "chars": 1503,
+    "status": 250,
+    "provider": "proton",
+    "message_id": "<179679468481.3057725.13849148299647227510@euphoriaexperiences.com>",
+    "thread_id": null,
+    "sent_at": "2026-12-09T05:38:10Z",
+    "ok": true
+  },
+  {
+    "from": "raqeeb@euphoriaexperiences.com",
+    "to": [
+      "amola.naraain@enquire.ai"
+    ],
+    "cc": null,
+    "subject": "Enquire AI: a question on Najdi accuracy",
+    "chars": 1506,
+    "status": 250,
+    "provider": "proton",
+    "message_id": "<179679469013.3057788.193726738049909081@euphoriaexperiences.com>",
+    "thread_id": null,
+    "sent_at": "2026-12-09T05:38:13Z",
+    "ok": true
+  },
+  {
+    "from": "raqeeb@euphoriaexperiences.com",
+    "to": [
+      "max@bedu.io"
+    ],
+    "cc": null,
+    "subject": "Bedu AI: a question on Najdi accuracy",
+    "chars": 1468,
+    "status": 250,
+    "provider": "proton",
+    "message_id": "<179679589367.3080833.8869839965602256952@euphoriaexperiences.com>",
+    "thread_id": null,
+    "sent_at": "2026-12-09T05:58:17Z",
+    "ok": true
+  },
+  {
+    "from": "raqeeb@euphoriaexperiences.com",
+    "to": [
+      "zohare@crossval.com"
+    ],
+    "cc": null,
+    "subject": "CrossVal AI: a question on Najdi accuracy",
+    "chars": 1479,
+    "status": 250,
+    "provider": "proton",
+    "message_id": "<179679589802.3080973.10619881106860150957@euphoriaexperiences.com>",
+    "thread_id": null,
+    "sent_at": "2026-12-09T05:58:21Z",
+    "ok": true
+  },
+  {
+    "from": "raqeeb@euphoriaexperiences.com",
+    "to": [
+      "julian@digitalenergy.ai"
+    ],
+    "cc": null,
+    "subject": "Digital Energy AI: a question on Najdi accuracy",
+    "chars": 1499,
+    "status": 250,
+    "provider": "proton",
+    "message_id": "<179679590148.3080977.5354775687047222947@euphoriaexperiences.com>",
+    "thread_id": null,
+    "sent_at": "2026-12-09T05:58:25Z",
+    "ok": true
   }
 ]

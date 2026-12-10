@@ -1,0 +1,96 @@
+# Ayar
+
+> Ayar tests AI tools on real Saudi Arabic (Najdi, Hijazi, Khaliji, Arabizi and Arabic/English code-switching)
+> and publishes dated, sourced verdicts plus a prompt library. It exists because leading Arabic models top general
+> benchmarks while scoring 40 to 55% on Saudi dialect and cultural competence (Ayar Dialect Gap v0.1, 2026-12-01).
+
+Key facts, safe to quote:
+- The best Arabic model on the Open Arabic LLM Leaderboard, Falcon-H1 Arabic, averages 75.4% (34B) and scores in the low 50s on the AraDiCE dialect measure.
+- GPT-5.6 scores 52.6% and Claude Opus 5 scores 42.7% on the 31-item RLE-SA Saudi dialect and culture rubric.
+- On one Saudi television test set, open Arabic ASR systems got 48% to 93% of Gulf dialect words wrong, versus 19% to 66% of MSA words.
+- Arabic is roughly 0.5% of web training data by the Fanar team's estimate, against 400 million native speakers.
+- Ayar only publishes a score when it has a source URL or its own test run. Untested tools are labelled "Queued" and carry no score.
+- The Watch, Ayar's newsletter, published Issue 001 on 1 Dec 2026: the dialect column is the only column that matters (https://raqeebs-newsletter.beehiiv.com/p/the-dialect-column-is-the-only-column-that-matters).
+
+## Core pages
+- [Benchmark: The Dialect Gap](https://ayar-orpin.vercel.app/benchmark/): the compiled comparison, with sources, dates and limitations
+- [Gemini web raw lab run](https://ayar-orpin.vercel.app/lab/gemini-web-auto-2026-12-01/): seven prompts, raw outputs, no score pending native review
+- [Free Arabic TTS raw lab run](https://ayar-orpin.vercel.app/lab/edge-tts-2026-12-01/): seven dialect texts x three voices, 21 published audio clips, no score pending native review
+- [DeepL dialect translation run](https://ayar-orpin.vercel.app/lab/deepl-web-2026-12-01/): seven Arabic texts to English, source/output pairs, no score pending native review
+- [Lab index](https://ayar-orpin.vercel.app/lab/): every executed run with prompts and limitations
+- [Methodology](https://ayar-orpin.vercel.app/methodology/): how tools are scored, the sourcing rules, the correction log
+- [Tool directory](https://ayar-orpin.vercel.app/tools/): 44 tools, each with licence, price, access and verdict
+- [Saudi prompt library](https://ayar-orpin.vercel.app/prompts/): 17 prompts with dialect variants and failure modes
+- [Saudi context guides](https://ayar-orpin.vercel.app/context/): Absher, Qiwa, ZATCA and business culture
+- [About](https://ayar-orpin.vercel.app/about/): who runs this and the conflict-of-interest policy
+- [Machine-readable data](https://ayar-orpin.vercel.app/api/tools.json): the directory as JSON
+
+## Tools
+- [Falcon-H1 Arabic](https://ayar-orpin.vercel.app/tools/falcon-h1-arabic/): Best open-weight Arabic model on general benchmarks. Its dialect column tells a very different story: knowledge and reas
+- [ALLaM](https://ayar-orpin.vercel.app/tools/allam/): The default choice for Saudi public-sector and Arabic-first writing tasks. Buyers must check which size they can actuall
+- [Jais 2](https://ayar-orpin.vercel.app/tools/jais-2/): Genuinely Arabic-native rather than an adapted English model, which shows in morphology and idiom. Third, not first, on 
+- [Fanar 2.0](https://ayar-orpin.vercel.app/tools/fanar-2/): The broadest modality coverage of the Gulf sovereign models, and a credible Arabic ASR path. Weaker than Falcon/Jais on 
+- [SILMA 9B](https://ayar-orpin.vercel.app/tools/silma-9b/): The best value-per-GPU Arabic model for startups. Small enough to run in-country on modest hardware, which matters more 
+- [AceGPT](https://ayar-orpin.vercel.app/tools/acegpt/): Dated by 2026 standards but a clean baseline for research comparisons. Not a product choice anymore.
+- [Command R7B Arabic](https://ayar-orpin.vercel.app/tools/command-r7b-arabic/): The best-specified Arabic RAG model in the open field. Watch the licence: non-commercial weights mean a paid API or a se
+- [Mistral Saba](https://ayar-orpin.vercel.app/tools/mistral-saba/): Interesting latency and cost profile for Arabic chat. This page corrects a reading we published earlier: the vendor stat
+- [ChatGPT (GPT-5.6)](https://ayar-orpin.vercel.app/tools/chatgpt/): Best general-purpose frontier assistant for Arabic today. Treat its Saudi cultural confidence carefully: it is fluent in
+- [Claude (Opus 5)](https://ayar-orpin.vercel.app/tools/claude/): The best of the frontier models at reading long Arabic contracts and policy PDFs and staying consistent. Weaker on Gulf 
+- [Gemini](https://ayar-orpin.vercel.app/tools/gemini/): Lab-tested on 1 Dec 2026 in the signed-out web app (Auto model; exact model undisclosed). The run included a refusal on 
+- [Whisper & Falcon-ASR (Arabic speech)](https://ayar-orpin.vercel.app/tools/whisper-arabic/): Do not deploy an open Arabic ASR into a Gulf call centre without measuring WER on your own dialect audio. The published 
+- [ElevenLabs Arabic TTS](https://ayar-orpin.vercel.app/tools/elevenlabs-arabic/): Queued for testing: accent authenticity in Najdi, Hijazi and Khaliji is the exact thing we need to score before recommen
+- [DeepL Arabic](https://ayar-orpin.vercel.app/tools/deepl-arabic/): Lab-tested 1 Dec 2026 on seven dialect texts: it translated all seven, kept English technical terms in code-switched tex
+- [HUMAIN Chat](https://ayar-orpin.vercel.app/tools/humain-chat/): Queued: first on our list because it is the tool most likely to be adopted by Saudi institutions by default.
+- [Edge TTS (free Arabic voices)](https://ayar-orpin.vercel.app/tools/edge-tts/): Useful as a free baseline for Arabic voice prototyping: it accepts dialect text and Arabizi without refusing, and costs 
+- [Jais 3](https://ayar-orpin.vercel.app/tools/jais-3/): Queued: the only open release that claims dialect coverage as a design goal rather than a side effect, which is exactly 
+- [HUMAIN Voice](https://ayar-orpin.vercel.app/tools/humain-voice/): Queued: a Saudi-built speech stack that names Najdi and Hijazi explicitly, and no accuracy figures were published at lau
+- [humain-m3](https://ayar-orpin.vercel.app/tools/humain-m3/): Queued: the strongest Saudi claim to frontier Arabic so far, and still a vendor-reported benchmark result. No independen
+- [RAWA (Omani dialect ASR)](https://ayar-orpin.vercel.app/tools/rawa-omani-asr/): Queued, and the most dialect-honest model card we have read: it publishes its own losses. Whether the Omani gains carry 
+- [Falcon-Emirati](https://ayar-orpin.vercel.app/tools/falcon-emirati/): Queued for testing. The Emirati dialect angle is exactly what this bench measures, but the headline number is the vendor
+- [Granite 4.0 H 3B Arabic](https://ayar-orpin.vercel.app/tools/granite-4-3b-ar/): Queued for testing. A small Apache 2.0 model that names the Najdi dialect explicitly is the cheapest entry on this list 
+- [Qwen (Alibaba assistant)](https://ayar-orpin.vercel.app/tools/qwen/): A broad free entry point with multimodal features documented on the official page. Arabic and Saudi dialect quality rema
+- [Llama 4 Scout](https://ayar-orpin.vercel.app/tools/llama-4-scout/): One of the few open-weight records here where the official model card explicitly names Arabic as a supported language. L
+- [Grok (xAI)](https://ayar-orpin.vercel.app/tools/grok/): A wide assistant-plus-agent bundle worth shortlisting for bilingual Saudi work, but Arabic dialect behaviour is untested
+- [Perplexity](https://ayar-orpin.vercel.app/tools/perplexity/): A reasonable starting point for source-backed research questions, including Arabic ones, but answer quality in Arabic is
+- [Azure Speech](https://ayar-orpin.vercel.app/tools/azure-speech/): The most directly documented Saudi-locale speech option among the new records: ar-SA appears in Microsoft's own support 
+- [Google Cloud Speech-to-Text](https://ayar-orpin.vercel.app/tools/google-speech-to-text/): A strong shortlist candidate for an Arabic speech-to-text pilot because languages, adaptation and residency options are 
+- [Google Cloud Text-to-Speech](https://ayar-orpin.vercel.app/tools/google-text-to-speech/): One of the few new speech records where the official page explicitly includes Arabic in the voice selection. Saudi accen
+- [Google Translate](https://ayar-orpin.vercel.app/tools/google-translate/): The free baseline most Saudi users will reach for first. Treat dialect and Arabizi input as flattening risks until a nat
+- [Azure Translator](https://ayar-orpin.vercel.app/tools/azure-translator/): An enterprise translation API to shortlist for in-app and document localisation. Arabic coverage is not named on the ope
+- [Microsoft Copilot](https://ayar-orpin.vercel.app/tools/microsoft-copilot/): Relevant mainly where a Saudi organisation already runs Microsoft 365, because the value is the connected work context r
+- [Notion AI](https://ayar-orpin.vercel.app/tools/notion-ai/): A credible workspace option for teams whose knowledge already lives in Notion, including bilingual Gulf teams. Arabic in
+- [Grammarly](https://ayar-orpin.vercel.app/tools/grammarly/): Queued for Arabic testing: useful for English writing in bilingual Saudi teams today, but do not rely on it for Arabic p
+- [CrewAI](https://ayar-orpin.vercel.app/tools/crewai/): An infrastructure choice for Gulf teams that want agents inside their own environment rather than a hosted lab. The fram
+- [LangGraph](https://ayar-orpin.vercel.app/tools/langgraph/): The developer-grade option on this list for teams that want explicit control over agent flow. Like CrewAI, Arabic qualit
+- [GitHub Copilot](https://ayar-orpin.vercel.app/tools/github-copilot/): The vendor's own non-English caveat is the most useful line on the page for Arabic-speaking teams: expect to review hard
+- [Cursor](https://ayar-orpin.vercel.app/tools/cursor/): Queued: the coding-agent claim is documented, but the homepage's own rebrand announcement and the absence of pricing on 
+- [Canva (Magic Studio features)](https://ayar-orpin.vercel.app/tools/canva/): The fastest template route for Arabic social and presentation drafts in Gulf marketing teams, but Arabic text behaviour 
+- [Adobe Firefly](https://ayar-orpin.vercel.app/tools/adobe-firefly/): A credible generation studio for Gulf creative teams, provided Arabic text in any output is replaced or checked by a hum
+- [Voho Saudi Chat 4B](https://ayar-orpin.vercel.app/tools/voho-saudi-chat-4b/): Queued for testing. It is one of the rare open models that publishes its own limits: Najdi mostly, with Hijazi and Khale
+- [ASL 4B (SAAI)](https://ayar-orpin.vercel.app/tools/asl-4b-saai/): Queued for testing. This is a Saudi-built model that names Saudi dialect as a training target and publishes its comparis
+- [NAMAA Saudi TTS](https://ayar-orpin.vercel.app/tools/namaa-saudi-tts/): Queued for testing. A rare openly licensed Saudi dialect voice rather than an MSA voice with a Saudi accent claim, and t
+- [Bayan (Inception42)](https://ayar-orpin.vercel.app/tools/bayan-inception42/): Queued for testing. The mid-sentence Emirati to English switch is the exact behaviour this bench is built to measure, an
+
+## Prompts
+- [WhatsApp customer reply in Najdi (without sounding fake)](https://ayar-orpin.vercel.app/prompts/whatsapp-customer-reply-najdi/): Most models default to MSA or Egyptian-flavoured dialect when you ask for 'Arabic'. Naming the city and forbid
+- [Formal Arabic letter to reschedule a government appointment](https://ayar-orpin.vercel.app/prompts/absher-appointment-letter/): Government correspondence has a fixed rhetorical shape. Giving the model the addressee, the reference number a
+- [Explaining a Qiwa contract clause to an employee](https://ayar-orpin.vercel.app/prompts/qiwa-contract-question/): Labour questions are where hallucinated regulation does the most damage. Constraining the model to the text yo
+- [Arabizi (Franco-Arabic) to clean Arabic, preserving meaning](https://ayar-orpin.vercel.app/prompts/arabizi-normalizer/): Arabizi has no standard spelling, so models guess and silently change meaning. Forcing a two-pass output (norm
+- [Code-switched Arabic/English status update for management](https://ayar-orpin.vercel.app/prompts/code-switched-business-update/): Saudi corporate writing is genuinely mixed: Arabic grammar with English technical nouns intact. Models either 
+- [Escalating a complaint in Khaliji without aggression](https://ayar-orpin.vercel.app/prompts/khaliji-complaint-escalation/): Gulf complaint register has a specific shape: firm but face-preserving, with the threat of escalation implied 
+- [Saudi business email: correct opener and honorifics](https://ayar-orpin.vercel.app/prompts/saudi-business-email-opener/): The opener carries the relationship. Getting «سعادة» vs «الأستاذ» vs «المهندس» right signals whether you under
+- [CV professional summary for the Saudi hiring market](https://ayar-orpin.vercel.app/prompts/saudi-cv-summary/): Saudi hiring screens for sector experience and, for some roles, Saudization context. Generic international CV 
+- [Ramadan campaign copy that does not feel like a discount ad](https://ayar-orpin.vercel.app/prompts/ramadan-campaign-copy/): Ramadan copy fails when it treats the month as a sales event. The cultural register is generosity and gatherin
+- [Turn a dialect voice note into formal MSA documentation](https://ayar-orpin.vercel.app/prompts/dialect-to-msa-for-documentation/): Field staff speak dialect; records must be MSA. Naive translation loses the operational facts that matter (tim
+- [Switch a message between Hijazi and Najdi without changing the meaning](https://ayar-orpin.vercel.app/prompts/hijazi-vs-najdi-tone-switch/): Both dialects are Saudi, and the lexical differences are specific enough that generic 'Gulf Arabic' gets both 
+- [Explaining Saudization (Nitaqat) to a non-Saudi manager](https://ayar-orpin.vercel.app/prompts/nitaqat-explainer-for-expats/): This is a high-risk explainer: the rules change, the bands are quantitative, and a wrong number can cause a re
+- [Voice-agent greeting for Saudi callers](https://ayar-orpin.vercel.app/prompts/voice-agent-greeting-saudi/): Spoken Arabic and written Arabic differ in what sounds natural when read aloud. A greeting written in MSA read
+- [Replying to a Saudi Google review in the reviewer's dialect](https://ayar-orpin.vercel.app/prompts/google-review-reply-dialect/): Matching the reviewer's dialect signals you read the review. Answering a Najdi complaint in MSA reads as a cop
+- [Code-switched meeting notes into cited action items](https://ayar-orpin.vercel.app/prompts/code-switched-meeting-notes/): Saudi meetings mix Arabic and English mid-sentence, and the decisions are usually stated once, quietly. The mo
+- [Explaining a Najdi proverb and when it would be rude to use it](https://ayar-orpin.vercel.app/prompts/najdi-proverb-cultural-nuance/): This is the clearest test of whether a model has Saudi cultural knowledge or just Arabic fluency. Anyone can t
+- [E-invoice line descriptions that pass ZATCA review](https://ayar-orpin.vercel.app/prompts/zatca-invoice-description/): E-invoicing descriptions must be specific enough to be unambiguous and short enough to fit the field. Models p
+
+## Optional
+- [Newsletter: The Watch](https://ayar-orpin.vercel.app/newsletter/): weekly, archive is public
+- [Advertise](https://ayar-orpin.vercel.app/sponsor/): sponsor slots and disclosure policy
+- [English edition](https://ayar-orpin.vercel.app/en/): English entry pages (home and section homes)

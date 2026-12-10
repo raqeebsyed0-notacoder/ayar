@@ -1,0 +1,300 @@
+{
+ "/": {
+  "code": 0,
+  "bytes": 20517,
+  "title": "عيار · اختبار أدوات الذكاء الاصطناعي للعربية السعودية والخليجية",
+  "title_len": 63,
+  "desc": "اختبار مستقل ومؤرّخ لأدوات الذكاء الاصطناعي على اللهجات السعودية (نجدي، حجازي، خليجي) والعربيزي والسياق السعودي. كل رقم بمصدر، وما لم يُختبر مكتوب عنه قيد الاختبار.",
+  "desc_len": 164,
+  "h1_count": 1,
+  "canonical": "https://ayar-orpin.vercel.app/",
+  "hreflang": [
+   [
+    "ar",
+    "https://ayar-orpin.vercel.app/"
+   ],
+   [
+    "en",
+    "https://ayar-orpin.vercel.app/en/"
+   ],
+   [
+    "x-default",
+    "https://ayar-orpin.vercel.app/"
+   ]
+  ],
+  "ldjson": [
+   "Organization",
+   "WebSite",
+   "FAQPage",
+   "WebPage"
+  ],
+  "html_dir": "<html lang=\"ar\" dir=\"rtl\">"
+ },
+ "/en/": {
+  "code": 0,
+  "bytes": 24142,
+  "title": "Ayar · Tested AI for Saudi &amp; Gulf Arabic (Najdi, Hijazi, Khaliji)",
+  "title_len": 69,
+  "desc": "Independent, dated testing of AI tools on real Saudi Arabic: Najdi, Hijazi, Khaliji, Arabizi and code-switching. Benchmark, directory and prompt library. Updated 1 Dec 2026.",
+  "desc_len": 173,
+  "h1_count": 1,
+  "canonical": "https://ayar-orpin.vercel.app/en/",
+  "hreflang": [
+   [
+    "en",
+    "https://ayar-orpin.vercel.app/en/"
+   ],
+   [
+    "ar",
+    "https://ayar-orpin.vercel.app/"
+   ],
+   [
+    "x-default",
+    "https://ayar-orpin.vercel.app/"
+   ]
+  ],
+  "ldjson": [
+   "Organization",
+   "WebSite",
+   "FAQPage"
+  ],
+  "html_dir": "<html lang=\"en\" dir=\"ltr\">"
+ },
+ "/tools/": {
+  "code": 0,
+  "bytes": 42870,
+  "title": "دليل أدوات الذكاء الاصطناعي للعربية السعودية | عيار",
+  "title_len": 51,
+  "desc": "الرئيسية / الأدوات الدليل الحي · ٦ ديسمبر ٢٠٢٦ أدوات الذكاء الاصطناعي على أرض الواقع المعيار ↗ 44 أداة ونموذجاً مع معلومات عن الترخيص والوصول والسعر، ودرجة.",
+  "desc_len": 156,
+  "h1_count": 1,
+  "canonical": "https://ayar-orpin.vercel.app/tools/",
+  "hreflang": [
+   [
+    "ar",
+    "https://ayar-orpin.vercel.app/tools/"
+   ],
+   [
+    "en",
+    "https://ayar-orpin.vercel.app/en/tools/"
+   ],
+   [
+    "x-default",
+    "https://ayar-orpin.vercel.app/tools/"
+   ]
+  ],
+  "ldjson": [
+   "Organization",
+   "BreadcrumbList",
+   "ItemList"
+  ],
+  "html_dir": "<html lang=\"ar\" dir=\"rtl\">"
+ },
+ "/ar/tools/": {
+  "code": 0,
+  "bytes": 42870,
+  "title": "دليل أدوات الذكاء الاصطناعي للعربية السعودية | عيار",
+  "title_len": 51,
+  "desc": "الرئيسية / الأدوات الدليل الحي · ٦ ديسمبر ٢٠٢٦ أدوات الذكاء الاصطناعي على أرض الواقع المعيار ↗ 44 أداة ونموذجاً مع معلومات عن الترخيص والوصول والسعر، ودرجة.",
+  "desc_len": 156,
+  "h1_count": 1,
+  "canonical": "https://ayar-orpin.vercel.app/tools/",
+  "hreflang": [
+   [
+    "ar",
+    "https://ayar-orpin.vercel.app/tools/"
+   ],
+   [
+    "en",
+    "https://ayar-orpin.vercel.app/en/tools/"
+   ],
+   [
+    "x-default",
+    "https://ayar-orpin.vercel.app/tools/"
+   ]
+  ],
+  "ldjson": [
+   "Organization",
+   "BreadcrumbList",
+   "ItemList"
+  ],
+  "html_dir": "<html lang=\"ar\" dir=\"rtl\">"
+ },
+ "/benchmark/": {
+  "code": 0,
+  "bytes": 10133,
+  "title": "فجوة اللهجة · تقييم اللهجات السعودية والخليجية | عيار",
+  "title_len": 53,
+  "desc": "النماذج العربية تتصدر اللوحات العامة بينما تسجّل ٤٠ إلى ٥٥٪ في اللهجة السعودية والخليجية. أرقام بمصادر وتواريخ، مع ذكر الحدود.",
+  "desc_len": 126,
+  "h1_count": 1,
+  "canonical": "https://ayar-orpin.vercel.app/benchmark/",
+  "hreflang": [
+   [
+    "ar",
+    "https://ayar-orpin.vercel.app/benchmark/"
+   ],
+   [
+    "x-default",
+    "https://ayar-orpin.vercel.app/benchmark/"
+   ]
+  ],
+  "ldjson": [
+   "Organization",
+   "BreadcrumbList",
+   "Dataset"
+  ],
+  "html_dir": "<html lang=\"ar\" dir=\"rtl\">"
+ },
+ "/prompts/": {
+  "code": 0,
+  "bytes": 10318,
+  "title": "مكتبة أوامر الذكاء الاصطناعي للسعودية | عيار",
+  "title_len": 44,
+  "desc": "الرئيسية / مكتبة الأوامر مكتبة الأوامر العملية للسعودية والخليج 17 قالباً لمهام حقيقية: ردود واتساب، خطابات حكومية، عقود قوى، العربيزي، الاجتماعات، الفواتير،.",
+  "desc_len": 158,
+  "h1_count": 1,
+  "canonical": "https://ayar-orpin.vercel.app/prompts/",
+  "hreflang": [
+   [
+    "ar",
+    "https://ayar-orpin.vercel.app/prompts/"
+   ],
+   [
+    "x-default",
+    "https://ayar-orpin.vercel.app/prompts/"
+   ]
+  ],
+  "ldjson": [
+   "Organization",
+   "BreadcrumbList"
+  ],
+  "html_dir": "<html lang=\"ar\" dir=\"rtl\">"
+ },
+ "/sponsor/": {
+  "code": 0,
+  "bytes": 6757,
+  "title": "رعاية عيار · الأسعار التأسيسية",
+  "title_len": 30,
+  "desc": "الرئيسية / الرعاية رعاية عيار · الأسعار التأسيسية موضع واحد أولاً: الموضع الأول على الموقع كاملاً (run-of-site) بـ٥٠٠.",
+  "desc_len": 118,
+  "h1_count": 1,
+  "canonical": "https://ayar-orpin.vercel.app/sponsor/",
+  "hreflang": [
+   [
+    "ar",
+    "https://ayar-orpin.vercel.app/sponsor/"
+   ],
+   [
+    "x-default",
+    "https://ayar-orpin.vercel.app/sponsor/"
+   ]
+  ],
+  "ldjson": [
+   "Organization"
+  ],
+  "html_dir": "<html lang=\"ar\" dir=\"rtl\">"
+ },
+ "/ar/sponsor/": {
+  "code": 0,
+  "bytes": 6757,
+  "title": "رعاية عيار · الأسعار التأسيسية",
+  "title_len": 30,
+  "desc": "الرئيسية / الرعاية رعاية عيار · الأسعار التأسيسية موضع واحد أولاً: الموضع الأول على الموقع كاملاً (run-of-site) بـ٥٠٠.",
+  "desc_len": 118,
+  "h1_count": 1,
+  "canonical": "https://ayar-orpin.vercel.app/sponsor/",
+  "hreflang": [
+   [
+    "ar",
+    "https://ayar-orpin.vercel.app/sponsor/"
+   ],
+   [
+    "x-default",
+    "https://ayar-orpin.vercel.app/sponsor/"
+   ]
+  ],
+  "ldjson": [
+   "Organization"
+  ],
+  "html_dir": "<html lang=\"ar\" dir=\"rtl\">"
+ },
+ "/about/": {
+  "code": 0,
+  "bytes": 6058,
+  "title": "عن عيار | دليل الذكاء الاصطناعي العربي",
+  "title_len": 38,
+  "desc": "عيار دليل مستقل لأدوات الذكاء الاصطناعي في العربية السعودية والخليج: نختبر النماذج على اللهجة نفسها التي يتحدثها المستخدمون، وننشر النتائج بتاريخها ومصدرها.",
+  "desc_len": 156,
+  "h1_count": 1,
+  "canonical": "https://ayar-orpin.vercel.app/about/",
+  "hreflang": [
+   [
+    "ar",
+    "https://ayar-orpin.vercel.app/about/"
+   ],
+   [
+    "x-default",
+    "https://ayar-orpin.vercel.app/about/"
+   ]
+  ],
+  "ldjson": [
+   "Organization"
+  ],
+  "html_dir": "<html lang=\"ar\" dir=\"rtl\">"
+ },
+ "/methodology/": {
+  "code": 0,
+  "bytes": 6651,
+  "title": "منهجية عيار لتقييم الذكاء الاصطناعي | عيار",
+  "title_len": 42,
+  "desc": "كل درجة مصدرها مكتوب وتاريخها معلوم، والتشغيل موثق، والمراجعة البشرية شرط قبل نشر أي رقم لهجات السعودية. اقرأ القواعد قبل أن تقيّم أي أداة.",
+  "desc_len": 139,
+  "h1_count": 1,
+  "canonical": "https://ayar-orpin.vercel.app/methodology/",
+  "hreflang": [
+   [
+    "ar",
+    "https://ayar-orpin.vercel.app/methodology/"
+   ],
+   [
+    "en",
+    "https://ayar-orpin.vercel.app/en/methodology/"
+   ],
+   [
+    "x-default",
+    "https://ayar-orpin.vercel.app/methodology/"
+   ]
+  ],
+  "ldjson": [
+   "Organization"
+  ],
+  "html_dir": "<html lang=\"ar\" dir=\"rtl\">"
+ },
+ "/llms.txt": {
+  "code": 0,
+  "bytes": 15438,
+  "title": null,
+  "title_len": 0,
+  "desc": null,
+  "desc_len": 0,
+  "h1_count": 0,
+  "canonical": null,
+  "hreflang": [],
+  "ldjson": [],
+  "html_dir": null
+ },
+ "/rss.xml": {
+  "code": 0,
+  "bytes": 730,
+  "title": "The Watch · Ayar",
+  "title_len": 16,
+  "desc": null,
+  "desc_len": 0,
+  "h1_count": 0,
+  "canonical": null,
+  "hreflang": [],
+  "ldjson": [],
+  "html_dir": null
+ }
+}

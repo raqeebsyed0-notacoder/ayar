@@ -86,6 +86,17 @@
    "date": "2026-11-02",
    "hook": "A model marketed on understanding diverse dialects is a direct candidate for a published dialect breakdown with source and date.",
    "status": "new"
+  },
+  {
+   "found_at": "2026-12-09",
+   "source": "x_search",
+   "url": "https://x.com/ashrafxsheikh/status/2125572895707644143",
+   "handle": "@ashrafxsheikh / @NVIDIAAI",
+   "company": "NVIDIA AI (Nemotron)",
+   "what_they_built": "NVIDIA's Nemotron speech family cut word error rate on Najdi and Hijazi Arabic speech from 55% to 30%, as reported by @ashrafxsheikh (25 Nov 2026).",
+   "date": "2026-11-25",
+   "hook": "Open speech models are improving on Saudi dialects, so Khaliji WER is now a live checkable claim; an independent dialect read separates a demo number from a deployed one.",
+   "status": "new"
   }
  ]
 }

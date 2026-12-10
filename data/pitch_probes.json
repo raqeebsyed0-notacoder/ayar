@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08",
+ "updated": "2026-12-09",
  "probes": {
   "Mozn": {
    "company": "Mozn",
@@ -898,6 +898,90 @@
    "sentence": "صطناعي للمبيعات والدعم الحوكمة والضوابط استكشف الممارسة البناء والتشغيل والترخيص والتدريب الخدمات المُدارة والتمكين الطبقة التي تُبقي كل شيء يعمل: التراخيص والمراقبة وموثوقية وصول البريد والأشخاص الذين يستخدمونها",
    "title": "شريك Zoho، Microsoft و Google في الشرق الأوسط | جلف إنفوتك",
    "url_checked": "https://gulfinfotech.com/ar",
+   "http": 200,
+   "error": ""
+  },
+  "UltraSafe AI": {
+   "company": "UltraSafe AI",
+   "domain": "us.inc",
+   "fetched_at": "2026-12-09",
+   "has_arabic": false,
+   "arabic_chars": 0,
+   "sentence": "",
+   "title": "UltraSafe — Own Your Intelligence",
+   "url_checked": "https://us.inc",
+   "http": 200,
+   "error": ""
+  },
+  "AI-ROS": {
+   "company": "AI-ROS",
+   "domain": "ai-ros.ai",
+   "fetched_at": "2026-12-09",
+   "has_arabic": false,
+   "arabic_chars": 0,
+   "sentence": "",
+   "title": "AI-ROS | Innovating Today , Sustaining Tomorrow",
+   "url_checked": "https://ai-ros.ai/ar-sa",
+   "http": 200,
+   "error": ""
+  },
+  "Aliph AI": {
+   "company": "Aliph AI",
+   "domain": "aliphai.ai",
+   "fetched_at": "2026-12-09",
+   "has_arabic": false,
+   "arabic_chars": 0,
+   "sentence": "",
+   "title": "Aliph Solutions — Intelligence, put to work.",
+   "url_checked": "https://aliphai.ai",
+   "http": 200,
+   "error": ""
+  },
+  "Open Innovation AI": {
+   "company": "Open Innovation AI",
+   "domain": "openinnovation.ai",
+   "fetched_at": "2026-12-09",
+   "has_arabic": false,
+   "arabic_chars": 0,
+   "sentence": "",
+   "title": "Open Innovation AI – Enterprise AI Infrastructure Simplified",
+   "url_checked": "https://openinnovation.ai",
+   "http": 200,
+   "error": ""
+  },
+  "Ranger AI": {
+   "company": "Ranger AI",
+   "domain": "rangerx.ai",
+   "fetched_at": "2026-12-09",
+   "has_arabic": false,
+   "arabic_chars": 0,
+   "sentence": "",
+   "title": "Ranger: The Intelligence Layer for Industrial Engineering",
+   "url_checked": "https://rangerx.ai",
+   "http": 200,
+   "error": ""
+  },
+  "Ebtikar AI": {
+   "company": "Ebtikar AI",
+   "domain": "ebtikarai.com",
+   "fetched_at": "2026-12-09",
+   "has_arabic": false,
+   "arabic_chars": 0,
+   "sentence": "",
+   "title": "Ebtikar AI",
+   "url_checked": "https://ebtikarai.com",
+   "http": 200,
+   "error": ""
+  },
+  "Elile AI": {
+   "company": "Elile AI",
+   "domain": "elile.ai",
+   "fetched_at": "2026-12-09",
+   "has_arabic": false,
+   "arabic_chars": 0,
+   "sentence": "",
+   "title": "Elile AI | AI-Native Data Platforms, deployed with Authoritative Control",
+   "url_checked": "https://elile.ai",
    "http": 200,
    "error": ""
   }
