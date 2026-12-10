@@ -698,3 +698,11 @@ Call log:
 2026-12-10T14:01:21+00:00 SKIP x reply https://x.com/airindia/status/2113663398873620562 — not an Arabic AI thread: Air India @airindia · Oct 23 Replying to @zombie_1810 Dear Mr. Syed, we've writt
 2026-12-10T14:01:21+00:00 SKIP x reply https://x.com/airindia/status/2113616473671479479 — not an Arabic AI thread: Air India @airindia · Oct 23 Replying to @zombie_1810 Dear Mr. Syed, we have rev
 2026-12-10T14:01:21+00:00 SKIP x reply https://x.com/airindia/status/2113601018214891635 — not an Arabic AI thread: Air India @airindia · Oct 23 Replying to @zombie_1810 Dear Mr. Syed, we hear you
+2026-12-10T15:01:29+00:00 bot screen down — restarting Chrome and retrying the read once
+2026-12-10T15:01:49+00:00 candidates x=3 li_cards=3 budgets x=1 li=1 replies=2 search_hits={'x': 17, 'li': 17}
+2026-12-10T15:01:49+00:00 SKIP x https://x.com/_ArabicNLP/status/2115797190664663416 — every comment text already went out today
+2026-12-10T15:01:49+00:00 SKIP li [1] Arabic speech model already commented today
+2026-12-10T15:01:54+00:00 SKIP x reply https://x.com/vsachar/status/2130317983289659862 — already replied to @vsachar today
+2026-12-10T15:01:54+00:00 SKIP x reply https://x.com/airindia/status/2113663398873620562 — not an Arabic AI thread: Air India @airindia · Oct 23 Replying to @zombie_1810 Dear Mr. Syed, we've writt
+2026-12-10T15:01:54+00:00 SKIP x reply https://x.com/airindia/status/2113616473671479479 — not an Arabic AI thread: Air India @airindia · Oct 23 Replying to @zombie_1810 Dear Mr. Syed, we have rev
+2026-12-10T15:01:54+00:00 SKIP x reply https://x.com/airindia/status/2113601018214891635 — not an Arabic AI thread: Air India @airindia · Oct 23 Replying to @zombie_1810 Dear Mr. Syed, we hear you

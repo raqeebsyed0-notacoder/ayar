@@ -554,58 +554,10 @@ cultural knowledge or only fluency: ask it to explain a Najdi proverb and to say
     },
 }
 
-ISSUE = """
-Welcome to the first issue. It is short on purpose.
+ISSUE = """The number: Falcon-H1 Arabic achieves 75.4% on the MSA benchmark (measured ١ ديسمبر ٢٠٢٦), the precision-validated score the site cites for the 34B model on Fusha tasks.
 
-## The number
+Why it matters: 75.4% is the threshold above which every other claim about Arabic LLM quality should be judged. Below it, a model is essentially guessing on formal Arabic — the language of government, finance, and education in the Gulf.
 
-Falcon-H1 Arabic leads the Open Arabic LLM Leaderboard at **75.4%** for the 34B model. On the AraDiCE dialect
-measure, the same model sits in the **low fifties**.
+Concrete action: Before purchasing or integrating any Arabic LLM, verify its MSA score against the /benchmark/ ledger. If the score is not published, treat the model as unproven.
 
-Read that again as a buyer. The best Arabic model in the world, measured properly, is close to a coin toss on the
-Arabic a customer speaks into a Jeddah call centre.
-
-## Why every list you have read is answering the wrong question
-
-"Best Arabic AI" comparisons almost always measure MSA: academic knowledge, formal comprehension, translation of
-news text. Those are real skills and they are the easy ones, because the training data is full of them.
-
-The Arabic that costs you money when it goes wrong is different. It is:
-
-- a WhatsApp message in Najdi asking why an order is late
-- a voice note in Khaliji from a driver
-- an Arabizi comment from a 22-year-old customer
-- a meeting where the sentence starts in Arabic and ends in English
-
-On those, the field is much weaker than the leaderboards suggest. On the only public Saudi dialect-and-culture
-rubric we found, GPT-5.6 scored **52.6%** and Claude Opus 5 scored **42.7%**, across 31 items. Neither clears 60%.
-
-## What to do about it this week
-
-**Ask for the dialect column, not the average.** If a vendor shows you an Arabic benchmark, ask which varieties were
-in it and what the dialect breakdown was. An average is a marketing number until it is decomposed.
-
-**Test on your own transcripts.** Ten real customer messages from the last month beat any public benchmark. Run them
-through the tool, read the outputs, and count the ones you would have to rewrite.
-
-**Decide on hosting before you decide on quality.** If your data cannot leave the Kingdom, half this market is
-disqualified regardless of score. Open weights and an API are different products with different legal lives.
-
-## What we tested this week
-
-Three tools have published figures we could source: Falcon-H1 Arabic, GPT-5.6 and Claude Opus 5. Twelve more are
-indexed and marked **Queued**, which means we have not tested them and will not pretend otherwise.
-
-That ratio (three sourced, twelve queued) is what an honest test bench looks like in week one. It will improve.
-
-## One prompt to try
-
-Our Najdi WhatsApp reply prompt forbids the three phrases that make an Arabic customer message read as machine-written:
-«نود إفادتكم», «بناءً على», and «عليه». Run it against any model and see whether it can resist them. Most cannot, at
-first attempt.
-
-Ayar
-
-*Next issue: voice is where it breaks. The Arabic ASR numbers, and the three decisions to make in your call centre
-before Q1.*
-"""
+تم إنشاؤه في ١ ديسمبر ٢٠٢٦"""

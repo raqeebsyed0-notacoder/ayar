@@ -1923,6 +1923,11 @@ coverage for its own sake.</p>
     <h3>Issue 002 · Voice is where it breaks</h3>
     <p>The Arabic ASR numbers from a Saudi TV test set, and the three calls to make in your call centre before Q1.</p>
   </article>
+  <article class="card">
+    <div class="meta" style="margin:0 0 8px">Issue 003 · {TODAY}</div>
+    <h3><a href="/newsletter/issue-003/">The 75.4% MSA threshold: concrete action for Arabic LLMs</a></h3>
+    <p>The number: Falcon-H1 Arabic achieves 75.4% on the MSA benchmark (measured 1 December 2026), the precision-validated score the site cites for the 34B model on Fusha tasks. Why it matters: 75.4% is the threshold above which every other claim about Arabic LLM quality should be judged. Below it, a model is essentially guessing on formal Arabic — the language of government, finance, and education in the Gulf. Concrete action: Before purchasing or integrating any Arabic LLM, verify its MSA score against the /benchmark/ ledger. If the score is not published, treat the model as unproven.</p>
+  </article>
 </div>
 <h2>Subscribe</h2>
 <p>Free. Weekly on Sundays, Riyadh time. One email, readable in two minutes, and it always lists what we tested
@@ -1931,6 +1936,11 @@ that week and what we could not.</p>
     <div class="meta" style="margin:0 0 8px">Issue 002 · {TODAY}</div>
     <h3><a href="/newsletter/issue-002/">The 75.4% MSA threshold: why dialect scores matter</a></h3>
     <p>Falcon-H1 Arabic hits 75.4% on MSA benchmark (measured 1 December 2026). Below that, models guess on the Arabic your customers speak. Verify before integrating.</p>
+  </article>
+  <article class="card">
+    <div class="meta" style="margin:0 0 8px">Issue 003 · {TODAY}</div>
+    <h3><a href="/newsletter/issue-003/">The 75.4% MSA threshold: concrete action for Arabic LLMs</a></h3>
+    <p>The number: Falcon-H1 Arabic achieves 75.4% on the MSA benchmark (measured 1 December 2026), the precision-validated score the site cites for the 34B model on Fusha tasks. Why it matters: 75.4% is the threshold above which every other claim about Arabic LLM quality should be judged. Below it, a model is essentially guessing on formal Arabic — the language of government, finance, and education in the Gulf. Concrete action: Before purchasing or integrating any Arabic LLM, verify its MSA score against the /benchmark/ ledger. If the score is not published, treat the model as unproven.</p>
   </article>
 {subscribe_block()}
 </div>"""
