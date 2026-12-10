@@ -488,6 +488,36 @@
       "author": "PlaneMiserable9632",
       "text": "قاعدة تختصر عليك التجربة: ما فيه «أفضل مودل» بشكل عام — فيه أفضل مودل لمهمتك. حدد ثلاث أشياء أول: نوع المهمة (رد، تلخيص، كود)، اللغة واللهجة، وهل تحتاج مصدر أو تكامل API. بعدها جرّب ٣ خيارات على ١٠ أمثلة من شغلك الحقيقي، واللي ينجح فيها هو اختيارك، مو اللي متصدر في لوحة.",
       "posted_at": "2026-12-09T23:23:32Z"
+    },
+    {
+      "platform": "reddit",
+      "kind": "comment",
+      "thread": "https://www.reddit.com/r/Semitic/comments/1yh4fkh/the_arabic_dialects_of_the_northern_united_arab/",
+      "permalink": "https://www.reddit.com/r/Semitic/comments/1yh4fkh/comment/19tw4l81wi5xe/",
+      "id": "t1_19tw4l81wi5xe",
+      "author": "PlaneMiserable9632",
+      "text": "Thanks for posting this. The documentation gap you describe is the same one that shows up in applied work: speech and text models trained mostly on MSA and Egyptian or Levantine media do badly on exactly these northern Emirates and Musandam varieties. One practical suggestion for the study: publish speaker metadata beside the descriptions, meaning region, age bracket, and whether speakers code-switch with English. Speech recognition and dialect identification teams need that structure to turn a description into a test set; without it the work stays descriptive. Also worth marking examples where a variety sits close to Omani and Shihhi neighbours, since the boundary is where models will guess wrong.",
+      "posted_at": "2026-12-10T02:52:23Z"
+    },
+    {
+      "platform": "reddit",
+      "kind": "comment",
+      "thread": "https://www.reddit.com/r/machinelearningnews/comments/1yh4fcn/cohere_releases_transcribe_20_a_2b_openweight_asr/",
+      "permalink": "https://www.reddit.com/r/machinelearningnews/comments/1yh4fcn/comment/19tw4qatp0xj5/",
+      "id": "t1_19tw4qatp0xj5",
+      "author": "PlaneMiserable9632",
+      "text": "Useful release, with one caveat for anyone buying this for Arabic: the published WER numbers here are English sets. Arabic in the fourteen language list almost certainly means MSA style news and broadcast audio, and the gap that matters in the Gulf (Najdi, Khaliji and Emirati speech, numbers read aloud, mixed Arabic and English sentences) will not show up in the headline figure. If Cohere publish a Gulf dialect WER and a code-switching error rate alongside the English ones, the Arabic claim becomes comparable; until then, treat Arabic support as unverified for dialect work.",
+      "posted_at": "2026-12-10T02:55:33Z"
+    },
+    {
+      "platform": "reddit",
+      "kind": "comment",
+      "thread": "https://www.reddit.com/r/Arabic_Games/comments/1ygne4c/%D8%AA%D8%B7%D8%A8%D9%8A%D9%82_%D8%B0%D9%83%D8%A7%D8%A1_%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A_%D9%85%D8%AD%D8%A7%D9%86%D9%8A_%D8%B9%D8%B1%D8%A8_%D8%A7%D9%84%D8%B9%D8%A8%D8%A9_%D8%A8%D8%A7%D9%84%D9%83%D8%A7%D9%85%D9%84_%D9%85%D9%86_%D8%A7%D9%88%D9%84/",
+      "permalink": "https://www.reddit.com/r/Arabic_Games/comments/1ygne4c/comment/19tw4vivsksu9/",
+      "id": "t1_19tw4vivsksu9",
+      "author": "PlaneMiserable9632",
+      "text": "تجربة موفقة، تسلم يدك. ملاحظتان قبل ما تعتمد الأداة على لعبة كاملة. الأولى: حدد اللهجة المستهدفة صراحة (فصحى، خليجي، مصري)، لأن المودل افتراضيًا يميل للفصحى وبتلاقي أسماء الشخصيات والمصطلحات تتغير بين المشهد والمشهد. الثانية: جرّب أول على عشرة نصوص حقيقية من اللعبة، واجهة وحوارات وأوصاف عناصر، وشوف هل المصطلح ثابت؟ وهل النص يخرج من حدود الزر؟ ترجمة الألعاب فيها مصطلحات كثيرة والأخطاء الصغيرة تلحقك. والأهم: راجع النصوص قبل النشر، الأداة وفّرت عليك الوقت مو المراجعة.",
+      "posted_at": "2026-12-10T02:58:48Z"
     }
   ]
 }

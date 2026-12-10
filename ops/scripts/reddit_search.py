@@ -54,27 +54,29 @@ def get(url, cookie):
         return r.status, r.read().decode("utf-8", "replace")
 
 
-def parse_things(html):
+def parse_results(html):
+    """Parse old.reddit search-result HTML. Link results are
+    div.search-result.search-result-link blocks — NOT the div.thing markup the
+    /new listing parser uses. Subreddit/comment result types are skipped."""
     out = []
-    splitter = r'(?=<div class="[^"]*\bthing\b)'
+    splitter = r'(?=<div class="[^"]*search-result search-result-link)'
     for block in re.split(splitter, html)[1:]:
         m = re.search(r'data-fullname="t3_(\w+)"', block)
-        pm = re.search(r'data-permalink="([^"]+)"', block)
-        ti = re.search(r'<a class="title[^"]*"[^>]*>(.*?)</a>', block, re.S)
-        sub = re.search(r'data-subreddit="([^"]+)"', block)
-        cm = re.search(r'class="comments[^"]*"[^>]*>([\d,]+)\s*comments?', block)
-        sc = re.search(r'class="score[^"]*"[^>]*>([\d,]+)', block)
+        ti = re.search(r'<a href="([^"]+)" class="search-title[^"]*"[^>]*>(.*?)</a>', block, re.S)
+        cm = re.search(r'class="search-comments[^"]*"[^>]*>([\d,]+)\s*comments?', block)
         dt = re.search(r'<time[^>]*datetime="([^"]+)"', block)
-        if not (m and pm and ti):
+        if not (m and ti):
             continue
-        sub_name = sub.group(1) if sub else (re.search(r'/r/([^/]+)/comments/', pm.group(1)) or [None, "?"])[1]
+        href = ti.group(1)
+        sub = re.search(r'/r/([^/]+)/comments/', href)
+        permalink = href.replace("https://old.reddit.com", "https://www.reddit.com")
         out.append({
             "id": m.group(1),
-            "title": esc(re.sub(r"<[^>]+>", "", ti.group(1))).strip(),
-            "permalink": "https://www.reddit.com" + pm.group(1),
-            "sub": sub_name,
+            "title": esc(re.sub(r"<[^>]+>", "", ti.group(2))).strip(),
+            "permalink": permalink,
+            "sub": sub.group(1) if sub else "?",
             "comments": int((cm.group(1).replace(",", "") if cm else "0")),
-            "score": int(sc.group(1).replace(",", "")) if sc else 0,
+            "score": 0,
             "created": dt.group(1) if dt else None,
         })
     return out
@@ -147,7 +149,7 @@ def main():
             print(f"  SEARCH FAILED after {queries_ran} queries: {q}: {e.__class__.__name__}")
             break
         queries_ran += 1
-        got = parse_things(html)
+        got = parse_results(html)
         new = [t for t in got if t["permalink"].rstrip("/") not in seen]
         print(f"  '{q}': {len(got)} hits, {len(new)} new")
         cands.extend(new)
@@ -163,6 +165,11 @@ def main():
     for c in cands:
         if c["id"] not in uniq:
             uniq[c["id"]] = c
+    # Title-keyword gate: ASCII keys on word boundaries (else 'ai' hits 'Dubai'),
+    # Arabic keys as substrings. Threads whose title carries a query term are read
+    # first — a comments-first sort drags unrelated megathreads into the pass.
+    title_keys = QUERIES + ["arabic", "عربي", "العربية", "لهجة", "لهجات", "نموذج",
+                            "مودل", "ترجم", "نطق", "اسر", "asr", "tts", "nlp", "llm"]
     fresh = []
     for c in uniq.values():
         try:
@@ -171,8 +178,13 @@ def main():
             continue
         if 0 <= age_h <= max_age_h:
             c["age_h"] = round(age_h, 1)
+            tl = c["title"].lower()
+            c["title_hit"] = any(
+                (re.search(r"(?<![a-z0-9])" + re.escape(k.lower()) + r"(?![a-z0-9])", tl)
+                 if k.isascii() else k in tl)
+                for k in title_keys)
             fresh.append(c)
-    fresh.sort(key=lambda x: -x["comments"])
+    fresh.sort(key=lambda x: (not x["title_hit"], -x["comments"]))
 
     print(f"\n{len(fresh)} candidate threads within {max_age_h}h; reading bodies:")
     out = []
@@ -187,8 +199,8 @@ def main():
                              "translat", "localiz", "prompt", "dialect", "gulf", "fusha", "msa"])
         out.append(c)
         time.sleep(1.0)
-        print(f"  [{'TOPIC' if c['on_topic'] else 'skip '}] r/{c['sub']} {c['age_h']}h "
-              f"{c['comments']}c - {c['title'][:80]}")
+        tag = "TITLE" if c["title_hit"] else ("TOPIC" if c["on_topic"] else "skip ")
+        print(f"  [{tag}] r/{c['sub']} {c['age_h']}h {c['comments']}c - {c['title'][:80]}")
 
     os.makedirs(os.path.join(BASE, "ops", "reports"), exist_ok=True)
     with open(os.path.join(BASE, "ops", "reports", "reddit_search_candidates.json"), "w", encoding="utf-8") as f:
