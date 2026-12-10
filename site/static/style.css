@@ -1077,7 +1077,10 @@ header.site .wrap{height:auto;min-height:68px}
 }
 
 /* L1 inversion — Arabic-at-root nav + job entry block + breadcrumbs */
-.job-entry{margin-top:28px}
+/* .job-entry is a component section inside .hero, so `section{padding:var(--s7) 0}`
+   filled it with a 72px empty band (measured h=499, pt/pb=72 at 1440 on 2026-12-10).
+   Reset it per the component rule; the h2's own 38px top margin keeps the rhythm. */
+.job-entry{margin-top:28px;padding:0}
 .job-entry h2{margin-bottom:12px}
 .crumbs{overflow-wrap:break-word}
 
