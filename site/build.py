@@ -1942,6 +1942,11 @@ that week and what we could not.</p>
     <h3><a href="/newsletter/issue-003/">The 75.4% MSA threshold: concrete action for Arabic LLMs</a></h3>
     <p>The number: Falcon-H1 Arabic achieves 75.4% on the MSA benchmark (measured 1 December 2026), the precision-validated score the site cites for the 34B model on Fusha tasks. Why it matters: 75.4% is the threshold above which every other claim about Arabic LLM quality should be judged. Below it, a model is essentially guessing on formal Arabic — the language of government, finance, and education in the Gulf. Concrete action: Before purchasing or integrating any Arabic LLM, verify its MSA score against the /benchmark/ ledger. If the score is not published, treat the model as unproven.</p>
   </article>
+  <article class="card">
+    <div class="meta" style="margin:0 0 8px">Issue 004 · {TODAY}</div>
+    <h3><a href="/newsletter/issue-004/">Welcome: 75.4% MSA, and the dialect gap every caller feels</a></h3>
+    <p>Falcon-H1 Arabic achieves 75.4% on the MSA benchmark (measured 1 December 2026, sourced from Habibi: Laying the Open-Source Foundation of Unified-Dialectal Arabic Speech Synthesis, arXiv 2601.13802). Read that again as a buyer - the best Arabic model measured properly is close to a coin toss on the Arabic a customer speaks into a Jeddah call centre. Why every "best Arabic AI" list you have read is answering the wrong question, with the numbers to prove it.</p>
+  </article>
 {subscribe_block()}
 </div>"""
     return layout("The Watch · Ayar newsletter on Arabic AI",
