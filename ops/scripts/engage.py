@@ -195,6 +195,39 @@ def _seen_post(d: dict, post_key: str, today: str) -> bool:
     return False
 
 
+def _card_author(body: str) -> str:
+    """The card's author from the card body engage.py already holds.
+
+    The body starts "<Author> • <headline>". The author is the drift guard: a topic
+    word like "Arabic" sits on nearly every card of an Arabic-AI search and cannot
+    tell a reordered result from the right one, while the author name fails loudly.
+    """
+    name = re.split(r"\s+•\s+|\s+Learn more\b", body or "")[0].strip()
+    name = re.sub(r"\s+\d+[smhdw]$", "", name).strip()
+    return name[:80]
+
+
+def _followup_match(row: dict) -> str:
+    """The drift guard for a follow-up: the original card's author.
+
+    A follow-up re-finds its thread by query and index, but LinkedIn reorders search
+    results between loads. On 2026-12-10 the thread recorded at index 1 was Gajwani's
+    post and the same index held Baitalmal's, so the follow-up posted as a
+    non-sequitur on a thread we had never commented on. The author is stable across
+    those loads, so a drifted order is refused (linkedin_bot returns 8) instead of
+    answered on the wrong thread.
+    """
+    key = (row.get("post_key") or "").strip()
+    if key.startswith("li:"):
+        key = key[3:]
+    if key.startswith("Feed post "):
+        key = key[len("Feed post "):]
+    author = _card_author(key)
+    if len(author) >= 3:
+        return author
+    return row.get("match") or "Arabic"
+
+
 def pick(rows: list[str], d: dict, platform: str, limit: int) -> list[str]:
     """Posts not commented on today by us, not ours, at most limit."""
     out = []
@@ -396,7 +429,13 @@ def li_cards(d: dict, limit: int) -> list[tuple[str, int, str, str, str]]:
                     continue          # no topic word on the card: nothing safe to verify against
                 match = m.group(0)
             seen.add(key)
-            out.append((q, int(c["index"]), match, key, body))
+            # The drift guard is the card's author, not the topic word: "Arabic" sits on
+            # nearly every card of an Arabic-AI search, so it cannot tell a reordered
+            # result from the right one. The author fails loudly when the order moves.
+            guard = _card_author(body)
+            if len(guard) < 3:
+                guard = match
+            out.append((q, int(c["index"]), guard, key, body))
     random.shuffle(out)
     return out[:limit]
 
@@ -576,7 +615,7 @@ def main() -> int:
             else:
                 rc, out = run([sys.executable, str(HERE / "linkedin_bot.py"), "comment-search",
                               "--query", row.get("query", "Arabic AI dialect"), "--index", str(row.get("index", 0)),
-                              "--text", text, "--match", row.get("match", "Arabic")])
+                              "--text", text, "--match", _followup_match(row)])
                 ok = rc == 0 and "COMMENTED" in out
             d["followups"][url] = {"at": now.isoformat(timespec="seconds"), "day": today, "ok": ok}
             save(d)
