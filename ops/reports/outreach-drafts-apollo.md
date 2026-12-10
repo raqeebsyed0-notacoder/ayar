@@ -669,3 +669,134 @@ Price read from the live sponsor page on 2026-12-08: sitewide placement SAR 500 
 - Subject: Ayar: founding sponsor slot for Digital Energy AI
 
 > Julian, Ayar is an independent test bench for the Arabic people actually speak: we test AI on Najdi, Hijazi and Khaliji, not just MSA, and publish only what holds up with a date and a source. Digital Energy AI sells into Gulf energy, where operational Arabic is dialect-heavy. The founding placement is 40 percent off list for the first three sponsors on a three-month commitment, each placement separate, labelled sponsored and never scored. Want the one-page summary? https://ayar-orpin.vercel.app/sponsor/
+
+
+# Apollo outreach drafts — 2026-12-10
+
+Shape of record: `ops/reports/mail-ab-en-v1.md` (Founder-approved 2026-12-03), used verbatim with only the
+person's name and company substituted. Counts refreshed this run from `data/tools.json` (44 tools:
+27 sourced, 3 verified, 14 queued) and `data/prompts.json` (17 prompts), because the approved mail's
+"18 tools and 17 prompts" is a stale figure and no number outside `data/` may be quoted. Offer line
+read from the live `/sponsor/` page (2026-12-10): founding placements from SAR 500/month, three-month
+default term, first three sponsors, each placement separate. No percentage is quoted because the page
+carries none. Arabic paragraphs set RTL at send time by `ops/footer.py::para_html`; the English mirror
+is LTR. The cron's "60-word" figure describes the legacy RUNBOOK template; the approved bilingual
+shape governs the sent copy.
+
+## 1. etisalat UAE — Jose Villen — jvillen@etisalat.ae — email_status: verified
+
+Subject: etisalat: a question on Najdi accuracy
+
+مرحباً خوسيه،
+
+أكتب إليك من عيار، منصة اختبار مستقلة للعربية التي يتحدثها الناس فعلًا. سؤالي واحد، وأقدّر أن يكون الجواب صريحًا: كيف تقيسون دقة اتصالات في اللهجة النجدية، ومن قاسها لكم من جهة مستقلة؟
+
+أغلب لوحات الترتيب تقيس الفصحى، وعملاء الرياض لا يتحدثون بها. لذلك نجمع ما نختبره في مكان واحد: 44 أداة و17 سؤالًا حتى الآن، وكل رقم ننشره يحمل تاريخه ومصدره، وما لم يثبت يبقى «قيد الانتظار» بلا درجة.
+
+لدينا ثلاثة مواضع رعاية تأسيسية، ويبدأ السعر من 500 ريال شهريًا لمدة ثلاثة أشهر:
+https://ayar-orpin.vercel.app/sponsor/
+
+إن لم يكن هذا مناسبًا لكم، ردّ بكلمة «لا» وأزيل عنوانك من القائمة.
+
+Hello Jose,
+
+I write from Ayar, an independent test bench for the Arabic people actually speak. One question, and I would value a straight answer: how do you measure etisalat's accuracy on Najdi Arabic, and who measured it independently?
+
+Most leaderboards rank Modern Standard Arabic, and customers in Riyadh do not speak it. So we keep what we test in one place: 44 tools and 17 prompts so far, every number dated and sourced, and anything unproven left queued with no score.
+
+We hold three founding placements, from SAR 500 a month for three months:
+https://ayar-orpin.vercel.app/sponsor/
+
+If this is not for you, reply "no" and I will remove your address.
+
+If anything here is wrong, tell us and we publish the correction.
+
+## 2. neuwork — Shivram Krishnan — krish@neuwork.ai — email_status: verified
+
+Subject: neuwork: a question on Najdi accuracy
+
+مرحباً شيفرام،
+
+أكتب إليك من عيار، منصة اختبار مستقلة للعربية التي يتحدثها الناس فعلًا. سؤالي واحد، وأقدّر أن يكون الجواب صريحًا: كيف تقيسون دقة neuwork في اللهجة النجدية، ومن قاسها لكم من جهة مستقلة؟
+
+أغلب لوحات الترتيب تقيس الفصحى، وعملاء الرياض لا يتحدثون بها. لذلك نجمع ما نختبره في مكان واحد: 44 أداة و17 سؤالًا حتى الآن، وكل رقم ننشره يحمل تاريخه ومصدره، وما لم يثبت يبقى «قيد الانتظار» بلا درجة.
+
+لدينا ثلاثة مواضع رعاية تأسيسية، ويبدأ السعر من 500 ريال شهريًا لمدة ثلاثة أشهر:
+https://ayar-orpin.vercel.app/sponsor/
+
+إن لم يكن هذا مناسبًا لكم، ردّ بكلمة «لا» وأزيل عنوانك من القائمة.
+
+Hello Shivram,
+
+I write from Ayar, an independent test bench for the Arabic people actually speak. One question, and I would value a straight answer: how do you measure neuwork's accuracy on Najdi Arabic, and who measured it independently?
+
+Most leaderboards rank Modern Standard Arabic, and customers in Riyadh do not speak it. So we keep what we test in one place: 44 tools and 17 prompts so far, every number dated and sourced, and anything unproven left queued with no score.
+
+We hold three founding placements, from SAR 500 a month for three months:
+https://ayar-orpin.vercel.app/sponsor/
+
+If this is not for you, reply "no" and I will remove your address.
+
+If anything here is wrong, tell us and we publish the correction.
+
+## 3. Grantify — Samaa Mukhaimar — sky@grantify.ae — email_status: verified (catchall domain)
+
+Subject: Grantify: a question on Najdi accuracy
+
+مرحباً سما،
+
+أكتب إليك من عيار، منصة اختبار مستقلة للعربية التي يتحدثها الناس فعلًا. سؤالي واحد، وأقدّر أن يكون الجواب صريحًا: كيف تقيسون دقة Grantify في اللهجة النجدية، ومن قاسها لكم من جهة مستقلة؟
+
+أغلب لوحات الترتيب تقيس الفصحى، وعملاء الرياض لا يتحدثون بها. لذلك نجمع ما نختبره في مكان واحد: 44 أداة و17 سؤالًا حتى الآن، وكل رقم ننشره يحمل تاريخه ومصدره، وما لم يثبت يبقى «قيد الانتظار» بلا درجة.
+
+لدينا ثلاثة مواضع رعاية تأسيسية، ويبدأ السعر من 500 ريال شهريًا لمدة ثلاثة أشهر:
+https://ayar-orpin.vercel.app/sponsor/
+
+إن لم يكن هذا مناسبًا لكم، ردّ بكلمة «لا» وأزيل عنوانك من القائمة.
+
+Hello Samaa,
+
+I write from Ayar, an independent test bench for the Arabic people actually speak. One question, and I would value a straight answer: how do you measure Grantify's accuracy on Najdi Arabic, and who measured it independently?
+
+Most leaderboards rank Modern Standard Arabic, and customers in Riyadh do not speak it. So we keep what we test in one place: 44 tools and 17 prompts so far, every number dated and sourced, and anything unproven left queued with no score.
+
+We hold three founding placements, from SAR 500 a month for three months:
+https://ayar-orpin.vercel.app/sponsor/
+
+If this is not for you, reply "no" and I will remove your address.
+
+If anything here is wrong, tell us and we publish the correction.
+
+## 4. Pebbly Beach AI — Yulia Migunova — yulia@pebblybeach.ai — email_status: verified
+
+Subject: Pebbly Beach AI: a question on Najdi accuracy
+
+مرحباً يوليا،
+
+أكتب إليك من عيار، منصة اختبار مستقلة للعربية التي يتحدثها الناس فعلًا. سؤالي واحد، وأقدّر أن يكون الجواب صريحًا: كيف تقيسون دقة Pebbly Beach AI في اللهجة النجدية، ومن قاسها لكم من جهة مستقلة؟
+
+أغلب لوحات الترتيب تقيس الفصحى، وعملاء الرياض لا يتحدثون بها. لذلك نجمع ما نختبره في مكان واحد: 44 أداة و17 سؤالًا حتى الآن، وكل رقم ننشره يحمل تاريخه ومصدره، وما لم يثبت يبقى «قيد الانتظار» بلا درجة.
+
+لدينا ثلاثة مواضع رعاية تأسيسية، ويبدأ السعر من 500 ريال شهريًا لمدة ثلاثة أشهر:
+https://ayar-orpin.vercel.app/sponsor/
+
+إن لم يكن هذا مناسبًا لكم، ردّ بكلمة «لا» وأزيل عنوانك من القائمة.
+
+Hello Yulia,
+
+I write from Ayar, an independent test bench for the Arabic people actually speak. One question, and I would value a straight answer: how do you measure Pebbly Beach AI's accuracy on Najdi Arabic, and who measured it independently?
+
+Most leaderboards rank Modern Standard Arabic, and customers in Riyadh do not speak it. So we keep what we test in one place: 44 tools and 17 prompts so far, every number dated and sourced, and anything unproven left queued with no score.
+
+We hold three founding placements, from SAR 500 a month for three months:
+https://ayar-orpin.vercel.app/sponsor/
+
+If this is not for you, reply "no" and I will remove your address.
+
+If anything here is wrong, tell us and we publish the correction.
+
+## Not drafted (no verified address)
+
+Kognexity AI (wadad.ghannoum@kognexity.ai, extrapolated — confirm before sending);
+INFOVOX AI, Harmonic AI, Beyond Clouds AI, Axiom Insight ai, AI MINDS HUB (enrichment returned no email).
+All ten rows are recorded in `ops/reports/sponsors.csv` with status `apollo-enriched`.

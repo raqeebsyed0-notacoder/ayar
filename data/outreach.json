@@ -1669,5 +1669,20 @@
     "thread_id": null,
     "sent_at": "2026-12-09T05:58:25Z",
     "ok": true
+  },
+  {
+    "from": "raqeeb@euphoriaexperiences.com",
+    "to": [
+      "jvillen@etisalat.ae"
+    ],
+    "cc": null,
+    "subject": "etisalat: a question on Najdi accuracy",
+    "chars": 1318,
+    "status": 250,
+    "provider": "proton",
+    "message_id": "<179687714577.1775289.13720537158726691666@euphoriaexperiences.com>",
+    "thread_id": null,
+    "sent_at": "2026-12-10T04:32:31Z",
+    "ok": true
   }
 ]

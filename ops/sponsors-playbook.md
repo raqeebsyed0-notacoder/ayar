@@ -125,3 +125,25 @@ Never solicit, ever:
 3. **One sender.** `ops/mail.py` from `raqeeb@euphoriaexperiences.com` (Proton Bridge) is the only
    path. The one-new-cold-email-per-day cap holds; a delivery error or bounce means stop and queue,
    never retry in a loop.
+
+
+## Baseline evidence (2026-12-10, sponsor engine 07:00 run)
+
+- Meter at run start: `lead_credit` 112 left of 175 (63 consumed), cycle ends 2026-12-19; auth healthy.
+  After 10 enrichments: 102 left (73 consumed). Delta 10 = 10 rows written; it matched.
+- **All 48 tier domains in `data/sponsor-domains.json` are now rows in `ops/reports/sponsors.csv`**,
+  so Pass A can no longer yield a *new company* — its only remaining use is finding people at the
+  in-sheet companies that still have no address.
+- Searching those 26 candidate domains (7 in A, 4 in B, 10 in C, 5 in D — the address-less,
+  not-contacted, not-do-not-solicit rows) with the mandated titles and seniorities returned
+  **0 people at every domain**. A zero here is a filter/data gap, not a broken search: the same
+  session's `q_keywords: "AI"` search returned `total_entries: 94`, which is the discriminator.
+- Pass B industry keywords (fintech customer service, ecommerce customer support, telecom AI
+  customer care; KSA/UAE) returned 0, same as 2026-12-09.
+- The free `AI` keyword pass produced 10 qualified new companies after dedupe; 10 enrichments
+  returned 4 verified (etisalat UAE, neuwork, Grantify on a catchall domain, Pebbly Beach AI),
+  1 extrapolated (Kognexity AI, held), 5 with no email. One send: Jose Villen, etisalat UAE,
+  verified non-catchall, message id on file in `data/outreach.json`.
+- Consequence for the next run: tier A's seven address-less dialect-AI companies (Mawj, Nateq,
+  Dayl, Voysera, Loopz AI, ReachMore, Sawt) have no decision-maker in Apollo under these
+  filters. Their route is the LinkedIn lane, not more credits.

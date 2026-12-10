@@ -1,6 +1,6 @@
 {
   "note": "Apollo sponsor-prospect runs for Marqab. Written by ops/sponsors-playbook.md. Searches are credit-free; enrichment spends lead_credit. Never invent a contact.",
-  "updated": "2026-12-09",
+  "updated": "2026-12-10",
   "account": {
     "connector": "apollo",
     "label": "apollo_urde-whift",
@@ -1820,6 +1820,187 @@
         "CrossVal AI",
         "Digital Energy AI"
       ]
+    },
+    {
+      "run_id": "sponsor-2026-12-10-0700",
+      "at": "2026-12-10T07:00:00+03:00",
+      "pass": "A(tiers) + B(industry keywords) + playbook fallback",
+      "filters": {
+        "passA_tiers": {
+          "A_searched": 7,
+          "B_searched": 4,
+          "C_searched": 10,
+          "D_searched": 5,
+          "A_results": 0,
+          "B_results": 0,
+          "C_results": 0,
+          "D_results": 0,
+          "note": "tier searches restricted to in-sheet companies with no contact_email and not contacted; all 48 tier domains are already in sponsors.csv"
+        },
+        "passB": {
+          "keywords": [
+            "fintech customer service",
+            "ecommerce customer support",
+            "telecom AI customer care"
+          ],
+          "locations": [
+            "Saudi Arabia",
+            "United Arab Emirates"
+          ],
+          "results": [
+            0,
+            0,
+            0
+          ]
+        },
+        "passB_fallback": {
+          "q_keywords": "AI",
+          "locations": [
+            "Saudi Arabia",
+            "United Arab Emirates"
+          ],
+          "pages": [
+            1,
+            2,
+            3
+          ],
+          "total_entries": 94
+        },
+        "person_titles": [
+          "marketing",
+          "growth",
+          "communications",
+          "brand",
+          "partnerships",
+          "developer relations"
+        ],
+        "seniorities": [
+          "founder",
+          "c_suite",
+          "director",
+          "vp"
+        ],
+        "per_page": 10
+      },
+      "total_entries": 94,
+      "credits": {
+        "lead_credit_left_before": 112,
+        "lead_credit_left_after": 102,
+        "lead_credit_spent": 10,
+        "addresses_written": 10,
+        "cycle_end": "2026-12-19T00:00:01-08:00",
+        "delta_check": "10 credits debited (63→73 consumed) for 10 enrichments and 10 CSV rows written; delta matches"
+      },
+      "records": [
+        {
+          "id": "66ebf07ac002870001c06316",
+          "name": "Jose Villen",
+          "title": "Director of AI & Future Growth",
+          "organization": "etisalat UAE",
+          "domain": "etisalat.ae",
+          "email": "jvillen@etisalat.ae",
+          "email_status": "verified",
+          "country": "United Arab Emirates"
+        },
+        {
+          "id": "54aaafca74686908c835d512",
+          "name": "Ahmed Elsabbahy",
+          "title": "Director of Digital, AI & Growth Systems",
+          "organization": "INFOVOX AI",
+          "domain": "infovox-ai.com",
+          "email": null,
+          "email_status": "unavailable",
+          "country": "United Arab Emirates"
+        },
+        {
+          "id": "62e2c03faf966f00011e06c2",
+          "name": "Wadad Ghannoum",
+          "title": "Brand and Strategy Director",
+          "organization": "Kognexity AI",
+          "domain": "kognexity.ai",
+          "email": "wadad.ghannoum@kognexity.ai",
+          "email_status": "extrapolated",
+          "country": "United Arab Emirates"
+        },
+        {
+          "id": "6b0912b86ec77a0001beac2e",
+          "name": "Sarah G",
+          "title": "Director of Commercial Growth & Innovation.",
+          "organization": "Harmonic AI",
+          "domain": "harmonicglobal.com",
+          "email": null,
+          "email_status": "unavailable",
+          "country": "United Arab Emirates"
+        },
+        {
+          "id": "5f499f2cd2ebba0001377501",
+          "name": "Imadeddin Aziz",
+          "title": "Director of Brand Development",
+          "organization": "Beyond Clouds AI",
+          "domain": null,
+          "email": null,
+          "email_status": "unavailable",
+          "country": "United Arab Emirates"
+        },
+        {
+          "id": "61fd0d4385b7f000017c82ae",
+          "name": "Husni Seifi",
+          "title": "Founder - Chief Growth Officer",
+          "organization": "Axiom Insight ai",
+          "domain": "axiominsight.ai",
+          "email": null,
+          "email_status": "unavailable",
+          "country": "United Arab Emirates"
+        },
+        {
+          "id": "6035d560b4888c0001aaafb0",
+          "name": "Shivram Krishnan",
+          "title": "Chief Strategy Officer | AI Strategy, Partnerships & Growth",
+          "organization": "neuwork",
+          "domain": "neuwork.ai",
+          "email": "krish@neuwork.ai",
+          "email_status": "verified",
+          "country": "United Arab Emirates"
+        },
+        {
+          "id": "55714ac17369642c016a4600",
+          "name": "Ayman Salama",
+          "title": "Chief Growth Officer",
+          "organization": "AI MINDS HUB (AIM)",
+          "domain": null,
+          "email": null,
+          "email_status": "unavailable",
+          "country": "Saudi Arabia"
+        },
+        {
+          "id": "64295ebf3ddd840001cc6105",
+          "name": "Samaa Mukhaimar",
+          "title": "Chief Growth & AI Officer",
+          "organization": "Grantify",
+          "domain": "grantify.ae",
+          "email": "sky@grantify.ae",
+          "email_status": "verified",
+          "country": "United Arab Emirates"
+        },
+        {
+          "id": "645b6783b620360001897be8",
+          "name": "Yulia Migunova",
+          "title": "Co-Founder / Brand and UI Lead",
+          "organization": "Pebbly Beach AI",
+          "domain": "pebblybeach.ai",
+          "email": "yulia@pebblybeach.ai",
+          "email_status": "verified",
+          "country": "United Arab Emirates"
+        }
+      ],
+      "enriched": 10,
+      "messages_sent": 1,
+      "message_ids": [
+        "<179687714577.1775289.13720537158726691666@euphoriaexperiences.com>"
+      ],
+      "send_blocked": "6 of 10 rows have no verified address (5 unavailable + 1 extrapolated, held for confirmation); Grantify verified but catchall, held; Pebbly Beach and neuwork verified, queued for the next daily slot",
+      "csv_rows_added": 10,
+      "verdict": "Pass A tier domains are all already in sponsors.csv; the 26 in-sheet candidate domains returned 0 people with the mandated title/seniority filters, so the tier ladder advanced A→B→C→D with no stops. Pass B industry keywords returned 0. The playbook fallback (q_keywords AI, KSA/UAE) returned 94 entries and proved the search path alive; 10 qualified new companies enriched (4 verified emails: etisalat UAE, neuwork, Grantify catchall, Pebbly Beach AI). One send: Jose Villen, etisalat UAE, verified non-catchall, no prior send, message id <179687714577.1775289.13720537158726691666@euphoriaexperiences.com>. Drafts for all four verified contacts in ops/reports/outreach-drafts-apollo.md. Tier A's seven address-less dialect-AI companies (Mawj, Nateq, Dayl, Voysera, Loopz AI, ReachMore, Sawt) have no decision-makers in Apollo under these filters; LinkedIn remains their route."
     }
   ]
 }
