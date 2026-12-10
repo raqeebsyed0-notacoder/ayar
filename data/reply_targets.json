@@ -6,13 +6,14 @@
     "https://podscan.fm/podcasts/alex-finn/episodes/how-to-make-way-more-money-on-twitter (2026-12-06 episode: reply back to every reply on your own posts, verified accounts first)",
     "https://www.alexfinn.ai/p/my-twitter-routine-that-got-me-100k (15 minutes replying daily across 3 Twitter lists: frequent interactors, niche top creators, adjacent niches)",
     "https://www.alexfinn.ai/p/the-number-1-strategy-for-twitter (standalone retweetable replies, no naked emojis, no negativity, no constant contrarianism, time blocked sessions)",
-    "https://x.com/AlexFinn/status/2130023489201713376 (fetched 2026-12-08 via x_bot.py search, reply thread activity in the last 15 hours)"
+    "https://x.com/AlexFinn/status/2130023489201713376 (fetched 2026-12-08 via x_bot.py search, reply thread activity in the last 15 hours)",
+    "https://x.com/BtcAndres/status/2131078336457613378 (fetched 2026-12-10 via x_bot.py search: <quote Alex Finn 16h ago: get the largest hard drive you can, plug it in, download every top open model>)"
   ],
   "cadence": {
     "x_reply_back": "Reply to every reply on Ayar X posts the same day they land. This is the 2026-12-06 Alex Finn tactic and needs no target list, only the habit.",
     "x_target_replies": "Up to 5 a week from tier 2 and tier 3, inside the leads and engagement lane (13:30 daily).",
     "linkedin_comments": "Up to 7 a week from tier 1 across the reach pass (Mon Wed Fri 11:00) and the engagement lane.",
-    "refresh": "Re-run x_bot.py searches weekly. A target with no post in 30 days drops to watch. This file is a seed list from 2026-12-08 searches, not a static truth."
+    "refresh": "Re-run x_bot.py searches weekly. A target with no post in 30 days drops to watch. This file is a seed list refreshed 2026-12-10 (fresh targets: LiquidEdge25, Zeropointzzz, AlexFinn; stale: Mosescreates 2026-04-07, LianwenJ 2026-07-12, ApacheAE 2026-09-19)."
   },
   "rules": [
     "A reply must stand alone as a tweet or it does not ship (Alex Finn, Number 1 Strategy).",
@@ -87,9 +88,9 @@
       "handle": "AlexFinn",
       "platform": "x",
       "tier": 3,
-      "why": "Adjacent niche (agents). Replies in public threads daily, fetched 2026-12-08. Value reply only, no pitch.",
-      "last_seen_url": "https://x.com/AlexFinn/status/2130023489201713376",
-      "last_seen": "About 2 hours before the 2026-12-08 fetch, plus four reply posts in the same search window",
+      "why": "Adjacent niche (agents). Replies in public threads daily, fetched 2026-12-10. Value reply only, no pitch. Latest quote: get the largest hard drive you can, plug it in, download every top open model.",
+      "last_seen_url": "https://x.com/BtcAndres/status/2131078336457613378",
+      "last_seen": "2026-12-10, about 16 hours before the fetch (BtcAndres quote of Alex Finn, x_bot.py search)",
       "angle": "Swarm routing and dialect routing fail the same way: the average hides the broken route.",
       "status": "active"
     },
@@ -112,6 +113,26 @@
       "last_seen": "2026-07-12, stale. Refresh search before any reply.",
       "angle": "Arabic dialect papers buried in daily paper lists.",
       "status": "watch"
+    },
+    {
+      "handle": "LiquidEdge25",
+      "platform": "x",
+      "tier": 3,
+      "why": "Adjacent niche (X growth). Fresh 2h-old post: reply depth beats likes in the X ranking pipeline, 40 likes + 25 bookmarks + 12 active reply threads.",
+      "last_seen_url": "https://x.com/LiquidEdge25/status/2131035691760968079",
+      "last_seen": "2026-12-10, about 2 hours before the fetch (x_bot.py search)",
+      "angle": "Reply depth over vanity metrics. Ayar needs borrowed reach without the spray: one quality reply per thread, not zero.",
+      "status": "active"
+    },
+    {
+      "handle": "Zeropointzzz",
+      "platform": "x",
+      "tier": 3,
+      "why": "Adjacent niche (X monetization). Dec 8 post: 0 to monetized in under 90 days, repeatable post structure crossing 500K verified impressions and first $84.65 payout.",
+      "last_seen_url": "https://x.com/Zeropointzzz/status/2130251197835792623",
+      "last_seen": "2026-12-08 (x_bot.py search, mentioned 2026-12-10)",
+      "angle": "One repeatable post structure, measured by impressions, not likes. Ayar copy follows the same shape: one hook, one number, one question.",
+      "status": "active"
     }
   ],
   "drafts": [
@@ -145,5 +166,6 @@
     "baseline": "0 LinkedIn comments landed 2026-12-05 to 2026-12-07 (data/linkedin.json last comment 2026-12-04). 0 X replies landed in the same window (data/x.json last reply 2026-12-03).",
     "next_window": "Comments and replies landed from this list with permalinks in data/linkedin.json and data/x.json by the 2026-12-11 audit. Target 7 LinkedIn comments a week, 5 X target replies a week, plus every reply on our own X posts answered the same day.",
     "count_from": "data/linkedin.json comments[].at and data/x.json replies[].at, plus Postiz QUEUE scan for the untagged rows named in the 2026-12-08 learning page."
-  }
+  },
+  "refreshed": "2026-12-10"
 }
