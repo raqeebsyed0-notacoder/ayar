@@ -110,3 +110,70 @@ Hello Arabic.AI (Jordan/Saudi),
 
 I write from Ayar, an independent test bench for Arabic AI. My question: what is your tool's accuracy in Najdi or Gulf dialect, and which independent party measured it? Most tools only benchmark Modern Standard Arabic, but Saudi customers need precise dialect accuracy. We have 18 tools and 17 prompts with measured, dated data, and three founding placements at SAR 500/month for three months: https://ayar-orpin.vercel.app/sponsor/. If your tool does not measure dialect, reply "no" and we will remove your address.
 
+
+
+# Sponsor Email Draft 6
+مرحباً Mozn،
+أكتب لك من عيار، bench اختبار مستقل. سؤالي: دقة تحليل المشاعر في لهجةNajdi داخلمنتجكم، ومن القيّم المستقل؟ معظم الأنظمة تقيس الإنجليزية أو الخليجي العام، والعملاء في الرياض يحتاجونNajdi exact. بنتائجنا 18-tool && 17-prompts measured dated، ونموا placements founding من 500 ريال/شهر لثلاثة أشهر: https://ayar-orpin.vercel.app/sponsor/. إذا لم يكن لديكم وقت، رد «لا» ونحذف العنوان.
+
+--
+Hello Mozn,
+I write from Ayar, the independent platform for testing Arabic AI. My question: what is the accuracy of your sentiment analysis in Najdi dialect, and who measured it? Most systems evaluate English or generic Gulf Arabic, but customers in Riyadh need precise Najdi. We have measured results from 18 tools and 17 prompts so far, with every number dated and sourced. We are adding three founding placements at SAR 500/month for three months: https://ayar-orpin.vercel.app/sponsor/. If your team does not have time for this, reply "no" and we will remove your address.
+
+# Sponsor Email Draft 7
+مرحباً NorthBay Solutions (SA/US)،
+أكتب لك من عيار، المنصة المستقلة لاختبار أدوات العربية المحكية. سؤالي: كيف تقيسون دقة فهم اللهجةNajdi في حلول التصدير الخاصة بكم، ومن قاسها؟ الأنظمة غالباً ما تستخدم الإنجليزية، والعملاء في Amerika需要的Najdi dialect. بنتائجنا 18-tool && 17-prompts measured dated، ونموا placements founding من 500 ريال/شهر لثلاثة أشهر: https://ayar-orpin.vercel.app/sponsor/. إذا لم يكن لديكم وقت، رد «لا» ونحذف العنوان.
+
+--
+Hello NorthBay Solutions (SA/US),
+I write from Ayar, the independent platform for testing Arabic AI. My question: how do you measure Najdi dialect understanding in your export solutions, and who measured it? Systems typically use English, but customers in the US need precise Najdi dialect. We have measured results from 18 tools and 17 prompts so far, with every number dated and sourced. We are adding three founding placements at SAR 500/month for three months: https://ayar-orpin.vercel.app/sponsor/. If your team does not have time for this, reply "no" and we will remove your address.
+
+# Sponsor Email Draft 8
+مرحباً Microsoft Arabia (SA/US)،
+أكتب لك من عيار، bench اختبار مستقل. سؤالي: دقة فهم اللهجةNajdi في أدواتالتعرف على الصوت الخاصة بكم، ومن القيّم المستقل؟ معظم الأنظمة تقيس MSA أو الخليجي العام، والعملاء في واشنطن يحتاجونNajdi exact. بنتائجنا 18-tool && 17-prompts measured dated، ونموا placements founding من 500 ريال/شهر لثلاثة أشهر: https://ayar-orpin.vercel.app/sponsor/. إذا لم يكن لديكم وقت، رد «لا» ونحذف العنوان.
+
+--
+Hello Microsoft Arabia (SA/US),
+I write from Ayar, the independent platform for testing Arabic AI. My question: what is the accuracy of your speech-to-text in Najdi dialect, and who measured it? Most systems evaluate MSA or generic Gulf Arabic, but customers in Washington need precise Najdi. We have measured results from 18 tools and 17 prompts so far, with every number dated and sourced. We are adding three founding placements at SAR 500/month for three months: https://ayar-orpin.vercel.app/sponsor/. If your team does not have time for this, reply "no" and we will remove your address.
+
+# Sponsor Email Draft 9
+مرحباً Tencent Cloud MENA (SA/CN)،
+أكتب لك من عيار، المنصة المستقلة لاختبار أدوات العربية المحكية. سؤالي: كيف تقيسون دقة فهم اللهجةNajdi في خدمات الحوسبة السحابية الخاصة بكم، ومن قاسها؟ الأنظمة غالباً ما تستخدم الإنجليزية، والعملاء في الرياض يحتاجونNajdi dialect. بنتائجنا 18-tool && 17-prompts measured dated، ونموا placements founding من 500 ريال/شهر لثلاثة أشهر: https://ayar-orpin.vercel.app/sponsor/. إذا لم يكن لديكم وقت، رد «لا» ونحذف العنوان.
+
+--
+Hello Tencent Cloud MENA (SA/CN),
+I write from Ayar, the independent platform for testing Arabic AI. My question: how do you measure Najdi dialect understanding in your cloud services, and who measured it? Systems typically use English, but customers in Riyadh need Najdi dialect. We have measured results from 18 tools and 17 prompts so far, with every number dated and sourced. We are adding three founding placements at SAR 500/month for three months: https://ayar-orpin.vercel.app/sponsor/. If your team does not have time for this, reply "no" and we will remove your address.
+
+# Sponsor Email Draft 10
+مرحباً Accenture KSA (SA)،
+أكتب لك من عيار، bench اختبار مستقل. سؤالي: دقة تحليل النصوص في لهجةNajdi داخل منصة الاستشارات الخاصة بكم، ومن القيّم المستقل؟ الأنظمة عادة ما تخلط بين اللهجات، والعملاء فيالرياض يحتاجون التحديدDialect. بنتائجنا 18-tool && 17-prompts measured dated، ونموا placements founding من 500 ريال/شهر لثلاثة أشهر: https://ayar-orpin.vercel.app/sponsor/. إذا لم يكن لديكم وقت، رد «لا» ونحذف العنوان.
+
+--
+Hello Accenture KSA (SA),
+I write from Ayar, the independent platform for testing Arabic AI. My question: what is the accuracy of text analysis in Najdi dialect within your consulting platform, and who measured it? Systems typically mix up dialects, but customers in Riyadh need precise dialect detection. We have measured results from 18 tools and 17 prompts so far, with every number dated and sourced. We are adding three founding placements at SAR 500/month for three months: https://ayar-orpin.vercel.app/sponsor/. If your team does not have time for this, reply "no" and we will remove your address.
+
+---
+### Email 1: Carl Robertson
+**Arabic:** أكتب لك من آيار، البنچ العربي المستقل لاختبار النماذج على لهجة السعوديين والخليج. منتجاتك NLU العربية تواجه بنوكregionals obstruction الآن: scoringscorecards تظهر فجوة 75.4% في الفصحى و 51% في لهجة — هذا هو الرقم الذي يُسأل عنه في كل RFP. سؤالي لك: ما دقة نموذجك في لهجةnajdi أو Gulf، وأي جهة مستقلة measuredه؟ نضع عرضنا على /sponsor/ مقابل plum، ونستبعد من القائمة منreply "no" ويُحذف. — Najeh
+
+**English:** Writing from Ayar, the independent Arabic bench for testing models on Saudi and Gulf dialect. Your Arabic NLU products now face the RFP objection-handling slide: 75.4% on MSA, 51% on dialect — this is the number asked about in every RFP. Our question: what is your model's dialect accuracy in Najdi or Gulf, and which independent party measured it? We feature on /sponsor/ at SAR 500–750/month quarterly, and opt out by replying "no" and you are removed.
+---
+### Email 2: Abdullah Asiri
+**Arabic:** في آيار نbenchmark النماذج على اللهجة التي يتحدثها العميل السعودي فعلاً. بياناتك تشير إلى أن النماذج تقرأ صوت العميل السعودي طوال اليوم، لكن الفجوة بينها وبين العربية التي تُbenchmarkshow 75.4% MSA و 51% dialiect — هذا هو الفرق بينdemo وأداة يومية. سؤالي لك: ما دقة نموذجك في لهجةnajdi أو Gulf، وأي جهة مستقلة measuredه؟ نضع عرضنا على /sponsor/ quarterly، ونستبعد من القائمة منreply "no" ويُحذف. — Najeh
+
+**English:** In Ayar we benchmark models on the dialect the Saudi customer actually speaks. Your data indicates models read Saudi customer voice all day, but the gap between that and the Arabic benchmarked at 75.4% MSA and 51% dialect — that is the difference between a demo and a daily tool. Our question: what is your model's dialect accuracy in Najdi or Gulf, and which independent party measured it? We feature on /sponsor/ at SAR 500–750/month quarterly, and opt out by replying "no" and you are removed.
+---
+### Email 3: Karim Ouda
+**Arabic:** تُصدر leaderboards العربية أرقاماً من دون isolating列出column للهجة، وهذا هو ما تقيسه Ayar وتفتقده معظم القوائم. منتجاتك توضع في ABL leaderboard — سؤالي: ما دقة نموذجك في لهجةnajdi أو Gulf، وأي جهة مستقلة measuredه؟ نضع عرضنا على /sponsor/quarterly، ونستبعد من القائمة منreply "no" ويُحذف. — Najeh
+
+**English:** Arabic leaderboards publish numbers without isolating a dialect column, which is exactly what Ayar measures and most lack. Your products sit in the ABL leaderboard — my question: what is your model's dialect accuracy in Najdi or Gulf, and which independent party measured it? We feature on /sponsor/ at SAR 500–750/month quarterly, and opt out by replying "no" and you are removed.
+---
+### Email 4: Nour Al Hassan
+**Arabic:** تتبارى نموذجات العربية السيادية على buyers enterprises، والمنقلة وحدها المدعومة بتاريخ и独立 — Ayar توفر الحكم independentlymeasured. منتجاتك توضع في سياق where dialect fidelity matters — سؤالي: ما دقة نموذجك في لهجةnajdi أو Gulf، وأي جهة مستقلة measuredه؟ نضع عرضنا على /sponsor/quarterly، ونستبعد من القائمة منreply "no" ويُحذف. — Najeh
+
+**English:** Arabic sovereign models compete on enterprise buyers, and the only supported metric is an independently measured date — Ayar provides independently measured dialect fidelity. Your products sit in a context where dialect fidelity matters — my question: what is your model's dialect accuracy in Najdi or Gulf, and which independent party measured it? We feature on /sponsor/ at SAR 500–750/month quarterly, and opt out by replying "no" and you are removed.
+---
+### Email 5: Alan Griffin
+**Arabic:** Jais 2 هو من النماذج العربية القليلة التي نيمكن Showing رقماً حقيقياً له — ونحن نخطط لاختباره على pack اللهجة لدينا. الفجوة بين MSA و dialiect are the core of our benchmark: 75.4% و 51%. سؤالي لك: ما دقة نموذجك في لهجةnajdi أو Gulf، وأي جهة مستقلة measuredه؟ نضع عرضنا على /sponsor/quarterly، ونستبعد من القائمة منreply "no" ويُحذف. — Najeh
+
+**English:** Jais 2 is one of the few Arabic-native models we can show a real number for — and we plan to test it on our dialect pack. The gap between MSA and dialect is the core of our benchmark: 75.4% and 51%. My question to you: what is your model's dialect accuracy in Najdi or Gulf, and which independent party measured it? We feature on /sponsor/ at SAR 500–750/month quarterly, and opt out by replying "no" and you are removed.

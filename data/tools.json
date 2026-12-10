@@ -901,6 +901,15 @@
           "date": "2026-12-02",
           "claim_ar": "أوزان متداولة علناً",
           "value_ar": "inception42/Jais-3-7B، بترخيص apache-2.0، أُنشئ 2026-09-29"
+        },
+        {
+          "claim": "Jais-3-7B achieves 83.57% on Dialectal Arabic MMLU benchmark",
+          "claim_ar": "جحايس-3-7B يحقق 83.57% فيDialectal Arabic MMLU",
+          "value": "83.57%",
+          "value_ar": "83.57%",
+          "source": "Jais 3: Introducing Arabic-centric Agentic AI, arXiv 2611.10224",
+          "source_url": "https://arxiv.org/abs/2611.10224",
+          "date": "2026-11"
         }
       ],
       "scan": "hf",
