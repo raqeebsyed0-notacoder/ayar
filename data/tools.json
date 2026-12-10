@@ -2172,7 +2172,7 @@
       "licence": "Apache 2.0",
       "access": "Open weights on Hugging Face; self-host",
       "price_sar": "Free weights (Apache 2.0); you pay for GPU",
-      "status": "queued",
+      "status": "sourced",
       "tested_on": null,
       "confidence": "none",
       "summary": "A 4B Arabic model from SAAI built on Qwen3.5, tuned with emphasis on Saudi dialect and local institutional context. Trained on open data plus proprietary Saudi books, literary works and journalism contributed by partners. The card reports its own benchmark table against Qwen3.5 4B, Fanar 1 9B, Fanar 2 27B and ALLaM 7B, including Absher Saudi dialect word and phrase scores.",
@@ -2194,6 +2194,15 @@
           "date": "2026-12-09",
           "claim_ar": "الترخيص والحجم والنموذج الأساسي",
           "value_ar": "Apache 2.0؛ 4 مليارات معامل؛ مبني على Qwen3.5؛ أُنشئت البطاقة في 26 أغسطس 2026"
+        },
+        {
+          "claim": "AraMath benchmark",
+          "value": "71.74",
+          "source_url": "https://huggingface.co/saai-sa/ASL-4B-v1",
+          "date": "2026-12-10",
+          "claim_ar": "معيار AraMath",
+          "value_ar": "٧١٫٧٤",
+          "source": "Hugging Face model card"
         }
       ],
       "scan": "hf",
