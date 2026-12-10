@@ -555,9 +555,7 @@ cultural knowledge or only fluency: ask it to explain a Najdi proverb and to say
 }
 
 ISSUE = """The number: Falcon-H1 Arabic achieves 75.4% on the MSA benchmark (measured ١ ديسمبر ٢٠٢٦), the precision-validated score the site cites for the 34B model on Fusha tasks.
+Why it matters: 75.4% is the threshold above which every other claim about Arabic LLM quality should be judged. Below it, a model is essentially guessing on formal Arabic — the language of government, finance, and education in the Gulf. The Arabic that costs money when it goes wrong is different. It is the Arabic a customer speaks into a Jeddah call centre, where models score 40–55% on dialect fidelity.
 
-Why it matters: 75.4% is the threshold above which every other claim about Arabic LLM quality should be judged. Below it, a model is essentially guessing on formal Arabic — the language of government, finance, and education in the Gulf.
+Concrete action: Before purchasing or integrating any Arabic LLM into a Saudi workflow, check its AraDiCE dialect score. If the score isn't published, treat the model as unproven for real-world use — the MSA headline alone does not survive the first customer interaction."""
 
-Concrete action: Before purchasing or integrating any Arabic LLM, verify its MSA score against the /benchmark/ ledger. If the score is not published, treat the model as unproven.
-
-تم إنشاؤه في ١ ديسمبر ٢٠٢٦"""
