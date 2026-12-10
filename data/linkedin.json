@@ -290,6 +290,46 @@
       "via": "search",
       "post_head": "Feed post Yousef Baitalmal • 3rd+ ML Systems & Research Engineer | Training Bilingual LLMs from Scratch | PyTorch, GPU E",
       "result": "COMMENTED"
+    },
+    {
+      "at": "2026-12-10T06:03:00+00:00",
+      "query": "Arabic AI dialect",
+      "index": 3,
+      "author": "Vinit Mehta",
+      "text": "Where does the review step sit in your flow: before the answer reaches the customer, or after?",
+      "via": "search",
+      "post_head": "Feed post Vinit Mehta • 3rd+ Head of Business Development, Middle East @ Agora (NASDAQ: API) | Enterprise AI & Agentic A",
+      "result": "COMMENTED"
+    },
+    {
+      "at": "2026-12-10T07:02:58+00:00",
+      "query": "Arabic AI dialect",
+      "index": 1,
+      "author": "Yousef Baitalmal",
+      "text": "Did you measure this on Arabic as it is spoken, or on written text first?",
+      "via": "search",
+      "post_head": "Feed post Yousef Baitalmal • 3rd+ ML Systems & Research Engineer | Training Bilingual LLMs from Scratch | PyTorch, GPU E",
+      "result": "COMMENTED"
+    },
+    {
+      "at": "2026-12-10T08:03:08+00:00",
+      "query": "Arabic speech model",
+      "index": 2,
+      "author": "🧪 Anton Yakutovich",
+      "text": "When the model drafts the reply in dialect, who checks it before it is sent?",
+      "via": "search",
+      "post_head": "Feed post 🧪 Anton Yakutovich • 3rd+ QA Engineering Manager · Building Agentic Workflows 22h • Follow Many of my colleagu",
+      "result": "COMMENTED"
+    },
+    {
+      "at": "2026-12-10T10:03:12+00:00",
+      "query": "Arabic AI dialect",
+      "index": 5,
+      "author": "Somaya Youssef",
+      "text": "Which register was the input: spoken Gulf Arabic, or edited text?",
+      "via": "search",
+      "post_head": "Feed post Somaya Youssef • 3rd+ Certified Translator & Voice Over Artist | Arabic · English · Turkish · Farsi | Trusted ",
+      "result": "COMMENTED"
     }
   ],
   "connections": [

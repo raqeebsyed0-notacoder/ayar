@@ -749,7 +749,7 @@
       "access": "Web chat",
       "price_sar": "Free",
       "status": "queued",
-      "tested_on": null,
+      "tested_on": "2025-08",
       "confidence": "none",
       "summary": "The consumer face of Saudi sovereign AI, running ALLaM's larger closed checkpoints. This is the tool a Saudi government office or school is most likely to be handed, so its dialect behaviour deserves a proper score rather than a vibe.",
       "verdict": "Queued: first on our list because it is the tool most likely to be adopted by Saudi institutions by default.",
@@ -770,6 +770,15 @@
           "date": "2025-08",
           "claim_ar": "استضافة ALLaM 34B",
           "value_ar": "خدمة محادثة ويب مغلقة"
+        },
+        {
+          "claim": "Dialect fidelity and category performance",
+          "value": "Dialect category mean 4.21/5 (95% CI: [4.09, 4.34]); Najdi/Hijazi/Egyptian ~3.8/5, Moroccan 3.3/5, Levantine 2.73/5",
+          "source": "UI-level evaluation of ALLaM 34B via HUMAIN Chat",
+          "source_url": "https://arxiv.org/html/2508.17378",
+          "date": "2025-08",
+          "claim_ar": "الكفاءة اللهفية وفئة اللهجة",
+          "value_ar": "متوسط فئة اللهجة 4.21/5 (موثوق 95%: [4.09, 4.34]); النجدي/الحجازي/المصري ~3.8/5، المغربي 3.3/5، اليوناني 2.73/5"
         }
       ],
       "tags": [

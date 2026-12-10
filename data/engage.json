@@ -11,23 +11,25 @@
   },
   "li:Arabic AI dialect:1": {
    "platform": "li",
-   "at": "2026-12-08T21:00:27+00:00",
-   "day": "2026-12-09",
-   "text": "The number only means something with the test behind it. Which set was it, and was dialect in the same score or a separate one?",
+   "at": "2026-12-10T07:00:40+00:00",
+   "day": "2026-12-10",
+   "text": "Did you measure this on Arabic as it is spoken, or on written text first?",
    "ok": true,
    "query": "Arabic AI dialect",
    "index": 1,
-   "match": "Arabic",
-   "post_key": "li:Mona Gajwani • 3rd+ Project Head || AI/ML Engineer 1w • Follow URGENT DATA REQUI"
+   "match": "Yousef Baitalmal",
+   "post_key": "li:Yousef Baitalmal • 3rd+ ML Systems & Research Engineer | Training Bilingual LLMs"
   },
   "li:Arabic AI dialect:2": {
    "platform": "li",
-   "at": "2026-12-08T05:00:02+00:00",
-   "day": "2026-12-08",
-   "text": "Which dialect did you test in, and did the model get the same result in writing and in speech?",
-   "ok": true,
+   "at": "2026-12-10T11:00:39+00:00",
+   "day": "2026-12-10",
+   "text": "Spoken and written Arabic behave like two different tasks here. Was both measured?",
+   "ok": false,
    "query": "Arabic AI dialect",
-   "index": 2
+   "index": 2,
+   "match": "Startup Researcher Visit website",
+   "post_key": "li:Startup Researcher Visit website 1d • Follow Inception42, G42's agentic AI compa"
   },
   "li:Arabic LLM benchmark:0": {
    "platform": "li",
@@ -60,12 +62,14 @@
   },
   "li:Arabic speech model:2": {
    "platform": "li",
-   "at": "2026-12-08T12:51:21+00:00",
-   "day": "2026-12-08",
-   "text": "Which dialect did you test in, and did the model get the same result in writing and in speech?",
+   "at": "2026-12-10T08:00:46+00:00",
+   "day": "2026-12-10",
+   "text": "When the model drafts the reply in dialect, who checks it before it is sent?",
    "ok": true,
    "query": "Arabic speech model",
-   "index": 2
+   "index": 2,
+   "match": "🧪 Anton Yakutovich",
+   "post_key": "li:🧪 Anton Yakutovich • 3rd+ QA Engineering Manager · Building Agentic Workflows 22"
   },
   "li:Arabic LLM benchmark:5": {
    "platform": "li",
@@ -116,8 +120,8 @@
   },
   "https://x.com/vsachar/status/2129960357414527034": {
    "platform": "x",
-   "at": "2026-12-08T21:00:27+00:00",
-   "day": "2026-12-09",
+   "at": "2026-12-10T06:00:38+00:00",
+   "day": "2026-12-10",
    "text": "Is that score for spoken Gulf Arabic, or for written text? The two pull apart quickly.",
    "ok": true
   },
@@ -141,27 +145,27 @@
   },
   "li:Arabic AI dialect:3": {
    "platform": "li",
-   "at": "2026-12-08T15:13:59+00:00",
-   "day": "2026-12-08",
-   "text": "Which dialect did you test in, and did the model get the same result in writing and in speech?",
+   "at": "2026-12-10T06:00:38+00:00",
+   "day": "2026-12-10",
+   "text": "Where does the review step sit in your flow: before the answer reaches the customer, or after?",
    "ok": true,
    "query": "Arabic AI dialect",
    "index": 3,
-   "match": "Arabic",
-   "post_key": "li:Yasser Shokry • 3rd+ Egyptian Arabic Voice Actor | AI Training & Data Annotation"
+   "match": "Vinit Mehta",
+   "post_key": "li:Vinit Mehta • 3rd+ Head of Business Development, Middle East @ Agora (NASDAQ: AP"
   },
   "https://x.com/voiceaispace/status/2129852140080210419": {
    "platform": "x",
-   "at": "2026-12-08T22:00:27+00:00",
-   "day": "2026-12-09",
-   "text": "What was in the test set, and did it include dialect or only formal Arabic?",
+   "at": "2026-12-10T07:00:40+00:00",
+   "day": "2026-12-10",
+   "text": "How did it hold up when the same sentence was said in Najdi instead of MSA?",
    "ok": true
   },
   "https://x.com/mohshaheen/status/2129138709937246545": {
    "platform": "x",
-   "at": "2026-12-08T22:00:27+00:00",
-   "day": "2026-12-09",
-   "text": "Was that a closed set you published, or one we would have to take on trust?",
+   "at": "2026-12-10T08:00:46+00:00",
+   "day": "2026-12-10",
+   "text": "What was in the test set, and did it include dialect or only formal Arabic?",
    "ok": true
   },
   "li:Arabic LLM benchmark:4": {
@@ -177,16 +181,16 @@
   },
   "https://x.com/Sifalm0x/status/2128761229888164024": {
    "platform": "x",
-   "at": "2026-12-08T23:00:27+00:00",
-   "day": "2026-12-09",
-   "text": "Does the prompt carry a dialect example, or only an instruction to sound natural?",
+   "at": "2026-12-10T10:00:39+00:00",
+   "day": "2026-12-10",
+   "text": "Was that a closed set you published, or one we would have to take on trust?",
    "ok": true
   },
   "https://x.com/withdavidai/status/2122780827939639429": {
    "platform": "x",
-   "at": "2026-12-08T23:00:27+00:00",
-   "day": "2026-12-09",
-   "text": "Did you measure this on Arabic as it is spoken, or on written text first?",
+   "at": "2026-12-10T11:00:39+00:00",
+   "day": "2026-12-10",
+   "text": "Does the prompt carry a dialect example, or only an instruction to sound natural?",
    "ok": true
   },
   "https://x.com/LOGODES2/status/2122438284638847279": {
@@ -224,6 +228,17 @@
    "index": 3,
    "match": "Arabic",
    "post_key": "li:Ben Sapirstein • 3rd+ Founder, Alef Alif | MSc MLDS 7h • Follow Cohere Transcrib"
+  },
+  "li:Arabic AI dialect:5": {
+   "platform": "li",
+   "at": "2026-12-10T10:00:39+00:00",
+   "day": "2026-12-10",
+   "text": "Which register was the input: spoken Gulf Arabic, or edited text?",
+   "ok": true,
+   "query": "Arabic AI dialect",
+   "index": 5,
+   "match": "Somaya Youssef",
+   "post_key": "li:Somaya Youssef • 3rd+ Certified Translator & Voice Over Artist | Arabic · Englis"
   }
  },
  "replies": {

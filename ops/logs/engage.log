@@ -637,3 +637,64 @@ Call log:
 2026-12-10T05:06:38+00:00 FOLLOWED follow-up li:Arabic AI dialect:1 ok=True
 2026-12-10T05:24:49+00:00 bot screen down — restarting Chrome and retrying the read once
 2026-12-10T05:25:09+00:00 candidates x=2 li_cards=2 budgets x=0 li=0 replies=0 search_hits={'x': 19, 'li': 17}
+2026-12-10T06:01:26+00:00 candidates x=3 li_cards=3 budgets x=1 li=1 replies=2 search_hits={'x': 19, 'li': 17}
+2026-12-10T06:01:54+00:00 COMMENTED x https://x.com/vsachar/status/2129960357414527034
+2026-12-10T06:03:00+00:00 COMMENTED li [3] Arabic AI dialect ok=True
+2026-12-10T06:03:51+00:00 SKIP x reply https://x.com/vsachar/status/2130317983289659862 — already replied to @vsachar today
+2026-12-10T06:03:51+00:00 SKIP x reply https://x.com/airindia/status/2113663398873620562 — not an Arabic AI thread: Air India @airindia · Oct 23 Replying to @zombie_1810 Dear Mr. Syed, we've writt
+2026-12-10T06:03:51+00:00 SKIP x reply https://x.com/airindia/status/2113616473671479479 — not an Arabic AI thread: Air India @airindia · Oct 23 Replying to @zombie_1810 Dear Mr. Syed, we have rev
+2026-12-10T06:03:51+00:00 SKIP x reply https://x.com/airindia/status/2113601018214891635 — not an Arabic AI thread: Air India @airindia · Oct 23 Replying to @zombie_1810 Dear Mr. Syed, we hear you
+2026-12-10T07:01:29+00:00 candidates x=3 li_cards=3 budgets x=1 li=1 replies=2 search_hits={'x': 19, 'li': 17}
+2026-12-10T07:01:53+00:00 COMMENTED x https://x.com/voiceaispace/status/2129852140080210419
+2026-12-10T07:02:58+00:00 COMMENTED li [1] Arabic AI dialect ok=True
+2026-12-10T07:03:49+00:00 SKIP x reply https://x.com/vsachar/status/2130317983289659862 — already replied to @vsachar today
+2026-12-10T07:03:49+00:00 SKIP x reply https://x.com/airindia/status/2113663398873620562 — not an Arabic AI thread: Air India @airindia · Oct 23 Replying to @zombie_1810 Dear Mr. Syed, we've writt
+2026-12-10T07:03:49+00:00 SKIP x reply https://x.com/airindia/status/2113616473671479479 — not an Arabic AI thread: Air India @airindia · Oct 23 Replying to @zombie_1810 Dear Mr. Syed, we have rev
+2026-12-10T07:03:49+00:00 SKIP x reply https://x.com/airindia/status/2113601018214891635 — not an Arabic AI thread: Air India @airindia · Oct 23 Replying to @zombie_1810 Dear Mr. Syed, we hear you
+2026-12-10T08:01:34+00:00 candidates x=3 li_cards=3 budgets x=1 li=1 replies=2 search_hits={'x': 17, 'li': 17}
+2026-12-10T08:02:03+00:00 COMMENTED x https://x.com/mohshaheen/status/2129138709937246545
+2026-12-10T08:03:09+00:00 COMMENTED li [2] Arabic speech model ok=True
+2026-12-10T08:03:59+00:00 SKIP x reply https://x.com/vsachar/status/2130317983289659862 — already replied to @vsachar today
+2026-12-10T08:03:59+00:00 SKIP x reply https://x.com/airindia/status/2113663398873620562 — not an Arabic AI thread: Air India @airindia · Oct 23 Replying to @zombie_1810 Dear Mr. Syed, we've writt
+2026-12-10T08:03:59+00:00 SKIP x reply https://x.com/airindia/status/2113616473671479479 — not an Arabic AI thread: Air India @airindia · Oct 23 Replying to @zombie_1810 Dear Mr. Syed, we have rev
+2026-12-10T08:03:59+00:00 SKIP x reply https://x.com/airindia/status/2113601018214891635 — not an Arabic AI thread: Air India @airindia · Oct 23 Replying to @zombie_1810 Dear Mr. Syed, we hear you
+2026-12-10T09:01:27+00:00 candidates x=2 li_cards=2 budgets x=0 li=0 replies=2 search_hits={'x': 16, 'li': 17}
+2026-12-10T09:01:32+00:00 SKIP x reply https://x.com/vsachar/status/2130317983289659862 — already replied to @vsachar today
+2026-12-10T09:01:32+00:00 SKIP x reply https://x.com/airindia/status/2113663398873620562 — not an Arabic AI thread: Air India @airindia · Oct 23 Replying to @zombie_1810 Dear Mr. Syed, we've writt
+2026-12-10T09:01:32+00:00 SKIP x reply https://x.com/airindia/status/2113616473671479479 — not an Arabic AI thread: Air India @airindia · Oct 23 Replying to @zombie_1810 Dear Mr. Syed, we have rev
+2026-12-10T09:01:32+00:00 SKIP x reply https://x.com/airindia/status/2113601018214891635 — not an Arabic AI thread: Air India @airindia · Oct 23 Replying to @zombie_1810 Dear Mr. Syed, we hear you
+2026-12-10T10:01:27+00:00 candidates x=3 li_cards=3 budgets x=1 li=1 replies=2 search_hits={'x': 16, 'li': 17}
+2026-12-10T10:02:08+00:00 COMMENTED x https://x.com/Sifalm0x/status/2128761229888164024
+2026-12-10T10:03:13+00:00 COMMENTED li [5] Arabic AI dialect ok=True
+2026-12-10T10:04:03+00:00 SKIP x reply https://x.com/vsachar/status/2130317983289659862 — already replied to @vsachar today
+2026-12-10T10:04:03+00:00 SKIP x reply https://x.com/airindia/status/2113663398873620562 — not an Arabic AI thread: Air India @airindia · Oct 23 Replying to @zombie_1810 Dear Mr. Syed, we've writt
+2026-12-10T10:04:03+00:00 SKIP x reply https://x.com/airindia/status/2113616473671479479 — not an Arabic AI thread: Air India @airindia · Oct 23 Replying to @zombie_1810 Dear Mr. Syed, we have rev
+2026-12-10T10:04:03+00:00 SKIP x reply https://x.com/airindia/status/2113601018214891635 — not an Arabic AI thread: Air India @airindia · Oct 23 Replying to @zombie_1810 Dear Mr. Syed, we hear you
+2026-12-10T11:01:27+00:00 candidates x=3 li_cards=3 budgets x=1 li=1 replies=2 search_hits={'x': 16, 'li': 17}
+2026-12-10T11:01:49+00:00 COMMENTED x https://x.com/withdavidai/status/2122780827939639429
+2026-12-10T11:02:34+00:00 FAILED li [2] Arabic AI dialect ok=False :: SKIP — daily LinkedIn comment cap reached (6/6 in the Riyadh day); nothing submitted. A dry run is still allowed.
+2026-12-10T11:03:25+00:00 SKIP x reply https://x.com/vsachar/status/2130317983289659862 — already replied to @vsachar today
+2026-12-10T11:03:25+00:00 SKIP x reply https://x.com/airindia/status/2113663398873620562 — not an Arabic AI thread: Air India @airindia · Oct 23 Replying to @zombie_1810 Dear Mr. Syed, we've writt
+2026-12-10T11:03:25+00:00 SKIP x reply https://x.com/airindia/status/2113616473671479479 — not an Arabic AI thread: Air India @airindia · Oct 23 Replying to @zombie_1810 Dear Mr. Syed, we have rev
+2026-12-10T11:03:25+00:00 SKIP x reply https://x.com/airindia/status/2113601018214891635 — not an Arabic AI thread: Air India @airindia · Oct 23 Replying to @zombie_1810 Dear Mr. Syed, we hear you
+2026-12-10T12:01:29+00:00 candidates x=3 li_cards=3 budgets x=1 li=1 replies=2 search_hits={'x': 16, 'li': 17}
+2026-12-10T12:01:29+00:00 SKIP x https://x.com/_ArabicNLP/status/2115797190664663416 — every comment text already went out today
+2026-12-10T12:01:29+00:00 SKIP li [4] Arabic AI dialect — every comment text already went out today
+2026-12-10T12:01:35+00:00 SKIP x reply https://x.com/vsachar/status/2130317983289659862 — already replied to @vsachar today
+2026-12-10T12:01:35+00:00 SKIP x reply https://x.com/airindia/status/2113663398873620562 — not an Arabic AI thread: Air India @airindia · Oct 23 Replying to @zombie_1810 Dear Mr. Syed, we've writt
+2026-12-10T12:01:35+00:00 SKIP x reply https://x.com/airindia/status/2113616473671479479 — not an Arabic AI thread: Air India @airindia · Oct 23 Replying to @zombie_1810 Dear Mr. Syed, we have rev
+2026-12-10T12:01:35+00:00 SKIP x reply https://x.com/airindia/status/2113601018214891635 — not an Arabic AI thread: Air India @airindia · Oct 23 Replying to @zombie_1810 Dear Mr. Syed, we hear you
+2026-12-10T13:01:27+00:00 candidates x=3 li_cards=3 budgets x=1 li=1 replies=2 search_hits={'x': 16, 'li': 17}
+2026-12-10T13:01:27+00:00 SKIP x https://x.com/_ArabicNLP/status/2115797190664663416 — every comment text already went out today
+2026-12-10T13:01:27+00:00 SKIP li [4] Arabic AI dialect — every comment text already went out today
+2026-12-10T13:01:33+00:00 SKIP x reply https://x.com/vsachar/status/2130317983289659862 — already replied to @vsachar today
+2026-12-10T13:01:33+00:00 SKIP x reply https://x.com/airindia/status/2113663398873620562 — not an Arabic AI thread: Air India @airindia · Oct 23 Replying to @zombie_1810 Dear Mr. Syed, we've writt
+2026-12-10T13:01:33+00:00 SKIP x reply https://x.com/airindia/status/2113616473671479479 — not an Arabic AI thread: Air India @airindia · Oct 23 Replying to @zombie_1810 Dear Mr. Syed, we have rev
+2026-12-10T13:01:33+00:00 SKIP x reply https://x.com/airindia/status/2113601018214891635 — not an Arabic AI thread: Air India @airindia · Oct 23 Replying to @zombie_1810 Dear Mr. Syed, we hear you
+2026-12-10T14:01:16+00:00 candidates x=3 li_cards=3 budgets x=1 li=1 replies=2 search_hits={'x': 17, 'li': 17}
+2026-12-10T14:01:16+00:00 SKIP x https://x.com/_ArabicNLP/status/2115797190664663416 — every comment text already went out today
+2026-12-10T14:01:16+00:00 SKIP li [4] Arabic speech model — every comment text already went out today
+2026-12-10T14:01:21+00:00 SKIP x reply https://x.com/vsachar/status/2130317983289659862 — already replied to @vsachar today
+2026-12-10T14:01:21+00:00 SKIP x reply https://x.com/airindia/status/2113663398873620562 — not an Arabic AI thread: Air India @airindia · Oct 23 Replying to @zombie_1810 Dear Mr. Syed, we've writt
+2026-12-10T14:01:21+00:00 SKIP x reply https://x.com/airindia/status/2113616473671479479 — not an Arabic AI thread: Air India @airindia · Oct 23 Replying to @zombie_1810 Dear Mr. Syed, we have rev
+2026-12-10T14:01:21+00:00 SKIP x reply https://x.com/airindia/status/2113601018214891635 — not an Arabic AI thread: Air India @airindia · Oct 23 Replying to @zombie_1810 Dear Mr. Syed, we hear you

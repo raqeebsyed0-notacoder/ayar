@@ -518,6 +518,28 @@
       "author": "PlaneMiserable9632",
       "text": "تجربة موفقة، تسلم يدك. ملاحظتان قبل ما تعتمد الأداة على لعبة كاملة. الأولى: حدد اللهجة المستهدفة صراحة (فصحى، خليجي، مصري)، لأن المودل افتراضيًا يميل للفصحى وبتلاقي أسماء الشخصيات والمصطلحات تتغير بين المشهد والمشهد. الثانية: جرّب أول على عشرة نصوص حقيقية من اللعبة، واجهة وحوارات وأوصاف عناصر، وشوف هل المصطلح ثابت؟ وهل النص يخرج من حدود الزر؟ ترجمة الألعاب فيها مصطلحات كثيرة والأخطاء الصغيرة تلحقك. والأهم: راجع النصوص قبل النشر، الأداة وفّرت عليك الوقت مو المراجعة.",
       "posted_at": "2026-12-10T02:58:48Z"
+    },
+    {
+      "platform": "reddit",
+      "kind": "comment",
+      "entry_id": "biz-ai-en",
+      "thread": "https://www.reddit.com/r/LocalLLaMA/comments/1yh8lpq/uk_business_secretary_rejects_calls_for_new_law/",
+      "permalink": "https://www.reddit.com/r/LocalLLaMA/comments/1yh8lpq/comment/19twd8ie5m5s4/",
+      "id": "t1_19twd8ie5m5s4",
+      "author": "PlaneMiserable9632",
+      "text": "Before paying for any AI tool in a Gulf business, test it on 20 real customer messages from your own inbox. Three things to check: does it handle the local dialect, does it respect your policy constraints, and how much of each answer still needs a human edit. Tools that demo well often collapse on the third.",
+      "posted_at": "2026-12-10T06:06:15Z"
+    },
+    {
+      "platform": "reddit",
+      "kind": "comment",
+      "entry_id": "gulf-deploy-en",
+      "thread": "https://www.reddit.com/r/UAE/comments/1yhf6p9/uae_employers_to_renew_work_permits_by_speaking/",
+      "permalink": "https://www.reddit.com/r/UAE/comments/1yhf6p9/comment/19twtk3ft75tu/",
+      "id": "t1_19twtk3ft75tu",
+      "author": "PlaneMiserable9632",
+      "text": "Deploying Arabic AI in the Gulf, the model choice matters less than the evaluation set. Build a small set of real messages from your own customers — dialect, Arabizi, code-switching — and score candidates on that. Public Arabic leaderboards are dominated by MSA, so they rank models that will not necessarily work on your inbound queue.",
+      "posted_at": "2026-12-10T12:12:11Z"
     }
   ]
 }
