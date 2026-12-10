@@ -92,12 +92,20 @@ def main() -> int:
     guessed = [r for r in rows if address_quality(r.get("contact_email", ""), r["company"]) == "guessed"
                and not _verified(r)]
 
+    def _dispositioned(r) -> bool:
+        st = (r.get("status") or "").lower()
+        return st == "do-not-solicit" or st.startswith("rejected")
+
+    def _unverified(r) -> bool:
+        eq = (r.get("email_status") or "").strip().lower()
+        return eq in ("extrapolated", "guessed", "unverified", "invalid")
+
     followups = []
     for r in sent:
         m = str(r.get("send_status", ""))
         when = m.split("sent ")[-1][:10]
         d = days_since(when + "T00:00:00+00:00")
-        if d >= FOLLOW_UP_AFTER_DAYS:
+        if d >= FOLLOW_UP_AFTER_DAYS and not _dispositioned(r):
             followups.append((r["company"], r.get("contact_email"), d))
 
     cold_left = max(0, COLD_PER_DAY - len(cold_today))
@@ -146,7 +154,8 @@ def main() -> int:
         print(f"  {n}. follow up with {company} ({email}) — {d} days silent")
     if cold_left:
         unsent = [r for r in healthy if r.get("contact_email")
-                  and not (r.get("send_status") or "").startswith("sent")][:cold_left]
+                  and not (r.get("send_status") or "").startswith("sent")
+                  and not _dispositioned(r) and not _unverified(r)][:cold_left]
         for r in unsent:
             n += 1
             print(f"  {n}. email {r['company']} — {r['contact_email']} (today's one cold send is still open)")
@@ -157,7 +166,8 @@ def main() -> int:
     # the addressed-but-unsent queue exists even when today's slot is spent; saying
     # "nothing actionable" over a non-empty queue hid eight ready prospects
     queue = [r for r in healthy if r.get("contact_email")
-             and not (r.get("send_status") or "").startswith("sent")]
+             and not (r.get("send_status") or "").startswith("sent")
+             and not _dispositioned(r) and not _unverified(r)]
     if queue:
         names = ", ".join(f"{r['company']} <{r['contact_email']}>" for r in queue[:3])
         print(f"  · {len(queue)} addressed and unsent — tomorrow's send takes the first: {names}")

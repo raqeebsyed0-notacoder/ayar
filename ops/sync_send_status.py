@@ -61,9 +61,20 @@ def main() -> int:
         em = (r.get("contact_email") or "").strip().lower()
         if em not in sends:
             continue
-        if (r.get("send_status") or "").strip().lower().startswith("sent"):
-            continue
+        cur = (r.get("send_status") or "").strip()
         s = sends[em]
+        if cur.lower().startswith("sent"):
+            # a follow-up to an already-contacted company: append, never rewrite the first date
+            if f"follow-up sent {s['when']}" in cur:
+                continue
+            first_date = cur.split("sent ")[-1][:10] if "sent " in cur else ""
+            if s["when"] > first_date:
+                r["send_status"] = cur + (f" · follow-up sent {s['when']} via proton · id {s['id']} · sender {SENDER}")
+                if (r.get("status") or "").strip().lower() in PRE_CONTACT:
+                    r["status"] = "contacted"
+                changed += 1
+                print(f"  {r['company']:<22} <- follow-up {s['when']} ({em})")
+            continue
         new_status = f"sent {s['when']} via proton · id {s['id']} · sender {SENDER}"
         print(f"  {r['company']:<22} <- {s['when']} ({em})")
         r["send_status"] = new_status

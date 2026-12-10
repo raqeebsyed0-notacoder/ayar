@@ -160,6 +160,14 @@ OBS = {
                     "You sell in the Gulf, where buyers ask for independent evidence on Arabic quality."),
     "Digital Energy AI": ("تبيعون الذكاء الاصطناعي لقطاع الطاقة الخليجي، حيث العربية التشغيلية مليئة باللهجة.",
                           "You sell AI into Gulf energy, where operational Arabic is dialect-heavy."),
+    "neuwork": ("تعملون في استراتيجية الذكاء الاصطناعي والشراكات والنمو في الخليج.",
+                "You work on AI strategy, partnerships and growth in the Gulf."),
+    "Pebbly Beach AI": ("تقودون العلامة وتجربة الاستخدام في شركة ذكاء اصطناعي.",
+                        "You lead brand and user experience at an AI company."),
+    "HUMAIN": ("ALLaM 7B عندكم هو الوزن المفتوح الذي يمكن للمشتري استضافته ذاتيًا.",
+               "Your ALLaM 7B is the open checkpoint buyers can self-host."),
+    "Mozn": ("تبيعون فهم اللغة العربية للبنوك.",
+             "You sell Arabic NLU into banks."),
 }
 
 SUBJECT = "{company}: a question on Najdi accuracy"
@@ -232,6 +240,11 @@ def candidates(rows):
             continue
         st = (r.get("status") or "").lower()
         if st == "do-not-solicit" or st.startswith("rejected"):
+            continue
+        eq = (r.get("email_status") or "").strip().lower()
+        if eq in ("extrapolated", "guessed", "unverified", "invalid"):
+            print(f"  skip {r['company']}: address unverified (email_status={eq}); "
+                  f"never queue a guessed personal address")
             continue
         if em.lower() in addrs:
             continue
