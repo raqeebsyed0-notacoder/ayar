@@ -73,28 +73,48 @@ def plain(text: str, limit: int = 900) -> str:
     return t[:limit]
 
 
-def _log(task: str, state: str, laya_answer: str, source: str = "") -> None:
-    """Record the call. The truth arrives later, from an outcome — never guessed here."""
+def _log(task: str, state: str, laya_answer: str, source: str = "",
+         direction: str = "", meta: dict | None = None, sync: bool = False) -> None:
+    """Record the call. The truth arrives later, from an outcome — never guessed here.
+
+    `direction` and `meta` are captured by the caller from the transport (folder, headers)
+    at write time. They are never inferred from the text later. `sync` waits for the row to
+    land, for a caller that reports straight after (the mailbox ingest does).
+    """
     try:
         import subprocess, sys
-        subprocess.Popen([sys.executable, str(pathlib.Path(__file__).with_name("laya_feedback.py")),
-                          "log", "--task", task, "--state", state[:600],
-                          "--laya", str(laya_answer), "--source", source or "laya.py"],
-                         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        argv = [sys.executable, str(pathlib.Path(__file__).with_name("laya_feedback.py")),
+                "log", "--task", task, "--state", state[:600],
+                "--laya", str(laya_answer), "--source", source or "laya.py"]
+        if direction:
+            argv += ["--direction", direction]
+        for key in ("folder", "message_id", "thread_id", "from_addr", "subject"):
+            value = (meta or {}).get(key)
+            if value:
+                argv += ["--" + key.replace("_", "-"), str(value)[:200]]
+        if (meta or {}).get("uid"):
+            argv += ["--uid", str(meta["uid"])]
+        if sync:
+            subprocess.run(argv, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=60)
+        else:
+            subprocess.Popen(argv, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     except Exception:
         pass
 
 
-def classify_reply(text: str) -> dict:
+def classify_reply(text: str, direction: str = "", meta: dict | None = None,
+                   sync: bool = False) -> dict:
+    """Classify the reply and record the call with its direction and message identifiers."""
     state = plain(text)
     r = ask(state, {"intent": {"type": "choice",
                               "instructions": "What is the intent of this reply from a prospect?",
                               "criteria": REPLY_INTENTS}})
     a = (r.get("answers") or {}).get("intent", {})
     res = {"intent": a.get("choice"), "confidence": a.get("answer_confidence"),
-           "probabilities": a.get("probabilities"), "model": r.get("model")}
+           "probabilities": a.get("probabilities"), "model": r.get("model"),
+           "direction": direction or None}
     if res["intent"]:
-        _log("reply_intent", state, res["intent"])
+        _log("reply_intent", state, res["intent"], direction=direction, meta=meta, sync=sync)
     return res
 
 
@@ -108,6 +128,13 @@ def main() -> int:
     ap.add_argument("--min", type=float, default=0.0)
     ap.add_argument("--max", type=float, default=1.0)
     ap.add_argument("--json", action="store_true")
+    # Direction and identity are supplied by the caller that read the message, never guessed here.
+    ap.add_argument("--direction", default="", choices=["", "inbound", "outbound", "machine"])
+    ap.add_argument("--folder", default="")
+    ap.add_argument("--message-id", dest="message_id", default="")
+    ap.add_argument("--thread-id", dest="thread_id", default="")
+    ap.add_argument("--from-addr", dest="from_addr", default="")
+    ap.add_argument("--uid", default="")
     a = ap.parse_args()
     state = a.state_opt or a.state
 
@@ -118,7 +145,9 @@ def main() -> int:
         return 0 if h.get("status") == "ok" else 1
 
     if a.cmd == "reply":
-        r = classify_reply(state)
+        meta = {"folder": a.folder, "message_id": a.message_id, "thread_id": a.thread_id,
+                "from_addr": a.from_addr, "uid": a.uid}
+        r = classify_reply(state, direction=a.direction, meta=meta)
         print(json.dumps(r, indent=2) if a.json else
               f"{r['intent']}  ({r['confidence']:.2f})" if r.get("intent") else json.dumps(r))
         return 0

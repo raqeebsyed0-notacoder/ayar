@@ -28,9 +28,14 @@ for c in cur:
         continue
     p = subprocess.run([sys.executable, str(fb), "log", "--task", "reply_intent", "--state", text,
                         "--laya", pred, "--answer", truth, "--decided-by", "curated",
+                        "--direction", "inbound",
                         "--source", "laya_label_curated.py"], capture_output=True, text=True, timeout=120)
     line = (p.stdout + p.stderr).strip().splitlines()[:1]
-    print(f"laya={pred:<18} truth={truth:<18} conf={conf if conf is None else round(conf,2)} | {line[0] if line else 'no output'}")
+    print(
+        f"laya={pred:<18} truth={truth:<18} conf={conf if conf is None else round(conf, 2)} | "
+        f"{line[0] if line else 'no output'}"
+    )
+
     if pred == truth:
         ok += 1
     else:

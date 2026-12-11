@@ -23,6 +23,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import footer  # Ayar footer
+import mail_direction  # inbound / outbound / machine, decided from transport + headers
 
 PROTON_HOST, PROTON_PORT = "127.0.0.1", 1025
 PROTON_IMAP = 1143
@@ -141,55 +142,135 @@ def send_mail(to: list[str], subject: str, body: str, cc: list[str] | None = Non
         return False, {"provider": "proton", "from": FROM, "error": str(e)[:200]}
 
 
-def inbox(limit: int) -> None:
-    """List the newest messages in the mailbox over Bridge IMAP."""
+def _log_direction_row(state: str, direction: str, meta: dict, source: str = "mail.py") -> None:
+    """Append a ledger row that carries the direction but no model prediction.
+
+    Used for outbound sends and machine mail: there is no prospect reply intent to predict, so
+    asking Laya would be noise. The row still records the direction and the message identity.
+    """
+    import subprocess
+    argv = [sys.executable, str(Path(__file__).resolve().parent / "laya_feedback.py"), "log",
+            "--task", "reply_intent", "--laya", "", "--source", source,
+            "--state", (state or "(no body)")[:600], "--direction", direction]
+    for key in ("folder", "message_id", "thread_id", "from_addr", "subject", "uid"):
+        if meta.get(key):
+            argv += ["--" + key.replace("_", "-"), str(meta[key])[:200]]
+    subprocess.run(argv, check=False, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=60)
+
+
+def record_message(folder: str, uid, msg: email.message.Message, *, sync: bool = True,
+                   dry_run: bool = False) -> dict:
+    """Decide a message's direction from the transport, then record the decision row with it.
+
+    This is the only place the ledger gets a direction, so an outbound send, a bounce and a
+    prospect reply can never again be the same shape in the training data.
+    """
+    import laya as _laya
+
+    verdict = mail_direction.classify(folder, msg, FROM)
+    meta = mail_direction.metadata(msg, folder, str(uid or ""))
+    body = mail_direction.body_text(msg)
+    text = " ".join(_laya.plain(body, 900).split())[:900] if body else ""
+    result = {
+        "folder": folder,
+        "uid": str(uid or ""),
+        "direction": verdict["direction"],
+        "rule": verdict["rule"],
+        "signals": verdict["signals"],
+        "from": meta.get("from_addr", ""),
+        "message_id": meta.get("message_id", ""),
+        "chars": len(text),
+        "logged": False,
+    }
+    if dry_run:
+        return result
+
+    if text and verdict["direction"] == "inbound":
+        # Only a person writing to us has a reply intent to predict.
+        _laya.classify_reply(text, direction=verdict["direction"], meta=meta, sync=sync)
+    else:
+        _log_direction_row(text or meta.get("subject", ""), verdict["direction"], meta)
+    result["logged"] = True
+    return result
+
+
+def _open_mailbox(folder: str):
+    """Log in over Bridge IMAP and select a folder read-only."""
+    login, pw = proton_credentials()
+    m = imaplib.IMAP4("127.0.0.1", PROTON_IMAP)
+    m.login(login, pw)
+    typ, data = m.select(folder, readonly=True)
+    if typ != "OK":
+        m.logout()
+        raise RuntimeError(f"cannot select {folder}: {typ} {data}")
+    return m, login
+
+
+def ingest(folder: str, limit: int, dry_run: bool, as_json: bool, uids: list[str] | None = None) -> int:
+    """Record real messages from a real folder, each with its direction.
+
+    This is the writer the training data comes from: read the message, decide the direction
+    from the folder and the headers, let Laya hint at intent, append one ledger row.
+    `--uid` records named messages; without it the newest `--limit` are read.
+    """
     try:
-        login, pw = proton_credentials()
-        m = imaplib.IMAP4("127.0.0.1", PROTON_IMAP)
+        m, login = _open_mailbox(folder)
+    except Exception as e:
+        sys.exit(f"ingest unavailable: Bridge IMAP unreachable ({e})")
+    counts: dict[str, int] = {}
+    rows: list[dict] = []
+    try:
+        if uids:
+            ids = [u.encode() for u in uids]
+        else:
+            typ, data = m.search(None, "ALL")
+            ids = data[0].split()[-limit:]
+        for i in ids:
+            typ, body = m.fetch(i, "(BODY.PEEK[])")
+            msg = email.message_from_bytes(body[0][1])
+            res = record_message(folder, i.decode(), msg, sync=True, dry_run=dry_run)
+            counts[res["direction"]] = counts.get(res["direction"], 0) + 1
+            rows.append(res)
+            if not as_json:
+                print(f"{res['direction']:<9}{res['rule']:<28}"
+                      f"{(res['from'] or '')[:34]:<36}{(res['message_id'] or '')[:40]}")
+        print(f"\n{folder}: {len(ids)} message(s) -> "
+              + ", ".join(f"{k}={v}" for k, v in sorted(counts.items()))
+              + (" [DRY RUN, nothing written]" if dry_run else ""))
+        if as_json:
+            print(json.dumps({"folder": folder, "limit": limit, "dry_run": dry_run,
+                              "counts": counts, "rows": rows}, indent=2, ensure_ascii=False))
+    finally:
+        try:
+            m.logout()
+        except Exception:
+            pass
+    return 0
+
+
+def inbox(limit: int) -> None:
+    """List the newest messages in the mailbox over Bridge IMAP, recording each with its direction."""
+    try:
+        m, login = _open_mailbox("INBOX")
     except Exception as e:
         sys.exit(f"inbox unavailable: Bridge IMAP unreachable ({e})")
     try:
-        m.login(login, pw)
-        m.select("INBOX")
         typ, data = m.search(None, "ALL")
         ids = data[0].split()[-limit:]
         print(f"status 200 · {len(ids)} messages · proton {login}")
         for i in reversed(ids):
-            typ, msg_data = m.fetch(i, "(RFC822.HEADER)")
+            typ, msg_data = m.fetch(i, "(BODY.PEEK[HEADER])")
             head = email.message_from_bytes(msg_data[0][1])
             subj = (head.get("Subject") or "").replace("\n", " ")[:70]
             print(f"- {head.get('Date','')[:31]} | {head.get('From','')[:38]} | {subj}")
-            # Laya reads the body and hints at intent; a hint, never a verdict (measured 0.62)
+            # Laya reads the body and hints at intent; a hint, never a verdict (measured 0.62).
+            # Direction is decided from the folder and the headers, never from the body.
             try:
-                typ, body = m.fetch(i, "(RFC822)")
+                typ, body = m.fetch(i, "(BODY.PEEK[])")
                 msg = email.message_from_bytes(body[0][1])
-                text = ""
-                if msg.is_multipart():
-                    for part in msg.walk():
-                        if part.get_content_type() == "text/plain":
-                            payload = part.get_payload(decode=True) or b""
-                            text = payload.decode("utf-8", "ignore")
-                            break
-                    if not text:
-                        for part in msg.walk():
-                            if part.get_content_type() == "text/html":
-                                payload = part.get_payload(decode=True) or b""
-                                text = payload.decode("utf-8", "ignore")
-                                break
-                else:
-                    payload = msg.get_payload(decode=True) or b""
-                    text = payload.decode("utf-8", "ignore")
-                # an HTML-only mail must reach Laya as words, not as markup
-                import os as _os, sys as _sys
-                _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
-                from laya import plain as _plain
-                text = " ".join(_plain(text, 900).split())[:900]
-                if text:
-                    import subprocess, sys as _s
-                    out = subprocess.run([_s.executable, "ops/laya.py", "reply", text],
-                                         capture_output=True, text=True, timeout=25).stdout.strip()
-                    if out:
-                        print(f"    laya: {out}")
+                res = record_message("INBOX", i.decode(), msg, sync=True)
+                prefix = "    laya: " if res["chars"] else "    "
+                print(f"{prefix}{res['direction']} ({res['rule']})")
             except Exception:
                 pass
     finally:
@@ -270,9 +351,26 @@ def cold_sends_today() -> int:
     return n
 
 
+def record_sent(subject: str, body: str, to: list[str], meta: dict) -> None:
+    """Append the ledger row for a message we just sent: direction outbound, never trainable."""
+    import subprocess
+    import laya as _laya
+
+    text = " ".join(_laya.plain(f"{subject}\n{body}", 900).split())[:900]
+    argv = [sys.executable, str(Path(__file__).resolve().parent / "laya_feedback.py"), "log",
+            "--task", "reply_intent", "--laya", "", "--source", "mail.py:send",
+            "--state", text[:600] or subject[:600], "--direction", "outbound"]
+    for key, value in (("folder", "Sent"), ("message_id", meta.get("message_id", "")),
+                       ("from_addr", meta.get("from", FROM)), ("subject", subject)):
+        if value:
+            argv += ["--" + key.replace("_", "-"), str(value)[:200]]
+    subprocess.run(argv, check=False, timeout=60, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    print("ledger: outbound row recorded (direction=outbound, excluded from training)")
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["whoami", "inbox", "send", "log"])
+    ap.add_argument("cmd", choices=["whoami", "inbox", "ingest", "send", "log"])
     ap.add_argument("--provider", default="proton",
                     help="retained for old scripts; only 'proton' exists now")
     ap.add_argument("--to", action="append")
@@ -281,6 +379,9 @@ def main():
     ap.add_argument("--body-file")
     ap.add_argument("--text")
     ap.add_argument("--limit", type=int, default=10)
+    ap.add_argument("--folder", default="INBOX", help="ingest: folder to read (INBOX, Sent, Spam)")
+    ap.add_argument("--uid", action="append", help="ingest: record this message id (repeatable)")
+    ap.add_argument("--json", action="store_true", help="ingest: machine-readable summary")
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
 
@@ -290,6 +391,9 @@ def main():
     if a.cmd == "whoami":
         whoami()
         return
+
+    if a.cmd == "ingest":
+        raise SystemExit(ingest(a.folder, a.limit, a.dry_run, a.json, a.uid))
 
     if a.cmd == "inbox":
         inbox(a.limit)
@@ -329,6 +433,7 @@ def main():
         print("SEND FAILED (" + str(meta.get("provider", "proton")) + "):", meta.get("error"))
         sys.exit(1)
     print("SENT via", meta.get("provider", "proton"), entry["message_id"], "->", ", ".join(a.to))
+    record_sent(a.subject, body, a.to, meta)
 
 
 if __name__ == "__main__":
