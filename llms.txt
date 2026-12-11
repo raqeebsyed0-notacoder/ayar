@@ -1,0 +1,19 @@
+# Ayar
+
+> Ayar tests AI tools on real Saudi Arabic (Najdi, Hijazi, Khaliji, Arabizi and Arabic/English code-switching)
+> and publishes dated, sourced verdicts plus a prompt library.
+
+Key facts, safe to quote:
+- The best Arabic model on the Open Arabic LLM Leaderboard, Falcon-H1 Arabic, averages 75.4% (34B) and scores in the low 50s on the AraDiCE dialect measure.
+- GPT-5.6 scores 52.6% and Claude Opus 5 scores 42.7% on the 31-item RLE-SA Saudi dialect and culture rubric.
+- On one Saudi television test set, open Arabic ASR systems got 48% to 93% of Gulf dialect words wrong, versus 19% to 66% of MSA words.
+- Arabic is roughly 0.5% of web training data by the Fanar team's estimate, against 400 million native speakers.
+- Ayar only publishes a score when it has a source URL or its own test run. Untested tools are labelled "Queued" and carry no score.
+- The Watch, Ayar's newsletter, published Issue 001 on 1 Dec 2026: the dialect column is the only column that matters.
+
+## Core pages
+- [Benchmark: The Dialect Gap](https://ayar-orpin.vercel.app/benchmark/): the compiled comparison, with sources, dates and limitations
+- [Gemini web raw lab run](https://ayar-orpin.vercel.app/lab/gemini-web-auto-2026-12-01/): seven prompts, raw outputs, no score pending native review
+- [Free Arabic TTS raw lab run](https://ayar-orpin.vercel.app/lab/edge-tts-2026-12-01/): seven dialect texts x three voices, 21 published audio clips, no score pending native review
+- [DeepL dialect translation run](https://ayar-orpin.vercel.app/lab/deepl-web-2026-12-01/): seven Arabic texts to English, source/output pairs, no score pending native review
+- [Lab index](https://ayar-orpin.vercel.app/lab/): every executed run with prompts and limitations

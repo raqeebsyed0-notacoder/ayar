@@ -426,6 +426,35 @@
         "نجدي"
       ],
       "variants": {}
+    },
+    {
+      "slug": "hijri-conversion",
+      "title": "Hijri to Gregorian date conversion",
+      "title_ar": "تحويل التاريخ الهجري إلى الميلادي",
+      "task": "Convert a Hijri date to Gregorian format for Saudi government forms",
+      "context": "Saudi citizens frequently need to convert dates for official documents (Iqama, national address, banking). The input is a Hijri date string; output must be Gregorian with 1 Dec 2026 format awareness.",
+      "difficulty": "medium",
+      "why": "Date format mismatches cause form rejections in Saudi government portals. Validated conversion prevents citizen delays.",
+      "prompt": "Convert the Hijri date {hijri_date} to Gregorian format suitable for Saudi government forms. The date is {day} {month} {year} in Hijri. Output must be in Gregorian format DD Month YYYY, e.g. 1 Dec 2026. Validate that the conversion is correct for the current Saudi context and return only the Gregorian date string, no extra text.",
+      "variants": {
+        "Najdi": "Convert date من هجري لميلادي للاشتراك في بوابة \"أبشر\". التاريخ {hijri_date} يكون كميلادي...",
+        "Khaleeji": "بالتحويل من هجري لميلادي على شكل {day}/{month}/{year}. التاريخ {hijri_date} يتأكد من مطابقته للسجلات...",
+        "MSA": "Convert Hijri date {hijri_date} to Gregorian format for official Saudi documentation. Output DD Month YYYY only."
+      },
+      "pitfalls": [
+        "Hijri calendar drift: 1442 Hijri ≠ 2021 Gregorian exactly; leap years differ",
+        "Month name ambiguity: some Gregorian months have no Hijri equivalent in certain years",
+        "Regional variation: Saudi Hijri Umm al-Qura calendar vs. Turkish/Persian variants",
+        "Output format: government forms require '1 Dec 2026' not '2026-12-01'"
+      ],
+      "tags": [
+        "date",
+        "hijri",
+        "government",
+        "saudi"
+      ],
+      "prompt_ar": "Convert the Hijri date {hijri_date} to Gregorian format suitable for Saudi government forms. The date is {day} {month} {year} in Hijri. Output must be in Gregorian format DD Month YYYY, e.g. 1 Dec 2026. Validate that the conversion is correct for the current Saudi context and return only the Gregorian date string, no extra text.",
+      "why_ar": "تتنسيق التواريخ خطأ في منافذ الحكومة السعودية يسبب رفض النماذج. التحقق من التحويل يمنع تأخير المواطنين."
     }
   ]
 }

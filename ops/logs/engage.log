@@ -706,3 +706,77 @@ Call log:
 2026-12-10T15:01:54+00:00 SKIP x reply https://x.com/airindia/status/2113663398873620562 — not an Arabic AI thread: Air India @airindia · Oct 23 Replying to @zombie_1810 Dear Mr. Syed, we've writt
 2026-12-10T15:01:54+00:00 SKIP x reply https://x.com/airindia/status/2113616473671479479 — not an Arabic AI thread: Air India @airindia · Oct 23 Replying to @zombie_1810 Dear Mr. Syed, we have rev
 2026-12-10T15:01:54+00:00 SKIP x reply https://x.com/airindia/status/2113601018214891635 — not an Arabic AI thread: Air India @airindia · Oct 23 Replying to @zombie_1810 Dear Mr. Syed, we hear you
+2026-12-10T16:01:36+00:00 candidates x=3 li_cards=3 budgets x=1 li=1 replies=2 search_hits={'x': 17, 'li': 17}
+2026-12-10T16:01:36+00:00 SKIP x https://x.com/_ArabicNLP/status/2115797190664663416 — every comment text already went out today
+2026-12-10T16:01:36+00:00 SKIP li [1] Arabic LLM benchmark — every comment text already went out today
+2026-12-10T16:01:42+00:00 SKIP x reply https://x.com/vsachar/status/2130317983289659862 — already replied to @vsachar today
+2026-12-10T16:01:42+00:00 SKIP x reply https://x.com/airindia/status/2113663398873620562 — not an Arabic AI thread: Air India @airindia · Oct 23 Replying to @zombie_1810 Dear Mr. Syed, we've writt
+2026-12-10T16:01:42+00:00 SKIP x reply https://x.com/airindia/status/2113616473671479479 — not an Arabic AI thread: Air India @airindia · Oct 23 Replying to @zombie_1810 Dear Mr. Syed, we have rev
+2026-12-10T16:01:42+00:00 SKIP x reply https://x.com/airindia/status/2113601018214891635 — not an Arabic AI thread: Air India @airindia · Oct 23 Replying to @zombie_1810 Dear Mr. Syed, we hear you
+2026-12-10T17:01:36+00:00 candidates x=3 li_cards=3 budgets x=1 li=1 replies=2 search_hits={'x': 17, 'li': 17}
+2026-12-10T17:01:36+00:00 SKIP x https://x.com/_ArabicNLP/status/2115797190664663416 — every comment text already went out today
+2026-12-10T17:01:36+00:00 SKIP li [1] Arabic speech model already commented today
+2026-12-10T17:01:42+00:00 SKIP x reply https://x.com/vsachar/status/2130317983289659862 — already replied to @vsachar today
+2026-12-10T17:01:42+00:00 SKIP x reply https://x.com/airindia/status/2113663398873620562 — not an Arabic AI thread: Air India @airindia · Oct 23 Replying to @zombie_1810 Dear Mr. Syed, we've writt
+2026-12-10T17:01:42+00:00 SKIP x reply https://x.com/airindia/status/2113616473671479479 — not an Arabic AI thread: Air India @airindia · Oct 23 Replying to @zombie_1810 Dear Mr. Syed, we have rev
+2026-12-10T17:01:42+00:00 SKIP x reply https://x.com/airindia/status/2113601018214891635 — not an Arabic AI thread: Air India @airindia · Oct 23 Replying to @zombie_1810 Dear Mr. Syed, we hear you
+2026-12-10T17:02:58+00:00 X search failed (Arabic AI model dialect):                  ~~~~~~~^^
+  File "/home/euphoria/ayar/ops/scripts/x_bot.py", line 51, in connect
+    from playwright.sync_api import sync_playwright
+ModuleNotFoundError: No module named 'playwright'
+
+2026-12-10T17:02:58+00:00 X search failed (Arabic LLM benchmark):                  ~~~~~~~^^
+  File "/home/euphoria/ayar/ops/scripts/x_bot.py", line 51, in connect
+    from playwright.sync_api import sync_playwright
+ModuleNotFoundError: No module named 'playwright'
+
+2026-12-10T17:02:58+00:00 X search failed (الذكاء الاصطناعي اللهجة):                  ~~~~~~~^^
+  File "/home/euphoria/ayar/ops/scripts/x_bot.py", line 51, in connect
+    from playwright.sync_api import sync_playwright
+ModuleNotFoundError: No module named 'playwright'
+
+2026-12-10T17:02:58+00:00 LI cards failed (Arabic AI dialect):           ~~~~~~~^^
+  File "/home/euphoria/ayar/ops/scripts/linkedin_bot.py", line 97, in connect
+    from playwright.sync_api import sync_playwright
+ModuleNotFoundError: No module named 'playwright'
+
+2026-12-10T17:02:58+00:00 LI cards failed (Arabic LLM benchmark):           ~~~~~~~^^
+  File "/home/euphoria/ayar/ops/scripts/linkedin_bot.py", line 97, in connect
+    from playwright.sync_api import sync_playwright
+ModuleNotFoundError: No module named 'playwright'
+
+2026-12-10T17:02:58+00:00 LI cards failed (Arabic speech model):           ~~~~~~~^^
+  File "/home/euphoria/ayar/ops/scripts/linkedin_bot.py", line 97, in connect
+    from playwright.sync_api import sync_playwright
+ModuleNotFoundError: No module named 'playwright'
+
+2026-12-10T17:02:58+00:00 candidates x=0 li_cards=0 budgets x=1 li=1 replies=2 search_hits={}
+2026-12-10T17:02:58+00:00 STALL: no X URLs and no LinkedIn cards. The lane is not quiet, it is blind.
+2026-12-10T17:04:02+00:00 candidates x=3 li_cards=3 budgets x=1 li=1 replies=2 search_hits={'x': 17, 'li': 17}
+2026-12-10T17:04:02+00:00 SKIP x https://x.com/_ArabicNLP/status/2115797190664663416 — every comment text already went out today
+2026-12-10T17:04:02+00:00 SKIP li [2] Arabic speech model already commented today
+2026-12-10T18:01:35+00:00 candidates x=3 li_cards=3 budgets x=1 li=1 replies=2 search_hits={'x': 17, 'li': 17}
+2026-12-10T18:01:35+00:00 SKIP x https://x.com/_ArabicNLP/status/2115797190664663416 — every comment text already went out today
+2026-12-10T18:01:35+00:00 SKIP li [2] Arabic AI dialect — every comment text already went out today
+2026-12-10T18:01:41+00:00 SKIP x reply https://x.com/vsachar/status/2130317983289659862 — already replied to @vsachar today
+2026-12-10T18:01:41+00:00 SKIP x reply https://x.com/airindia/status/2113663398873620562 — not an Arabic AI thread: Air India @airindia · Oct 23 Replying to @zombie_1810 Dear Mr. Syed, we've writt
+2026-12-10T18:01:41+00:00 SKIP x reply https://x.com/airindia/status/2113616473671479479 — not an Arabic AI thread: Air India @airindia · Oct 23 Replying to @zombie_1810 Dear Mr. Syed, we have rev
+2026-12-10T18:01:41+00:00 SKIP x reply https://x.com/airindia/status/2113601018214891635 — not an Arabic AI thread: Air India @airindia · Oct 23 Replying to @zombie_1810 Dear Mr. Syed, we hear you
+2026-12-10T19:01:35+00:00 candidates x=3 li_cards=3 budgets x=1 li=1 replies=2 search_hits={'x': 17, 'li': 17}
+2026-12-10T19:01:35+00:00 SKIP x https://x.com/_ArabicNLP/status/2115797190664663416 — every comment text already went out today
+2026-12-10T19:01:35+00:00 SKIP li [4] Arabic LLM benchmark — every comment text already went out today
+2026-12-10T19:01:41+00:00 SKIP x reply https://x.com/vsachar/status/2130317983289659862 — already replied to @vsachar today
+2026-12-10T19:01:41+00:00 SKIP x reply https://x.com/airindia/status/2113663398873620562 — not an Arabic AI thread: Air India @airindia · Oct 23 Replying to @zombie_1810 Dear Mr. Syed, we've writt
+2026-12-10T19:01:41+00:00 SKIP x reply https://x.com/airindia/status/2113616473671479479 — not an Arabic AI thread: Air India @airindia · Oct 23 Replying to @zombie_1810 Dear Mr. Syed, we have rev
+2026-12-10T19:01:41+00:00 SKIP x reply https://x.com/airindia/status/2113601018214891635 — not an Arabic AI thread: Air India @airindia · Oct 23 Replying to @zombie_1810 Dear Mr. Syed, we hear you
+2026-12-10T20:00:48+00:00 QUIET 23:00 Riyadh — outside the 08:00-23:00 window; the day's caps stay for Gulf working hours
+2026-12-10T21:00:47+00:00 QUIET 00:00 Riyadh — outside the 08:00-23:00 window; the day's caps stay for Gulf working hours
+2026-12-10T22:00:50+00:00 QUIET 01:00 Riyadh — outside the 08:00-23:00 window; the day's caps stay for Gulf working hours
+2026-12-10T23:00:48+00:00 QUIET 02:00 Riyadh — outside the 08:00-23:00 window; the day's caps stay for Gulf working hours
+2026-12-11T00:00:48+00:00 QUIET 03:00 Riyadh — outside the 08:00-23:00 window; the day's caps stay for Gulf working hours
+2026-12-11T00:02:02+00:00 QUIET 03:00 Riyadh — outside the 08:00-23:00 window; the day's caps stay for Gulf working hours
+2026-12-11T01:00:35+00:00 QUIET 04:00 Riyadh — outside the 08:00-23:00 window; the day's caps stay for Gulf working hours
+2026-12-11T02:00:35+00:00 QUIET 05:00 Riyadh — outside the 08:00-23:00 window; the day's caps stay for Gulf working hours
+2026-12-11T03:00:38+00:00 QUIET 06:00 Riyadh — outside the 08:00-23:00 window; the day's caps stay for Gulf working hours
+2026-12-11T03:01:37+00:00 QUIET 06:00 Riyadh — outside the 08:00-23:00 window; the day's caps stay for Gulf working hours
+2026-12-11T04:00:38+00:00 QUIET 07:00 Riyadh — outside the 08:00-23:00 window; the day's caps stay for Gulf working hours

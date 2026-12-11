@@ -61,7 +61,9 @@ def verdict(args) -> int:
     for r in rows:
         if r["id"] == args.id:
             r["answer"] = args.answer
+            # Truth source: "observed_outcome" or "strong_model"
             r["decided_by"] = args.decided_by
+            r["source"] = args.source
             r["verdict"] = "correct" if r.get("laya") == args.answer else "incorrect"
             hit += 1
     if not hit:
