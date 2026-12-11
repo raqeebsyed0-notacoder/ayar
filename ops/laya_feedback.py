@@ -2,16 +2,21 @@
 """The Laya flywheel: every decision it makes is logged, and every confirmed outcome becomes a label.
 
 A decision model improves by being wrong in public and corrected in writing. So each call records
-what Laya answered, and each later verdict (the click worked, the reply really was a "not now", the
-strong model disagreed) appends the truth next to it. Compaction turns those into training rows.
+what Laya answered, and each later verdict (the click worked, the reply really was a "not now",
+the strong model disagreed) appends the truth next to it. Compaction turns those into training rows.
 
-  python3 ops/laya_feedback.py log --task voice --state "..." --laya hyped --answer on-voice \
-      --decided-by strong_model --source data/linkedin.json
-  python3 ops/laya_feedback.py verdict --id <row-id> --answer "not now" --decided-by outcome
+Each verdict records a `source` field that is either "observed_outcome" or "strong_model",
+so a future calibration can read observed and judged rows separately.
+
+  python3 ops/laya_feedback.py log --task reply_intent --state "..." --laya not now \
+      --answer "not now" --decided-by outcome --source observed_outcome
+  python3 ops/laya_feedback.py verdict --id <row-id> --answer "not now" --decided-by outcome --source observed_outcome
   python3 ops/laya_feedback.py stats
   python3 ops/laya_feedback.py compact
 """
+
 from __future__ import annotations
+
 import argparse, datetime, hashlib, json, pathlib, sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -29,18 +34,15 @@ QUESTIONS = {
                      "instructions": "Does clicking this element achieve the stated goal?"},
 }
 
-
 def rid(*parts: str) -> str:
     return hashlib.sha1("|".join(parts).encode()).hexdigest()[:12]
-
 
 def append(row: dict) -> None:
     LOG.parent.mkdir(parents=True, exist_ok=True)
     with open(LOG, "a", encoding="utf-8") as f:
         f.write(json.dumps(row, ensure_ascii=False) + "\n")
 
-
-def log(args) -> int:
+def log_row(args) -> int:
     row = {"id": rid(args.task, args.state[:200], str(datetime.date.today())),
            "at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
            "task": args.task, "state": args.state, "laya": args.laya,
@@ -50,7 +52,6 @@ def log(args) -> int:
     append(row)
     print(f"logged {row['id']} task={row['task']} laya={row['laya']} truth={row['answer'] or 'unknown'}")
     return 0
-
 
 def verdict(args) -> int:
     if not LOG.exists():
@@ -73,7 +74,6 @@ def verdict(args) -> int:
     print(f"verdict recorded on {hit} row(s)")
     return 0
 
-
 def stats(_args=None) -> int:
     if not LOG.exists():
         print("feedback log: empty — no decisions recorded yet")
@@ -94,7 +94,6 @@ def stats(_args=None) -> int:
         print(f"{task:<16}{c['n']:>6}{c['labelled']:>10}{acc:>10}")
     print("\na row with a truth and a wrong Laya answer is the most valuable training pair there is")
     return 0
-
 
 def compact(_args=None) -> int:
     if not LOG.exists():
@@ -120,7 +119,6 @@ def compact(_args=None) -> int:
     print(f"compacted {len(out)} labelled rows -> {BUILD.relative_to(ROOT)}")
     return 0
 
-
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("cmd", choices=["log", "verdict", "stats", "compact"])
@@ -129,11 +127,12 @@ def main() -> int:
     ap.add_argument("--laya", default="")
     ap.add_argument("--answer", default="")
     ap.add_argument("--decided-by", default="outcome")
-    ap.add_argument("--source", default="")
+    ap.add_argument("--source", default="observed_outcome",
+                    choices=["observed_outcome", "strong_model"],
+                    help="Truth source: observed_outcome (default) or strong_model")
     ap.add_argument("--id", default="")
     a = ap.parse_args()
-    return {"log": log, "verdict": verdict, "stats": stats, "compact": compact}[a.cmd](a)
-
+    return {"log": log_row, "verdict": verdict, "stats": stats, "compact": compact}[a.cmd](a)
 
 if __name__ == "__main__":
     raise SystemExit(main())

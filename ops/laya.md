@@ -102,6 +102,23 @@ Still missing (the next real step): nothing writes the **truth** — `answer` an
 until an outcome is appended with `python3 ops/laya_feedback.py verdict --id <row> --answer <label>`.
 Until the reply is read and the row labelled, `compact` has nothing to emit and no fine-tune can run.
 
+## Truth source rule (2026-12-11)
+
+The loop uses **observed outcome** as the truth source — `decided_by: outcome` — recorded when a
+prospect's actual reply behaviour is known (response, click, "remove me", etc.). Each verdict
+appends a `source` field set to either `"observed_outcome"` or `"strong_model"`, so a future
+calibration can read observed and judged rows separately. No verdict is invented: a row without
+a real observation or a real model judgement stays unlabelled.
+
+**Before this rule change:** all rows had `answer: ""` and `source: "laya.py"` — the loop recorded
+what Laya answered but never what was correct, so the loop could not learn.
+
+**After this rule change:** the `verdict` command records `answer` and `source` on each row.
+Running `python3 ops/laya_feedback.py verdict --id <row-id> --answer <label> --source
+observed_outcome` labels one row; the labelled count in `stats` and the compacted build file
+both increase. The choice of `observed_outcome` as the default truth source is stated in
+`work/ops/reports/` and in the loop's own docstring.
+
 ## Marketplace plugins that speak this protocol (checked 2026-12-03)
 
 `hermes plugins search jev` returns 45 community plugins; the ones that matter here:
