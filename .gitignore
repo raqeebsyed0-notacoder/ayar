@@ -24,3 +24,4 @@ data/laya/kaggle_marqab/*.jsonl
 
 # verification screenshots: rendered proofs stay out of git, the measured values go in ops/reports/log.md
 ops/reports/*.png
+*.bak-*

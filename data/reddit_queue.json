@@ -139,7 +139,7 @@
         "chatgpt",
         "شات"
       ],
-      "text": "على طاري اللهجة، هذي نقطة يغفل عنها كثير: النماذج تتقن الفصحى أكثر بكثير من لهجاتنا. نفس الطلب اكتبه بالفصحى وبعدها بلهجتنا وبتشوف الفرق — في اللهجة تزيد الأخطاء وتقل الدقة، وأحيانًا تخلط بين لهجات الخليج. عشان كذا أي أداة تستخدمها في شغل حساس، اختبرها بلهجتك أول."
+      "text": "على طاري اللهجة، هذي نقطة يغفل عنها كثير: النماذج تتقن الفصحى أكثر بكثير من لهجاتنا. نفس الطلب اكتبه بالفصحى وبعدها بلهجتنا وبتشوف الفرق، في اللهجة تزيد الأخطاء وتقل الدقة، وأحيانًا تخلط بين لهجات الخليج. عشان كذا أي أداة تستخدمها في شغل حساس، اختبرها بلهجتك أول."
     },
     {
       "id": "prompt-language",
@@ -254,7 +254,7 @@
         "score",
         "chatgpt"
       ],
-      "text": "The part most Arabic benchmarks miss is diglossia. A model can sit near the top of an MSA leaderboard and still stumble on Najdi, Hijazi or Khaliji — the registers people actually speak. If you evaluate an Arabic model, test it twice: the same prompt in MSA and in the local dialect, then score both. The gap is usually the number that matters for Gulf deployment, and it does not show up in a single averaged score."
+      "text": "The part most Arabic benchmarks miss is diglossia. A model can sit near the top of an MSA leaderboard and still stumble on Najdi, Hijazi or Khaliji. The registers people actually speak. If you evaluate an Arabic model, test it twice: the same prompt in MSA and in the local dialect, then score both. The gap is usually the number that matters for Gulf deployment, and it does not show up in a single averaged score."
     },
     {
       "id": "arabizi-en",
@@ -272,7 +272,7 @@
         "nlp",
         "token"
       ],
-      "text": "Arabizi (3arabizi / franco-Arabic) breaks two things at once: script normalization and dialect attribution. Models often transliterate it fine but then guess Egyptian because that is over-represented in training data. Worth testing both separately — conversion accuracy and dialect identification — instead of treating Arabizi as one task."
+      "text": "Arabizi (3arabizi / franco-Arabic) breaks two things at once: script normalization and dialect attribution. Models often transliterate it fine but then guess Egyptian because that is over-represented in training data. Worth testing both separately. Conversion accuracy and dialect identification. Instead of treating Arabizi as one task."
     },
     {
       "id": "voice-en",
@@ -291,7 +291,7 @@
         "dialect",
         "gulf"
       ],
-      "text": "Voice is where Arabic AI gaps are most visible: Arabic text models have improved much faster than Gulf-dialect speech recognition and TTS. Test with real call-centre audio, numbers read aloud, and mixed Arabic/English sentences — clean studio MSA recordings flatter every vendor. If you are buying for a Gulf contact centre, insist on a dialect-specific WER number rather than a general Arabic score."
+      "text": "Voice is where Arabic AI gaps are most visible: Arabic text models have improved much faster than Gulf-dialect speech recognition and TTS. Test with real call-centre audio, numbers read aloud, and mixed Arabic/English sentences. Clean studio MSA recordings flatter every vendor. If you are buying for a Gulf contact centre, insist on a dialect-specific WER number rather than a general Arabic score."
     },
     {
       "id": "eval-method-en",
@@ -308,7 +308,7 @@
         "llm",
         "ai"
       ],
-      "text": "A benchmark is only as useful as its disclosure. Minimum bar: sample size, prompt set, model version, date, and who scored it. Without those, a ranking is marketing. We publish raw runs and mark unscored tools as queued rather than inferring a number — that is the only way a ranking stays checkable six months later."
+      "text": "A benchmark is only as useful as its disclosure. Minimum bar: sample size, prompt set, model version, date, and who scored it. Without those, a ranking is marketing. We publish raw runs and mark unscored tools as queued rather than inferring a number. That is the only way a ranking stays checkable six months later."
     },
     {
       "id": "prompt-en",
@@ -323,7 +323,7 @@
         "llm",
         "gulf"
       ],
-      "text": "For Arabic prompts, specify three things or the model silently defaults to MSA: (1) variety — Najdi, Hijazi, Khaliji, (2) audience and channel — WhatsApp reply, call-centre script, formal email, (3) length. Then ask it to keep your phrasing. Most \"the Arabic sounds wrong\" complaints are under-specified prompts, not weak models."
+      "text": "For Arabic prompts, specify three things or the model silently defaults to MSA: (1) variety. Najdi, Hijazi, Khaliji, (2) audience and channel. WhatsApp reply, call-centre script, formal email, (3) length. Then ask it to keep your phrasing. Most \"the Arabic sounds wrong\" complaints are under-specified prompts, not weak models."
     },
     {
       "id": "biz-ai-ar",
@@ -401,7 +401,7 @@
         "deploy",
         "llm"
       ],
-      "text": "Deploying Arabic AI in the Gulf, the model choice matters less than the evaluation set. Build a small set of real messages from your own customers — dialect, Arabizi, code-switching — and score candidates on that. Public Arabic leaderboards are dominated by MSA, so they rank models that will not necessarily work on your inbound queue."
+      "text": "Deploying Arabic AI in the Gulf, the model choice matters less than the evaluation set. Build a small set of real messages from your own customers. Dialect, Arabizi, code-switching. And score candidates on that. Public Arabic leaderboards are dominated by MSA, so they rank models that will not necessarily work on your inbound queue."
     },
     {
       "id": "nlp-ar-en",
@@ -420,7 +420,7 @@
         "bench",
         "eval"
       ],
-      "text": "A note for Arabic NLP work: report dialect separately from MSA. A single Arabic score hides the thing that decides deployment — how the model behaves on Najdi, Hijazi, Khaliji, and Arabizi. Also publish the prompt set and scoring rubric; without them a dialect number cannot be reproduced or compared six months later."
+      "text": "A note for Arabic NLP work: report dialect separately from MSA. A single Arabic score hides the thing that decides deployment. How the model behaves on Najdi, Hijazi, Khaliji, and Arabizi. Also publish the prompt set and scoring rubric; without them a dialect number cannot be reproduced or compared six months later."
     },
     {
       "id": "tts-ar",
@@ -456,7 +456,7 @@
         "عربي",
         "استفسار"
       ],
-      "text": "قاعدة تختصر عليك التجربة: ما فيه «أفضل مودل» بشكل عام — فيه أفضل مودل لمهمتك. حدد ثلاث أشياء أول: نوع المهمة (رد، تلخيص، كود)، اللغة واللهجة، وهل تحتاج مصدر أو تكامل API. بعدها جرّب ٣ خيارات على ١٠ أمثلة من شغلك الحقيقي، واللي ينجح فيها هو اختيارك، مو اللي متصدر في لوحة."
+      "text": "قاعدة تختصر عليك التجربة: ما فيه «أفضل مودل» بشكل عام، فيه أفضل مودل لمهمتك. حدد ثلاث أشياء أول: نوع المهمة (رد، تلخيص، كود)، اللغة واللهجة، وهل تحتاج مصدر أو تكامل API. بعدها جرّب ٣ خيارات على ١٠ أمثلة من شغلك الحقيقي، واللي ينجح فيها هو اختيارك، مو اللي متصدر في لوحة."
     },
     {
       "id": "build-tool-ar",

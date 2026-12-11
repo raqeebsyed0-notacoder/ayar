@@ -18,7 +18,7 @@
     },
     {
       "id": "voice-dialect",
-      "text": "Voice is where the Arabic gap is loudest. Arabic text models improved much faster than Gulf-dialect speech recognition. If you are buying for a contact centre, ask for dialect-specific WER — a general Arabic number will flatter every vendor. #SpeechRecognition #ArabicAI"
+      "text": "Voice is where the Arabic gap is loudest. Arabic text models improved much faster than Gulf-dialect speech recognition. If you are buying for a contact centre, ask for dialect-specific WER. A general Arabic number will flatter every vendor. #SpeechRecognition #ArabicAI"
     },
     {
       "id": "prompt-three",
@@ -54,7 +54,7 @@
     },
     {
       "id": "prompt-library",
-      "text": "17 practical prompts for Arabic-first AI — dialect-aware, Saudi context, ready to reuse: WhatsApp replies, call-centre scripts, CV review, Arabizi cleanup. https://ayar-orpin.vercel.app/prompts/ #PromptEngineering #ArabicNLP"
+      "text": "17 practical prompts for Arabic-first AI. Dialect-aware, Saudi context, ready to reuse: WhatsApp replies, call-centre scripts, CV review, Arabizi cleanup. https://ayar-orpin.vercel.app/prompts/ #PromptEngineering #ArabicNLP"
     },
     {
       "id": "gold-standard",
@@ -62,7 +62,7 @@
     },
     {
       "id": "date-and-source",
-      "text": "Every score on Ayar carries a date and a source URL or a raw run. If we cannot show where a number came from, it does not get published — it goes in the queue instead. #ArabicNLP #LLM"
+      "text": "Every score on Ayar carries a date and a source URL or a raw run. If we cannot show where a number came from, it does not get published. It goes in the queue instead. #ArabicNLP #LLM"
     },
     {
       "id": "no-paid-rank",
@@ -94,7 +94,7 @@
     },
     {
       "id": "ar-newsletter",
-      "text": "المرصد: نشرة قصيرة من عيار — رقم واحد، ملاحظة منهجية، وشي واحد تغيّره هذا الأسبوع. بدون حشو. https://raqeebs-newsletter.beehiiv.com/subscribe #ArabicAI #SaudiTech"
+      "text": "المرصد: نشرة قصيرة من عيار، رقم واحد، ملاحظة منهجية، وشي واحد تغيّره هذا الأسبوع. بدون حشو. https://raqeebs-newsletter.beehiiv.com/subscribe #ArabicAI #SaudiTech"
     },
     {
       "id": "en-eval-set",
