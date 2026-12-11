@@ -15,6 +15,10 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 CDP = "http://127.0.0.1:9333"
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+# The house copy rules live in copy_rules so every publisher applies the same
+# style and language gate before anything reaches a public surface.
+from copy_rules import language_pair_gap, style_violations
 LOG = Path(__file__).resolve().parents[2] / "data" / "x.json"
 MAX_PER_DAY = 6
 MIN_GAP_SECONDS = 20 * 60
@@ -123,19 +127,50 @@ def cmd_post(text: str, image: str | None, dry: bool) -> int:
         browser.close(); pw.stop(); return 0
     btn = page.locator('[data-testid="tweetButton"], [data-testid="tweetButtonInline"]').first
     btn.click(timeout=10000); time.sleep(6)
-    snippet = text.strip().splitlines()[0][:40]
+    # The composer clearing means the send was accepted. Confirmation is a NEW post on the
+    # home timeline: reading the page body matched the text still in the composer, so a failed
+    # post was once logged as published (2026-12-11). Never record without the new status id.
+    sent = False
+    for _ in range(12):
+        try:
+            left = page.evaluate("""()=>{const e=document.querySelector('[data-testid="tweetTextarea_0"]');
+              return e ? (e.innerText || '').trim().length : 0;}""")
+        except Exception:
+            left = 0
+        if left == 0:
+            sent = True
+            break
+        time.sleep(1)
+    if not sent:
+        print("UNVERIFIED — composer still holds the text; not recorded")
+        browser.close(); pw.stop()
+        return 6
+    permalink = None
+    status_id = None
     try:
-        page.wait_for_function("(s)=>document.body.innerText.includes(s)", arg=snippet, timeout=15000)
-        appeared = True
+        page.goto("https://x.com/home", wait_until="domcontentloaded", timeout=45000); time.sleep(5)
+        for _ in range(6):
+            rows = page.evaluate("""(t)=>[...document.querySelectorAll('article')].slice(0,12).map(a=>{
+                const l=[...a.querySelectorAll('a[href*="/status/"]')].map(x=>x.href);
+                const u=l.find(x=>x.includes('/status/'))||'';
+                const m=u.match(/status\\/(\\d+)/);
+                return {id:m?m[1]:null, has:(a.innerText||'').includes(t)};})""", text[:40])
+            hit = next((r for r in rows if r["id"] and r["has"]), None)
+            if hit:
+                status_id = hit["id"]
+                permalink = f"https://x.com/zombie_1810/status/{hit['id']}"
+                break
+            page.reload(wait_until="domcontentloaded"); time.sleep(4)
     except Exception:
-        appeared = False
-    if appeared:
+        pass
+    if permalink:
         d["posts"].append({"at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-                           "text": text, "chars": len(text), "image": image, "verified": True})
-        save(d); print(f"POSTED — {len(text)} chars, visible on X")
+                           "text": text, "chars": len(text), "image": image,
+                           "id": status_id, "url": permalink, "state": "PUBLISHED", "verified": True})
+        save(d); print(f"POSTED — {len(text)} chars, visible on X {permalink}")
         rc = 0
     else:
-        print("UNVERIFIED — not recorded"); rc = 6
+        print("UNVERIFIED — composer cleared but no new post on the profile; not recorded"); rc = 6
     browser.close(); pw.stop()
     return rc
 
