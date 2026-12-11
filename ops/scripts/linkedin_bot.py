@@ -21,6 +21,11 @@ import argparse, json, os, sys, time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+# The house copy rules live in copy_rules so every publisher applies the same
+# ones; imported here, beside the module's own imports, so cmd_post can refuse
+# a dash or a half-built card before the browser opens.
+from copy_rules import language_pair_gap, style_violations
+
 CDP = "http://127.0.0.1:9333"
 LOG = Path(__file__).resolve().parents[2] / "data" / "linkedin.json"
 MAX_PER_DAY = 2
@@ -141,6 +146,11 @@ def cmd_post(text: str, image: str | None, dry: bool) -> int:
     Success is only ever the text appearing in the profile's own recent activity.
     """
     d = load()
+    problems = style_violations(text) + language_pair_gap([image] if image else [])
+    if problems:
+        print("LINKEDIN REFUSED: " + "; ".join(problems)
+              + ". The house copy rules block this class, so fix the copy and repost.")
+        return 4
     ok, why = pace_ok(d)
     if not ok and not dry:
         print(f"REFUSED — {why}")

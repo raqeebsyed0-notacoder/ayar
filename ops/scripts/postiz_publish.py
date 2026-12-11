@@ -242,65 +242,11 @@ def _tag_min(ident: str) -> int:
         return 1
 
 
-def _style_violations(text: str) -> list:
-    """House copy rules, enforced at the publish chokepoint.
-
-    Founder rule: no dash used as punctuation, no placeholder left in a post.
-    Narrow on purpose, after a review proved the first version refused good copy:
-      - only a dash with a word on each side is punctuation; a range like
-        "48%–93%" and a dash inside a quotation are not.
-      - a markdown bullet ("- item" at the start of a line) is not a spaced hyphen.
-      - "None" and "undefined" are ordinary English, not placeholders.
-    """
-    problems = []
-    if re.search(r"\w\s*[\u2013\u2014]\s*\w|[\u2013\u2014]\s*\w", text or ""):
-        dashes = len(re.findall(r"\s[\u2013\u2014]\s", text or ""))
-        if dashes:
-            problems.append(f"dash used as punctuation x{dashes} (use a comma, full stop or line break)")
-    hyphen = re.findall(r"(?<=\w)\s+-\s+(?=\w)", text or "")
-    if hyphen:
-        problems.append(f"spaced hyphen x{len(hyphen)}")
-    placeholder = re.search(r"(\bTODO\b|\bFIXME\b|\[insert|lorem ipsum|%\w+TOKEN%)", text or "")
-    if placeholder:
-        problems.append(f"placeholder {placeholder.group(0)!r} left in the copy")
-    return problems
-
-
-def _language_pair_gap(media_items: list) -> list:
-    """A rendered card must exist in BOTH languages, as separate files.
-
-    Conventions in ops/brand/social/out:
-      <base>-en.png + <base>-ar.png   the explicit pair
-      <base>.png + <base>-en.png      the unsuffixed file IS the Arabic card
-    An asset with no language sibling at all (a logo, a footer strip, a test
-    render) is not a card pair and is left alone. Videos are single-language by
-    design and are not pair-checked.
-    """
-    gaps = []
-    for item in media_items or []:
-        path = Path(item)
-        if path.suffix.lower() not in (".png", ".jpg", ".jpeg"):
-            continue
-        parts = path.resolve().parts if path.exists() else path.parts
-        if not any(d in parts for d in ("out", "reels", "footer")):
-            continue
-        stem = path.stem
-        base = stem[:-3] if stem.endswith(("-en", "-ar")) else stem
-        en = path.with_name(base + "-en" + path.suffix)
-        ar = path.with_name(base + "-ar" + path.suffix)
-        if stem.endswith(("-en", "-ar")):
-            # the counterpart may carry the other suffix OR be the unsuffixed file
-            plain = path.with_name(base + path.suffix)
-            if not en.exists():
-                gaps.append(f"{stem} has no English file ({base}-en{path.suffix})")
-            elif not (ar.exists() or plain.exists()):
-                gaps.append(f"{stem} has no Arabic file ({base}-ar{path.suffix})")
-        elif en.exists() or ar.exists():
-            # an unsuffixed file is the other half of whichever sibling exists;
-            # a file with NO sibling is a standalone asset (logo, footer, test
-            # render), not a card, so it is not pair-checked.
-            continue
-    return gaps
+# The rules live in copy_rules so every publisher (Postiz, LinkedIn bot, Reddit)
+# applies the same ones; a rule kept in one path drifts and the others ship
+# whatever they like.
+from copy_rules import language_pair_gap as _language_pair_gap  # noqa: E402
+from copy_rules import style_violations as _style_violations  # noqa: E402
 
 
 def create(text, media_items, platforms, when, post_type, story, carousel_name, short_link=False,
