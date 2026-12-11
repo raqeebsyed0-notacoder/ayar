@@ -242,8 +242,72 @@ def _tag_min(ident: str) -> int:
         return 1
 
 
+def _style_violations(text: str) -> list:
+    """House copy rules, enforced at the publish chokepoint.
+
+    Founder rule: no dash used as punctuation in any copy we publish, no
+    placeholder left in a post, and English and Arabic kept as separate stacks.
+    Added after an audit found 18 shipped strings carrying dashes or a literal
+    placeholder: the seat that wrote them could not be trusted to remember, so
+    the refusal belongs in the publisher, not in a prompt.
+    """
+    problems = []
+    dashes = re.findall(r"[\u2013\u2014]", text or "")
+    if dashes:
+        problems.append(f"dash used as punctuation x{len(dashes)} (use a comma, full stop or line break)")
+    spaced = re.findall(r"\s+-\s+", text or "")
+    if spaced:
+        problems.append(f"spaced hyphen x{len(spaced)}")
+    placeholder = re.search(r"(\bTODO\b|\bFIXME\b|\[insert|lorem ipsum|\bNone\b|\bundefined\b)", text or "", re.I)
+    if placeholder:
+        problems.append(f"placeholder {placeholder.group(0)!r} left in the copy")
+    return problems
+
+
+def _language_pair_gap(media_items: list) -> list:
+    """A rendered card must exist in BOTH languages, as separate files.
+
+    Applies to our own cards under ops/brand/social/out. The base name is the stem
+    with any -en/-ar suffix stripped, so `ayar-day-10.png` (the Arabic one) is
+    judged together with `ayar-day-10-en.png`. An unsuffixed single file counts as
+    a gap, because it means one language was simply never made.
+    """
+    gaps = []
+    card_dirs = ("brand/social/out", "brand/reels", "brand/footer")
+    for item in media_items or []:
+        path = Path(item)
+        if not any(d in str(path) for d in card_dirs):
+            continue
+        stem = path.stem
+        base = stem[:-3] if stem.endswith(("-en", "-ar")) else stem
+        have_en = (path.with_name(base + "-en" + path.suffix)).exists()
+        have_ar = (path.with_name(base + "-ar" + path.suffix)).exists()
+        if base == stem and path.suffix.lower() in (".png", ".jpg", ".jpeg") and not (have_en and have_ar):
+            if not (have_en or have_ar):
+                gaps.append(f"{path.name} is single-language (no {base}-en and no {base}-ar)")
+            elif not have_ar:
+                gaps.append(f"{path.name} has no Arabic card ({base}-ar{path.suffix})")
+            else:
+                gaps.append(f"{path.name} has no English card ({base}-en{path.suffix})")
+        elif stem.endswith("-en") and not have_ar:
+            gaps.append(f"{path.name} has no Arabic counterpart ({base}-ar{path.suffix})")
+        elif stem.endswith("-ar") and not have_en:
+            gaps.append(f"{path.name} has no English counterpart ({base}-en{path.suffix})")
+    return gaps
+
+
 def create(text, media_items, platforms, when, post_type, story, carousel_name, short_link=False,
            allow_duplicate=False):
+    style = _style_violations(text)
+    if style:
+        print("POSTIZ REFUSED: copy style — " + "; ".join(style)
+              + ". The publisher blocks this class, so fix the copy and repost.")
+        return 4
+    gaps = _language_pair_gap(media_items)
+    if gaps:
+        print("POSTIZ REFUSED: language coverage — " + "; ".join(gaps)
+              + ". Arabic and English ship as separate cards, never one language alone.")
+        return 5
     have = _tag_count(text)
     short = [(p, _tag_min(p)) for p in platforms if have < _tag_min(p)]
     if short:
