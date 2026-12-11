@@ -49,6 +49,13 @@ def env(key):
 
 FROM = env("AYAR_MAIL_FROM") or DEFAULT_FROM
 
+# Every identity this account sends from. A copy of any of them arriving in INBOX is our own
+# mail, not a prospect reply: product sends go out as hello@ while replies come from raqeeb@.
+OWN_ADDRESSES = {a.strip().lower() for a in
+                 (FROM + "," + (env("AYAR_MAIL_IDENTITIES") or "hello@euphoriaexperiences.com")).split(",")
+                 if a.strip()}
+
+
 # Founder ruling 2026-12-03: at least 50 new cold emails a day from the year-old Proton
 # account; ops/RUNBOOK.md line "Sending policy" and ops/pipeline.py COLD_PER_DAY carry the
 # same figure. This guard stays at the transport so no batch script can exceed the day's cap,
@@ -167,7 +174,7 @@ def record_message(folder: str, uid, msg: email.message.Message, *, sync: bool =
     """
     import laya as _laya
 
-    verdict = mail_direction.classify(folder, msg, FROM)
+    verdict = mail_direction.classify(folder, msg, OWN_ADDRESSES)
     meta = mail_direction.metadata(msg, folder, str(uid or ""))
     body = mail_direction.body_text(msg)
     text = " ".join(_laya.plain(body, 900).split())[:900] if body else ""

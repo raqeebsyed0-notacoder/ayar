@@ -91,15 +91,22 @@ def is_delivery_report(msg: email.message.Message) -> bool:
     return False
 
 
-def classify(folder: str, msg: email.message.Message, own_address: str = "") -> dict:
-    """Return {'direction', 'rule', 'signals'} for one message as read from a folder."""
-    own = (own_address or "").strip().lower()
+def classify(folder: str, msg: email.message.Message, own_address="") -> dict:
+    """Return {'direction', 'rule', 'signals'} for one message as read from a folder.
+
+    `own_address` may be one address or several: an account can send from more than one
+    identity, and a copy of any of them arriving in INBOX is still our own mail.
+    """
+    if isinstance(own_address, str):
+        own = {own_address.strip().lower()} if own_address.strip() else set()
+    else:
+        own = {str(a).strip().lower() for a in own_address if str(a).strip()}
     sender = address_of(_hdr(msg, "From"))
 
     if folder_is_sent(folder):
         return {"direction": "outbound", "rule": f"folder:{folder}", "signals": [folder]}
 
-    if own and sender and sender == own:
+    if sender and sender in own:
         return {"direction": "outbound", "rule": "from:self", "signals": [sender]}
 
     if is_delivery_report(msg):
