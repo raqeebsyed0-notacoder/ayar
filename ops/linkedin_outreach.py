@@ -104,6 +104,11 @@ def main() -> int:
         note = NOTE.format(first=first, company=company)
         if len(note) > 300:
             note = note[:297] + "…"
+        problems = style_violations(note) + language_pair_gap([])
+        if problems:
+            print("REFUSED — copy style or language gap: " + "; ".join(problems)
+                  + ". The house copy rules block this class, so fix the copy and repost.")
+            return 4
         if a.dry_run:
             log(f"DRY would invite {first} at {company}: {pick['url']}")
             sent += 1

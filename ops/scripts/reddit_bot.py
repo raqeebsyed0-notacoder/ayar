@@ -102,6 +102,11 @@ def newest(page, sub, limit=10):
                 created:p.getAttribute('created-timestamp')};})""", limit)
 
 def comment(page, url, text):
+    problems = style_violations(text) + language_pair_gap([])
+    if problems:
+        print("REFUSED — copy style or language gap: " + "; ".join(problems)
+              + ". The house copy rules block this class, so fix the copy and repost.")
+        return 4
     page.goto(url, wait_until="domcontentloaded", timeout=60000)
     page.wait_for_timeout(4000)
     for _ in range(8):
@@ -298,6 +303,11 @@ def daily(page, d, dry_run=False, force_max=None):
 
 def submit_text(page, sub, title, body):
     """Create a text post. Returns the permalink when Reddit redirects to it."""
+    problems = style_violations(body) + language_pair_gap([])
+    if problems:
+        print("REFUSED — copy style or language gap: " + "; ".join(problems)
+              + ". The house copy rules block this class, so fix the copy and repost.")
+        return 4
     page.goto(f"https://www.reddit.com/r/{sub}/submit/?type=text", wait_until="domcontentloaded", timeout=60000)
     page.wait_for_timeout(4000)
     title_box = page.locator('faceplate-textarea-input:visible, textarea[name="title"]:visible, textarea[placeholder*="Title"]:visible').first

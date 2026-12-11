@@ -50,6 +50,13 @@ for name, text, media, want in cases:
 # --------------------------------------------------------------------------
 # The two call sites wired after the first round: LinkedIn bot and Reddit.
 # --------------------------------------------------------------------------
+
+    ("spaced dash x_bot post", "Thanks — that is the useful part.", CARD_EN, 4),
+    ("spaced dash x_bot reply", "Thanks — that is the useful part.", CARD_EN, 4),
+    ("spaced dash reddit comment", "Thanks — that is the useful part.", CARD_EN, 4),
+    ("spaced dash reddit post", "Thanks — that is the useful part.", CARD_EN, 4),
+    ("spaced dash x_queue", "Thanks — that is the useful part.", CARD_EN, 4),
+    ("spaced dash linkedin_outreach", "Thanks — that is the useful part.", CARD_EN, 4),
 class _Stop(Exception):
     """Raised by the connect() stub: the copy got past the gate."""
 

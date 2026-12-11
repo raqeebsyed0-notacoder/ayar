@@ -119,6 +119,11 @@ def main():
             hh, mm = slot.split(":")
             when = datetime(day.year, day.month, day.day, int(hh), int(mm), tzinfo=RIYADH)
             item = eligible.pop(0)
+            problems = style_violations(item["text"]) + language_pair_gap([])
+            if problems:
+                print("REFUSED — copy style or language gap: " + "; ".join(problems)
+                      + ". The house copy rules block this class, so fix the copy and repost.")
+                break
             r = subprocess.run(["postiz", "posts:create", "-c", item["text"],
                                 "-s", when.astimezone(timezone.utc).isoformat().replace("+00:00", "Z"),
                                 "-i", integ, "--settings", '{"who_can_reply_post":"everyone"}'],

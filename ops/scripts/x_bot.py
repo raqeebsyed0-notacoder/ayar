@@ -81,6 +81,11 @@ def cmd_status() -> int:
 
 def cmd_post(text: str, image: str | None, dry: bool) -> int:
     d = load()
+    problems = style_violations(text) + language_pair_gap([image] if image else [])
+    if problems:
+        print("REFUSED — copy style or language gap: " + "; ".join(problems)
+              + ". The house copy rules block this class, so fix the copy and repost.")
+        return 4
     ok, why = pace_ok(d)
     if not ok and not dry:
         print(f"REFUSED — {why}"); return 3
@@ -149,6 +154,11 @@ def _timeline_reply_ids(page) -> set[str]:
 
 def cmd_reply(url: str, text: str) -> int:
     pw, browser, page = connect()
+    problems = style_violations(text) + language_pair_gap([])
+    if problems:
+        print("REFUSED — copy style or language gap: " + "; ".join(problems)
+              + ". The house copy rules block this class, so fix the copy and repost.")
+        return 4
     timeline = "https://x.com/zombie_1810/with_replies"
     # Snapshot our own reply ids first: the confirmation below must find a reply that did not
     # exist before this send, or an identical older reply reads as success for a send that
