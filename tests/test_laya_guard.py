@@ -3,6 +3,7 @@
 
 from pathlib import Path
 import hashlib
+import json
 
 ROOT = Path(__file__).resolve().parent.parent
 LOG = ROOT / "data" / "laya" / "feedback.jsonl"
