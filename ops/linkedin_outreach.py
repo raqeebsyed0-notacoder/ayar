@@ -30,7 +30,11 @@ LOG = ROOT / "ops/logs/linkedin_outreach.log"
 LEDGER = ROOT / "data/linkedin.json"
 
 NOTE = ("مرحباً {first}، أنا من عيار، منصة اختبار مستقلة للعربية التي يتحدثها الناس فعلًا. "
-        "سؤالي واحد: كيف تقيسون دقة {company} في اللهجة النجدية، ومن قاسها لكم من جهة مستقلة؟")
+        "سؤالي واحد: كيف تقيسون دقتكم في اللهجة النجدية، ومن قاسها لكم من جهة مستقلة؟")
+
+        # The house copy rules live in ops/scripts so every publisher applies the same ones.
+sys.path.insert(0, str(ROOT / "ops" / "scripts"))
+from copy_rules import style_violations, language_pair_gap  # noqa: E402
 
 
 def log(msg: str) -> None:

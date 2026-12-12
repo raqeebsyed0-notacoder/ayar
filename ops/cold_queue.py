@@ -146,8 +146,10 @@ OBS = {
                   "You lead Gulf partnerships, and the dialect question comes up at the first enterprise demo."),
     "Ebtikar AI": ("تبيعون الذكاء الاصطناعي في الخليج، والمشتري يحكم عليه باللهجة.",
                    "You sell AI into the Gulf, where buyers judge it on dialect."),
-    "Elile AI": ("عملاؤكم يختارون النماذج القادرة على العربية.",
-                 "Your buyers choose Arabic-capable models."),
+    "Ecomma": ("تديرون استراتيجية النمو لعلامة تجارية تجارة إلكترونية على Shopify.",
+                   "You run growth strategy for a Shopify-first e-commerce brand."),
+        "Elile AI": ("عملاؤكم يختارون النماذج القادرة على العربية.",
+                     "Your buyers choose Arabic-capable models."),
     "Brahma AI Systems": ("تبيعون أنظمة ذكاء اصطناعي في الخليج، والتعامل مع اللهجة يحسم التبنّي.",
                           "You sell AI systems into the Gulf, where dialect handling decides adoption."),
     "DataPhi-AI": ("تعملون مع شركاء العملاء عبر الخليج، والمشتري يطلب دليلًا عربيًا مستقلًا.",
@@ -196,9 +198,9 @@ def build_body(company: str, first_name: str, tools: int, prompts: int) -> str:
 
     subs = [
         ("مرحباً كارل،", f"مرحباً {first_name}،" if first_name else "مرحباً،"),
-        ("دقة موزن", f"دقة {company}"),
+        ("دقة موزن", "دقتكم"),
         ("Hello Carl,", f"Hello {first_name}," if first_name else "Hello,"),
-        ("Mozn's accuracy", f"{company}'s accuracy"),
+        ("Mozn's accuracy", "your accuracy"),
         ("18 أداة", f"{tools} أداة"),
         ("18 tools", f"{tools} tools"),
         ("و17 سؤالًا", f"و{prompts} سؤالًا"),
@@ -251,6 +253,10 @@ def candidates(rows):
         if r["company"] in sent_cos:
             continue
         if any(x in em.lower() for x in ("gov.sa", "gov.qa", "hbku.edu.qa")):
+            continue
+        hold = (r.get("send_status") or "").lower()
+        if any(x in hold for x in ("confirm", "catchall", "extrapolated", "not yet verified")):
+            print(f"  skip {r['company']}: send_status holds the address back ({hold[:70]})")
             continue
         if r["company"] not in OBS:
             sent = _probes().get(r["company"], {}).get("sentence", "")
