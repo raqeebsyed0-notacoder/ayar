@@ -316,7 +316,7 @@ What changed: content/pages.py only (the ISSUE string, used by build_issue_005).
 
 Verified: python3 site/build.py (201 routes, 45 tools, 21 prompts), python3 ops/verify.py (PASS, 4920 links, 0 errors), python3 ops/audit_consistency.py (0 failures). Rendered check: dist/newsletter/issue-005/index.html contains the task text and the ISSUE-005 subject line (the apostrophe is HTML-escaped as &#x27; in the page).
 
-Commit: 377e8a2 (content/pages.py), 4f20147 (this log, final); path-scoped only (ops/publish.sh not run because its git add -A would sweep today's queue files carrying recipient addresses). The Vercel CLI token returned Not authorized, so the push path was used.
+Commit: 377e8a2 (content/pages.py); this log is the final commit of the pass; path-scoped only (ops/publish.sh not run because its git add -A would sweep today's queue files carrying recipient addresses). The Vercel CLI token returned Not authorized, so the push path was used.
 
 Deploy: pushed 4f20147 to origin/main with the gh credential helper; /newsletter/issue-005/ read back HTTP 200 with ISSUE-005 present on poll 2. The build id was not proven because the token was refused; the live page content is the proof.
 
