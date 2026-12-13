@@ -314,9 +314,9 @@ Tactic taken: one reader task on the issue, finishable today, with the named tra
 
 What changed: content/pages.py only (the ISSUE string, used by build_issue_005). No data file, no number, no score, no sponsor copy. The page already ships in English, so the task matches the body.
 
-Verified: python3 site/build.py (201 routes, 45 tools, 21 prompts), python3 ops/verify.py (PASS, 4920 links, 0 errors), python3 ops/audit_consistency.py (0 failures). Rendered check: dist/newsletter/issue-005/index.html contains "This week's task" and "ISSUE-005".
+Verified: python3 site/build.py (201 routes, 45 tools, 21 prompts), python3 ops/verify.py (PASS, 4920 links, 0 errors), python3 ops/audit_consistency.py (0 failures). Rendered check: dist/newsletter/issue-005/index.html contains the task text and the ISSUE-005 subject line (the apostrophe is HTML-escaped as &#x27; in the page).
 
-Commit: 377e8a2, path-scoped to content/pages.py and ops/reports/learning-log.md (ops/publish.sh not run because its git add -A would sweep today's queue files carrying recipient addresses).
+Commit: 377e8a2 (content/pages.py); this log entry is committed with the pass (path-scoped only, ops/publish.sh not run because its git add -A would sweep today's queue files carrying recipient addresses).
 
 Deploy: Vercel CLI with the script's 240s bound; live build id proven; /newsletter/issue-005/ read back HTTP 200 with the task text present.
 
