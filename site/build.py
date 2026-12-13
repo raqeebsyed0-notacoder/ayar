@@ -1349,7 +1349,7 @@ def build_ar_static_pages() -> dict[str,str]:
     sub_body=f"""<div class="wrap"><div class="crumbs"><a href="/">الرئيسية</a> / النشرة</div><h1>النشرة: نشرة عيار</h1>
 <p class="answer">رسالة قصيرة عن أدوات الذكاء الاصطناعي التي تعمل فعلاً بالعربية السعودية: ما تغيّر، وما اختبرناه، وما بقي بلا دليل.</p>
 <p><a class="btn accent" href="{NEWSLETTER_URL}" target="_blank" rel="noopener">اشترك مجاناً على Beehiiv ↗</a></p>
-<p class="small">صفحة الاشتراك مستضافة لدى Beehiiv. الأرشيف العام للموقع هنا، و<a href="/newsletter/issue-001/">العدد الأول</a> متاح للقراءة.</p></div>"""
+<p class="small">صفحة الاشتراك مستضافة لدى Beehiiv. الأرشيف العام: <a href="/newsletter/issue-001/">العدد الأول</a> (١ ديسمبر ٢٠٢٦) و<a href="/newsletter/issue-005/">العدد الخامس</a> (١٣ ديسمبر ٢٠٢٦). العدد الثاني قيد الإعداد.</p></div>"""
     pages['newsletter']=layout("نشرة عيار · الذكاء الاصطناعي بالعربية السعودية","اشترك في نشرة قصيرة عن أدوات الذكاء الاصطناعي واللهجات السعودية.","/newsletter/",sub_body,lang="ar")
     meth_body=f"""<div class="wrap"><div class="crumbs"><a href="/">الرئيسية</a> / المنهجية</div><h1>كيف نقيّم الأدوات</h1>
 <p class="answer">لا ننشر درجة إلا بمصدر منشور أو تشغيل موثق. «مختبر» يصف حصول التشغيل، وليس مراجعة بشرية مكتملة. الدرجة العددية تنتظر مراجعة متحدث أصلي للهجة.</p>
