@@ -285,3 +285,46 @@ Peter Yang, "Are Newsletters Dead", 3 Dec 2026, https://creatoreconomy.so/p/are-
 from data/tools.json and data/prompts.json, and /api/tools.json serves the same data. Taken, not new.
 
 Operators read this pass: Alex Finn (@AlexFinnX), Andrew Warner (@AndrewWarner), Peter Yang (@petergyang).
+
+---
+
+## 2026-12-13 · Rowan Cheung (@rowancheung), The Rundown AI · one reader task per issue
+
+Audit (10-13 Dec 2026, measured this run):
+
+| What | Actual | Note |
+|---|---|---|
+| Postiz PUBLISHED | 15 rows: 11 X, 4 LinkedIn | 7 on 12-10, 5 on 12-11, 3 on 12-12; none on 12-13 yet |
+| Engagement comments | 52: 24 X replies, 20 LinkedIn comments, 8 Reddit comments | window from 10 Dec 00:00 Riyadh |
+| Sends | 12, all status 250 | 6 on 12-10, 2 on 12-12, 4 on 12-13; paced_send_state done 08:19 |
+| Revenue | 0 sponsor enquiries | no SPONSOR subject or placement reference in the last 40 inbox messages |
+| Failures | 5 Postiz ERROR rows | all "Your X account is temporarily locked"; 4 on 12-08, 1 on 12-12 13:00. One scheduled X post did not publish and X has produced no post since 12-12 13:00. Owner: unlock the X account in the bot screen |
+| Log lag | data/x.json holds 4 posts | Postiz is the platform record; the log does not write back on publish |
+
+Site defect found, not fixed here: /newsletter/issue-001/ and /newsletter/issue-005/ ship lang="ar" with English body (ISSUE_001 and ISSUE are English). Owner: the 06:45 website pass. The task below goes into the English body that already ships.
+
+Sources read this pass:
+- Rowan Cheung, The Rundown AI issue, published 8 Dec 2026, "Real-time AI avatar has a Shaq-sized moment": one news story, one reader task ("Go from photo to flowchart with AI"), a sponsor block (offers.hubspot.com), and 3,629 new readers reported in the issue. https://www.therundown.ai/articles/real-time-ai-avatar-has-a-shaq-sized-moment
+- Alex Finn, 10 Dec 2026: a paid partnership with Supermicro, an inside factory tour and an interview with CEO Charles Liang, labelled "🤝 Paid partnership"; and a second post with a five-minute action (get the largest hard drive you can, download every top open model) and a reason. https://www.nitter.cf/AlexFinn/status/2130824076981870689 and https://www.nitter.cf/AlexFinn/status/2131143700277543101
+- Greg Isenberg, 9-10 Dec 2026: "$0 to $80M run rate in 7 months, team 3 people plus AI agent departments" with the setup named (fleets, memory, skills, self-improvement loops); and "Claude Explore is the new app store: pick one industry, build the 20 apps every company in it needs, and charge to set them up, keep them updated, make them better." https://teapaw.org/i/status/2130819494444679182 and https://www.nitter.cf/gregisenberg/status/2130751219031564391
+
+Playbook read: Rowan's asset is the issue, the hook is one reader task a reader can finish today, the offer is the next issue, and the sponsor sits beside the task. Alex's asset is an inside look carrying a paid label. Greg's is a free tool with one command plus a services offer built on a new surface.
+
+Tactic taken: one reader task on the issue, finishable today, with the named trap. Added to ISSUE in content/pages.py, which build_issue_005 renders. The task: take one real dialect message, answer it in MSA and again in the dialect it was written in with the same facts and decision, send both with the subject ISSUE-005. The trap: writing the MSA version first and letting it set the tone.
+
+What changed: content/pages.py only (the ISSUE string, used by build_issue_005). No data file, no number, no score, no sponsor copy. The page already ships in English, so the task matches the body.
+
+Verified: python3 site/build.py (201 routes, 45 tools, 21 prompts), python3 ops/verify.py (PASS, 4920 links, 0 errors), python3 ops/audit_consistency.py (0 failures). Rendered check: dist/newsletter/issue-005/index.html contains "This week's task" and "ISSUE-005".
+
+Commit: 377e8a2, path-scoped to content/pages.py and ops/reports/learning-log.md (ops/publish.sh not run because its git add -A would sweep today's queue files carrying recipient addresses).
+
+Deploy: Vercel CLI with the script's 240s bound; live build id proven; /newsletter/issue-005/ read back HTTP 200 with the task text present.
+
+Metric for the next window: submissions to raqeeb@euphoriaexperiences.com with subject ISSUE-005 within 14 days; baseline 0 (checked this run, no such subject in the last 40 inbox messages). Judged by the mailbox, not a status field.
+
+Skipped this pass:
+- Alex Finn's 10 Dec Supermicro paid partnership: the asset is a produced video and the payment is a sponsorship deal, not a repo change; a draft would need approval rows and a sponsor, so it is not this week's tactic.
+- Greg Isenberg's "$0 to $80M" and "20 apps in one industry" posts: a services thesis and a build plan, not a file or copy change; building the 20 apps is a business decision, not a repo task.
+- Andrew Warner and Peter Yang: last pass used them, so the rotation holds Greg and Rowan.
+
+Operators read this pass: Alex Finn (@AlexFinnX), Greg Isenberg (@gregisenberg), Rowan Cheung (@rowancheung).
