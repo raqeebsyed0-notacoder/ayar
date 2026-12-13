@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09",
+ "updated": "2026-12-12",
  "probes": {
   "Mozn": {
    "company": "Mozn",
@@ -982,6 +982,66 @@
    "sentence": "",
    "title": "Elile AI | AI-Native Data Platforms, deployed with Authoritative Control",
    "url_checked": "https://elile.ai",
+   "http": 200,
+   "error": ""
+  },
+  "Brand Bloom Lab": {
+   "company": "Brand Bloom Lab",
+   "domain": "brandbloomlab.com",
+   "fetched_at": "2026-12-12",
+   "has_arabic": false,
+   "arabic_chars": 0,
+   "sentence": "",
+   "title": "Brand Bloom Lab | Positioning Before Pixels",
+   "url_checked": "https://brandbloomlab.com",
+   "http": 200,
+   "error": ""
+  },
+  "Grantify": {
+   "company": "Grantify",
+   "domain": "grantify.ae",
+   "fetched_at": "2026-12-12",
+   "has_arabic": false,
+   "arabic_chars": 0,
+   "sentence": "",
+   "title": "Grantify",
+   "url_checked": "https://grantify.ae",
+   "http": 200,
+   "error": ""
+  },
+  "Ecomma": {
+   "company": "Ecomma",
+   "domain": "ecomma.co",
+   "fetched_at": "2026-12-12",
+   "has_arabic": false,
+   "arabic_chars": 0,
+   "sentence": "",
+   "title": "Ecomma | We buy, sell, and operate ecommerce businesses",
+   "url_checked": "https://ecomma.co",
+   "http": 200,
+   "error": ""
+  },
+  "Hautech AI": {
+   "company": "Hautech AI",
+   "domain": "hautech.ai",
+   "fetched_at": "2026-12-12",
+   "has_arabic": false,
+   "arabic_chars": 0,
+   "sentence": "",
+   "title": "HautechAI | Visual GenAI for Commerce",
+   "url_checked": "https://hautech.ai",
+   "http": 200,
+   "error": ""
+  },
+  "Koralyze AI": {
+   "company": "Koralyze AI",
+   "domain": "koralyze.com",
+   "fetched_at": "2026-12-12",
+   "has_arabic": false,
+   "arabic_chars": 0,
+   "sentence": "",
+   "title": "Koralyze AI · AI sports analytics company in Abu Dhabi, UAE",
+   "url_checked": "https://koralyze.com",
    "http": 200,
    "error": ""
   }

@@ -119,6 +119,28 @@
       "date": "2026-12-10",
       "hook": "Muse AI Agent available in Gulf, WhatsApp-integratable; dialect quality is the product risk for Saudi deployment",
       "status": "new"
+    },
+    {
+      "found_at": "2026-12-12",
+      "source": "x_search",
+      "url": "https://x.com/NVIDIAAI/status/2106068053452574908",
+      "handle": "@NVIDIAAI",
+      "company": "NVIDIA AI (Nemotron)",
+      "what_they_built": "NVIDIA Nemotron 3.5 ASR, fine-tuned for Najdi and Hijazi Saudi Arabic: word error rate cut from 55% to 30%, with a new tutorial published alongside the model.",
+      "date": "2026-10-02",
+      "hook": "The official model announcement, not a quote, puts a measured Najdi and Hijazi WER claim in a vendor's own voice; an independent dialect read still separates a benchmark from deployment.",
+      "status": "new"
+    },
+    {
+      "found_at": "2026-12-12",
+      "source": "x_search",
+      "url": "https://x.com/voiceaispace/status/2123515185440678243",
+      "handle": "@voiceaispace",
+      "company": "HUMAIN",
+      "what_they_built": "HUMAIN Voice, a speech AI platform built Arabic-first, with Arabic-first ASR/TTS and voice agents across 15+ Arabic dialects, announced to the AI press.",
+      "date": "2026-11-19",
+      "hook": "A sovereign AI company's own voice launch is a checkable Arabic-first surface; the 15+ dialect claim is the product risk and Ayar's measurement target.",
+      "status": "new"
     }
   ]
 }

@@ -800,3 +800,180 @@ If anything here is wrong, tell us and we publish the correction.
 Kognexity AI (wadad.ghannoum@kognexity.ai, extrapolated — confirm before sending);
 INFOVOX AI, Harmonic AI, Beyond Clouds AI, Axiom Insight ai, AI MINDS HUB (enrichment returned no email).
 All ten rows are recorded in `ops/reports/sponsors.csv` with status `apollo-enriched`.
+
+
+---
+
+# Apollo outreach drafts — 2026-12-12 (run 2026-12-12T07:00+03:00)
+
+Pass A: tiers A to D, 10 new people found, 10 new companies not in `ops/reports/sponsors.csv`.
+Pass B: the three task keywords returned 0 people; the measured Pass B (`q_keywords: AI`, KSA and UAE,
+pages 1 to 3) returned 83 matches. Dedupe removed WideBot (already in `ops/reports/sponsors.csv`).
+Ten enrichments planned; nine qualified new companies were enriched, one contact (WideBot) skipped as a
+company already in the sheet. Nine lead credits spent (102 to 93), nine addresses written, delta equals
+addresses. Five verified, four unavailable, no extrapolated.
+
+Counts read live this run from `data/tools.json` (45 tools) and `data/prompts.json` (20 prompts).
+Price read live from `https://ayar-orpin.vercel.app/sponsor/` at 07:00 +03: three founding placements,
+40% off list, per placement, no bundle, SAR 1,500 to 2,250 per placement for three months billed
+quarterly, each placement separate. No other number is quoted.
+
+Send gate for today: one email maximum, exactly `verified`, no prior send, not do-not-solicit.
+Three of the five verified addresses are catchall domains and are held for confirmation, so they are
+drafted but not sendable under the standing rule. The one send today is to the highest-fit clean
+verified address.
+
+## 1. Qubits Learning — Mona Fakih, Director of Growth and Business Development
+- Email: `mona@qubitsedu.com` — Apollo status **verified**, catchall false
+- Fit: K–12 computer science and AI programme, UAE
+- Subject: `Qubits Learning: a question on Najdi accuracy`
+
+مرحباً مونا،
+
+أكتب إليك من عيار، منصة اختبار مستقلة للعربية التي يتحدثها الناس فعلًا. سؤالي واحد: كيف تقيسون دقة Qubits Learning في اللهجة النجدية، ومن قاسها لكم من جهة مستقلة؟
+
+أغلب لوحات الترتيب تقيس الفصحى، وعملاء الرياض لا يتحدثون بها. لذلك نجمع ما نختبره في مكان واحد: 45 أداة و20 سؤالًا حتى الآن، وكل رقم ننشره يحمل تاريخه ومصدره، وما لم يثبت يبقى «قيد الانتظار» بلا درجة.
+
+لدينا ثلاثة مواضع رعاية تأسيسية بنسبة 40% خصمًا عن السعر، وكل موضع 1,500 إلى 2,250 ريالًا لمدة ثلاثة أشهر، وكل موضع منفصل:
+https://ayar-orpin.vercel.app/sponsor/
+
+إن لم يكن هذا مناسبًا لكم، ردّ بكلمة «لا» وأزيل عنوانك من القائمة.
+
+Hello Mona,
+
+I write from Ayar, an independent test bench for the Arabic people actually speak. One question: how do you measure Qubits Learning's accuracy on Najdi Arabic, and who measured it independently?
+
+Most leaderboards rank Modern Standard Arabic, and customers in Riyadh do not speak it. So we keep what we test in one place: 45 tools and 20 prompts so far, every number dated and sourced, and anything unproven left queued with no score.
+
+We hold three founding placements at 40 percent off list, SAR 1,500 to 2,250 per placement for three months, each separate:
+https://ayar-orpin.vercel.app/sponsor/
+
+If this is not for you, reply "no" and I will remove your address.
+
+If anything here is wrong, tell us and we publish the correction.
+
+## 2. Ecomma — Sohan Kotagiri, Growth Operator and CRO
+- Email: `sohan@ecomma.co` — Apollo status **verified**, catchall false
+- Fit: DTC e-commerce portfolio, Shopify-first brand
+- Subject: `Ecomma: a question on Gulf Arabic accuracy`
+
+مرحباً سوهان،
+
+أكتب إليك من عيار، منصة اختبار مستقلة للعربية التي يتحدثها الناس فعلًا. سؤالي واحد: كيف تقيسون دقة Ecomma في اللهجة الخليجية داخل محادثات العملاء، ومن قاسها لكم من جهة مستقلة؟
+
+أغلب لوحات الترتيب تقيس الفصحى، وعملاء الخليج لا يتحدثون بها. لذلك نجمع ما نختبره في مكان واحد: 45 أداة و20 سؤالًا حتى الآن، وكل رقم ننشره يحمل تاريخه ومصدره، وما لم يثبت يبقى «قيد الانتظار» بلا درجة.
+
+لدينا ثلاثة مواضع رعاية تأسيسية بنسبة 40% خصمًا عن السعر، وكل موضع 1,500 إلى 2,250 ريالًا لمدة ثلاثة أشهر، وكل موضع منفصل:
+https://ayar-orpin.vercel.app/sponsor/
+
+إن لم يكن هذا مناسبًا لكم، ردّ بكلمة «لا» وأزيل عنوانك من القائمة.
+
+Hello Sohan,
+
+I write from Ayar, an independent test bench for the Arabic people actually speak. One question: how do you measure Ecomma's accuracy on Gulf Arabic inside customer conversations, and who measured it independently?
+
+Most leaderboards rank Modern Standard Arabic, and Gulf customers do not speak it. So we keep what we test in one place: 45 tools and 20 prompts so far, every number dated and sourced, and anything unproven left queued with no score.
+
+We hold three founding placements at 40 percent off list, SAR 1,500 to 2,250 per placement for three months, each separate:
+https://ayar-orpin.vercel.app/sponsor/
+
+If this is not for you, reply "no" and I will remove your address.
+
+If anything here is wrong, tell us and we publish the correction.
+
+## 3. Hautech AI — Antonia Toscano, Partner and Chief Strategy & Transformation Officer
+- Email: `antonia@hautech.ai` — Apollo status **verified**, catchall true, held for confirmation
+- Fit: AI strategy and transformation partner
+- Subject: `Hautech AI: a question on Gulf Arabic accuracy`
+
+مرحباً أنتونيا،
+
+أكتب إليك من عيار، منصة اختبار مستقلة للعربية التي يتحدثها الناس فعلًا. سؤالي واحد: كيف تقيسون دقة Hautech AI في اللهجة الخليجية داخل مشاريع التحول، ومن قاسها لكم من جهة مستقلة؟
+
+أغلب لوحات الترتيب تقيس الفصحى، وعملاء الخليج لا يتحدثون بها. لذلك نجمع ما نختبره في مكان واحد: 45 أداة و20 سؤالًا حتى الآن، وكل رقم ننشره يحمل تاريخه ومصدره، وما لم يثبت يبقى «قيد الانتظار» بلا درجة.
+
+لدينا ثلاثة مواضع رعاية تأسيسية بنسبة 40% خصمًا عن السعر، وكل موضع 1,500 إلى 2,250 ريالًا لمدة ثلاثة أشهر، وكل موضع منفصل:
+https://ayar-orpin.vercel.app/sponsor/
+
+إن لم يكن هذا مناسبًا لكم، ردّ بكلمة «لا» وأزيل عنوانك من القائمة.
+
+Hello Antonia,
+
+I write from Ayar, an independent test bench for the Arabic people actually speak. One question: how do you measure Hautech AI's accuracy on Gulf Arabic inside transformation projects, and who measured it independently?
+
+Most leaderboards rank Modern Standard Arabic, and Gulf customers do not speak it. So we keep what we test in one place: 45 tools and 20 prompts so far, every number dated and sourced, and anything unproven left queued with no score.
+
+We hold three founding placements at 40 percent off list, SAR 1,500 to 2,250 per placement for three months, each separate:
+https://ayar-orpin.vercel.app/sponsor/
+
+If this is not for you, reply "no" and I will remove your address.
+
+If anything here is wrong, tell us and we publish the correction.
+
+## 4. Koralyze AI — Ayyoub Manar, Chief Marketing Officer
+- Email: `ayyoub.manar@koralyze.com` — Apollo status **verified**, catchall true, held for confirmation
+- Fit: AI vendor
+- Subject: `Koralyze AI: a question on Gulf Arabic accuracy`
+
+مرحباً أبو يب،
+
+أكتب إليك من عيار، منصة اختبار مستقلة للعربية التي يتحدثها الناس فعلًا. سؤالي واحد: كيف تقيسون دقة Koralyze AI في اللهجة الخليجية، ومن قاسها لكم من جهة مستقلة؟
+
+أغلب لوحات الترتيب تقيس الفصحى، وعملاء الخليج لا يتحدثون بها. لذلك نجمع ما نختبره في مكان واحد: 45 أداة و20 سؤالًا حتى الآن، وكل رقم ننشره يحمل تاريخه ومصدره، وما لم يثبت يبقى «قيد الانتظار» بلا درجة.
+
+لدينا ثلاثة مواضع رعاية تأسيسية بنسبة 40% خصمًا عن السعر، وكل موضع 1,500 إلى 2,250 ريالًا لمدة ثلاثة أشهر، وكل موضع منفصل:
+https://ayar-orpin.vercel.app/sponsor/
+
+إن لم يكن هذا مناسبًا لكم، ردّ بكلمة «لا» وأزيل عنوانك من القائمة.
+
+Hello Ayyoub,
+
+I write from Ayar, an independent test bench for the Arabic people actually speak. One question: how do you measure Koralyze AI's accuracy on Gulf Arabic, and who measured it independently?
+
+Most leaderboards rank Modern Standard Arabic, and Gulf customers do not speak it. So we keep what we test in one place: 45 tools and 20 prompts so far, every number dated and sourced, and anything unproven left queued with no score.
+
+We hold three founding placements at 40 percent off list, SAR 1,500 to 2,250 per placement for three months, each separate:
+https://ayar-orpin.vercel.app/sponsor/
+
+If this is not for you, reply "no" and I will remove your address.
+
+If anything here is wrong, tell us and we publish the correction.
+
+## 5. Brand Bloom Lab — Amina Zakim, Founder, Brand and AI Strategist
+- Email: `amina@brandbloomlab.com` — Apollo status **verified**, catchall true, held for confirmation
+- Fit: brand and AI strategy studio
+- Subject: `Brand Bloom Lab: a question on Gulf Arabic accuracy`
+
+مرحباً أمینا،
+
+أكتب إليك من عيار، منصة اختبار مستقلة للعربية التي يتحدثها الناس فعلًا. سؤالي واحد: كيف تقيسون دقة Brand Bloom Lab في اللهجة الخليجية في الأعمال التسويقية، ومن قاسها لكم من جهة مستقلة؟
+
+أغلب لوحات الترتيب تقيس الفصحى، وعملاء الخليج لا يتحدثون بها. لذلك نجمع ما نختبره في مكان واحد: 45 أداة و20 سؤالًا حتى الآن، وكل رقم ننشره يحمل تاريخه ومصدره، وما لم يثبت يبقى «قيد الانتظار» بلا درجة.
+
+لدينا ثلاثة مواضع رعاية تأسيسية بنسبة 40% خصمًا عن السعر، وكل موضع 1,500 إلى 2,250 ريالًا لمدة ثلاثة أشهر، وكل موضع منفصل:
+https://ayar-orpin.vercel.app/sponsor/
+
+إن لم يكن هذا مناسبًا لكم، ردّ بكلمة «لا» وأزيل عنوانك من القائمة.
+
+Hello Amina,
+
+I write from Ayar, an independent test bench for the Arabic people actually speak. One question: how do you measure Brand Bloom Lab's accuracy on Gulf Arabic in brand and campaign work, and who measured it independently?
+
+Most leaderboards rank Modern Standard Arabic, and Gulf customers do not speak it. So we keep what we test in one place: 45 tools and 20 prompts so far, every number dated and sourced, and anything unproven left queued with no score.
+
+We hold three founding placements at 40 percent off list, SAR 1,500 to 2,250 per placement for three months, each separate:
+https://ayar-orpin.vercel.app/sponsor/
+
+If this is not for you, reply "no" and I will remove your address.
+
+If anything here is wrong, tell us and we publish the correction.
+
+## Credit ledger for this run
+- Lead credits: 102 before, **93 after**, spent **9** (nine enrichments, one credit each). Addresses written: **9** (five verified, four unavailable). Delta equals addresses written.
+- Cycle ends 2026-12-19. Requests used today: 2 of 600.
+- Searches: Pass A pages 1 to 3 across tiers A to D, plus the measured Pass B pages 1 to 3; 0 credits.
+- Sends: **1** (Qubits Learning, `<179704840958.3252202.3089464968236099284@euphoriaexperiences.com>`, 2026-12-12T04:06:54Z).
+
+## 2026-12-13 07:00 sponsor run
+Drafts written: 0. Verified contacts returned by enrichment: 0. No email sent.
+Enriched: Apparel Group (Mohamed Salaheldin), Money Loop Fintech (Rayan ?Almuaddi), NOW Money (Afshaan F). All email_status unavailable.

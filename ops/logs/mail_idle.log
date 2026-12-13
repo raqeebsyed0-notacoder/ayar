@@ -3845,3 +3845,291 @@
 2026-12-11 07:01:41 reconnect after error: OSError: cannot read from timed out object
 2026-12-11 07:01:46 connected; 81 addresses, 80 domains in the reply set
 2026-12-11 07:01:46 caught up on 0 message(s)
+2026-12-11 10:42:27 reconnect after error: OSError: cannot read from timed out object
+2026-12-11 10:42:32 connected; 81 addresses, 80 domains in the reply set
+2026-12-11 10:42:32 caught up on 0 message(s)
+2026-12-11 11:26:47 reconnect after error: OSError: cannot read from timed out object
+2026-12-11 11:26:52 connected; 81 addresses, 80 domains in the reply set
+2026-12-11 11:26:52 caught up on 0 message(s)
+2026-12-11 11:51:52 reconnect after error: OSError: cannot read from timed out object
+2026-12-11 11:51:57 connected; 81 addresses, 80 domains in the reply set
+2026-12-11 11:51:57 caught up on 0 message(s)
+2026-12-11 12:16:57 reconnect after error: OSError: cannot read from timed out object
+2026-12-11 12:17:02 connected; 81 addresses, 80 domains in the reply set
+2026-12-11 12:17:02 caught up on 0 message(s)
+2026-12-11 12:42:02 reconnect after error: OSError: cannot read from timed out object
+2026-12-11 12:42:07 connected; 81 addresses, 80 domains in the reply set
+2026-12-11 12:42:07 caught up on 0 message(s)
+2026-12-11 13:07:07 reconnect after error: OSError: cannot read from timed out object
+2026-12-11 13:07:12 connected; 81 addresses, 80 domains in the reply set
+2026-12-11 13:07:13 caught up on 0 message(s)
+2026-12-11 13:32:13 reconnect after error: OSError: cannot read from timed out object
+2026-12-11 13:32:18 connected; 81 addresses, 80 domains in the reply set
+2026-12-11 13:32:18 caught up on 0 message(s)
+2026-12-11 14:05:23 reconnect after error: OSError: cannot read from timed out object
+2026-12-11 14:05:28 connected; 81 addresses, 80 domains in the reply set
+2026-12-11 14:05:28 caught up on 0 message(s)
+2026-12-11 15:08:54 reconnect after error: OSError: cannot read from timed out object
+2026-12-11 15:08:59 connected; 81 addresses, 80 domains in the reply set
+2026-12-11 15:08:59 caught up on 0 message(s)
+2026-12-11 15:33:59 reconnect after error: OSError: cannot read from timed out object
+2026-12-11 15:34:04 connected; 81 addresses, 80 domains in the reply set
+2026-12-11 15:34:04 caught up on 0 message(s)
+2026-12-11 16:08:44 reconnect after error: OSError: cannot read from timed out object
+2026-12-11 16:08:49 connected; 81 addresses, 80 domains in the reply set
+2026-12-11 16:08:49 caught up on 0 message(s)
+2026-12-11 16:44:23 reconnect after error: OSError: cannot read from timed out object
+2026-12-11 16:44:28 connected; 81 addresses, 80 domains in the reply set
+2026-12-11 16:44:29 caught up on 0 message(s)
+2026-12-11 17:09:29 reconnect after error: OSError: cannot read from timed out object
+2026-12-11 17:09:34 connected; 81 addresses, 80 domains in the reply set
+2026-12-11 17:09:34 caught up on 0 message(s)
+2026-12-11 17:34:34 reconnect after error: OSError: cannot read from timed out object
+2026-12-11 17:34:39 connected; 81 addresses, 80 domains in the reply set
+2026-12-11 17:34:39 caught up on 0 message(s)
+2026-12-11 17:59:39 reconnect after error: OSError: cannot read from timed out object
+2026-12-11 17:59:44 connected; 81 addresses, 80 domains in the reply set
+2026-12-11 17:59:44 caught up on 0 message(s)
+2026-12-11 18:24:45 reconnect after error: OSError: cannot read from timed out object
+2026-12-11 18:24:50 connected; 81 addresses, 80 domains in the reply set
+2026-12-11 18:24:50 caught up on 0 message(s)
+2026-12-11 18:49:50 reconnect after error: OSError: cannot read from timed out object
+2026-12-11 18:49:55 connected; 81 addresses, 80 domains in the reply set
+2026-12-11 18:49:55 caught up on 0 message(s)
+2026-12-11 19:14:55 reconnect after error: OSError: cannot read from timed out object
+2026-12-11 19:15:00 connected; 81 addresses, 80 domains in the reply set
+2026-12-11 19:15:01 caught up on 0 message(s)
+2026-12-11 19:40:01 reconnect after error: OSError: cannot read from timed out object
+2026-12-11 19:40:06 connected; 81 addresses, 80 domains in the reply set
+2026-12-11 19:40:06 caught up on 0 message(s)
+2026-12-11 20:05:06 reconnect after error: OSError: cannot read from timed out object
+2026-12-11 20:05:11 connected; 81 addresses, 80 domains in the reply set
+2026-12-11 20:05:11 caught up on 0 message(s)
+2026-12-11 20:47:15 reconnect after error: OSError: cannot read from timed out object
+2026-12-11 20:47:20 connected; 81 addresses, 80 domains in the reply set
+2026-12-11 20:47:20 caught up on 0 message(s)
+2026-12-11 21:12:20 reconnect after error: OSError: cannot read from timed out object
+2026-12-11 21:12:25 connected; 81 addresses, 80 domains in the reply set
+2026-12-11 21:12:26 caught up on 0 message(s)
+2026-12-11 21:39:53 reconnect after error: OSError: cannot read from timed out object
+2026-12-11 21:39:59 connected; 81 addresses, 80 domains in the reply set
+2026-12-11 21:39:59 caught up on 0 message(s)
+2026-12-11 22:17:03 reconnect after error: OSError: cannot read from timed out object
+2026-12-11 22:17:08 connected; 81 addresses, 80 domains in the reply set
+2026-12-11 22:17:08 caught up on 0 message(s)
+2026-12-11 22:42:39 reconnect after error: OSError: cannot read from timed out object
+2026-12-11 22:42:44 connected; 81 addresses, 80 domains in the reply set
+2026-12-11 22:42:45 caught up on 0 message(s)
+2026-12-11 23:07:45 reconnect after error: OSError: cannot read from timed out object
+2026-12-11 23:07:50 connected; 81 addresses, 80 domains in the reply set
+2026-12-11 23:07:50 caught up on 0 message(s)
+2026-12-11 23:32:50 reconnect after error: OSError: cannot read from timed out object
+2026-12-11 23:32:55 connected; 81 addresses, 80 domains in the reply set
+2026-12-11 23:32:55 caught up on 0 message(s)
+2026-12-11 23:57:55 reconnect after error: OSError: cannot read from timed out object
+2026-12-11 23:58:00 connected; 81 addresses, 80 domains in the reply set
+2026-12-11 23:58:00 caught up on 0 message(s)
+2026-12-12 00:23:00 reconnect after error: OSError: cannot read from timed out object
+2026-12-12 00:23:05 connected; 81 addresses, 80 domains in the reply set
+2026-12-12 00:23:06 caught up on 0 message(s)
+2026-12-12 01:05:09 reconnect after error: OSError: cannot read from timed out object
+2026-12-12 01:05:14 connected; 81 addresses, 80 domains in the reply set
+2026-12-12 01:05:14 caught up on 0 message(s)
+2026-12-12 01:30:14 reconnect after error: OSError: cannot read from timed out object
+2026-12-12 01:30:19 connected; 81 addresses, 80 domains in the reply set
+2026-12-12 01:30:19 caught up on 0 message(s)
+2026-12-12 01:55:19 reconnect after error: OSError: cannot read from timed out object
+2026-12-12 01:55:24 connected; 81 addresses, 80 domains in the reply set
+2026-12-12 01:55:25 caught up on 0 message(s)
+2026-12-12 02:20:25 reconnect after error: OSError: cannot read from timed out object
+2026-12-12 02:20:30 connected; 81 addresses, 80 domains in the reply set
+2026-12-12 02:20:30 caught up on 0 message(s)
+2026-12-12 02:46:54 reconnect after error: OSError: cannot read from timed out object
+2026-12-12 02:46:59 connected; 81 addresses, 80 domains in the reply set
+2026-12-12 02:46:59 caught up on 0 message(s)
+2026-12-12 03:11:59 reconnect after error: OSError: cannot read from timed out object
+2026-12-12 03:12:04 connected; 81 addresses, 80 domains in the reply set
+2026-12-12 03:12:05 caught up on 0 message(s)
+2026-12-12 03:37:05 reconnect after error: OSError: cannot read from timed out object
+2026-12-12 03:37:10 connected; 81 addresses, 80 domains in the reply set
+2026-12-12 03:37:10 caught up on 0 message(s)
+2026-12-12 04:02:10 reconnect after error: OSError: cannot read from timed out object
+2026-12-12 04:02:15 connected; 81 addresses, 80 domains in the reply set
+2026-12-12 04:02:15 caught up on 0 message(s)
+2026-12-12 04:27:15 reconnect after error: OSError: cannot read from timed out object
+2026-12-12 04:27:20 connected; 81 addresses, 80 domains in the reply set
+2026-12-12 04:27:20 caught up on 0 message(s)
+2026-12-12 05:16:02 reconnect after error: OSError: cannot read from timed out object
+2026-12-12 05:16:07 connected; 81 addresses, 80 domains in the reply set
+2026-12-12 05:16:08 caught up on 0 message(s)
+2026-12-12 05:41:08 reconnect after error: OSError: cannot read from timed out object
+2026-12-12 05:41:13 connected; 81 addresses, 80 domains in the reply set
+2026-12-12 05:41:13 caught up on 0 message(s)
+2026-12-12 06:06:13 reconnect after error: OSError: cannot read from timed out object
+2026-12-12 06:06:18 connected; 81 addresses, 80 domains in the reply set
+2026-12-12 06:06:19 caught up on 0 message(s)
+2026-12-12 06:31:19 reconnect after error: OSError: cannot read from timed out object
+2026-12-12 06:31:24 connected; 81 addresses, 80 domains in the reply set
+2026-12-12 06:31:24 caught up on 0 message(s)
+2026-12-12 06:56:24 reconnect after error: OSError: cannot read from timed out object
+2026-12-12 06:56:29 connected; 81 addresses, 80 domains in the reply set
+2026-12-12 06:56:29 caught up on 0 message(s)
+2026-12-12 07:29:57 reconnect after error: OSError: cannot read from timed out object
+2026-12-12 07:30:02 connected; 82 addresses, 81 domains in the reply set
+2026-12-12 07:30:02 caught up on 0 message(s)
+2026-12-12 07:55:02 reconnect after error: OSError: cannot read from timed out object
+2026-12-12 07:55:07 connected; 82 addresses, 81 domains in the reply set
+2026-12-12 07:55:07 caught up on 0 message(s)
+2026-12-12 08:43:23 reconnect after error: OSError: cannot read from timed out object
+2026-12-12 08:43:28 connected; 83 addresses, 82 domains in the reply set
+2026-12-12 08:43:28 caught up on 0 message(s)
+2026-12-12 09:24:23 reconnect after error: OSError: cannot read from timed out object
+2026-12-12 09:24:28 connected; 83 addresses, 82 domains in the reply set
+2026-12-12 09:24:28 caught up on 0 message(s)
+2026-12-12 09:49:29 reconnect after error: OSError: cannot read from timed out object
+2026-12-12 09:49:34 connected; 83 addresses, 82 domains in the reply set
+2026-12-12 09:49:34 caught up on 0 message(s)
+2026-12-12 10:14:34 reconnect after error: OSError: cannot read from timed out object
+2026-12-12 10:14:39 connected; 83 addresses, 82 domains in the reply set
+2026-12-12 10:14:39 caught up on 0 message(s)
+2026-12-12 10:39:39 reconnect after error: OSError: cannot read from timed out object
+2026-12-12 10:39:44 connected; 83 addresses, 82 domains in the reply set
+2026-12-12 10:39:45 caught up on 0 message(s)
+2026-12-12 11:04:45 reconnect after error: OSError: cannot read from timed out object
+2026-12-12 11:04:50 connected; 83 addresses, 82 domains in the reply set
+2026-12-12 11:04:50 caught up on 0 message(s)
+2026-12-12 11:29:50 reconnect after error: OSError: cannot read from timed out object
+2026-12-12 11:29:55 connected; 83 addresses, 82 domains in the reply set
+2026-12-12 11:29:55 caught up on 0 message(s)
+2026-12-12 11:54:55 reconnect after error: OSError: cannot read from timed out object
+2026-12-12 11:55:00 connected; 83 addresses, 82 domains in the reply set
+2026-12-12 11:55:01 caught up on 0 message(s)
+2026-12-12 12:20:01 reconnect after error: OSError: cannot read from timed out object
+2026-12-12 12:20:06 connected; 83 addresses, 82 domains in the reply set
+2026-12-12 12:20:06 caught up on 0 message(s)
+2026-12-12 12:45:06 reconnect after error: OSError: cannot read from timed out object
+2026-12-12 12:45:11 connected; 83 addresses, 82 domains in the reply set
+2026-12-12 12:45:11 caught up on 0 message(s)
+2026-12-12 13:10:11 reconnect after error: OSError: cannot read from timed out object
+2026-12-12 13:10:16 connected; 83 addresses, 82 domains in the reply set
+2026-12-12 13:10:16 caught up on 0 message(s)
+2026-12-12 13:35:17 reconnect after error: OSError: cannot read from timed out object
+2026-12-12 13:35:22 connected; 83 addresses, 82 domains in the reply set
+2026-12-12 13:35:22 caught up on 0 message(s)
+2026-12-12 14:00:22 reconnect after error: OSError: cannot read from timed out object
+2026-12-12 14:00:27 connected; 83 addresses, 82 domains in the reply set
+2026-12-12 14:00:27 caught up on 0 message(s)
+2026-12-12 15:32:44 reconnect after error: OSError: cannot read from timed out object
+2026-12-12 15:32:49 connected; 83 addresses, 82 domains in the reply set
+2026-12-12 15:32:49 caught up on 0 message(s)
+2026-12-12 16:20:31 reconnect after error: OSError: cannot read from timed out object
+2026-12-12 16:20:36 connected; 83 addresses, 82 domains in the reply set
+2026-12-12 16:20:36 caught up on 0 message(s)
+2026-12-12 17:18:01 reconnect after error: OSError: cannot read from timed out object
+2026-12-12 17:18:06 connected; 83 addresses, 82 domains in the reply set
+2026-12-12 17:18:06 caught up on 0 message(s)
+2026-12-12 17:43:06 reconnect after error: OSError: cannot read from timed out object
+2026-12-12 17:43:11 connected; 83 addresses, 82 domains in the reply set
+2026-12-12 17:43:12 caught up on 0 message(s)
+2026-12-12 18:08:12 reconnect after error: OSError: cannot read from timed out object
+2026-12-12 18:08:17 connected; 83 addresses, 82 domains in the reply set
+2026-12-12 18:08:17 caught up on 0 message(s)
+2026-12-12 18:33:17 reconnect after error: OSError: cannot read from timed out object
+2026-12-12 18:33:22 connected; 83 addresses, 82 domains in the reply set
+2026-12-12 18:33:22 caught up on 0 message(s)
+2026-12-12 18:58:22 reconnect after error: OSError: cannot read from timed out object
+2026-12-12 18:58:27 connected; 83 addresses, 82 domains in the reply set
+2026-12-12 18:58:27 caught up on 0 message(s)
+2026-12-12 19:30:04 reconnect after error: OSError: cannot read from timed out object
+2026-12-12 19:30:09 connected; 83 addresses, 82 domains in the reply set
+2026-12-12 19:30:09 caught up on 0 message(s)
+2026-12-12 19:55:09 reconnect after error: OSError: cannot read from timed out object
+2026-12-12 19:55:14 connected; 83 addresses, 82 domains in the reply set
+2026-12-12 19:55:15 caught up on 0 message(s)
+2026-12-12 20:20:15 reconnect after error: OSError: cannot read from timed out object
+2026-12-12 20:20:20 connected; 83 addresses, 82 domains in the reply set
+2026-12-12 20:20:20 caught up on 0 message(s)
+2026-12-12 20:47:04 reconnect after error: OSError: cannot read from timed out object
+2026-12-12 20:47:09 connected; 83 addresses, 82 domains in the reply set
+2026-12-12 20:47:10 caught up on 0 message(s)
+2026-12-12 21:12:10 reconnect after error: OSError: cannot read from timed out object
+2026-12-12 21:12:15 connected; 83 addresses, 82 domains in the reply set
+2026-12-12 21:12:15 caught up on 0 message(s)
+2026-12-12 21:37:15 reconnect after error: OSError: cannot read from timed out object
+2026-12-12 21:37:20 connected; 83 addresses, 82 domains in the reply set
+2026-12-12 21:37:20 caught up on 0 message(s)
+2026-12-12 22:02:20 reconnect after error: OSError: cannot read from timed out object
+2026-12-12 22:02:25 connected; 83 addresses, 82 domains in the reply set
+2026-12-12 22:02:25 caught up on 0 message(s)
+2026-12-12 22:27:25 reconnect after error: OSError: cannot read from timed out object
+2026-12-12 22:27:30 connected; 83 addresses, 82 domains in the reply set
+2026-12-12 22:27:30 caught up on 0 message(s)
+2026-12-12 22:52:30 reconnect after error: OSError: cannot read from timed out object
+2026-12-12 22:52:35 connected; 83 addresses, 82 domains in the reply set
+2026-12-12 22:52:35 caught up on 0 message(s)
+2026-12-12 23:17:36 reconnect after error: OSError: cannot read from timed out object
+2026-12-12 23:17:41 connected; 83 addresses, 82 domains in the reply set
+2026-12-12 23:17:41 caught up on 0 message(s)
+2026-12-12 23:42:41 reconnect after error: OSError: cannot read from timed out object
+2026-12-12 23:42:46 connected; 83 addresses, 82 domains in the reply set
+2026-12-12 23:42:46 caught up on 0 message(s)
+2026-12-13 00:07:46 reconnect after error: OSError: cannot read from timed out object
+2026-12-13 00:07:51 connected; 83 addresses, 82 domains in the reply set
+2026-12-13 00:07:51 caught up on 0 message(s)
+2026-12-13 00:32:51 reconnect after error: OSError: cannot read from timed out object
+2026-12-13 00:32:56 connected; 83 addresses, 82 domains in the reply set
+2026-12-13 00:32:56 caught up on 0 message(s)
+2026-12-13 00:57:56 reconnect after error: OSError: cannot read from timed out object
+2026-12-13 00:58:01 connected; 83 addresses, 82 domains in the reply set
+2026-12-13 00:58:01 caught up on 0 message(s)
+2026-12-13 01:23:01 reconnect after error: OSError: cannot read from timed out object
+2026-12-13 01:23:06 connected; 83 addresses, 82 domains in the reply set
+2026-12-13 01:23:07 caught up on 0 message(s)
+2026-12-13 01:48:07 reconnect after error: OSError: cannot read from timed out object
+2026-12-13 01:48:12 connected; 83 addresses, 82 domains in the reply set
+2026-12-13 01:48:12 caught up on 0 message(s)
+2026-12-13 02:13:12 reconnect after error: OSError: cannot read from timed out object
+2026-12-13 02:13:17 connected; 83 addresses, 82 domains in the reply set
+2026-12-13 02:13:17 caught up on 0 message(s)
+2026-12-13 02:38:17 reconnect after error: OSError: cannot read from timed out object
+2026-12-13 02:38:22 connected; 83 addresses, 82 domains in the reply set
+2026-12-13 02:38:22 caught up on 0 message(s)
+2026-12-13 03:03:22 reconnect after error: OSError: cannot read from timed out object
+2026-12-13 03:03:27 connected; 83 addresses, 82 domains in the reply set
+2026-12-13 03:03:27 caught up on 0 message(s)
+2026-12-13 03:28:27 reconnect after error: OSError: cannot read from timed out object
+2026-12-13 03:28:32 connected; 83 addresses, 82 domains in the reply set
+2026-12-13 03:28:32 caught up on 0 message(s)
+2026-12-13 03:53:33 reconnect after error: OSError: cannot read from timed out object
+2026-12-13 03:53:38 connected; 83 addresses, 82 domains in the reply set
+2026-12-13 03:53:38 caught up on 0 message(s)
+2026-12-13 04:18:38 reconnect after error: OSError: cannot read from timed out object
+2026-12-13 04:18:43 connected; 83 addresses, 82 domains in the reply set
+2026-12-13 04:18:43 caught up on 0 message(s)
+2026-12-13 04:43:43 reconnect after error: OSError: cannot read from timed out object
+2026-12-13 04:43:48 connected; 83 addresses, 82 domains in the reply set
+2026-12-13 04:43:48 caught up on 0 message(s)
+2026-12-13 05:08:48 reconnect after error: OSError: cannot read from timed out object
+2026-12-13 05:08:53 connected; 83 addresses, 82 domains in the reply set
+2026-12-13 05:08:53 caught up on 0 message(s)
+2026-12-13 05:33:53 reconnect after error: OSError: cannot read from timed out object
+2026-12-13 05:33:58 connected; 83 addresses, 82 domains in the reply set
+2026-12-13 05:33:58 caught up on 0 message(s)
+2026-12-13 05:58:58 reconnect after error: OSError: cannot read from timed out object
+2026-12-13 05:59:03 connected; 83 addresses, 82 domains in the reply set
+2026-12-13 05:59:03 caught up on 0 message(s)
+2026-12-13 06:24:04 reconnect after error: OSError: cannot read from timed out object
+2026-12-13 06:24:09 connected; 83 addresses, 82 domains in the reply set
+2026-12-13 06:24:09 caught up on 0 message(s)
+2026-12-13 06:49:09 reconnect after error: OSError: cannot read from timed out object
+2026-12-13 06:49:14 connected; 83 addresses, 82 domains in the reply set
+2026-12-13 06:49:14 caught up on 0 message(s)
+2026-12-13 07:14:14 reconnect after error: OSError: cannot read from timed out object
+2026-12-13 07:14:19 connected; 83 addresses, 82 domains in the reply set
+2026-12-13 07:14:19 caught up on 0 message(s)
+2026-12-13 07:39:19 reconnect after error: OSError: cannot read from timed out object
+2026-12-13 07:39:24 connected; 83 addresses, 82 domains in the reply set
+2026-12-13 07:39:24 caught up on 0 message(s)
+2026-12-13 08:04:24 reconnect after error: OSError: cannot read from timed out object
+2026-12-13 08:04:29 connected; 83 addresses, 82 domains in the reply set
+2026-12-13 08:04:29 caught up on 0 message(s)

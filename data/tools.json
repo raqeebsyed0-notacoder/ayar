@@ -861,12 +861,12 @@
       "licence": "Apache 2.0 (all six sizes)",
       "access": "Open weights 0.9B to 375B; hosted API for the 36B MoVA model",
       "price_sar": "Free weights; API priced per token",
-      "status": "queued",
+      "status": "sourced",
       "tested_on": null,
-      "confidence": "none",
+      "confidence": "medium",
       "summary": "Released 15 October 2026: six open models from 0.9B to 375B built on IFM's K2 Horizon fleet, plus Jais Speech for Arabic ASR. Vendors claim MSA and regional dialect coverage and a 512K context (128K on the 0.9B).",
-      "verdict": "Queued: the only open release that claims dialect coverage as a design goal rather than a side effect, which is exactly what this bench measures. Every performance figure so far is the vendor's own audited suite, untested here.",
-      "verdict_ar": "قيد الاختبار: أول إصدار مفتوح يضع تغطية اللهجات هدفاً تصميمياً، وهو بالضبط ما تقيسه المنصة. كل الأرقام المنشورة حتى الآن من تقييم المطوّر نفسه.",
+      "verdict": "Sourced, not tested: the only open release that claims dialect coverage as a design goal, which is exactly what this bench measures. Its own audited paper puts the 375B-A23B at 82.8% on the Dialects subdomain and 84.0% on the Arabic average. Those are vendor figures on a suite Ayar has not run, so they stay evidence, not a score.",
+      "verdict_ar": "مصدر بيانات ولم يُختبر: أول إصدار مفتوح يضع تغطية اللهجات هدفاً تصميمياً، وهو بالضبط ما تقيسه المنصة. ورقمها المدقق يضع نسخة 375B-A23B عند 82.8% في نطاق اللهجات و84.0% في المتوسط العربي. هذه أرقام المطوّر في مجموعة لم تعبأ بها عيار، فتبقى دليلاً وليست درجة.",
       "best_for": "Self-hosted Arabic work with a 512K context, agentic Arabic workflows, dialect research.",
       "avoid_for": "Quoting its benchmark numbers as independent: they are the vendor's own evaluation.",
       "scores": {
@@ -909,7 +909,16 @@
           "value_ar": "83.57%",
           "source": "Jais 3: Introducing Arabic-centric Agentic AI, arXiv 2611.10224",
           "source_url": "https://arxiv.org/abs/2611.10224",
-          "date": "2026-11"
+          "date": "2026-11-06"
+        },
+        {
+          "claim": "Dialects subdomain, Jais 3 375B-A23B",
+          "value": "82.8% on the Dialects subdomain; 84.0% Arabic average, both from the vendor's audited suite",
+          "source": "Jais 3: Introducing Arabic-centric Agentic AI, arXiv 2611.10224",
+          "source_url": "https://arxiv.org/abs/2611.10224",
+          "date": "2026-11-06",
+          "claim_ar": "نطاق اللهجات، جيس 3 نسخة 375B-A23B",
+          "value_ar": "82.8% في نطاق اللهجات و84.0% في المتوسط العربي، من مجموعة تقييم المطوّر المدققة"
         }
       ],
       "scan": "hf",
@@ -920,7 +929,7 @@
         "arabic-native",
         "dialect",
         "agentic",
-        "queued"
+        "sourced"
       ]
     },
     {

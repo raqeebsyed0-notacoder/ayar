@@ -46,3 +46,24 @@
 [2026-12-10T08:33:01+03:00] SENT invite Abdulrahman at solutions by stc -> https://www.linkedin.com/in/abdulrahman-almarshedi/ | SENT — bare invitation (free note limit reached; question sent after accept)
 [2026-12-10T08:33:31+03:00] SENT invite Mohammed at Unifonic -> https://www.linkedin.com/in/barashid/ | SENT — bare invitation (free note limit reached; question sent after accept)
 [2026-12-10T08:33:31+03:00] done: 3 invite(s) this run
+[2026-12-12T08:18:45+03:00] no free-connect decision maker found: Inception (G42)
+[2026-12-12T08:18:53+03:00] no free-connect decision maker found: TII Falcon
+[2026-12-12T08:19:00+03:00] no free-connect decision maker found: Microsoft Arabia
+[2026-12-12T08:19:08+03:00] no free-connect decision maker found: Tencent Cloud MENA
+[2026-12-12T08:19:15+03:00] no free-connect decision maker found: Accenture KSA
+[2026-12-12T08:20:26+03:00] no free-connect decision maker found: Inception (G42)
+[2026-12-12T08:20:33+03:00] no free-connect decision maker found: TII Falcon
+[2026-12-12T08:20:41+03:00] no free-connect decision maker found: Microsoft Arabia
+[2026-12-12T08:20:49+03:00] no free-connect decision maker found: Tencent Cloud MENA
+[2026-12-12T08:20:56+03:00] no free-connect decision maker found: Accenture KSA
+[2026-12-12T08:21:29+03:00] no free-connect decision maker found: Inception (G42)
+[2026-12-12T08:21:37+03:00] no free-connect decision maker found: TII Falcon
+[2026-12-12T08:21:44+03:00] no free-connect decision maker found: Microsoft Arabia
+[2026-12-12T08:21:52+03:00] no free-connect decision maker found: Tencent Cloud MENA
+[2026-12-12T08:21:59+03:00] no free-connect decision maker found: Accenture KSA
+[2026-12-12T08:22:15+03:00] FAIL invite Abdulrahman at solutions by stc -> https://www.linkedin.com/in/abdulrahman-alyahya-b48bb2141/ | FAIL — no Connect control in the profile card (already connected, or following only)
+[2026-12-12T08:22:31+03:00] FAIL invite Ahmed at Unifonic -> https://www.linkedin.com/in/hamdanahmed/ | FAIL — no Connect control in the profile card (already connected, or following only)
+[2026-12-12T08:22:47+03:00] FAIL invite Magzhan at G42 -> https://www.linkedin.com/in/magzhan-k-9142b05a/ | FAIL — no Connect control in the profile card (already connected, or following only)
+[2026-12-12T08:22:55+03:00] no free-connect decision maker found: Qeen.ai
+[2026-12-12T08:23:11+03:00] FAIL invite Mohamed at WideBot -> https://www.linkedin.com/in/thisisnabil/ | FAIL — no Connect control in the profile card (already connected, or following only)
+[2026-12-12T08:23:11+03:00] done: 0 invite(s) this run

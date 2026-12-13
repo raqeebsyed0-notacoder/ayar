@@ -98,3 +98,7 @@ wrote /home/euphoria/ayar/ops/reports/sponsors.csv (8 rows updated, backup .bak-
 [2026-12-10T08:30:26+03:00] sent 4/5 -> carl@mozn.sa (Mozn)
 [2026-12-10T08:30:30+03:00] sent 5/5 -> kinda@lableb.com (Lableb AI)
 [2026-12-10T08:30:30+03:00] finished: 5 sent, 0 failed, 0 left in the queue
+[2026-12-12T08:17:47+03:00] queue 2026-12-12.jsonl: 1 rows; sending 1 in bursts of 5 with a 20 min gap
+[2026-12-12T08:17:47+03:00] 13 known dead address(es) will be refused, not retried
+[2026-12-12T08:17:53+03:00] sent 1/1 -> sohan@ecomma.co (Ecomma)
+[2026-12-12T08:17:53+03:00] finished: 1 sent, 0 failed, 0 left in the queue

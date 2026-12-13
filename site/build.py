@@ -47,6 +47,7 @@ import pages as PAGES_MOD  # noqa: E402
 
 PAGES = PAGES_MOD.PAGES
 ISSUE = PAGES_MOD.ISSUE
+ISSUE_001 = PAGES_MOD.ISSUE_001
 
 
 # ---------------------------------------------------------------- helpers
@@ -1914,7 +1915,7 @@ changed in the models, what changed in the rules, and what we tested since the l
 coverage for its own sake.</p>
 <div class="grid">
   <article class="card">
-    <div class="meta" style="margin:0 0 8px">Issue 001 · {TODAY}</div>
+    <div class="meta" style="margin:0 0 8px">Issue 001 · 1 Dec 2026</div>
     <h3><a href="/newsletter/issue-001/">The dialect column is the only column that matters</a></h3>
     <p>Why every "best Arabic AI" list you have read is answering the wrong question, with the numbers to prove it.</p>
   </article>
@@ -1924,29 +1925,14 @@ coverage for its own sake.</p>
     <p>The Arabic ASR numbers from a Saudi TV test set, and the three calls to make in your call centre before Q1.</p>
   </article>
   <article class="card">
-    <div class="meta" style="margin:0 0 8px">Issue 003 · {TODAY}</div>
-    <h3><a href="/newsletter/issue-003/">The 75.4% MSA threshold: concrete action for Arabic LLMs</a></h3>
-    <p>The number: Falcon-H1 Arabic achieves 75.4% on the MSA benchmark (measured 1 December 2026), the precision-validated score the site cites for the 34B model on Fusha tasks. Why it matters: 75.4% is the threshold above which every other claim about Arabic LLM quality should be judged. Below it, a model is essentially guessing on formal Arabic — the language of government, finance, and education in the Gulf. Concrete action: Before purchasing or integrating any Arabic LLM, verify its MSA score against the /benchmark/ ledger. If the score is not published, treat the model as unproven.</p>
+    <div class="meta" style="margin:0 0 8px">Issue 005 · {TODAY}</div>
+    <h3><a href="/newsletter/issue-005/">The number: 75.4% MSA, 51.0% dialect, and what that gap means</a></h3>
+    <p>Falcon-H1 Arabic scores 75.4% on MSA and 51.0% on Gulf dialect, a 24 point gap. Both sit in the ledger with their date and source.</p>
   </article>
 </div>
 <h2>Subscribe</h2>
 <p>Free. Weekly on Sundays, Riyadh time. One email, readable in two minutes, and it always lists what we tested
 that week and what we could not.</p>
-  <article class="card">
-    <div class="meta" style="margin:0 0 8px">Issue 002 · {TODAY}</div>
-    <h3><a href="/newsletter/issue-002/">The 75.4% MSA threshold: why dialect scores matter</a></h3>
-    <p>Falcon-H1 Arabic hits 75.4% on MSA benchmark (measured 1 December 2026). Below that, models guess on the Arabic your customers speak. Verify before integrating.</p>
-  </article>
-  <article class="card">
-    <div class="meta" style="margin:0 0 8px">Issue 003 · {TODAY}</div>
-    <h3><a href="/newsletter/issue-003/">The 75.4% MSA threshold: concrete action for Arabic LLMs</a></h3>
-    <p>The number: Falcon-H1 Arabic achieves 75.4% on the MSA benchmark (measured 1 December 2026), the precision-validated score the site cites for the 34B model on Fusha tasks. Why it matters: 75.4% is the threshold above which every other claim about Arabic LLM quality should be judged. Below it, a model is essentially guessing on formal Arabic — the language of government, finance, and education in the Gulf. Concrete action: Before purchasing or integrating any Arabic LLM, verify its MSA score against the /benchmark/ ledger. If the score is not published, treat the model as unproven.</p>
-  </article>
-  <article class="card">
-    <div class="meta" style="margin:0 0 8px">Issue 004 · {TODAY}</div>
-    <h3><a href="/newsletter/issue-004/">Welcome: 75.4% MSA, and the dialect gap every caller feels</a></h3>
-    <p>Falcon-H1 Arabic achieves 75.4% on the MSA benchmark (measured 1 December 2026, sourced from Habibi: Laying the Open-Source Foundation of Unified-Dialectal Arabic Speech Synthesis, arXiv 2601.13802). Read that again as a buyer - the best Arabic model measured properly is close to a coin toss on the Arabic a customer speaks into a Jeddah call centre. Why every "best Arabic AI" list you have read is answering the wrong question, with the numbers to prove it.</p>
-  </article>
 {subscribe_block()}
 </div>"""
     return layout("The Watch · Ayar newsletter on Arabic AI",
@@ -1960,7 +1946,7 @@ def build_issue() -> str:
 <div class="crumbs"><a href="/">Home</a> / <a href="/newsletter/">The Watch</a> / Issue 001</div>
 <h1>The dialect column is the only column that matters</h1>
 <p class="updated">Issue 001 · {TODAY} · Riyadh</p>
-{md(ISSUE)}
+{md(ISSUE_001)}
 <hr>
 <p class="small"><a href="/newsletter/">All issues</a> · <a href="/benchmark/">The benchmark</a> ·
 <a href="/prompts/">Prompt library</a></p>
@@ -1974,7 +1960,29 @@ def build_issue() -> str:
     return layout("Issue 001 · The dialect column is the only column that matters | The Watch",
                   "Every best-Arabic-AI list answers the wrong question. The numbers behind the dialect gap, and what "
                   "to ask a vendor instead.", "/newsletter/issue-001/", body,
-                  [crumbs([("الرئيسية", "/"), ("النشرة", "/newsletter/"), ("Issue 001", "/newsletter/issue-001/")]), art], lang="ar")
+                  [crumbs([("الرئيسية", "/"), ("النشرة", "/newsletter/"), ("العدد 001", "/newsletter/issue-001/")]), art], lang="ar")
+
+
+def build_issue_005() -> str:
+    body = f"""<div class="wrap">
+<div class="crumbs"><a href="/">Home</a> / <a href="/newsletter/">The Watch</a> / Issue 005</div>
+<h1>The number: 75.4% MSA, 51.0% dialect, and what that gap means</h1>
+<p class="updated">Issue 005 · {TODAY} · Riyadh</p>
+{md(ISSUE)}
+<hr>
+<p class="small"><a href="/newsletter/">All issues</a> · <a href="/benchmark/">The benchmark</a> ·
+<a href="/prompts/">Prompt library</a></p>
+</div>"""
+    art = {"@context": "https://schema.org", "@type": "Article",
+           "headline": "The number: 75.4% MSA, 51.0% dialect, and what that gap means",
+           "datePublished": TODAY, "dateModified": TODAY,
+           "inLanguage": "en", "url": SITE_URL + "/newsletter/issue-005/",
+           "author": {"@type": "Organization", "name": SITE_NAME},
+           "publisher": {"@type": "Organization", "name": SITE_NAME, "url": SITE_URL}}
+    return layout("Issue 005 · The number: 75.4% MSA and 51.0% dialect | The Watch",
+                  "The Falcon-H1 ledger pair: 75.4% MSA and 51.0% Gulf dialect, a 24 point gap, and the check to run before integration.",
+                  "/newsletter/issue-005/", body,
+                  [crumbs([("الرئيسية", "/"), ("النشرة", "/newsletter/"), ("العدد 005", "/newsletter/issue-005/")]), art], lang="ar")
 
 
 # ---------------------------------------------------------------- artifacts
@@ -2495,6 +2503,13 @@ def build_rss() -> str:
   <pubDate>Mon, 01 Dec 2026 06:00:00 +0300</pubDate>
   <description>Every best-Arabic-AI list answers the wrong question. The numbers behind the dialect gap.</description>
 </item>
+<item>
+  <title>The number: 75.4% MSA, 51.0% dialect, and what that gap means</title>
+  <link>{SITE_URL}/newsletter/issue-005/</link>
+  <guid>{SITE_URL}/newsletter/issue-005/</guid>
+  <pubDate>Sun, 13 Dec 2026 08:00:00 +0300</pubDate>
+  <description>The Falcon-H1 ledger pair: 75.4% MSA and 51.0% Gulf dialect, a 24 point gap, and the check to run before integration.</description>
+</item>
 </channel></rss>
 """
 
@@ -2698,6 +2713,8 @@ def main(argv=None) -> None:
 
     write("newsletter/issue-001/index.html", build_issue())
     routes.append("/newsletter/issue-001/")
+    write("newsletter/issue-005/index.html", build_issue_005())
+    routes.append("/newsletter/issue-005/")
 
     # English: exactly 7 pages under /en/ (EN_PAGES). Nothing else under /en/.
     write("en/index.html", build_home(tools, prompts, "/en/"))

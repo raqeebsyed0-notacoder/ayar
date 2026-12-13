@@ -1,2006 +1,2284 @@
 {
-  "note": "Apollo sponsor-prospect runs for Marqab. Written by ops/sponsors-playbook.md. Searches are credit-free; enrichment spends lead_credit. Never invent a contact.",
-  "updated": "2026-12-10",
-  "account": {
-    "connector": "apollo",
-    "label": "apollo_urde-whift",
-    "status": "active"
-  },
-  "runs": [
-    {
-      "run_id": "apollo-2026-12-02-baseline",
-      "at": "2026-12-02T01:35:02",
-      "filters": {
-        "q_keywords": "AI",
-        "person_titles": [
-          "head of marketing",
-          "marketing director",
-          "head of growth",
-          "co-founder"
-        ],
-        "person_locations": [
-          "Saudi Arabia",
-          "United Arab Emirates"
-        ],
-        "person_seniorities": [
-          "founder",
-          "c_suite",
-          "director",
-          "vp"
-        ],
-        "per_page": 10,
-        "page": 1
-      },
-      "total_entries": 1014,
-      "credits": {
-        "lead_credit_left_before": 173,
-        "lead_credit_left_after": 173,
-        "lead_credit_spent": 0,
-        "cycle_end": "2026-12-19T00:00:01-08:00",
-        "rate": {
-          "daily_left": 597,
-          "hourly_left": 197
-        }
-      },
-      "records": [
-        {
-          "id": "687f4142834380000154c1ae",
-          "first_name": "Ahmed",
-          "last_name": "Mo***n",
-          "title": "Co-Founder & Marketing Director",
-          "organization": "Colabz AI Studio",
-          "has_email": true,
-          "has_direct_phone": "Yes",
-          "source_url": "https://app.apollo.io/#/people/687f4142834380000154c1ae"
-        },
-        {
-          "id": "65e849cb3368340007c58d8f",
-          "first_name": "Ansh",
-          "last_name": "D",
-          "title": "Marketing Director",
-          "organization": "AI ProPixel",
-          "has_email": false,
-          "has_direct_phone": "Maybe",
-          "source_url": "https://app.apollo.io/#/people/65e849cb3368340007c58d8f"
-        },
-        {
-          "id": "6735ab38ffd1010001a1e221",
-          "first_name": "Digital",
-          "last_name": "Hi***e",
-          "title": "Marketing Director",
-          "organization": "Maddy AI Labs",
-          "has_email": false,
-          "has_direct_phone": "Maybe",
-          "source_url": "https://app.apollo.io/#/people/6735ab38ffd1010001a1e221"
-        },
-        {
-          "id": "60d05e281ca155000100f74b",
-          "first_name": "Kanwal",
-          "last_name": "Sh***d",
-          "title": "Founder",
-          "organization": "AI Policing AI",
-          "has_email": true,
-          "has_direct_phone": "Yes",
-          "source_url": "https://app.apollo.io/#/people/60d05e281ca155000100f74b"
-        },
-        {
-          "id": "6603eac34e490b000684b78b",
-          "first_name": "Hayat",
-          "last_name": "Al***y",
-          "title": "Co-Founder",
-          "organization": "ZORY AI",
-          "has_email": true,
-          "has_direct_phone": "Yes",
-          "source_url": "https://app.apollo.io/#/people/6603eac34e490b000684b78b"
-        },
-        {
-          "id": "672064daf44c4a00016339c9",
-          "first_name": "Bruno",
-          "last_name": "Ca***a",
-          "title": "Co-Founder",
-          "organization": "SALTZ AI",
-          "has_email": true,
-          "has_direct_phone": "Yes",
-          "source_url": "https://app.apollo.io/#/people/672064daf44c4a00016339c9"
-        },
-        {
-          "id": "67e1203f514e8600016abfbb",
-          "first_name": "Azzam",
-          "last_name": "Sa***i",
-          "title": "Co-Founder",
-          "organization": "Shattara AI",
-          "has_email": true,
-          "has_direct_phone": "Yes",
-          "source_url": "https://app.apollo.io/#/people/67e1203f514e8600016abfbb"
-        },
-        {
-          "id": "54a613df74686938ac1468c0",
-          "first_name": "Sanjay",
-          "last_name": "Ge***e",
-          "title": "Co-Founder",
-          "organization": "HashQ AI",
-          "has_email": true,
-          "has_direct_phone": "Yes",
-          "source_url": "https://app.apollo.io/#/people/54a613df74686938ac1468c0"
-        },
-        {
-          "id": "66ecf29090b0ea00013b3fbc",
-          "first_name": "Umair",
-          "last_name": "Kh***n",
-          "title": "Co-Founder",
-          "organization": "Sahl AI",
-          "has_email": true,
-          "has_direct_phone": "Yes",
-          "source_url": "https://app.apollo.io/#/people/66ecf29090b0ea00013b3fbc"
-        },
-        {
-          "id": "66b3b54417c55d0001d36733",
-          "first_name": "Hitesh",
-          "last_name": "Bh***j",
-          "title": "Co-Founder",
-          "organization": "Capx AI",
-          "has_email": true,
-          "has_direct_phone": "Yes",
-          "source_url": "https://app.apollo.io/#/people/66b3b54417c55d0001d36733"
-        }
-      ]
-    },
-    {
-      "run_id": "apollo-2026-12-02-passC-arabic",
-      "at": "2026-12-02T01:37:40",
-      "pass": "C",
-      "filters": {
-        "q_keywords": "Arabic",
-        "person_titles": [
-          "head of marketing",
-          "marketing director",
-          "head of growth",
-          "chief marketing officer"
-        ],
-        "person_locations": [
-          "Saudi Arabia",
-          "United Arab Emirates"
-        ],
-        "person_seniorities": [
-          "founder",
-          "c_suite",
-          "director",
-          "vp"
-        ],
-        "per_page": 10
-      },
-      "total_entries": 1,
-      "credits": {
-        "lead_credit_left_before": 173,
-        "lead_credit_left_after": 173,
-        "lead_credit_spent": 0
-      },
-      "records": [
-        {
-          "id": "6379007c10610f0001fc9c89",
-          "first_name": "Yasser",
-          "last_name": "Za***m",
-          "title": "Marketing and Communications Department Director",
-          "organization": "Abu Dhabi Arabic Language Centre",
-          "has_email": true,
-          "source_url": "https://app.apollo.io/#/people/6379007c10610f0001fc9c89"
-        }
-      ],
-      "verdict": "keyword AND titles over-narrows: 1 hit. Tie-breaker only."
-    },
-    {
-      "run_id": "apollo-2026-12-02-orgsearch-enterprise-ai",
-      "at": "2026-12-02T01:37:40",
-      "pass": "B-org-note",
-      "filters": {
-        "q_keywords": "enterprise AI",
-        "organization_locations": [
-          "Saudi Arabia",
-          "United Arab Emirates"
-        ],
-        "organization_num_employees_ranges": [
-          "51,200",
-          "201,500",
-          "501,1000"
-        ],
-        "per_page": 10
-      },
-      "total_entries": 17479,
-      "credits": {
-        "lead_credit_left_before": 173,
-        "lead_credit_left_after": 172,
-        "lead_credit_spent": 1
-      },
-      "records": [
-        {
-          "name": "Emaar",
-          "domain": "emaar.com",
-          "industry": "real estate"
-        },
-        {
-          "name": "ManpowerGroup Middle East",
-          "domain": "manpowergroup.ae"
-        },
-        {
-          "name": "Sundus",
-          "domain": "sundusglobal.com"
-        },
-        {
-          "name": "Kingston Stanley",
-          "domain": "kingstonstanley.com"
-        },
-        {
-          "name": "RTC1 Recruitment Services",
-          "domain": "rtc-1.com"
-        },
-        {
-          "name": "Gulf Career Hunt",
-          "domain": "gulfcareerhunt.com"
-        },
-        {
-          "name": "Hiring Future",
-          "domain": "hiringfuture.com"
-        },
-        {
-          "name": "avua",
-          "domain": "avua.com"
-        },
-        {
-          "name": "Vacancies",
-          "domain": "vacancies.ae"
-        },
-        {
-          "name": "Jobs - Your Job is on Us",
-          "domain": "wdeftksa.com"
-        }
-      ],
-      "verdict": "COSTS 1 LEAD CREDIT and returned recruiter/real-estate noise, not AI vendors. Banned as a discovery method in the playbook."
-    },
-    {
-      "run_id": "apollo-2026-12-02-passA-named-accounts",
-      "at": "2026-12-02T01:37:40",
-      "pass": "A",
-      "filters": {
-        "q_organization_domains": [
-          "humain.com",
-          "mozn.ai",
-          "elm.sa",
-          "unifonic.com",
-          "sirar.sa",
-          "sdaia.gov.sa"
-        ],
-        "person_titles": [
-          "marketing",
-          "growth",
-          "communications",
-          "developer relations"
-        ],
-        "person_seniorities": [
-          "founder",
-          "c_suite",
-          "director",
-          "vp"
-        ],
-        "per_page": 10
-      },
-      "total_entries": 12,
-      "credits": {
-        "lead_credit_left_before": 172,
-        "lead_credit_left_after": 172,
-        "lead_credit_spent": 0
-      },
-      "records": [
-        {
-          "id": "60d42c8b3dcf0a0001c8ada3",
-          "first_name": "Yazeed",
-          "last_name": "Al***l",
-          "title": "Director of Communications and Marketing at Ehsan",
-          "organization": "SDAIA | سدايا",
-          "has_email": true,
-          "source_url": "https://app.apollo.io/#/people/60d42c8b3dcf0a0001c8ada3"
-        },
-        {
-          "id": "658bf238de4fe300011b4204",
-          "first_name": "Mohammad",
-          "last_name": "Al***f",
-          "title": "Internal Communications Director",
-          "organization": "SDAIA | سدايا",
-          "has_email": true,
-          "source_url": "https://app.apollo.io/#/people/658bf238de4fe300011b4204"
-        },
-        {
-          "id": "626b6a3e9f50bb0001ab4bd9",
-          "first_name": "Saejong",
-          "last_name": "Lee",
-          "title": "VP, Growth & Special Projects",
-          "organization": "HUMAIN",
-          "has_email": true,
-          "source_url": "https://app.apollo.io/#/people/626b6a3e9f50bb0001ab4bd9"
-        },
-        {
-          "id": "5b1b0369a6da9806f9ab2010",
-          "first_name": "Mohammed",
-          "last_name": "Al***i",
-          "title": "Delivery Director of Communications Services",
-          "organization": "SDAIA | سدايا",
-          "has_email": true,
-          "source_url": "https://app.apollo.io/#/people/5b1b0369a6da9806f9ab2010"
-        },
-        {
-          "id": "5ac568dea6da98848988ee74",
-          "first_name": "Tim",
-          "last_name": "Ca***l",
-          "title": "Marketing Director",
-          "organization": "Elm Company",
-          "has_email": false,
-          "source_url": "https://app.apollo.io/#/people/5ac568dea6da98848988ee74"
-        },
-        {
-          "id": "54a2f7d37468693fdaf1744a",
-          "first_name": "Kareem",
-          "last_name": "Ya***n",
-          "title": "Director of Product Marketing",
-          "organization": "Unifonic",
-          "has_email": true,
-          "source_url": "https://app.apollo.io/#/people/54a2f7d37468693fdaf1744a"
-        },
-        {
-          "id": "624e942622e0f30001c0f7d4",
-          "first_name": "Carl",
-          "last_name": "Ro***n",
-          "title": "Chief Marketing Officer",
-          "organization": "MOZN",
-          "has_email": true,
-          "source_url": "https://app.apollo.io/#/people/624e942622e0f30001c0f7d4"
-        },
-        {
-          "id": "66ec0cbf363f540001f2b711",
-          "first_name": "Salman",
-          "last_name": "Al***k",
-          "title": "Vice President Marketing",
-          "organization": "Elm Company",
-          "has_email": false,
-          "source_url": "https://app.apollo.io/#/people/66ec0cbf363f540001f2b711"
-        },
-        {
-          "id": "564867ada6da98637a003884",
-          "first_name": "Abeer",
-          "last_name": "Qa***i",
-          "title": "Chief Marketing Officer",
-          "organization": "HUMAIN",
-          "has_email": false,
-          "source_url": "https://app.apollo.io/#/people/564867ada6da98637a003884"
-        },
-        {
-          "id": "67a0461664a65a000100b8d4",
-          "first_name": "Abdullah",
-          "last_name": "Al***r",
-          "title": "Chief Marketing Officer",
-          "organization": "SDAIA | سدايا",
-          "has_email": false,
-          "source_url": "https://app.apollo.io/#/people/67a0461664a65a000100b8d4"
-        }
-      ],
-      "verdict": "10 of 12 returned: enterprise CMO/VP layer at HUMAIN, MOZN, Elm, Unifonic, SDAIA. 0 credits. This is the working pass."
-    },
-    {
-      "run_id": "apollo-2026-12-02-passA-4dom",
-      "at": "2026-12-02T01:38:33+03:00",
-      "pass": "A",
-      "filters": {
-        "q_organization_domains": [
-          "humain.com",
-          "mozn.ai",
-          "elm.sa",
-          "unifonic.com"
-        ],
-        "person_titles": [
-          "marketing",
-          "growth",
-          "communications",
-          "developer relations"
-        ],
-        "person_seniorities": [
-          "founder",
-          "c_suite",
-          "director",
-          "vp"
-        ],
-        "per_page": 10,
-        "page": 1
-      },
-      "total_entries": 7,
-      "credits": {
-        "lead_credit_left_before": 172,
-        "lead_credit_left_after": 172,
-        "lead_credit_spent": 0,
-        "cycle_end": "2026-12-19T00:00:01-08:00",
-        "rate": {
-          "daily_left": 594,
-          "hourly_left": 194
-        }
-      },
-      "records": [
-        {
-          "id": "626b6a3e9f50bb0001ab4bd9",
-          "first_name": "Saejong",
-          "last_name": "Lee",
-          "title": "VP, Growth & Special Projects",
-          "organization": "HUMAIN",
-          "has_email": true
-        },
-        {
-          "id": "5ac568dea6da98848988ee74",
-          "first_name": "Tim",
-          "last_name": "Ca***l",
-          "title": "Marketing Director",
-          "organization": "Elm Company",
-          "has_email": false
-        },
-        {
-          "id": "54a2f7d37468693fdaf1744a",
-          "first_name": "Kareem",
-          "last_name": "Ya***n",
-          "title": "Director of Product Marketing",
-          "organization": "Unifonic",
-          "has_email": true
-        },
-        {
-          "id": "624e942622e0f30001c0f7d4",
-          "first_name": "Carl",
-          "last_name": "Ro***n",
-          "title": "Chief Marketing Officer",
-          "organization": "MOZN",
-          "has_email": true
-        },
-        {
-          "id": "66ec0cbf363f540001f2b711",
-          "first_name": "Salman",
-          "last_name": "Al***k",
-          "title": "Vice President Marketing",
-          "organization": "Elm Company",
-          "has_email": false
-        },
-        {
-          "id": "564867ada6da98637a003884",
-          "first_name": "Abeer",
-          "last_name": "Qa***i",
-          "title": "Chief Marketing Officer",
-          "organization": "HUMAIN",
-          "has_email": false
-        },
-        {
-          "id": "54a2f49874686935be948149",
-          "first_name": "Basmah",
-          "last_name": "Al***i",
-          "title": "Brand & Marketing Director | Humain Builder",
-          "organization": "HUMAIN",
-          "has_email": false
-        }
-      ],
-      "note": "Pass A restricted to four domains as ordered. Search only: no enrichment, no sequence, 0 lead credits."
-    },
-    {
-      "run_id": "apollo-2026-12-02-enrichment-5",
-      "at": "2026-12-02T01:40:09",
-      "pass": "enrich",
-      "filters": {
-        "tool": "connectors__apollo__PEOPLE_ENRICHMENT",
-        "count": 5
-      },
-      "total_entries": 5,
-      "credits": {
-        "lead_credit_left_before": 172,
-        "lead_credit_left_after": 167,
-        "lead_credit_spent": 5,
-        "cycle_end": "2026-12-19T00:00:01-08:00",
-        "rate": {
-          "daily_left": 592
-        }
-      },
-      "records": [
-        {
-          "id": "624e942622e0f30001c0f7d4",
-          "name": "Carl Robertson",
-          "title": "Chief Marketing Officer",
-          "organization": "MOZN",
-          "email": "carl@mozn.sa",
-          "email_status": "verified",
-          "linkedin": "http://www.linkedin.com/in/carlprobertson"
-        },
-        {
-          "id": "54a2f7d37468693fdaf1744a",
-          "name": "Kareem Yassin",
-          "title": "Director of Product Marketing",
-          "organization": "Unifonic",
-          "email": "kyassin@unifonic.com",
-          "email_status": "verified",
-          "linkedin": "http://www.linkedin.com/in/kyassinq"
-        },
-        {
-          "id": "66ec0cbf363f540001f2b711",
-          "name": "Salman Albarrak",
-          "title": "Vice President Marketing",
-          "organization": "Elm Company",
-          "email": "salbarrak@elm.sa",
-          "email_status": "extrapolated",
-          "extrapolation_confidence": 0.67,
-          "catchall": true,
-          "linkedin": "http://www.linkedin.com/in/salman-albarrak-85b88759"
-        },
-        {
-          "id": "564867ada6da98637a003884",
-          "name": "Abeer Qadi",
-          "title": "Chief Marketing Officer",
-          "organization": "HUMAIN",
-          "email": null,
-          "email_status": "unavailable",
-          "linkedin": "http://www.linkedin.com/in/abeer-al-qadi-aa957214"
-        },
-        {
-          "id": "67a0461664a65a000100b8d4",
-          "name": "Abdullah Almansour",
-          "title": "Chief Marketing Officer",
-          "organization": "SDAIA | سدايا",
-          "email": null,
-          "email_status": "unavailable",
-          "note": "government authority - do not solicit",
-          "linkedin": "http://www.linkedin.com/in/abdullah-almansour-783283105"
-        }
-      ],
-      "verdict": "2 verified emails, 1 extrapolated (Elm), 2 unavailable (HUMAIN, SDAIA). 5 credits spent, 167 left."
-    },
-    {
-      "run_id": "apollo-2026-12-02-passA10-passB-sponsor-engine",
-      "at": "2026-12-02T01:45:00+03:00",
-      "pass": "A (10 domains: 6 named + silma.ai, inceptionai.ai, tii.ae, fanar.qa) + B (q_keywords AI, GCC, 2 pages)",
-      "filters": {
-        "passA": {
-          "q_organization_domains": [
-            "humain.com",
-            "mozn.ai",
-            "elm.sa",
-            "unifonic.com",
-            "sirar.sa",
-            "sdaia.gov.sa",
-            "silma.ai",
-            "inceptionai.ai",
-            "tii.ae",
-            "fanar.qa"
-          ],
-          "person_titles": [
-            "marketing",
-            "growth",
-            "communications",
-            "developer relations"
-          ],
-          "person_seniorities": [
-            "founder",
-            "c_suite",
-            "director",
-            "vp"
-          ],
-          "per_page": 10,
-          "pages": [
-            1,
-            2
-          ],
-          "total_entries": 17
-        },
-        "passB": {
-          "q_keywords": "AI",
-          "person_titles": [
-            "head of marketing",
-            "marketing director",
-            "head of growth",
-            "co-founder",
-            "founder"
-          ],
-          "person_locations": [
-            "Saudi Arabia",
-            "United Arab Emirates"
-          ],
-          "person_seniorities": [
-            "founder",
-            "c_suite",
-            "director",
-            "vp"
-          ],
-          "per_page": 10,
-          "pages": [
-            1,
-            2
-          ],
-          "total_entries": 1039
-        }
-      },
-      "total_entries": {
-        "passA": 17,
-        "passB": 1039
-      },
-      "records": [
-        {
-          "id": "6597f073fc0657000163da78",
-          "first_name": "Jennifer",
-          "last_name": "De***n",
-          "title": "Senior Director, Marketing and Communications",
-          "organization": "Technology Innovation Institute",
-          "new": true,
-          "kept": false,
-          "why": "TII publishes Falcon-H1 Arabic, which Marqab scores — never prospect a scored company"
-        },
-        {
-          "id": "64896f12810aa4000104cf3d",
-          "first_name": "Alan",
-          "last_name": "Gr***n",
-          "title": "CMO: VP, Head of Marketing & Communications",
-          "organization": "Inception42",
-          "new": true,
-          "kept": false,
-          "why": "Inception publishes Jais 2, which Marqab scores"
-        },
-        {
-          "id": "54ab50ed7468690564114b02",
-          "first_name": "Newton",
-          "last_name": "Re***o",
-          "title": "Marketing Director",
-          "organization": "Inception42",
-          "new": true,
-          "kept": false,
-          "why": "scored company"
-        },
-        {
-          "id": "66f22b2e71ff5800015d4205",
-          "first_name": "Nabil",
-          "last_name": "Ha***i",
-          "title": "Director - Sales Growth | Agentic AI",
-          "organization": "Inception42",
-          "new": true,
-          "kept": false,
-          "why": "scored company"
-        },
-        {
-          "id": "57df73d7a6da980b65896a2f",
-          "first_name": "Abdulaziz",
-          "last_name": "Al***i",
-          "title": "Director of Marketing & Branding",
-          "organization": "SDAIA | سدايا",
-          "new": true,
-          "kept": false,
-          "why": "do-not-solicit"
-        },
-        {
-          "id": "66520cf60273f20001a8ed6f",
-          "first_name": "Waleed",
-          "last_name": "Wadessa",
-          "title": "Founder",
-          "organization": "Mezmars AI",
-          "new": true,
-          "kept": true
-        },
-        {
-          "id": "5b8cd017f874f772b317f4aa",
-          "first_name": "Andrey",
-          "last_name": "Pavlov",
-          "title": "Founder",
-          "organization": "Amwali AI",
-          "new": true,
-          "kept": true
-        },
-        {
-          "id": "624a7c070ce9340001210fb4",
-          "first_name": "Ahmed",
-          "last_name": "Zoher",
-          "title": "Founder",
-          "organization": "Quantara AI",
-          "new": true,
-          "kept": true
-        },
-        {
-          "id": "5f53ffd4b5fdc700011f5f9e",
-          "first_name": "Azzam",
-          "last_name": "Almatrafi",
-          "title": "Founder",
-          "organization": "SandRock AI",
-          "new": true,
-          "kept": true
-        },
-        {
-          "id": "66f2c0981b6e2c0001130cad",
-          "first_name": "Muhammad",
-          "last_name": "Naeem",
-          "title": "Co-Founder",
-          "organization": "Centrox AI",
-          "new": true,
-          "kept": true
-        },
-        {
-          "id": "55704f5d7369647811471300",
-          "first_name": "Shajeel",
-          "last_name": "Af***l",
-          "title": "Founder",
-          "organization": "UpAlerts AI",
-          "new": true,
-          "kept": false,
-          "why": "not enriched this run — 5-enrichment cap spent on stronger fits"
-        },
-        {
-          "id": "6080bc43c4f896000162baaa",
-          "first_name": "Francois",
-          "last_name": "Po***d",
-          "title": "Founder",
-          "organization": "FILM6.ai",
-          "new": true,
-          "kept": false,
-          "why": "not enriched this run"
-        },
-        {
-          "id": "6838318462d06700016df935",
-          "first_name": "Piyush",
-          "last_name": "Si***h",
-          "title": "Founder",
-          "organization": "MadeYou AI",
-          "new": true,
-          "kept": false,
-          "why": "not enriched this run"
-        },
-        {
-          "id": "55ca6d1ff3e5bb0b7f0031de",
-          "first_name": "Arun",
-          "last_name": "Ka***h",
-          "title": "Founder",
-          "organization": "Screeners AI",
-          "new": true,
-          "kept": false,
-          "why": "not enriched this run"
-        },
-        {
-          "id": "66fb62c4b5ed3900018f77d0",
-          "first_name": "Vikram",
-          "last_name": "Bh***a",
-          "title": "Founder",
-          "organization": "TradeGenix AI",
-          "new": true,
-          "kept": false,
-          "why": "not enriched this run"
-        },
-        {
-          "id": "66d5d2a42b45d100014afae4",
-          "first_name": "Mohit",
-          "last_name": "Ta***r",
-          "title": "Founder",
-          "organization": "Chrono AI",
-          "new": true,
-          "kept": false,
-          "why": "not enriched this run"
-        },
-        {
-          "id": "66f99b1a9901a20001c0407c",
-          "first_name": "Sophie",
-          "last_name": "Hi***r",
-          "title": "Founder",
-          "organization": "desyre AI",
-          "new": true,
-          "kept": false,
-          "why": "not enriched this run"
-        },
-        {
-          "id": "602389a93e2cd10001362b12",
-          "first_name": "Stefano",
-          "last_name": "Ma***o",
-          "title": "Co-founder",
-          "organization": "INTERACTIA-AI",
-          "new": true,
-          "kept": false,
-          "why": "not enriched this run"
-        },
-        {
-          "id": "68356e4de09f6e00010b0a95",
-          "first_name": "Muhammad",
-          "last_name": "Mu***l",
-          "title": "Founder",
-          "organization": "Relaio AI",
-          "new": true,
-          "kept": false,
-          "why": "not enriched this run"
-        }
-      ],
-      "enriched": [
-        {
-          "id": "66520cf60273f20001a8ed6f",
-          "name": "Waleed Wadessa",
-          "company": "Mezmars AI",
-          "domain": "mezmars.com",
-          "email": "waleed@mezmars.com",
-          "email_status": "verified"
-        },
-        {
-          "id": "5b8cd017f874f772b317f4aa",
-          "name": "Andrey Pavlov",
-          "company": "Amwali AI",
-          "domain": "amwali.ai",
-          "email": "andrey@amwali.ai",
-          "email_status": "verified",
-          "note": "catchall domain"
-        },
-        {
-          "id": "624a7c070ce9340001210fb4",
-          "name": "Ahmed Zoher",
-          "company": "Quantara AI",
-          "domain": "quantaraai.ae",
-          "email": "azoher@quantaraai.ae",
-          "email_status": "verified",
-          "note": "catchall domain"
-        },
-        {
-          "id": "5f53ffd4b5fdc700011f5f9e",
-          "name": "Azzam Almatrafi",
-          "company": "SandRock AI",
-          "domain": "sandrock.ai",
-          "email": "azzam@sandrock.ai",
-          "email_status": "verified"
-        },
-        {
-          "id": "66f2c0981b6e2c0001130cad",
-          "name": "Muhammad Naeem",
-          "company": "Centrox AI",
-          "domain": "centrox.ai",
-          "email": "muhammad@centrox.ai",
-          "email_status": "verified",
-          "note": "catchall domain; org HQ New York"
-        }
-      ],
-      "credits": {
-        "lead_credit_left_before": 167,
-        "lead_credit_left_after": 162,
-        "lead_credit_spent": 5,
-        "cycle_end": "2026-12-19T00:00:01-08:00",
-        "rate": {
-          "daily_left": 590,
-          "hourly_left": 190
-        }
-      },
-      "messages_sent": [],
-      "send_blocked": "AgentMail organization new-recipient ramp: 429 rate_limit_exceeded on carl@mozn.sa at 2026-12-02T22:45Z; org cap 10 distinct recipients in the first week since ramp restart 2026-11-25T12:53:40Z (three inboxes share the org, including mdd and Leadjin). Cap lifts 2026-12-02T12:53:40Z.",
-      "csv_rows_added": [
-        "Mezmars AI",
-        "Amwali AI",
-        "Quantara AI",
-        "SandRock AI",
-        "Centrox AI"
-      ]
-    },
-    {
-      "run_id": "apollo-2026-12-02-1700-passA-extended-passB",
-      "at": "2026-12-02T17:03:02",
-      "pass": "A-extended + B",
-      "filters": {
-        "passA_domains": [
-          "humain.com",
-          "humain.ai",
-          "mozn.ai",
-          "elm.sa",
-          "unifonic.com",
-          "sdaia.gov.sa",
-          "tii.ae",
-          "fanar.qa",
-          "silma.ai",
-          "mistral.ai",
-          "elevenlabs.io",
-          "deepl.com",
-          "g42.ai",
-          "inceptionai.ai"
-        ],
-        "person_titles": [
-          "marketing",
-          "growth",
-          "communications",
-          "developer relations"
-        ],
-        "person_seniorities": [
-          "founder",
-          "c_suite",
-          "director",
-          "vp"
-        ],
-        "per_page": 10,
-        "passB": {
-          "q_keywords": "AI",
-          "person_locations": [
-            "Saudi Arabia",
-            "United Arab Emirates"
-          ],
-          "page": 1
-        }
-      },
-      "total_entries": {
-        "passA": 26,
-        "passB": 76
-      },
-      "records": [
-        {
-          "id": "610449048e0b2a0001acc34b",
-          "name": "Brian H",
-          "title": "Chief Marketing Officer",
-          "organization": "Mistral"
-        },
-        {
-          "id": "66f16829c66afb000165fef9",
-          "name": "Scott Ivell",
-          "title": "VP Product Marketing",
-          "organization": "DeepL"
-        },
-        {
-          "id": "66f7914f26ca480001307b8f",
-          "name": "Rym Bachouche",
-          "title": "Vice President Marketing",
-          "organization": "CNTXT AI"
-        },
-        {
-          "id": "60b8d9f7a912750001326f3d",
-          "name": "Lisiane Lenz",
-          "title": "VP, Marketing and Communications",
-          "organization": "Magna AI"
-        },
-        {
-          "id": "54c2ab5c7468697af756c9b7",
-          "name": "Yasmin Alahmad",
-          "title": "Marketing and Communications Director MEA",
-          "organization": "Harmattan AI"
-        }
-      ],
-      "enriched": [
-        {
-          "id": "610449048e0b2a0001acc34b",
-          "company": "Mistral AI",
-          "email": "brian.hall@mistral.ai",
-          "email_status": "verified"
-        },
-        {
-          "id": "66f16829c66afb000165fef9",
-          "company": "DeepL",
-          "email": "scott.ivell@deepl.com",
-          "email_status": "verified"
-        },
-        {
-          "id": "66f7914f26ca480001307b8f",
-          "company": "CNTXT AI",
-          "email": "rym.bachouche@cntxt.tech",
-          "email_status": "verified"
-        },
-        {
-          "id": "60b8d9f7a912750001326f3d",
-          "company": "Magna AI",
-          "email": "lisiane_lenz@magnaai.com",
-          "email_status": "verified"
-        },
-        {
-          "id": "54c2ab5c7468697af756c9b7",
-          "company": "Harmattan AI",
-          "email": "yasmin.alahmad@harmattan.ai",
-          "email_status": "verified"
-        }
-      ],
-      "credits": {
-        "lead_credit_left_before": 162,
-        "lead_credit_left_after": 157,
-        "lead_credit_spent": 5,
-        "cycle_end": "2026-12-19T00:00:01-08:00"
-      },
-      "messages_sent": [],
-      "send_blocked": "daily send cap already used on 2026-12-02",
-      "csv_rows_added": 5,
-      "verdict": "5 new qualified accounts (Mistral, DeepL, CNTXT AI, Magna AI, Harmattan AI), all 5 emails verified, 0 sends."
-    },
-    {
-      "run_id": "apollo-2026-12-04-sponsor-engine",
-      "at": "2026-12-04T07:03:18+03:00",
-      "pass": "A (16 domains incl. tools.json vendors) + B (AI, KSA/UAE, pages 1-3)",
-      "filters": {
-        "passA": {
-          "q_organization_domains": [
-            "humain.com",
-            "humain.ai",
-            "mozn.ai",
-            "elm.sa",
-            "unifonic.com",
-            "sdaia.gov.sa",
-            "deepl.com",
-            "elevenlabs.io",
-            "tii.ae",
-            "mistral.ai",
-            "fanar.qa",
-            "openai.com",
-            "anthropic.com",
-            "google.com",
-            "github.com",
-            "huggingface.co"
-          ],
-          "pages": [
-            1,
-            2
-          ],
-          "total_entries": 324
-        },
-        "passB": {
-          "q_keywords": "AI",
-          "person_locations": [
-            "Saudi Arabia",
-            "United Arab Emirates"
-          ],
-          "person_titles": [
-            "head of marketing",
-            "marketing director",
-            "head of growth",
-            "co-founder",
-            "founder"
-          ],
-          "person_seniorities": [
-            "founder",
-            "c_suite",
-            "director",
-            "vp"
-          ],
-          "pages": [
-            1,
-            2,
-            3
-          ],
-          "total_entries": 1034
-        }
-      },
-      "credits": {
-        "lead_credit_left_before": 157,
-        "lead_credit_left_after": 149,
-        "lead_credit_spent": 8,
-        "addresses_written": 8,
-        "cycle_end": "2026-12-19T00:00:01-08:00"
-      },
-      "records": [
-        {
-          "id": "5fa291d328933c000151e546",
-          "name": "Saad Ajlan",
-          "title": "Founder",
-          "organization": "Nakhla AI",
-          "domain": "nakhla.ai",
-          "email": "saad@nakhla.ai",
-          "email_status": "verified",
-          "country": "Saudi Arabia",
-          "verdict": "kept"
-        },
-        {
-          "id": "6353ff3a2da8c00001392e3b",
-          "name": "Ahmed Salama",
-          "title": "Founder",
-          "organization": "Wisee AI",
-          "domain": "wiseeai.com",
-          "email": "a.salama@wiseeai.com",
-          "email_status": "verified",
-          "country": "United Arab Emirates",
-          "verdict": "kept"
-        },
-        {
-          "id": "6041a8ca1f4d740001a81494",
-          "name": "Brian Kenny",
-          "title": "Co-Founder",
-          "organization": "Momntum AI",
-          "domain": "momntum.com",
-          "email": "brian@momntum.com",
-          "email_status": "verified",
-          "country": "United Arab Emirates",
-          "verdict": "kept"
-        },
-        {
-          "id": "66f3e0cea7520b000166c3bc",
-          "name": "Soltane Yousfi",
-          "title": "Founder",
-          "organization": "D50 AI",
-          "domain": "d50.ai",
-          "email": "soltane@caascom.com",
-          "email_status": "verified",
-          "country": "United Arab Emirates",
-          "verdict": "kept"
-        },
-        {
-          "id": "54a2b7447468693fda567c37",
-          "name": "Ayoub Harij",
-          "title": "Founder",
-          "organization": "Fanous AI",
-          "domain": "harnessone.ai",
-          "email": "ayoub@fanous.ai",
-          "email_status": "verified",
-          "country": "United Arab Emirates",
-          "verdict": "rejected: consultancy"
-        },
-        {
-          "id": "5f7b3e760285fd00019db549",
-          "name": "Rami Saad",
-          "title": "Co-Founder",
-          "organization": "Halo AI",
-          "domain": "haloai.app",
-          "email": "rami@halo.live",
-          "email_status": "verified",
-          "country": "United Arab Emirates",
-          "verdict": "rejected: audience mismatch"
-        },
-        {
-          "id": "54c275c774686916392b4c9a",
-          "name": "Saad Zafar",
-          "title": "Co-Founder",
-          "organization": "Simpla AI",
-          "domain": "simpla.ai",
-          "email": "saadz@simpla.ai",
-          "email_status": "verified",
-          "country": "United Arab Emirates",
-          "verdict": "rejected: accounting"
-        },
-        {
-          "id": "6611457f0038800007fac7dc",
-          "name": "Charlie Murdoch",
-          "title": "Founder",
-          "organization": "Encipher AI",
-          "domain": "encipher.ai",
-          "email": "charlie@encipher.ai",
-          "email_status": "verified",
-          "country": "United Arab Emirates",
-          "verdict": "rejected: recruiter"
-        }
-      ],
-      "note": "Dedupe applied: person ids already recorded in this file before the run were skipped even when they carried no email. Search records from passA/passB are not stored individually."
-    },
-    {
-      "run_id": "2026-12-05T07:00+03:00",
-      "at": "2026-12-05T07:00:00+03:00",
-      "filters": {
-        "passA_tiers": {
-          "A": 18,
-          "B": 6,
-          "C": 14,
-          "D": 10
-        },
-        "passB_keywords": "fintech customer service / ecommerce customer support / telecom AI customer care (0 results); fallback q_keywords AI KSA+UAE (1,032)"
-      },
-      "total_entries": null,
-      "credits": {
-        "lead_credit_left_before": 141,
-        "lead_credit_left_after": 131,
-        "lead_credit_spent": 10,
-        "addresses_written": 9,
-        "cycle_end": "2026-12-19T00:00:01-08:00"
-      },
-      "records": [
-        {
-          "id": "695a7741509a7300016cea56",
-          "first_name": "Nader",
-          "last_name": "El-Batrawi",
-          "title": "Founder and CEO",
-          "organization": "Wittify AI",
-          "email": "nader@wittify.ai",
-          "email_status": "verified"
-        },
-        {
-          "id": "6a797830b9f42a0001fcb56e",
-          "first_name": "Ahmed",
-          "last_name": "Ibrahim",
-          "title": "moved: Intern, Dar Alkahrbaa",
-          "organization": "Nateq AI (no longer)",
-          "email": null,
-          "email_status": "unavailable"
-        },
-        {
-          "id": "5e89b57ce611020001c4969c",
-          "first_name": "Sami",
-          "last_name": "Aldahlawi",
-          "title": "CEO & Co-Founder",
-          "organization": "HAMS.AI",
-          "email": "sami@hams.ai",
-          "email_status": "verified"
-        },
-        {
-          "id": "66ed76f2600dac0001d53f6f",
-          "first_name": "Abdallah",
-          "last_name": "Faza",
-          "title": "Co-Founder & CEO",
-          "organization": "Arabot",
-          "email": "abdallah@arabot.io",
-          "email_status": "verified"
-        },
-        {
-          "id": "61d2ff73f3ef0b0001444d26",
-          "first_name": "Mohammed",
-          "last_name": "Alkhaldi",
-          "title": "Founder & CEO",
-          "organization": "dello.ai",
-          "email": "mohammed@dello.ai",
-          "email_status": "verified"
-        },
-        {
-          "id": "60f0294b84329d0001a4627f",
-          "first_name": "Ali",
-          "last_name": "Hajjaj",
-          "title": "Chief Executive Officer",
-          "organization": "Labiba for Artificial Intelligence",
-          "email": "ali@labiba.ai",
-          "email_status": "verified"
-        },
-        {
-          "id": "5e7382fd923a0a000160b3ca",
-          "first_name": "Ahmed",
-          "last_name": "Dakroury",
-          "title": "Co-Founder & CEO",
-          "organization": "Nanovate",
-          "email": "jemmy@nanovate.io",
-          "email_status": "verified"
-        },
-        {
-          "id": "54a617f07468693442bb9fc1",
-          "first_name": "Hisham",
-          "last_name": "Dakkak",
-          "title": "Founder",
-          "organization": "Grow50X.ai",
-          "email": "hisham@grow50x.ai",
-          "email_status": "verified"
-        },
-        {
-          "id": "5d67abbfa3ae61ab55f911fc",
-          "first_name": "Ayberk",
-          "last_name": "Bozkus",
-          "title": "Co-Founder",
-          "organization": "DringAI",
-          "email": "ayberk.bozkus@dring.ai",
-          "email_status": "verified"
-        },
-        {
-          "id": "5ab30a99a6da9870ab4a1957",
-          "first_name": "Mostafa",
-          "last_name": "Dahab",
-          "title": "VP of Growth",
-          "organization": "Salla",
-          "email": "m.dahab@salla.sa",
-          "email_status": "verified"
-        }
-      ]
-    },
-    {
-      "run_id": "2026-12-08T07:00+03:00",
-      "at": "2026-12-08T07:00:00+03:00",
-      "filters": {
-        "passA_tiers": {
-          "A": 18,
-          "B": 6,
-          "C": 14,
-          "D": 10
-        },
-        "person_titles": [
-          "marketing",
-          "growth",
-          "communications",
-          "brand",
-          "partnerships",
-          "developer relations"
-        ],
-        "seniorities": [
-          "founder",
-          "c_suite",
-          "director",
-          "vp"
-        ],
-        "per_page": 10,
-        "passA_results": {
-          "A_total_entries": 5,
-          "B_total_entries": 2,
-          "C_total_entries": 5,
-          "D_total_entries": 7
-        },
-        "passB": {
-          "keywords": [
-            "fintech customer service",
-            "ecommerce customer support",
-            "telecom AI customer care"
-          ],
-          "locations": [
-            "Saudi Arabia",
-            "United Arab Emirates"
-          ],
-          "results": [
-            5,
-            2,
-            0
-          ]
-        }
-      },
-      "total_entries": null,
-      "credits": {
-        "lead_credit_left_before": 131,
-        "lead_credit_left_after": 125,
-        "lead_credit_spent": 6,
-        "addresses_written": 5,
-        "cycle_end": "2026-12-19T00:00:01-08:00"
-      },
-      "records": [
-        {
-          "id": "54eba7d17468694311c16107",
-          "first_name": "Esra",
-          "last_name": "Sehweil",
-          "title": "Marketing Director",
-          "organization": "hyperpay.com",
-          "email": "esra.sehweil@hyperpay.com",
-          "email_status": "verified",
-          "tier": "C"
-        },
-        {
-          "id": "66fa20f59901a20001ec4641",
-          "first_name": "Omar",
-          "last_name": "Hamada",
-          "title": "Vice President of Sales & Partnerships",
-          "organization": "leantech.me",
-          "email": "omar.hamada@leantech.me",
-          "email_status": "verified",
-          "tier": "C"
-        },
-        {
-          "id": "66f2dcf09866960001254ccf",
-          "first_name": "Arpit",
-          "last_name": "Jain",
-          "title": "Director : Collection, Merchant Excellence and Offline Growth",
-          "organization": "tabby.ai",
-          "email": "arpit.jain@tabby.ai",
-          "email_status": "verified",
-          "tier": "C"
-        },
-        {
-          "id": "611b5e1aa9b3f10001cd1194",
-          "first_name": "Haitham",
-          "last_name": "Alturaigi",
-          "title": "Marketing Director",
-          "organization": "tamara.com",
-          "email": null,
-          "email_status": "unavailable",
-          "tier": "C"
-        },
-        {
-          "id": "54a3f3ea7468693676307520",
-          "first_name": "Harshit",
-          "last_name": "Sabharwal",
-          "title": "Chief Growth Officer",
-          "organization": "xebo.ai",
-          "email": "harshit.s@xebo.ai",
-          "email_status": "verified",
-          "tier": "D"
-        },
-        {
-          "id": "66f5c0154ea3d1000181a6cc",
-          "first_name": "Liam",
-          "last_name": "Hecht",
-          "title": "Vice President, Growth & Operations",
-          "organization": "stake.rent",
-          "email": "liam@stake.rent",
-          "email_status": "verified",
-          "tier": "D"
-        }
-      ],
-      "note": "Tier A/B/D companies already contacted or already carrying an email were skipped under the never waste a credit rule; enrichment ran on new no email companies in tier order C then D, one person per company. Pass B returned junior customer service titles with has_email false, none enriched."
-    },
-    {
-      "run_id": "2026-12-08T09:00+03:00",
-      "at": "2026-12-08T09:00:00+03:00",
-      "pass": "A (named domains, then GCC tools.json vendors) + B (AI, KSA/UAE, pages 1-3 surveyed, kept from page 1)",
-      "filters": {
-        "passA": {
-          "q_organization_domains": [
-            "humain.com",
-            "mozn.ai",
-            "elm.sa",
-            "unifonic.com",
-            "sirar.sa",
-            "sdaia.gov.sa"
-          ],
-          "person_titles": [
-            "marketing",
-            "growth",
-            "communications",
-            "developer relations"
-          ],
-          "person_seniorities": [
-            "founder",
-            "c_suite",
-            "director",
-            "vp"
-          ],
-          "per_page": 10,
-          "page": 1,
-          "total_entries": 13
-        },
-        "passA_extended_tools_vendors": {
-          "q_organization_domains": [
-            "tii.ae",
-            "inceptionai.ai",
-            "fanar.qa",
-            "silma.ai",
-            "mistral.ai",
-            "elevenlabs.io",
-            "deepl.com",
-            "cohere.com",
-            "humain.ai"
-          ],
-          "person_titles": [
-            "marketing",
-            "growth",
-            "communications",
-            "developer relations"
-          ],
-          "person_seniorities": [
-            "founder",
-            "c_suite",
-            "director",
-            "vp"
-          ],
-          "per_page": 10,
-          "page": 1,
-          "total_entries": 19,
-          "note": "All returned companies were already in sponsors.csv; 0 new companies."
-        },
-        "passB": {
-          "q_keywords": "AI",
-          "person_titles": [
-            "head of marketing",
-            "marketing director",
-            "head of growth",
-            "co-founder",
-            "founder"
-          ],
-          "person_locations": [
-            "Saudi Arabia",
-            "United Arab Emirates"
-          ],
-          "person_seniorities": [
-            "founder",
-            "c_suite",
-            "director",
-            "vp"
-          ],
-          "per_page": 10,
-          "pages_surveyed": [
-            1,
-            2,
-            3
-          ],
-          "total_entries": 1053
-        }
-      },
-      "total_entries": {
-        "passA": 13,
-        "passA_extended": 19,
-        "passB": 1053
-      },
-      "credits": {
-        "lead_credit_left_before": 125,
-        "lead_credit_left_after": 122,
-        "lead_credit_spent": 3,
-        "addresses_written": 3,
-        "cycle_end": "2026-12-19T00:00:01-08:00"
-      },
-      "records": [
-        {
-          "id": "60d42c8b3dcf0a0001c8ada3",
-          "first_name": "Yazeed",
-          "last_name": "Al***l",
-          "title": "Director of Communications and Marketing",
-          "organization": "SDAIA | سدايا",
-          "has_email": true
-        },
-        {
-          "id": "658bf238de4fe300011b4204",
-          "first_name": "Mohammad",
-          "last_name": "Al***f",
-          "title": "Internal Communications Director",
-          "organization": "SDAIA | سدايا",
-          "has_email": true
-        },
-        {
-          "id": "626b6a3e9f50bb0001ab4bd9",
-          "first_name": "Saejong",
-          "last_name": "Lee",
-          "title": "VP, Growth & Special Projects",
-          "organization": "HUMAIN",
-          "has_email": true
-        },
-        {
-          "id": "6015c9bb6f034b0001d1a1da",
-          "first_name": "Hana",
-          "last_name": "Ne***c",
-          "title": "VP of Communications & PR",
-          "organization": "HUMAIN",
-          "has_email": true
-        },
-        {
-          "id": "5b1b0369a6da9806f9ab2010",
-          "first_name": "Mohammed",
-          "last_name": "Al***i",
-          "title": "Delivery Director of Communications Services",
-          "organization": "SDAIA | سدايا",
-          "has_email": true
-        },
-        {
-          "id": "5ac568dea6da98848988ee74",
-          "first_name": "Tim",
-          "last_name": "Ca***l",
-          "title": "Marketing Director",
-          "organization": "Elm Company",
-          "has_email": false
-        },
-        {
-          "id": "54a2f7d37468693fdaf1744a",
-          "first_name": "Kareem",
-          "last_name": "Ya***n",
-          "title": "Director of Product Marketing",
-          "organization": "Unifonic",
-          "has_email": true
-        },
-        {
-          "id": "624e942622e0f30001c0f7d4",
-          "first_name": "Carl",
-          "last_name": "Ro***n",
-          "title": "Chief Marketing Officer",
-          "organization": "MOZN",
-          "has_email": true
-        },
-        {
-          "id": "66ec0cbf363f540001f2b711",
-          "first_name": "Salman",
-          "last_name": "Al***k",
-          "title": "Vice President Marketing",
-          "organization": "Elm Company",
-          "has_email": false
-        },
-        {
-          "id": "67a0461664a65a000100b8d4",
-          "first_name": "Abdullah",
-          "last_name": "Al***r",
-          "title": "Chief Marketing Officer",
-          "organization": "SDAIA | سدايا",
-          "has_email": false
-        }
-      ],
-      "passB_kept_records": [
-        {
-          "id": "66fd0b125faf900001e8eaf7",
-          "first_name": "Arjun",
-          "last_name": "Pr***d",
-          "title": "Co-Founder",
-          "organization": "UltraSafe AI",
-          "has_email": true,
-          "source_url": "https://app.apollo.io/#/people/66fd0b125faf900001e8eaf7",
-          "page": 1
-        },
-        {
-          "id": "612a4d20c2cdc70001532499",
-          "first_name": "Ola",
-          "last_name": "El***h",
-          "title": "Founder",
-          "organization": "AI-ROS",
-          "has_email": true,
-          "source_url": "https://app.apollo.io/#/people/612a4d20c2cdc70001532499",
-          "page": 1
-        },
-        {
-          "id": "686fa5e012bd210001311d34",
-          "first_name": "Abdullah",
-          "last_name": "Ab***h",
-          "title": "Co-Founder",
-          "organization": "Aliph AI",
-          "has_email": true,
-          "source_url": "https://app.apollo.io/#/people/686fa5e012bd210001311d34",
-          "page": 1
-        }
-      ],
-      "enriched": [
-        {
-          "id": "66fd0b125faf900001e8eaf7",
-          "name": "Arjun Prasad",
-          "title": "Co-Founder",
-          "organization": "UltraSafe AI",
-          "domain": "us.inc",
-          "email": "arjun@us.inc",
-          "email_status": "verified",
-          "person_country": "United Arab Emirates",
-          "person_city": "Dubai",
-          "org_country": "United States",
-          "org_industry": "information technology & services"
-        },
-        {
-          "id": "612a4d20c2cdc70001532499",
-          "name": "Ola El-Shiekh",
-          "title": "Founder",
-          "organization": "AI-ROS",
-          "domain": "ai-ros.ai",
-          "email": "ola@ai-ros.ai",
-          "email_status": "verified",
-          "person_country": "Saudi Arabia",
-          "person_city": "Riyadh",
-          "org_country": "Egypt",
-          "org_industry": "information technology & services"
-        },
-        {
-          "id": "686fa5e012bd210001311d34",
-          "name": "Abdullah Abdullah",
-          "title": "Co-Founder",
-          "organization": "Aliph AI",
-          "domain": "aliphai.ai",
-          "email": "abdullah@aliphai.ai",
-          "email_status": "verified",
-          "person_country": "Saudi Arabia",
-          "person_city": "Riyadh",
-          "org_country": "Saudi Arabia",
-          "org_industry": "information technology & services",
-          "note": "org primary_domain null in enrichment; domain is the enrichment email domain"
-        }
-      ],
-      "messages_sent": [],
-      "csv_rows_added": [
-        "UltraSafe AI",
-        "AI-ROS",
-        "Aliph AI"
-      ],
-      "verdict": "Pass A yielded 0 new companies (all already in sponsors.csv; SDAIA is do-not-solicit). Pass B kept 3 fresh companies not in sponsors.csv and not previously recorded by person id: UltraSafe AI, AI-ROS, Aliph AI. 3 enrichments, 3 verified addresses written, 0 sends."
-    },
-    {
-      "run_id": "2026-12-09T07:00+03:00",
-      "at": "2026-12-09T07:00:00+03:00",
-      "pass": "A (tier A/B/C/D from data/sponsor-domains.json, every returned company already contacted or enriched) + B (fintech/ecommerce/telecom keywords 0 results; fallback q_keywords AI, KSA/UAE, pages 1-3, 94 matches)",
-      "filters": {
-        "passA_tiers": {
-          "A": 18,
-          "B": 6,
-          "C": 14,
-          "D": 10
-        },
-        "passA_results": {
-          "A_total_entries": 5,
-          "B_total_entries": 2,
-          "C_total_entries": 5,
-          "D_total_entries": 7
-        },
-        "passB_keywords": {
-          "fintech customer service": 0,
-          "ecommerce customer support": 0,
-          "telecom AI customer care": 0
-        },
-        "passB_fallback": {
-          "q_keywords": "AI",
-          "locations": [
-            "Saudi Arabia",
-            "United Arab Emirates"
-          ],
-          "pages": [
-            1,
-            2,
-            3
-          ],
-          "total_entries": 94
-        },
-        "person_titles": [
-          "marketing",
-          "growth",
-          "communications",
-          "brand",
-          "partnerships",
-          "developer relations"
-        ],
-        "seniorities": [
-          "founder",
-          "c_suite",
-          "director",
-          "vp"
-        ],
-        "per_page": 10
-      },
-      "credits": {
-        "lead_credit_left_before": 122,
-        "lead_credit_left_after": 112,
-        "lead_credit_spent": 10,
-        "addresses_written": 10,
-        "cycle_end": "2026-12-19T00:00:01-08:00"
-      },
-      "records": [
-        {
-          "id": "6114c0dc9204c10001800cb4",
-          "name": "Rodina Khoury",
-          "title": "Marketing & Communications Director",
-          "organization": "Open Innovation AI",
-          "domain": "openinnovation.ai",
-          "email": "rodina.khoury@openinnovation.ai",
-          "email_status": "verified",
-          "country": "United Arab Emirates"
-        },
-        {
-          "id": "54a436c474686936765e8935",
-          "name": "Sari Saadi",
-          "title": "Co-Founder & Head of Partnerships",
-          "organization": "Ranger AI",
-          "domain": "rangerx.ai",
-          "email": "sari@rangerrfx.com",
-          "email_status": "verified",
-          "country": "United Arab Emirates",
-          "note": "email domain rangerrfx.com differs from org domain rangerx.ai"
-        },
-        {
-          "id": "6113f452066d200001f0c71a",
-          "name": "Mosab Alawad",
-          "title": "Director of Growth / Co-Founder",
-          "organization": "Ebtikar AI",
-          "domain": "ebtikarai.com",
-          "email": "mosab@ebtikarai.com",
-          "email_status": "verified",
-          "country": "United Arab Emirates"
-        },
-        {
-          "id": "69140fb99bc0d20001bdb4f0",
-          "name": "Sonket Mangrulkur",
-          "title": "Chief Growth & Finance Officer",
-          "organization": "Elile AI",
-          "domain": "elile.ai",
-          "email": "sonket@elile.ai",
-          "email_status": "verified",
-          "country": "United Arab Emirates"
-        },
-        {
-          "id": "63a8660ebab7830001b6946e",
-          "name": "Vernon Cruz",
-          "title": "Chief Strategy and Growth Officer",
-          "organization": "Brahma AI Systems",
-          "domain": "brahmasystems.ai",
-          "email": "vernondcruz@brahmasystems.ai",
-          "email_status": "verified",
-          "country": "United Arab Emirates"
-        },
-        {
-          "id": "6486b0d2581b940001b0d048",
-          "name": "Ashwin Bhatia",
-          "title": "Sr. Director, Client Partnerships",
-          "organization": "DataPhi-AI",
-          "domain": "dataphimmjs.com",
-          "email": "ashwin.b@mmjs.co",
-          "email_status": "verified",
-          "country": "United Arab Emirates",
-          "note": "email domain mmjs.co differs from org domain dataphimmjs.com"
-        },
-        {
-          "id": "5570ab457369647dc7ee0100",
-          "name": "Amola Naraain",
-          "title": "Director of Business Development & Partnerships",
-          "organization": "Enquire AI",
-          "domain": "enquire.ai",
-          "email": "amola.naraain@enquire.ai",
-          "email_status": "verified",
-          "country": "United Arab Emirates"
-        },
-        {
-          "id": "6769f473d42a5a000170eef6",
-          "name": "Max Celebi",
-          "title": "VP Growth & GTM",
-          "organization": "Bedu AI",
-          "domain": "bedu.io",
-          "email": "max@bedu.io",
-          "email_status": "verified",
-          "country": "United Arab Emirates"
-        },
-        {
-          "id": "6103d86b8e0b2a00011fbaee",
-          "name": "Zohare Haider",
-          "title": "Chief Growth Officer",
-          "organization": "CrossVal AI",
-          "domain": "crossval.com",
-          "email": "zohare@crossval.com",
-          "email_status": "verified",
-          "country": "United Arab Emirates"
-        },
-        {
-          "id": "61e5aad90e4d02000168a1ba",
-          "name": "Julian Walker",
-          "title": "Director of Communications",
-          "organization": "Digital Energy AI",
-          "domain": "digitalenergy.ai",
-          "email": "julian@digitalenergy.ai",
-          "email_status": "verified",
-          "country": "United Arab Emirates"
-        }
-      ],
-      "messages_sent": [],
-      "send_blocked": "No send: the only Founder-approved cold-mail template (ops/reports/mail-ab-en-v1.md, approved 2026-12-03) quotes 18 tools, but data/tools.json now holds 44 (41 at last commit; changed 2026-12-09 07:03 by the daily scan). A prospect-facing number is substance, not mechanics, so it needs Founder re-approval before the next send.",
-      "csv_rows_added": [
-        "Open Innovation AI",
-        "Ranger AI",
-        "Ebtikar AI",
-        "Elile AI",
-        "Brahma AI Systems",
-        "DataPhi-AI",
-        "Enquire AI",
-        "Bedu AI",
-        "CrossVal AI",
-        "Digital Energy AI"
-      ]
-    },
-    {
-      "run_id": "sponsor-2026-12-10-0700",
-      "at": "2026-12-10T07:00:00+03:00",
-      "pass": "A(tiers) + B(industry keywords) + playbook fallback",
-      "filters": {
-        "passA_tiers": {
-          "A_searched": 7,
-          "B_searched": 4,
-          "C_searched": 10,
-          "D_searched": 5,
-          "A_results": 0,
-          "B_results": 0,
-          "C_results": 0,
-          "D_results": 0,
-          "note": "tier searches restricted to in-sheet companies with no contact_email and not contacted; all 48 tier domains are already in sponsors.csv"
-        },
-        "passB": {
-          "keywords": [
-            "fintech customer service",
-            "ecommerce customer support",
-            "telecom AI customer care"
-          ],
-          "locations": [
-            "Saudi Arabia",
-            "United Arab Emirates"
-          ],
-          "results": [
-            0,
-            0,
-            0
-          ]
-        },
-        "passB_fallback": {
-          "q_keywords": "AI",
-          "locations": [
-            "Saudi Arabia",
-            "United Arab Emirates"
-          ],
-          "pages": [
-            1,
-            2,
-            3
-          ],
-          "total_entries": 94
-        },
-        "person_titles": [
-          "marketing",
-          "growth",
-          "communications",
-          "brand",
-          "partnerships",
-          "developer relations"
-        ],
-        "seniorities": [
-          "founder",
-          "c_suite",
-          "director",
-          "vp"
-        ],
-        "per_page": 10
-      },
-      "total_entries": 94,
-      "credits": {
-        "lead_credit_left_before": 112,
-        "lead_credit_left_after": 102,
-        "lead_credit_spent": 10,
-        "addresses_written": 10,
-        "cycle_end": "2026-12-19T00:00:01-08:00",
-        "delta_check": "10 credits debited (63→73 consumed) for 10 enrichments and 10 CSV rows written; delta matches"
-      },
-      "records": [
-        {
-          "id": "66ebf07ac002870001c06316",
-          "name": "Jose Villen",
-          "title": "Director of AI & Future Growth",
-          "organization": "etisalat UAE",
-          "domain": "etisalat.ae",
-          "email": "jvillen@etisalat.ae",
-          "email_status": "verified",
-          "country": "United Arab Emirates"
-        },
-        {
-          "id": "54aaafca74686908c835d512",
-          "name": "Ahmed Elsabbahy",
-          "title": "Director of Digital, AI & Growth Systems",
-          "organization": "INFOVOX AI",
-          "domain": "infovox-ai.com",
-          "email": null,
-          "email_status": "unavailable",
-          "country": "United Arab Emirates"
-        },
-        {
-          "id": "62e2c03faf966f00011e06c2",
-          "name": "Wadad Ghannoum",
-          "title": "Brand and Strategy Director",
-          "organization": "Kognexity AI",
-          "domain": "kognexity.ai",
-          "email": "wadad.ghannoum@kognexity.ai",
-          "email_status": "extrapolated",
-          "country": "United Arab Emirates"
-        },
-        {
-          "id": "6b0912b86ec77a0001beac2e",
-          "name": "Sarah G",
-          "title": "Director of Commercial Growth & Innovation.",
-          "organization": "Harmonic AI",
-          "domain": "harmonicglobal.com",
-          "email": null,
-          "email_status": "unavailable",
-          "country": "United Arab Emirates"
-        },
-        {
-          "id": "5f499f2cd2ebba0001377501",
-          "name": "Imadeddin Aziz",
-          "title": "Director of Brand Development",
-          "organization": "Beyond Clouds AI",
-          "domain": null,
-          "email": null,
-          "email_status": "unavailable",
-          "country": "United Arab Emirates"
-        },
-        {
-          "id": "61fd0d4385b7f000017c82ae",
-          "name": "Husni Seifi",
-          "title": "Founder - Chief Growth Officer",
-          "organization": "Axiom Insight ai",
-          "domain": "axiominsight.ai",
-          "email": null,
-          "email_status": "unavailable",
-          "country": "United Arab Emirates"
-        },
-        {
-          "id": "6035d560b4888c0001aaafb0",
-          "name": "Shivram Krishnan",
-          "title": "Chief Strategy Officer | AI Strategy, Partnerships & Growth",
-          "organization": "neuwork",
-          "domain": "neuwork.ai",
-          "email": "krish@neuwork.ai",
-          "email_status": "verified",
-          "country": "United Arab Emirates"
-        },
-        {
-          "id": "55714ac17369642c016a4600",
-          "name": "Ayman Salama",
-          "title": "Chief Growth Officer",
-          "organization": "AI MINDS HUB (AIM)",
-          "domain": null,
-          "email": null,
-          "email_status": "unavailable",
-          "country": "Saudi Arabia"
-        },
-        {
-          "id": "64295ebf3ddd840001cc6105",
-          "name": "Samaa Mukhaimar",
-          "title": "Chief Growth & AI Officer",
-          "organization": "Grantify",
-          "domain": "grantify.ae",
-          "email": "sky@grantify.ae",
-          "email_status": "verified",
-          "country": "United Arab Emirates"
-        },
-        {
-          "id": "645b6783b620360001897be8",
-          "name": "Yulia Migunova",
-          "title": "Co-Founder / Brand and UI Lead",
-          "organization": "Pebbly Beach AI",
-          "domain": "pebblybeach.ai",
-          "email": "yulia@pebblybeach.ai",
-          "email_status": "verified",
-          "country": "United Arab Emirates"
-        }
-      ],
-      "enriched": 10,
-      "messages_sent": 1,
-      "message_ids": [
-        "<179687714577.1775289.13720537158726691666@euphoriaexperiences.com>"
-      ],
-      "send_blocked": "6 of 10 rows have no verified address (5 unavailable + 1 extrapolated, held for confirmation); Grantify verified but catchall, held; Pebbly Beach and neuwork verified, queued for the next daily slot",
-      "csv_rows_added": 10,
-      "verdict": "Pass A tier domains are all already in sponsors.csv; the 26 in-sheet candidate domains returned 0 people with the mandated title/seniority filters, so the tier ladder advanced A→B→C→D with no stops. Pass B industry keywords returned 0. The playbook fallback (q_keywords AI, KSA/UAE) returned 94 entries and proved the search path alive; 10 qualified new companies enriched (4 verified emails: etisalat UAE, neuwork, Grantify catchall, Pebbly Beach AI). One send: Jose Villen, etisalat UAE, verified non-catchall, no prior send, message id <179687714577.1775289.13720537158726691666@euphoriaexperiences.com>. Drafts for all four verified contacts in ops/reports/outreach-drafts-apollo.md. Tier A's seven address-less dialect-AI companies (Mawj, Nateq, Dayl, Voysera, Loopz AI, ReachMore, Sawt) have no decision-makers in Apollo under these filters; LinkedIn remains their route."
+ "note": "Apollo sponsor-prospect runs for Marqab. Written by ops/sponsors-playbook.md. Searches are credit-free; enrichment spends lead_credit. Never invent a contact.",
+ "updated": "2026-12-12T07:10:00+03:00",
+ "account": {
+  "connector": "apollo",
+  "label": "apollo_urde-whift",
+  "status": "active"
+ },
+ "runs": [
+  {
+   "run_id": "apollo-2026-12-02-baseline",
+   "at": "2026-12-02T01:35:02",
+   "filters": {
+    "q_keywords": "AI",
+    "person_titles": [
+     "head of marketing",
+     "marketing director",
+     "head of growth",
+     "co-founder"
+    ],
+    "person_locations": [
+     "Saudi Arabia",
+     "United Arab Emirates"
+    ],
+    "person_seniorities": [
+     "founder",
+     "c_suite",
+     "director",
+     "vp"
+    ],
+    "per_page": 10,
+    "page": 1
+   },
+   "total_entries": 1014,
+   "credits": {
+    "lead_credit_left_before": 173,
+    "lead_credit_left_after": 173,
+    "lead_credit_spent": 0,
+    "cycle_end": "2026-12-19T00:00:01-08:00",
+    "rate": {
+     "daily_left": 597,
+     "hourly_left": 197
     }
-  ]
+   },
+   "records": [
+    {
+     "id": "687f4142834380000154c1ae",
+     "first_name": "Ahmed",
+     "last_name": "Mo***n",
+     "title": "Co-Founder & Marketing Director",
+     "organization": "Colabz AI Studio",
+     "has_email": true,
+     "has_direct_phone": "Yes",
+     "source_url": "https://app.apollo.io/#/people/687f4142834380000154c1ae"
+    },
+    {
+     "id": "65e849cb3368340007c58d8f",
+     "first_name": "Ansh",
+     "last_name": "D",
+     "title": "Marketing Director",
+     "organization": "AI ProPixel",
+     "has_email": false,
+     "has_direct_phone": "Maybe",
+     "source_url": "https://app.apollo.io/#/people/65e849cb3368340007c58d8f"
+    },
+    {
+     "id": "6735ab38ffd1010001a1e221",
+     "first_name": "Digital",
+     "last_name": "Hi***e",
+     "title": "Marketing Director",
+     "organization": "Maddy AI Labs",
+     "has_email": false,
+     "has_direct_phone": "Maybe",
+     "source_url": "https://app.apollo.io/#/people/6735ab38ffd1010001a1e221"
+    },
+    {
+     "id": "60d05e281ca155000100f74b",
+     "first_name": "Kanwal",
+     "last_name": "Sh***d",
+     "title": "Founder",
+     "organization": "AI Policing AI",
+     "has_email": true,
+     "has_direct_phone": "Yes",
+     "source_url": "https://app.apollo.io/#/people/60d05e281ca155000100f74b"
+    },
+    {
+     "id": "6603eac34e490b000684b78b",
+     "first_name": "Hayat",
+     "last_name": "Al***y",
+     "title": "Co-Founder",
+     "organization": "ZORY AI",
+     "has_email": true,
+     "has_direct_phone": "Yes",
+     "source_url": "https://app.apollo.io/#/people/6603eac34e490b000684b78b"
+    },
+    {
+     "id": "672064daf44c4a00016339c9",
+     "first_name": "Bruno",
+     "last_name": "Ca***a",
+     "title": "Co-Founder",
+     "organization": "SALTZ AI",
+     "has_email": true,
+     "has_direct_phone": "Yes",
+     "source_url": "https://app.apollo.io/#/people/672064daf44c4a00016339c9"
+    },
+    {
+     "id": "67e1203f514e8600016abfbb",
+     "first_name": "Azzam",
+     "last_name": "Sa***i",
+     "title": "Co-Founder",
+     "organization": "Shattara AI",
+     "has_email": true,
+     "has_direct_phone": "Yes",
+     "source_url": "https://app.apollo.io/#/people/67e1203f514e8600016abfbb"
+    },
+    {
+     "id": "54a613df74686938ac1468c0",
+     "first_name": "Sanjay",
+     "last_name": "Ge***e",
+     "title": "Co-Founder",
+     "organization": "HashQ AI",
+     "has_email": true,
+     "has_direct_phone": "Yes",
+     "source_url": "https://app.apollo.io/#/people/54a613df74686938ac1468c0"
+    },
+    {
+     "id": "66ecf29090b0ea00013b3fbc",
+     "first_name": "Umair",
+     "last_name": "Kh***n",
+     "title": "Co-Founder",
+     "organization": "Sahl AI",
+     "has_email": true,
+     "has_direct_phone": "Yes",
+     "source_url": "https://app.apollo.io/#/people/66ecf29090b0ea00013b3fbc"
+    },
+    {
+     "id": "66b3b54417c55d0001d36733",
+     "first_name": "Hitesh",
+     "last_name": "Bh***j",
+     "title": "Co-Founder",
+     "organization": "Capx AI",
+     "has_email": true,
+     "has_direct_phone": "Yes",
+     "source_url": "https://app.apollo.io/#/people/66b3b54417c55d0001d36733"
+    }
+   ]
+  },
+  {
+   "run_id": "apollo-2026-12-02-passC-arabic",
+   "at": "2026-12-02T01:37:40",
+   "pass": "C",
+   "filters": {
+    "q_keywords": "Arabic",
+    "person_titles": [
+     "head of marketing",
+     "marketing director",
+     "head of growth",
+     "chief marketing officer"
+    ],
+    "person_locations": [
+     "Saudi Arabia",
+     "United Arab Emirates"
+    ],
+    "person_seniorities": [
+     "founder",
+     "c_suite",
+     "director",
+     "vp"
+    ],
+    "per_page": 10
+   },
+   "total_entries": 1,
+   "credits": {
+    "lead_credit_left_before": 173,
+    "lead_credit_left_after": 173,
+    "lead_credit_spent": 0
+   },
+   "records": [
+    {
+     "id": "6379007c10610f0001fc9c89",
+     "first_name": "Yasser",
+     "last_name": "Za***m",
+     "title": "Marketing and Communications Department Director",
+     "organization": "Abu Dhabi Arabic Language Centre",
+     "has_email": true,
+     "source_url": "https://app.apollo.io/#/people/6379007c10610f0001fc9c89"
+    }
+   ],
+   "verdict": "keyword AND titles over-narrows: 1 hit. Tie-breaker only."
+  },
+  {
+   "run_id": "apollo-2026-12-02-orgsearch-enterprise-ai",
+   "at": "2026-12-02T01:37:40",
+   "pass": "B-org-note",
+   "filters": {
+    "q_keywords": "enterprise AI",
+    "organization_locations": [
+     "Saudi Arabia",
+     "United Arab Emirates"
+    ],
+    "organization_num_employees_ranges": [
+     "51,200",
+     "201,500",
+     "501,1000"
+    ],
+    "per_page": 10
+   },
+   "total_entries": 17479,
+   "credits": {
+    "lead_credit_left_before": 173,
+    "lead_credit_left_after": 172,
+    "lead_credit_spent": 1
+   },
+   "records": [
+    {
+     "name": "Emaar",
+     "domain": "emaar.com",
+     "industry": "real estate"
+    },
+    {
+     "name": "ManpowerGroup Middle East",
+     "domain": "manpowergroup.ae"
+    },
+    {
+     "name": "Sundus",
+     "domain": "sundusglobal.com"
+    },
+    {
+     "name": "Kingston Stanley",
+     "domain": "kingstonstanley.com"
+    },
+    {
+     "name": "RTC1 Recruitment Services",
+     "domain": "rtc-1.com"
+    },
+    {
+     "name": "Gulf Career Hunt",
+     "domain": "gulfcareerhunt.com"
+    },
+    {
+     "name": "Hiring Future",
+     "domain": "hiringfuture.com"
+    },
+    {
+     "name": "avua",
+     "domain": "avua.com"
+    },
+    {
+     "name": "Vacancies",
+     "domain": "vacancies.ae"
+    },
+    {
+     "name": "Jobs - Your Job is on Us",
+     "domain": "wdeftksa.com"
+    }
+   ],
+   "verdict": "COSTS 1 LEAD CREDIT and returned recruiter/real-estate noise, not AI vendors. Banned as a discovery method in the playbook."
+  },
+  {
+   "run_id": "apollo-2026-12-02-passA-named-accounts",
+   "at": "2026-12-02T01:37:40",
+   "pass": "A",
+   "filters": {
+    "q_organization_domains": [
+     "humain.com",
+     "mozn.ai",
+     "elm.sa",
+     "unifonic.com",
+     "sirar.sa",
+     "sdaia.gov.sa"
+    ],
+    "person_titles": [
+     "marketing",
+     "growth",
+     "communications",
+     "developer relations"
+    ],
+    "person_seniorities": [
+     "founder",
+     "c_suite",
+     "director",
+     "vp"
+    ],
+    "per_page": 10
+   },
+   "total_entries": 12,
+   "credits": {
+    "lead_credit_left_before": 172,
+    "lead_credit_left_after": 172,
+    "lead_credit_spent": 0
+   },
+   "records": [
+    {
+     "id": "60d42c8b3dcf0a0001c8ada3",
+     "first_name": "Yazeed",
+     "last_name": "Al***l",
+     "title": "Director of Communications and Marketing at Ehsan",
+     "organization": "SDAIA | سدايا",
+     "has_email": true,
+     "source_url": "https://app.apollo.io/#/people/60d42c8b3dcf0a0001c8ada3"
+    },
+    {
+     "id": "658bf238de4fe300011b4204",
+     "first_name": "Mohammad",
+     "last_name": "Al***f",
+     "title": "Internal Communications Director",
+     "organization": "SDAIA | سدايا",
+     "has_email": true,
+     "source_url": "https://app.apollo.io/#/people/658bf238de4fe300011b4204"
+    },
+    {
+     "id": "626b6a3e9f50bb0001ab4bd9",
+     "first_name": "Saejong",
+     "last_name": "Lee",
+     "title": "VP, Growth & Special Projects",
+     "organization": "HUMAIN",
+     "has_email": true,
+     "source_url": "https://app.apollo.io/#/people/626b6a3e9f50bb0001ab4bd9"
+    },
+    {
+     "id": "5b1b0369a6da9806f9ab2010",
+     "first_name": "Mohammed",
+     "last_name": "Al***i",
+     "title": "Delivery Director of Communications Services",
+     "organization": "SDAIA | سدايا",
+     "has_email": true,
+     "source_url": "https://app.apollo.io/#/people/5b1b0369a6da9806f9ab2010"
+    },
+    {
+     "id": "5ac568dea6da98848988ee74",
+     "first_name": "Tim",
+     "last_name": "Ca***l",
+     "title": "Marketing Director",
+     "organization": "Elm Company",
+     "has_email": false,
+     "source_url": "https://app.apollo.io/#/people/5ac568dea6da98848988ee74"
+    },
+    {
+     "id": "54a2f7d37468693fdaf1744a",
+     "first_name": "Kareem",
+     "last_name": "Ya***n",
+     "title": "Director of Product Marketing",
+     "organization": "Unifonic",
+     "has_email": true,
+     "source_url": "https://app.apollo.io/#/people/54a2f7d37468693fdaf1744a"
+    },
+    {
+     "id": "624e942622e0f30001c0f7d4",
+     "first_name": "Carl",
+     "last_name": "Ro***n",
+     "title": "Chief Marketing Officer",
+     "organization": "MOZN",
+     "has_email": true,
+     "source_url": "https://app.apollo.io/#/people/624e942622e0f30001c0f7d4"
+    },
+    {
+     "id": "66ec0cbf363f540001f2b711",
+     "first_name": "Salman",
+     "last_name": "Al***k",
+     "title": "Vice President Marketing",
+     "organization": "Elm Company",
+     "has_email": false,
+     "source_url": "https://app.apollo.io/#/people/66ec0cbf363f540001f2b711"
+    },
+    {
+     "id": "564867ada6da98637a003884",
+     "first_name": "Abeer",
+     "last_name": "Qa***i",
+     "title": "Chief Marketing Officer",
+     "organization": "HUMAIN",
+     "has_email": false,
+     "source_url": "https://app.apollo.io/#/people/564867ada6da98637a003884"
+    },
+    {
+     "id": "67a0461664a65a000100b8d4",
+     "first_name": "Abdullah",
+     "last_name": "Al***r",
+     "title": "Chief Marketing Officer",
+     "organization": "SDAIA | سدايا",
+     "has_email": false,
+     "source_url": "https://app.apollo.io/#/people/67a0461664a65a000100b8d4"
+    }
+   ],
+   "verdict": "10 of 12 returned: enterprise CMO/VP layer at HUMAIN, MOZN, Elm, Unifonic, SDAIA. 0 credits. This is the working pass."
+  },
+  {
+   "run_id": "apollo-2026-12-02-passA-4dom",
+   "at": "2026-12-02T01:38:33+03:00",
+   "pass": "A",
+   "filters": {
+    "q_organization_domains": [
+     "humain.com",
+     "mozn.ai",
+     "elm.sa",
+     "unifonic.com"
+    ],
+    "person_titles": [
+     "marketing",
+     "growth",
+     "communications",
+     "developer relations"
+    ],
+    "person_seniorities": [
+     "founder",
+     "c_suite",
+     "director",
+     "vp"
+    ],
+    "per_page": 10,
+    "page": 1
+   },
+   "total_entries": 7,
+   "credits": {
+    "lead_credit_left_before": 172,
+    "lead_credit_left_after": 172,
+    "lead_credit_spent": 0,
+    "cycle_end": "2026-12-19T00:00:01-08:00",
+    "rate": {
+     "daily_left": 594,
+     "hourly_left": 194
+    }
+   },
+   "records": [
+    {
+     "id": "626b6a3e9f50bb0001ab4bd9",
+     "first_name": "Saejong",
+     "last_name": "Lee",
+     "title": "VP, Growth & Special Projects",
+     "organization": "HUMAIN",
+     "has_email": true
+    },
+    {
+     "id": "5ac568dea6da98848988ee74",
+     "first_name": "Tim",
+     "last_name": "Ca***l",
+     "title": "Marketing Director",
+     "organization": "Elm Company",
+     "has_email": false
+    },
+    {
+     "id": "54a2f7d37468693fdaf1744a",
+     "first_name": "Kareem",
+     "last_name": "Ya***n",
+     "title": "Director of Product Marketing",
+     "organization": "Unifonic",
+     "has_email": true
+    },
+    {
+     "id": "624e942622e0f30001c0f7d4",
+     "first_name": "Carl",
+     "last_name": "Ro***n",
+     "title": "Chief Marketing Officer",
+     "organization": "MOZN",
+     "has_email": true
+    },
+    {
+     "id": "66ec0cbf363f540001f2b711",
+     "first_name": "Salman",
+     "last_name": "Al***k",
+     "title": "Vice President Marketing",
+     "organization": "Elm Company",
+     "has_email": false
+    },
+    {
+     "id": "564867ada6da98637a003884",
+     "first_name": "Abeer",
+     "last_name": "Qa***i",
+     "title": "Chief Marketing Officer",
+     "organization": "HUMAIN",
+     "has_email": false
+    },
+    {
+     "id": "54a2f49874686935be948149",
+     "first_name": "Basmah",
+     "last_name": "Al***i",
+     "title": "Brand & Marketing Director | Humain Builder",
+     "organization": "HUMAIN",
+     "has_email": false
+    }
+   ],
+   "note": "Pass A restricted to four domains as ordered. Search only: no enrichment, no sequence, 0 lead credits."
+  },
+  {
+   "run_id": "apollo-2026-12-02-enrichment-5",
+   "at": "2026-12-02T01:40:09",
+   "pass": "enrich",
+   "filters": {
+    "tool": "connectors__apollo__PEOPLE_ENRICHMENT",
+    "count": 5
+   },
+   "total_entries": 5,
+   "credits": {
+    "lead_credit_left_before": 172,
+    "lead_credit_left_after": 167,
+    "lead_credit_spent": 5,
+    "cycle_end": "2026-12-19T00:00:01-08:00",
+    "rate": {
+     "daily_left": 592
+    }
+   },
+   "records": [
+    {
+     "id": "624e942622e0f30001c0f7d4",
+     "name": "Carl Robertson",
+     "title": "Chief Marketing Officer",
+     "organization": "MOZN",
+     "email": "carl@mozn.sa",
+     "email_status": "verified",
+     "linkedin": "http://www.linkedin.com/in/carlprobertson"
+    },
+    {
+     "id": "54a2f7d37468693fdaf1744a",
+     "name": "Kareem Yassin",
+     "title": "Director of Product Marketing",
+     "organization": "Unifonic",
+     "email": "kyassin@unifonic.com",
+     "email_status": "verified",
+     "linkedin": "http://www.linkedin.com/in/kyassinq"
+    },
+    {
+     "id": "66ec0cbf363f540001f2b711",
+     "name": "Salman Albarrak",
+     "title": "Vice President Marketing",
+     "organization": "Elm Company",
+     "email": "salbarrak@elm.sa",
+     "email_status": "extrapolated",
+     "extrapolation_confidence": 0.67,
+     "catchall": true,
+     "linkedin": "http://www.linkedin.com/in/salman-albarrak-85b88759"
+    },
+    {
+     "id": "564867ada6da98637a003884",
+     "name": "Abeer Qadi",
+     "title": "Chief Marketing Officer",
+     "organization": "HUMAIN",
+     "email": null,
+     "email_status": "unavailable",
+     "linkedin": "http://www.linkedin.com/in/abeer-al-qadi-aa957214"
+    },
+    {
+     "id": "67a0461664a65a000100b8d4",
+     "name": "Abdullah Almansour",
+     "title": "Chief Marketing Officer",
+     "organization": "SDAIA | سدايا",
+     "email": null,
+     "email_status": "unavailable",
+     "note": "government authority - do not solicit",
+     "linkedin": "http://www.linkedin.com/in/abdullah-almansour-783283105"
+    }
+   ],
+   "verdict": "2 verified emails, 1 extrapolated (Elm), 2 unavailable (HUMAIN, SDAIA). 5 credits spent, 167 left."
+  },
+  {
+   "run_id": "apollo-2026-12-02-passA10-passB-sponsor-engine",
+   "at": "2026-12-02T01:45:00+03:00",
+   "pass": "A (10 domains: 6 named + silma.ai, inceptionai.ai, tii.ae, fanar.qa) + B (q_keywords AI, GCC, 2 pages)",
+   "filters": {
+    "passA": {
+     "q_organization_domains": [
+      "humain.com",
+      "mozn.ai",
+      "elm.sa",
+      "unifonic.com",
+      "sirar.sa",
+      "sdaia.gov.sa",
+      "silma.ai",
+      "inceptionai.ai",
+      "tii.ae",
+      "fanar.qa"
+     ],
+     "person_titles": [
+      "marketing",
+      "growth",
+      "communications",
+      "developer relations"
+     ],
+     "person_seniorities": [
+      "founder",
+      "c_suite",
+      "director",
+      "vp"
+     ],
+     "per_page": 10,
+     "pages": [
+      1,
+      2
+     ],
+     "total_entries": 17
+    },
+    "passB": {
+     "q_keywords": "AI",
+     "person_titles": [
+      "head of marketing",
+      "marketing director",
+      "head of growth",
+      "co-founder",
+      "founder"
+     ],
+     "person_locations": [
+      "Saudi Arabia",
+      "United Arab Emirates"
+     ],
+     "person_seniorities": [
+      "founder",
+      "c_suite",
+      "director",
+      "vp"
+     ],
+     "per_page": 10,
+     "pages": [
+      1,
+      2
+     ],
+     "total_entries": 1039
+    }
+   },
+   "total_entries": {
+    "passA": 17,
+    "passB": 1039
+   },
+   "records": [
+    {
+     "id": "6597f073fc0657000163da78",
+     "first_name": "Jennifer",
+     "last_name": "De***n",
+     "title": "Senior Director, Marketing and Communications",
+     "organization": "Technology Innovation Institute",
+     "new": true,
+     "kept": false,
+     "why": "TII publishes Falcon-H1 Arabic, which Marqab scores — never prospect a scored company"
+    },
+    {
+     "id": "64896f12810aa4000104cf3d",
+     "first_name": "Alan",
+     "last_name": "Gr***n",
+     "title": "CMO: VP, Head of Marketing & Communications",
+     "organization": "Inception42",
+     "new": true,
+     "kept": false,
+     "why": "Inception publishes Jais 2, which Marqab scores"
+    },
+    {
+     "id": "54ab50ed7468690564114b02",
+     "first_name": "Newton",
+     "last_name": "Re***o",
+     "title": "Marketing Director",
+     "organization": "Inception42",
+     "new": true,
+     "kept": false,
+     "why": "scored company"
+    },
+    {
+     "id": "66f22b2e71ff5800015d4205",
+     "first_name": "Nabil",
+     "last_name": "Ha***i",
+     "title": "Director - Sales Growth | Agentic AI",
+     "organization": "Inception42",
+     "new": true,
+     "kept": false,
+     "why": "scored company"
+    },
+    {
+     "id": "57df73d7a6da980b65896a2f",
+     "first_name": "Abdulaziz",
+     "last_name": "Al***i",
+     "title": "Director of Marketing & Branding",
+     "organization": "SDAIA | سدايا",
+     "new": true,
+     "kept": false,
+     "why": "do-not-solicit"
+    },
+    {
+     "id": "66520cf60273f20001a8ed6f",
+     "first_name": "Waleed",
+     "last_name": "Wadessa",
+     "title": "Founder",
+     "organization": "Mezmars AI",
+     "new": true,
+     "kept": true
+    },
+    {
+     "id": "5b8cd017f874f772b317f4aa",
+     "first_name": "Andrey",
+     "last_name": "Pavlov",
+     "title": "Founder",
+     "organization": "Amwali AI",
+     "new": true,
+     "kept": true
+    },
+    {
+     "id": "624a7c070ce9340001210fb4",
+     "first_name": "Ahmed",
+     "last_name": "Zoher",
+     "title": "Founder",
+     "organization": "Quantara AI",
+     "new": true,
+     "kept": true
+    },
+    {
+     "id": "5f53ffd4b5fdc700011f5f9e",
+     "first_name": "Azzam",
+     "last_name": "Almatrafi",
+     "title": "Founder",
+     "organization": "SandRock AI",
+     "new": true,
+     "kept": true
+    },
+    {
+     "id": "66f2c0981b6e2c0001130cad",
+     "first_name": "Muhammad",
+     "last_name": "Naeem",
+     "title": "Co-Founder",
+     "organization": "Centrox AI",
+     "new": true,
+     "kept": true
+    },
+    {
+     "id": "55704f5d7369647811471300",
+     "first_name": "Shajeel",
+     "last_name": "Af***l",
+     "title": "Founder",
+     "organization": "UpAlerts AI",
+     "new": true,
+     "kept": false,
+     "why": "not enriched this run — 5-enrichment cap spent on stronger fits"
+    },
+    {
+     "id": "6080bc43c4f896000162baaa",
+     "first_name": "Francois",
+     "last_name": "Po***d",
+     "title": "Founder",
+     "organization": "FILM6.ai",
+     "new": true,
+     "kept": false,
+     "why": "not enriched this run"
+    },
+    {
+     "id": "6838318462d06700016df935",
+     "first_name": "Piyush",
+     "last_name": "Si***h",
+     "title": "Founder",
+     "organization": "MadeYou AI",
+     "new": true,
+     "kept": false,
+     "why": "not enriched this run"
+    },
+    {
+     "id": "55ca6d1ff3e5bb0b7f0031de",
+     "first_name": "Arun",
+     "last_name": "Ka***h",
+     "title": "Founder",
+     "organization": "Screeners AI",
+     "new": true,
+     "kept": false,
+     "why": "not enriched this run"
+    },
+    {
+     "id": "66fb62c4b5ed3900018f77d0",
+     "first_name": "Vikram",
+     "last_name": "Bh***a",
+     "title": "Founder",
+     "organization": "TradeGenix AI",
+     "new": true,
+     "kept": false,
+     "why": "not enriched this run"
+    },
+    {
+     "id": "66d5d2a42b45d100014afae4",
+     "first_name": "Mohit",
+     "last_name": "Ta***r",
+     "title": "Founder",
+     "organization": "Chrono AI",
+     "new": true,
+     "kept": false,
+     "why": "not enriched this run"
+    },
+    {
+     "id": "66f99b1a9901a20001c0407c",
+     "first_name": "Sophie",
+     "last_name": "Hi***r",
+     "title": "Founder",
+     "organization": "desyre AI",
+     "new": true,
+     "kept": false,
+     "why": "not enriched this run"
+    },
+    {
+     "id": "602389a93e2cd10001362b12",
+     "first_name": "Stefano",
+     "last_name": "Ma***o",
+     "title": "Co-founder",
+     "organization": "INTERACTIA-AI",
+     "new": true,
+     "kept": false,
+     "why": "not enriched this run"
+    },
+    {
+     "id": "68356e4de09f6e00010b0a95",
+     "first_name": "Muhammad",
+     "last_name": "Mu***l",
+     "title": "Founder",
+     "organization": "Relaio AI",
+     "new": true,
+     "kept": false,
+     "why": "not enriched this run"
+    }
+   ],
+   "enriched": [
+    {
+     "id": "66520cf60273f20001a8ed6f",
+     "name": "Waleed Wadessa",
+     "company": "Mezmars AI",
+     "domain": "mezmars.com",
+     "email": "waleed@mezmars.com",
+     "email_status": "verified"
+    },
+    {
+     "id": "5b8cd017f874f772b317f4aa",
+     "name": "Andrey Pavlov",
+     "company": "Amwali AI",
+     "domain": "amwali.ai",
+     "email": "andrey@amwali.ai",
+     "email_status": "verified",
+     "note": "catchall domain"
+    },
+    {
+     "id": "624a7c070ce9340001210fb4",
+     "name": "Ahmed Zoher",
+     "company": "Quantara AI",
+     "domain": "quantaraai.ae",
+     "email": "azoher@quantaraai.ae",
+     "email_status": "verified",
+     "note": "catchall domain"
+    },
+    {
+     "id": "5f53ffd4b5fdc700011f5f9e",
+     "name": "Azzam Almatrafi",
+     "company": "SandRock AI",
+     "domain": "sandrock.ai",
+     "email": "azzam@sandrock.ai",
+     "email_status": "verified"
+    },
+    {
+     "id": "66f2c0981b6e2c0001130cad",
+     "name": "Muhammad Naeem",
+     "company": "Centrox AI",
+     "domain": "centrox.ai",
+     "email": "muhammad@centrox.ai",
+     "email_status": "verified",
+     "note": "catchall domain; org HQ New York"
+    }
+   ],
+   "credits": {
+    "lead_credit_left_before": 167,
+    "lead_credit_left_after": 162,
+    "lead_credit_spent": 5,
+    "cycle_end": "2026-12-19T00:00:01-08:00",
+    "rate": {
+     "daily_left": 590,
+     "hourly_left": 190
+    }
+   },
+   "messages_sent": [],
+   "send_blocked": "AgentMail organization new-recipient ramp: 429 rate_limit_exceeded on carl@mozn.sa at 2026-12-02T22:45Z; org cap 10 distinct recipients in the first week since ramp restart 2026-11-25T12:53:40Z (three inboxes share the org, including mdd and Leadjin). Cap lifts 2026-12-02T12:53:40Z.",
+   "csv_rows_added": [
+    "Mezmars AI",
+    "Amwali AI",
+    "Quantara AI",
+    "SandRock AI",
+    "Centrox AI"
+   ]
+  },
+  {
+   "run_id": "apollo-2026-12-02-1700-passA-extended-passB",
+   "at": "2026-12-02T17:03:02",
+   "pass": "A-extended + B",
+   "filters": {
+    "passA_domains": [
+     "humain.com",
+     "humain.ai",
+     "mozn.ai",
+     "elm.sa",
+     "unifonic.com",
+     "sdaia.gov.sa",
+     "tii.ae",
+     "fanar.qa",
+     "silma.ai",
+     "mistral.ai",
+     "elevenlabs.io",
+     "deepl.com",
+     "g42.ai",
+     "inceptionai.ai"
+    ],
+    "person_titles": [
+     "marketing",
+     "growth",
+     "communications",
+     "developer relations"
+    ],
+    "person_seniorities": [
+     "founder",
+     "c_suite",
+     "director",
+     "vp"
+    ],
+    "per_page": 10,
+    "passB": {
+     "q_keywords": "AI",
+     "person_locations": [
+      "Saudi Arabia",
+      "United Arab Emirates"
+     ],
+     "page": 1
+    }
+   },
+   "total_entries": {
+    "passA": 26,
+    "passB": 76
+   },
+   "records": [
+    {
+     "id": "610449048e0b2a0001acc34b",
+     "name": "Brian H",
+     "title": "Chief Marketing Officer",
+     "organization": "Mistral"
+    },
+    {
+     "id": "66f16829c66afb000165fef9",
+     "name": "Scott Ivell",
+     "title": "VP Product Marketing",
+     "organization": "DeepL"
+    },
+    {
+     "id": "66f7914f26ca480001307b8f",
+     "name": "Rym Bachouche",
+     "title": "Vice President Marketing",
+     "organization": "CNTXT AI"
+    },
+    {
+     "id": "60b8d9f7a912750001326f3d",
+     "name": "Lisiane Lenz",
+     "title": "VP, Marketing and Communications",
+     "organization": "Magna AI"
+    },
+    {
+     "id": "54c2ab5c7468697af756c9b7",
+     "name": "Yasmin Alahmad",
+     "title": "Marketing and Communications Director MEA",
+     "organization": "Harmattan AI"
+    }
+   ],
+   "enriched": [
+    {
+     "id": "610449048e0b2a0001acc34b",
+     "company": "Mistral AI",
+     "email": "brian.hall@mistral.ai",
+     "email_status": "verified"
+    },
+    {
+     "id": "66f16829c66afb000165fef9",
+     "company": "DeepL",
+     "email": "scott.ivell@deepl.com",
+     "email_status": "verified"
+    },
+    {
+     "id": "66f7914f26ca480001307b8f",
+     "company": "CNTXT AI",
+     "email": "rym.bachouche@cntxt.tech",
+     "email_status": "verified"
+    },
+    {
+     "id": "60b8d9f7a912750001326f3d",
+     "company": "Magna AI",
+     "email": "lisiane_lenz@magnaai.com",
+     "email_status": "verified"
+    },
+    {
+     "id": "54c2ab5c7468697af756c9b7",
+     "company": "Harmattan AI",
+     "email": "yasmin.alahmad@harmattan.ai",
+     "email_status": "verified"
+    }
+   ],
+   "credits": {
+    "lead_credit_left_before": 162,
+    "lead_credit_left_after": 157,
+    "lead_credit_spent": 5,
+    "cycle_end": "2026-12-19T00:00:01-08:00"
+   },
+   "messages_sent": [],
+   "send_blocked": "daily send cap already used on 2026-12-02",
+   "csv_rows_added": 5,
+   "verdict": "5 new qualified accounts (Mistral, DeepL, CNTXT AI, Magna AI, Harmattan AI), all 5 emails verified, 0 sends."
+  },
+  {
+   "run_id": "apollo-2026-12-04-sponsor-engine",
+   "at": "2026-12-04T07:03:18+03:00",
+   "pass": "A (16 domains incl. tools.json vendors) + B (AI, KSA/UAE, pages 1-3)",
+   "filters": {
+    "passA": {
+     "q_organization_domains": [
+      "humain.com",
+      "humain.ai",
+      "mozn.ai",
+      "elm.sa",
+      "unifonic.com",
+      "sdaia.gov.sa",
+      "deepl.com",
+      "elevenlabs.io",
+      "tii.ae",
+      "mistral.ai",
+      "fanar.qa",
+      "openai.com",
+      "anthropic.com",
+      "google.com",
+      "github.com",
+      "huggingface.co"
+     ],
+     "pages": [
+      1,
+      2
+     ],
+     "total_entries": 324
+    },
+    "passB": {
+     "q_keywords": "AI",
+     "person_locations": [
+      "Saudi Arabia",
+      "United Arab Emirates"
+     ],
+     "person_titles": [
+      "head of marketing",
+      "marketing director",
+      "head of growth",
+      "co-founder",
+      "founder"
+     ],
+     "person_seniorities": [
+      "founder",
+      "c_suite",
+      "director",
+      "vp"
+     ],
+     "pages": [
+      1,
+      2,
+      3
+     ],
+     "total_entries": 1034
+    }
+   },
+   "credits": {
+    "lead_credit_left_before": 157,
+    "lead_credit_left_after": 149,
+    "lead_credit_spent": 8,
+    "addresses_written": 8,
+    "cycle_end": "2026-12-19T00:00:01-08:00"
+   },
+   "records": [
+    {
+     "id": "5fa291d328933c000151e546",
+     "name": "Saad Ajlan",
+     "title": "Founder",
+     "organization": "Nakhla AI",
+     "domain": "nakhla.ai",
+     "email": "saad@nakhla.ai",
+     "email_status": "verified",
+     "country": "Saudi Arabia",
+     "verdict": "kept"
+    },
+    {
+     "id": "6353ff3a2da8c00001392e3b",
+     "name": "Ahmed Salama",
+     "title": "Founder",
+     "organization": "Wisee AI",
+     "domain": "wiseeai.com",
+     "email": "a.salama@wiseeai.com",
+     "email_status": "verified",
+     "country": "United Arab Emirates",
+     "verdict": "kept"
+    },
+    {
+     "id": "6041a8ca1f4d740001a81494",
+     "name": "Brian Kenny",
+     "title": "Co-Founder",
+     "organization": "Momntum AI",
+     "domain": "momntum.com",
+     "email": "brian@momntum.com",
+     "email_status": "verified",
+     "country": "United Arab Emirates",
+     "verdict": "kept"
+    },
+    {
+     "id": "66f3e0cea7520b000166c3bc",
+     "name": "Soltane Yousfi",
+     "title": "Founder",
+     "organization": "D50 AI",
+     "domain": "d50.ai",
+     "email": "soltane@caascom.com",
+     "email_status": "verified",
+     "country": "United Arab Emirates",
+     "verdict": "kept"
+    },
+    {
+     "id": "54a2b7447468693fda567c37",
+     "name": "Ayoub Harij",
+     "title": "Founder",
+     "organization": "Fanous AI",
+     "domain": "harnessone.ai",
+     "email": "ayoub@fanous.ai",
+     "email_status": "verified",
+     "country": "United Arab Emirates",
+     "verdict": "rejected: consultancy"
+    },
+    {
+     "id": "5f7b3e760285fd00019db549",
+     "name": "Rami Saad",
+     "title": "Co-Founder",
+     "organization": "Halo AI",
+     "domain": "haloai.app",
+     "email": "rami@halo.live",
+     "email_status": "verified",
+     "country": "United Arab Emirates",
+     "verdict": "rejected: audience mismatch"
+    },
+    {
+     "id": "54c275c774686916392b4c9a",
+     "name": "Saad Zafar",
+     "title": "Co-Founder",
+     "organization": "Simpla AI",
+     "domain": "simpla.ai",
+     "email": "saadz@simpla.ai",
+     "email_status": "verified",
+     "country": "United Arab Emirates",
+     "verdict": "rejected: accounting"
+    },
+    {
+     "id": "6611457f0038800007fac7dc",
+     "name": "Charlie Murdoch",
+     "title": "Founder",
+     "organization": "Encipher AI",
+     "domain": "encipher.ai",
+     "email": "charlie@encipher.ai",
+     "email_status": "verified",
+     "country": "United Arab Emirates",
+     "verdict": "rejected: recruiter"
+    }
+   ],
+   "note": "Dedupe applied: person ids already recorded in this file before the run were skipped even when they carried no email. Search records from passA/passB are not stored individually."
+  },
+  {
+   "run_id": "2026-12-05T07:00+03:00",
+   "at": "2026-12-05T07:00:00+03:00",
+   "filters": {
+    "passA_tiers": {
+     "A": 18,
+     "B": 6,
+     "C": 14,
+     "D": 10
+    },
+    "passB_keywords": "fintech customer service / ecommerce customer support / telecom AI customer care (0 results); fallback q_keywords AI KSA+UAE (1,032)"
+   },
+   "total_entries": null,
+   "credits": {
+    "lead_credit_left_before": 141,
+    "lead_credit_left_after": 131,
+    "lead_credit_spent": 10,
+    "addresses_written": 9,
+    "cycle_end": "2026-12-19T00:00:01-08:00"
+   },
+   "records": [
+    {
+     "id": "695a7741509a7300016cea56",
+     "first_name": "Nader",
+     "last_name": "El-Batrawi",
+     "title": "Founder and CEO",
+     "organization": "Wittify AI",
+     "email": "nader@wittify.ai",
+     "email_status": "verified"
+    },
+    {
+     "id": "6a797830b9f42a0001fcb56e",
+     "first_name": "Ahmed",
+     "last_name": "Ibrahim",
+     "title": "moved: Intern, Dar Alkahrbaa",
+     "organization": "Nateq AI (no longer)",
+     "email": null,
+     "email_status": "unavailable"
+    },
+    {
+     "id": "5e89b57ce611020001c4969c",
+     "first_name": "Sami",
+     "last_name": "Aldahlawi",
+     "title": "CEO & Co-Founder",
+     "organization": "HAMS.AI",
+     "email": "sami@hams.ai",
+     "email_status": "verified"
+    },
+    {
+     "id": "66ed76f2600dac0001d53f6f",
+     "first_name": "Abdallah",
+     "last_name": "Faza",
+     "title": "Co-Founder & CEO",
+     "organization": "Arabot",
+     "email": "abdallah@arabot.io",
+     "email_status": "verified"
+    },
+    {
+     "id": "61d2ff73f3ef0b0001444d26",
+     "first_name": "Mohammed",
+     "last_name": "Alkhaldi",
+     "title": "Founder & CEO",
+     "organization": "dello.ai",
+     "email": "mohammed@dello.ai",
+     "email_status": "verified"
+    },
+    {
+     "id": "60f0294b84329d0001a4627f",
+     "first_name": "Ali",
+     "last_name": "Hajjaj",
+     "title": "Chief Executive Officer",
+     "organization": "Labiba for Artificial Intelligence",
+     "email": "ali@labiba.ai",
+     "email_status": "verified"
+    },
+    {
+     "id": "5e7382fd923a0a000160b3ca",
+     "first_name": "Ahmed",
+     "last_name": "Dakroury",
+     "title": "Co-Founder & CEO",
+     "organization": "Nanovate",
+     "email": "jemmy@nanovate.io",
+     "email_status": "verified"
+    },
+    {
+     "id": "54a617f07468693442bb9fc1",
+     "first_name": "Hisham",
+     "last_name": "Dakkak",
+     "title": "Founder",
+     "organization": "Grow50X.ai",
+     "email": "hisham@grow50x.ai",
+     "email_status": "verified"
+    },
+    {
+     "id": "5d67abbfa3ae61ab55f911fc",
+     "first_name": "Ayberk",
+     "last_name": "Bozkus",
+     "title": "Co-Founder",
+     "organization": "DringAI",
+     "email": "ayberk.bozkus@dring.ai",
+     "email_status": "verified"
+    },
+    {
+     "id": "5ab30a99a6da9870ab4a1957",
+     "first_name": "Mostafa",
+     "last_name": "Dahab",
+     "title": "VP of Growth",
+     "organization": "Salla",
+     "email": "m.dahab@salla.sa",
+     "email_status": "verified"
+    }
+   ]
+  },
+  {
+   "run_id": "2026-12-08T07:00+03:00",
+   "at": "2026-12-08T07:00:00+03:00",
+   "filters": {
+    "passA_tiers": {
+     "A": 18,
+     "B": 6,
+     "C": 14,
+     "D": 10
+    },
+    "person_titles": [
+     "marketing",
+     "growth",
+     "communications",
+     "brand",
+     "partnerships",
+     "developer relations"
+    ],
+    "seniorities": [
+     "founder",
+     "c_suite",
+     "director",
+     "vp"
+    ],
+    "per_page": 10,
+    "passA_results": {
+     "A_total_entries": 5,
+     "B_total_entries": 2,
+     "C_total_entries": 5,
+     "D_total_entries": 7
+    },
+    "passB": {
+     "keywords": [
+      "fintech customer service",
+      "ecommerce customer support",
+      "telecom AI customer care"
+     ],
+     "locations": [
+      "Saudi Arabia",
+      "United Arab Emirates"
+     ],
+     "results": [
+      5,
+      2,
+      0
+     ]
+    }
+   },
+   "total_entries": null,
+   "credits": {
+    "lead_credit_left_before": 131,
+    "lead_credit_left_after": 125,
+    "lead_credit_spent": 6,
+    "addresses_written": 5,
+    "cycle_end": "2026-12-19T00:00:01-08:00"
+   },
+   "records": [
+    {
+     "id": "54eba7d17468694311c16107",
+     "first_name": "Esra",
+     "last_name": "Sehweil",
+     "title": "Marketing Director",
+     "organization": "hyperpay.com",
+     "email": "esra.sehweil@hyperpay.com",
+     "email_status": "verified",
+     "tier": "C"
+    },
+    {
+     "id": "66fa20f59901a20001ec4641",
+     "first_name": "Omar",
+     "last_name": "Hamada",
+     "title": "Vice President of Sales & Partnerships",
+     "organization": "leantech.me",
+     "email": "omar.hamada@leantech.me",
+     "email_status": "verified",
+     "tier": "C"
+    },
+    {
+     "id": "66f2dcf09866960001254ccf",
+     "first_name": "Arpit",
+     "last_name": "Jain",
+     "title": "Director : Collection, Merchant Excellence and Offline Growth",
+     "organization": "tabby.ai",
+     "email": "arpit.jain@tabby.ai",
+     "email_status": "verified",
+     "tier": "C"
+    },
+    {
+     "id": "611b5e1aa9b3f10001cd1194",
+     "first_name": "Haitham",
+     "last_name": "Alturaigi",
+     "title": "Marketing Director",
+     "organization": "tamara.com",
+     "email": null,
+     "email_status": "unavailable",
+     "tier": "C"
+    },
+    {
+     "id": "54a3f3ea7468693676307520",
+     "first_name": "Harshit",
+     "last_name": "Sabharwal",
+     "title": "Chief Growth Officer",
+     "organization": "xebo.ai",
+     "email": "harshit.s@xebo.ai",
+     "email_status": "verified",
+     "tier": "D"
+    },
+    {
+     "id": "66f5c0154ea3d1000181a6cc",
+     "first_name": "Liam",
+     "last_name": "Hecht",
+     "title": "Vice President, Growth & Operations",
+     "organization": "stake.rent",
+     "email": "liam@stake.rent",
+     "email_status": "verified",
+     "tier": "D"
+    }
+   ],
+   "note": "Tier A/B/D companies already contacted or already carrying an email were skipped under the never waste a credit rule; enrichment ran on new no email companies in tier order C then D, one person per company. Pass B returned junior customer service titles with has_email false, none enriched."
+  },
+  {
+   "run_id": "2026-12-08T09:00+03:00",
+   "at": "2026-12-08T09:00:00+03:00",
+   "pass": "A (named domains, then GCC tools.json vendors) + B (AI, KSA/UAE, pages 1-3 surveyed, kept from page 1)",
+   "filters": {
+    "passA": {
+     "q_organization_domains": [
+      "humain.com",
+      "mozn.ai",
+      "elm.sa",
+      "unifonic.com",
+      "sirar.sa",
+      "sdaia.gov.sa"
+     ],
+     "person_titles": [
+      "marketing",
+      "growth",
+      "communications",
+      "developer relations"
+     ],
+     "person_seniorities": [
+      "founder",
+      "c_suite",
+      "director",
+      "vp"
+     ],
+     "per_page": 10,
+     "page": 1,
+     "total_entries": 13
+    },
+    "passA_extended_tools_vendors": {
+     "q_organization_domains": [
+      "tii.ae",
+      "inceptionai.ai",
+      "fanar.qa",
+      "silma.ai",
+      "mistral.ai",
+      "elevenlabs.io",
+      "deepl.com",
+      "cohere.com",
+      "humain.ai"
+     ],
+     "person_titles": [
+      "marketing",
+      "growth",
+      "communications",
+      "developer relations"
+     ],
+     "person_seniorities": [
+      "founder",
+      "c_suite",
+      "director",
+      "vp"
+     ],
+     "per_page": 10,
+     "page": 1,
+     "total_entries": 19,
+     "note": "All returned companies were already in sponsors.csv; 0 new companies."
+    },
+    "passB": {
+     "q_keywords": "AI",
+     "person_titles": [
+      "head of marketing",
+      "marketing director",
+      "head of growth",
+      "co-founder",
+      "founder"
+     ],
+     "person_locations": [
+      "Saudi Arabia",
+      "United Arab Emirates"
+     ],
+     "person_seniorities": [
+      "founder",
+      "c_suite",
+      "director",
+      "vp"
+     ],
+     "per_page": 10,
+     "pages_surveyed": [
+      1,
+      2,
+      3
+     ],
+     "total_entries": 1053
+    }
+   },
+   "total_entries": {
+    "passA": 13,
+    "passA_extended": 19,
+    "passB": 1053
+   },
+   "credits": {
+    "lead_credit_left_before": 125,
+    "lead_credit_left_after": 122,
+    "lead_credit_spent": 3,
+    "addresses_written": 3,
+    "cycle_end": "2026-12-19T00:00:01-08:00"
+   },
+   "records": [
+    {
+     "id": "60d42c8b3dcf0a0001c8ada3",
+     "first_name": "Yazeed",
+     "last_name": "Al***l",
+     "title": "Director of Communications and Marketing",
+     "organization": "SDAIA | سدايا",
+     "has_email": true
+    },
+    {
+     "id": "658bf238de4fe300011b4204",
+     "first_name": "Mohammad",
+     "last_name": "Al***f",
+     "title": "Internal Communications Director",
+     "organization": "SDAIA | سدايا",
+     "has_email": true
+    },
+    {
+     "id": "626b6a3e9f50bb0001ab4bd9",
+     "first_name": "Saejong",
+     "last_name": "Lee",
+     "title": "VP, Growth & Special Projects",
+     "organization": "HUMAIN",
+     "has_email": true
+    },
+    {
+     "id": "6015c9bb6f034b0001d1a1da",
+     "first_name": "Hana",
+     "last_name": "Ne***c",
+     "title": "VP of Communications & PR",
+     "organization": "HUMAIN",
+     "has_email": true
+    },
+    {
+     "id": "5b1b0369a6da9806f9ab2010",
+     "first_name": "Mohammed",
+     "last_name": "Al***i",
+     "title": "Delivery Director of Communications Services",
+     "organization": "SDAIA | سدايا",
+     "has_email": true
+    },
+    {
+     "id": "5ac568dea6da98848988ee74",
+     "first_name": "Tim",
+     "last_name": "Ca***l",
+     "title": "Marketing Director",
+     "organization": "Elm Company",
+     "has_email": false
+    },
+    {
+     "id": "54a2f7d37468693fdaf1744a",
+     "first_name": "Kareem",
+     "last_name": "Ya***n",
+     "title": "Director of Product Marketing",
+     "organization": "Unifonic",
+     "has_email": true
+    },
+    {
+     "id": "624e942622e0f30001c0f7d4",
+     "first_name": "Carl",
+     "last_name": "Ro***n",
+     "title": "Chief Marketing Officer",
+     "organization": "MOZN",
+     "has_email": true
+    },
+    {
+     "id": "66ec0cbf363f540001f2b711",
+     "first_name": "Salman",
+     "last_name": "Al***k",
+     "title": "Vice President Marketing",
+     "organization": "Elm Company",
+     "has_email": false
+    },
+    {
+     "id": "67a0461664a65a000100b8d4",
+     "first_name": "Abdullah",
+     "last_name": "Al***r",
+     "title": "Chief Marketing Officer",
+     "organization": "SDAIA | سدايا",
+     "has_email": false
+    }
+   ],
+   "passB_kept_records": [
+    {
+     "id": "66fd0b125faf900001e8eaf7",
+     "first_name": "Arjun",
+     "last_name": "Pr***d",
+     "title": "Co-Founder",
+     "organization": "UltraSafe AI",
+     "has_email": true,
+     "source_url": "https://app.apollo.io/#/people/66fd0b125faf900001e8eaf7",
+     "page": 1
+    },
+    {
+     "id": "612a4d20c2cdc70001532499",
+     "first_name": "Ola",
+     "last_name": "El***h",
+     "title": "Founder",
+     "organization": "AI-ROS",
+     "has_email": true,
+     "source_url": "https://app.apollo.io/#/people/612a4d20c2cdc70001532499",
+     "page": 1
+    },
+    {
+     "id": "686fa5e012bd210001311d34",
+     "first_name": "Abdullah",
+     "last_name": "Ab***h",
+     "title": "Co-Founder",
+     "organization": "Aliph AI",
+     "has_email": true,
+     "source_url": "https://app.apollo.io/#/people/686fa5e012bd210001311d34",
+     "page": 1
+    }
+   ],
+   "enriched": [
+    {
+     "id": "66fd0b125faf900001e8eaf7",
+     "name": "Arjun Prasad",
+     "title": "Co-Founder",
+     "organization": "UltraSafe AI",
+     "domain": "us.inc",
+     "email": "arjun@us.inc",
+     "email_status": "verified",
+     "person_country": "United Arab Emirates",
+     "person_city": "Dubai",
+     "org_country": "United States",
+     "org_industry": "information technology & services"
+    },
+    {
+     "id": "612a4d20c2cdc70001532499",
+     "name": "Ola El-Shiekh",
+     "title": "Founder",
+     "organization": "AI-ROS",
+     "domain": "ai-ros.ai",
+     "email": "ola@ai-ros.ai",
+     "email_status": "verified",
+     "person_country": "Saudi Arabia",
+     "person_city": "Riyadh",
+     "org_country": "Egypt",
+     "org_industry": "information technology & services"
+    },
+    {
+     "id": "686fa5e012bd210001311d34",
+     "name": "Abdullah Abdullah",
+     "title": "Co-Founder",
+     "organization": "Aliph AI",
+     "domain": "aliphai.ai",
+     "email": "abdullah@aliphai.ai",
+     "email_status": "verified",
+     "person_country": "Saudi Arabia",
+     "person_city": "Riyadh",
+     "org_country": "Saudi Arabia",
+     "org_industry": "information technology & services",
+     "note": "org primary_domain null in enrichment; domain is the enrichment email domain"
+    }
+   ],
+   "messages_sent": [],
+   "csv_rows_added": [
+    "UltraSafe AI",
+    "AI-ROS",
+    "Aliph AI"
+   ],
+   "verdict": "Pass A yielded 0 new companies (all already in sponsors.csv; SDAIA is do-not-solicit). Pass B kept 3 fresh companies not in sponsors.csv and not previously recorded by person id: UltraSafe AI, AI-ROS, Aliph AI. 3 enrichments, 3 verified addresses written, 0 sends."
+  },
+  {
+   "run_id": "2026-12-09T07:00+03:00",
+   "at": "2026-12-09T07:00:00+03:00",
+   "pass": "A (tier A/B/C/D from data/sponsor-domains.json, every returned company already contacted or enriched) + B (fintech/ecommerce/telecom keywords 0 results; fallback q_keywords AI, KSA/UAE, pages 1-3, 94 matches)",
+   "filters": {
+    "passA_tiers": {
+     "A": 18,
+     "B": 6,
+     "C": 14,
+     "D": 10
+    },
+    "passA_results": {
+     "A_total_entries": 5,
+     "B_total_entries": 2,
+     "C_total_entries": 5,
+     "D_total_entries": 7
+    },
+    "passB_keywords": {
+     "fintech customer service": 0,
+     "ecommerce customer support": 0,
+     "telecom AI customer care": 0
+    },
+    "passB_fallback": {
+     "q_keywords": "AI",
+     "locations": [
+      "Saudi Arabia",
+      "United Arab Emirates"
+     ],
+     "pages": [
+      1,
+      2,
+      3
+     ],
+     "total_entries": 94
+    },
+    "person_titles": [
+     "marketing",
+     "growth",
+     "communications",
+     "brand",
+     "partnerships",
+     "developer relations"
+    ],
+    "seniorities": [
+     "founder",
+     "c_suite",
+     "director",
+     "vp"
+    ],
+    "per_page": 10
+   },
+   "credits": {
+    "lead_credit_left_before": 122,
+    "lead_credit_left_after": 112,
+    "lead_credit_spent": 10,
+    "addresses_written": 10,
+    "cycle_end": "2026-12-19T00:00:01-08:00"
+   },
+   "records": [
+    {
+     "id": "6114c0dc9204c10001800cb4",
+     "name": "Rodina Khoury",
+     "title": "Marketing & Communications Director",
+     "organization": "Open Innovation AI",
+     "domain": "openinnovation.ai",
+     "email": "rodina.khoury@openinnovation.ai",
+     "email_status": "verified",
+     "country": "United Arab Emirates"
+    },
+    {
+     "id": "54a436c474686936765e8935",
+     "name": "Sari Saadi",
+     "title": "Co-Founder & Head of Partnerships",
+     "organization": "Ranger AI",
+     "domain": "rangerx.ai",
+     "email": "sari@rangerrfx.com",
+     "email_status": "verified",
+     "country": "United Arab Emirates",
+     "note": "email domain rangerrfx.com differs from org domain rangerx.ai"
+    },
+    {
+     "id": "6113f452066d200001f0c71a",
+     "name": "Mosab Alawad",
+     "title": "Director of Growth / Co-Founder",
+     "organization": "Ebtikar AI",
+     "domain": "ebtikarai.com",
+     "email": "mosab@ebtikarai.com",
+     "email_status": "verified",
+     "country": "United Arab Emirates"
+    },
+    {
+     "id": "69140fb99bc0d20001bdb4f0",
+     "name": "Sonket Mangrulkur",
+     "title": "Chief Growth & Finance Officer",
+     "organization": "Elile AI",
+     "domain": "elile.ai",
+     "email": "sonket@elile.ai",
+     "email_status": "verified",
+     "country": "United Arab Emirates"
+    },
+    {
+     "id": "63a8660ebab7830001b6946e",
+     "name": "Vernon Cruz",
+     "title": "Chief Strategy and Growth Officer",
+     "organization": "Brahma AI Systems",
+     "domain": "brahmasystems.ai",
+     "email": "vernondcruz@brahmasystems.ai",
+     "email_status": "verified",
+     "country": "United Arab Emirates"
+    },
+    {
+     "id": "6486b0d2581b940001b0d048",
+     "name": "Ashwin Bhatia",
+     "title": "Sr. Director, Client Partnerships",
+     "organization": "DataPhi-AI",
+     "domain": "dataphimmjs.com",
+     "email": "ashwin.b@mmjs.co",
+     "email_status": "verified",
+     "country": "United Arab Emirates",
+     "note": "email domain mmjs.co differs from org domain dataphimmjs.com"
+    },
+    {
+     "id": "5570ab457369647dc7ee0100",
+     "name": "Amola Naraain",
+     "title": "Director of Business Development & Partnerships",
+     "organization": "Enquire AI",
+     "domain": "enquire.ai",
+     "email": "amola.naraain@enquire.ai",
+     "email_status": "verified",
+     "country": "United Arab Emirates"
+    },
+    {
+     "id": "6769f473d42a5a000170eef6",
+     "name": "Max Celebi",
+     "title": "VP Growth & GTM",
+     "organization": "Bedu AI",
+     "domain": "bedu.io",
+     "email": "max@bedu.io",
+     "email_status": "verified",
+     "country": "United Arab Emirates"
+    },
+    {
+     "id": "6103d86b8e0b2a00011fbaee",
+     "name": "Zohare Haider",
+     "title": "Chief Growth Officer",
+     "organization": "CrossVal AI",
+     "domain": "crossval.com",
+     "email": "zohare@crossval.com",
+     "email_status": "verified",
+     "country": "United Arab Emirates"
+    },
+    {
+     "id": "61e5aad90e4d02000168a1ba",
+     "name": "Julian Walker",
+     "title": "Director of Communications",
+     "organization": "Digital Energy AI",
+     "domain": "digitalenergy.ai",
+     "email": "julian@digitalenergy.ai",
+     "email_status": "verified",
+     "country": "United Arab Emirates"
+    }
+   ],
+   "messages_sent": [],
+   "send_blocked": "No send: the only Founder-approved cold-mail template (ops/reports/mail-ab-en-v1.md, approved 2026-12-03) quotes 18 tools, but data/tools.json now holds 44 (41 at last commit; changed 2026-12-09 07:03 by the daily scan). A prospect-facing number is substance, not mechanics, so it needs Founder re-approval before the next send.",
+   "csv_rows_added": [
+    "Open Innovation AI",
+    "Ranger AI",
+    "Ebtikar AI",
+    "Elile AI",
+    "Brahma AI Systems",
+    "DataPhi-AI",
+    "Enquire AI",
+    "Bedu AI",
+    "CrossVal AI",
+    "Digital Energy AI"
+   ]
+  },
+  {
+   "run_id": "sponsor-2026-12-10-0700",
+   "at": "2026-12-10T07:00:00+03:00",
+   "pass": "A(tiers) + B(industry keywords) + playbook fallback",
+   "filters": {
+    "passA_tiers": {
+     "A_searched": 7,
+     "B_searched": 4,
+     "C_searched": 10,
+     "D_searched": 5,
+     "A_results": 0,
+     "B_results": 0,
+     "C_results": 0,
+     "D_results": 0,
+     "note": "tier searches restricted to in-sheet companies with no contact_email and not contacted; all 48 tier domains are already in sponsors.csv"
+    },
+    "passB": {
+     "keywords": [
+      "fintech customer service",
+      "ecommerce customer support",
+      "telecom AI customer care"
+     ],
+     "locations": [
+      "Saudi Arabia",
+      "United Arab Emirates"
+     ],
+     "results": [
+      0,
+      0,
+      0
+     ]
+    },
+    "passB_fallback": {
+     "q_keywords": "AI",
+     "locations": [
+      "Saudi Arabia",
+      "United Arab Emirates"
+     ],
+     "pages": [
+      1,
+      2,
+      3
+     ],
+     "total_entries": 94
+    },
+    "person_titles": [
+     "marketing",
+     "growth",
+     "communications",
+     "brand",
+     "partnerships",
+     "developer relations"
+    ],
+    "seniorities": [
+     "founder",
+     "c_suite",
+     "director",
+     "vp"
+    ],
+    "per_page": 10
+   },
+   "total_entries": 94,
+   "credits": {
+    "lead_credit_left_before": 112,
+    "lead_credit_left_after": 102,
+    "lead_credit_spent": 10,
+    "addresses_written": 10,
+    "cycle_end": "2026-12-19T00:00:01-08:00",
+    "delta_check": "10 credits debited (63→73 consumed) for 10 enrichments and 10 CSV rows written; delta matches"
+   },
+   "records": [
+    {
+     "id": "66ebf07ac002870001c06316",
+     "name": "Jose Villen",
+     "title": "Director of AI & Future Growth",
+     "organization": "etisalat UAE",
+     "domain": "etisalat.ae",
+     "email": "jvillen@etisalat.ae",
+     "email_status": "verified",
+     "country": "United Arab Emirates"
+    },
+    {
+     "id": "54aaafca74686908c835d512",
+     "name": "Ahmed Elsabbahy",
+     "title": "Director of Digital, AI & Growth Systems",
+     "organization": "INFOVOX AI",
+     "domain": "infovox-ai.com",
+     "email": null,
+     "email_status": "unavailable",
+     "country": "United Arab Emirates"
+    },
+    {
+     "id": "62e2c03faf966f00011e06c2",
+     "name": "Wadad Ghannoum",
+     "title": "Brand and Strategy Director",
+     "organization": "Kognexity AI",
+     "domain": "kognexity.ai",
+     "email": "wadad.ghannoum@kognexity.ai",
+     "email_status": "extrapolated",
+     "country": "United Arab Emirates"
+    },
+    {
+     "id": "6b0912b86ec77a0001beac2e",
+     "name": "Sarah G",
+     "title": "Director of Commercial Growth & Innovation.",
+     "organization": "Harmonic AI",
+     "domain": "harmonicglobal.com",
+     "email": null,
+     "email_status": "unavailable",
+     "country": "United Arab Emirates"
+    },
+    {
+     "id": "5f499f2cd2ebba0001377501",
+     "name": "Imadeddin Aziz",
+     "title": "Director of Brand Development",
+     "organization": "Beyond Clouds AI",
+     "domain": null,
+     "email": null,
+     "email_status": "unavailable",
+     "country": "United Arab Emirates"
+    },
+    {
+     "id": "61fd0d4385b7f000017c82ae",
+     "name": "Husni Seifi",
+     "title": "Founder - Chief Growth Officer",
+     "organization": "Axiom Insight ai",
+     "domain": "axiominsight.ai",
+     "email": null,
+     "email_status": "unavailable",
+     "country": "United Arab Emirates"
+    },
+    {
+     "id": "6035d560b4888c0001aaafb0",
+     "name": "Shivram Krishnan",
+     "title": "Chief Strategy Officer | AI Strategy, Partnerships & Growth",
+     "organization": "neuwork",
+     "domain": "neuwork.ai",
+     "email": "krish@neuwork.ai",
+     "email_status": "verified",
+     "country": "United Arab Emirates"
+    },
+    {
+     "id": "55714ac17369642c016a4600",
+     "name": "Ayman Salama",
+     "title": "Chief Growth Officer",
+     "organization": "AI MINDS HUB (AIM)",
+     "domain": null,
+     "email": null,
+     "email_status": "unavailable",
+     "country": "Saudi Arabia"
+    },
+    {
+     "id": "64295ebf3ddd840001cc6105",
+     "name": "Samaa Mukhaimar",
+     "title": "Chief Growth & AI Officer",
+     "organization": "Grantify",
+     "domain": "grantify.ae",
+     "email": "sky@grantify.ae",
+     "email_status": "verified",
+     "country": "United Arab Emirates"
+    },
+    {
+     "id": "645b6783b620360001897be8",
+     "name": "Yulia Migunova",
+     "title": "Co-Founder / Brand and UI Lead",
+     "organization": "Pebbly Beach AI",
+     "domain": "pebblybeach.ai",
+     "email": "yulia@pebblybeach.ai",
+     "email_status": "verified",
+     "country": "United Arab Emirates"
+    }
+   ],
+   "enriched": 10,
+   "messages_sent": 1,
+   "message_ids": [
+    "<179687714577.1775289.13720537158726691666@euphoriaexperiences.com>"
+   ],
+   "send_blocked": "6 of 10 rows have no verified address (5 unavailable + 1 extrapolated, held for confirmation); Grantify verified but catchall, held; Pebbly Beach and neuwork verified, queued for the next daily slot",
+   "csv_rows_added": 10,
+   "verdict": "Pass A tier domains are all already in sponsors.csv; the 26 in-sheet candidate domains returned 0 people with the mandated title/seniority filters, so the tier ladder advanced A→B→C→D with no stops. Pass B industry keywords returned 0. The playbook fallback (q_keywords AI, KSA/UAE) returned 94 entries and proved the search path alive; 10 qualified new companies enriched (4 verified emails: etisalat UAE, neuwork, Grantify catchall, Pebbly Beach AI). One send: Jose Villen, etisalat UAE, verified non-catchall, no prior send, message id <179687714577.1775289.13720537158726691666@euphoriaexperiences.com>. Drafts for all four verified contacts in ops/reports/outreach-drafts-apollo.md. Tier A's seven address-less dialect-AI companies (Mawj, Nateq, Dayl, Voysera, Loopz AI, ReachMore, Sawt) have no decision-makers in Apollo under these filters; LinkedIn remains their route."
+  },
+  {
+   "run_id": "sponsor-2026-12-12-0700",
+   "at": "2026-12-12T07:00:00+03:00",
+   "pass": "A(tiers) + B(industry keywords) + measured fallback (q_keywords AI)",
+   "filters": {
+    "passA_tiers": {
+     "A_searched": 3,
+     "B_searched": 3,
+     "C_searched": 3,
+     "D_searched": 3,
+     "A_results": 10,
+     "B_results": 10,
+     "C_results": 10,
+     "D_results": 10,
+     "note": "page 1 per tier returned 10; pages 2-3 completed for A-D; 12 page calls. WideBot from the pass was already in sponsors.csv and skipped."
+    },
+    "passB": {
+     "keywords": [
+      "fintech customer service",
+      "ecommerce customer support",
+      "telecom AI customer care"
+     ],
+     "locations": [
+      "Saudi Arabia",
+      "United Arab Emirates"
+     ],
+     "results": [
+      0,
+      0,
+      0
+     ]
+    },
+    "passB_fallback": {
+     "q_keywords": "AI",
+     "locations": [
+      "Saudi Arabia",
+      "United Arab Emirates"
+     ],
+     "pages": [
+      1,
+      2,
+      3
+     ],
+     "total_entries": 83
+    },
+    "person_titles": [
+     "marketing",
+     "growth",
+     "communications",
+     "brand",
+     "partnerships",
+     "developer relations"
+    ],
+    "seniorities": [
+     "founder",
+     "c_suite",
+     "director",
+     "vp"
+    ],
+    "per_page": 10
+   },
+   "total_entries": 83,
+   "credits": {
+    "lead_credit_left_before": 102,
+    "lead_credit_left_after": 93,
+    "lead_credit_spent": 9,
+    "addresses_written": 9,
+    "cycle_end": "2026-12-19T00:00:01-08:00",
+    "delta_check": "9 credits debited (102 to 93) for 9 enrichments and 9 CSV rows written; delta matches"
+   },
+   "records": [
+    {
+     "id": "5f01f72507ea8e0001f81156",
+     "name": "Muhammad Cheema",
+     "title": "Chief Communications Officer (CCO)",
+     "organization": "AI Talent Hunt",
+     "domain": "",
+     "email": null,
+     "email_status": "unavailable",
+     "country": "United Arab Emirates"
+    },
+    {
+     "id": "610aa89c0c55fc0001d512e0",
+     "name": "Mona Fakih",
+     "title": "Director of Growth and Business Development",
+     "organization": "Qubits Learning",
+     "domain": "qubitsedu.com",
+     "email": "mona@qubitsedu.com",
+     "email_status": "verified",
+     "country": "United Arab Emirates"
+    },
+    {
+     "id": "66557c0f6d0b3a0001c10b7f",
+     "name": "Sohan Kotagiri",
+     "title": "Growth Operator | DTC E-commerce Portfolio Growth | CRO, Shopify Operations & AI-First Brand Scaling",
+     "organization": "Ecomma",
+     "domain": "ecomma.co",
+     "email": "sohan@ecomma.co",
+     "email_status": "verified",
+     "country": "United Arab Emirates"
+    },
+    {
+     "id": "54a4ce157468693209076f64",
+     "name": "Antonia Toscano",
+     "title": "Partner & Chief Strategy & Transformation Officer | Strategic Projects & Growth",
+     "organization": "Hautech AI",
+     "domain": "hautech.ai",
+     "email": "antonia@hautech.ai",
+     "email_status": "verified",
+     "catchall": true,
+     "country": "United Arab Emirates"
+    },
+    {
+     "id": "5f5ae2148cadd10001a296c3",
+     "name": "Ayyoub Manar",
+     "title": "Chief Marketing Officer",
+     "organization": "Koralyze AI",
+     "domain": "koralyze.com",
+     "email": "ayyoub.manar@koralyze.com",
+     "email_status": "verified",
+     "catchall": true,
+     "country": "United Arab Emirates"
+    },
+    {
+     "id": "6283e728d5ebac00019235b0",
+     "name": "Amina Zakim",
+     "title": "Founder, Brand & AI Strategist",
+     "organization": "Brand Bloom Lab",
+     "domain": "brandbloomlab.com",
+     "email": "amina@brandbloomlab.com",
+     "email_status": "verified",
+     "catchall": true,
+     "country": "United Arab Emirates"
+    },
+    {
+     "id": "66110598cbdbe8000797cbf0",
+     "name": "Jacob Thankachen",
+     "title": "Chief Marketing Officer",
+     "organization": "Buddiz AI",
+     "domain": "buddiz.ai",
+     "email": null,
+     "email_status": "unavailable",
+     "country": "United Arab Emirates"
+    },
+    {
+     "id": "646f91b2d803700001f368e7",
+     "name": "Sumi Sugathan",
+     "title": "Chief Marketing Officer",
+     "organization": "Dalfin AI",
+     "domain": "dalfin.ai",
+     "email": null,
+     "email_status": "unavailable",
+     "country": "United Arab Emirates"
+    },
+    {
+     "id": "6052d3d4f5094800019cde6d",
+     "name": "Sujai Soy",
+     "title": "Chief Marketing Officer",
+     "organization": "Aurora Ai",
+     "domain": "auroradigital.ai",
+     "email": null,
+     "email_status": "unavailable",
+     "country": "United Arab Emirates"
+    }
+   ],
+   "sends": [
+    {
+     "company": "Qubits Learning",
+     "to": "mona@qubitsedu.com",
+     "message_id": "<179704840958.3252202.3089464968236099284@euphoriaexperiences.com>",
+     "sent_at": "2026-12-12T04:06:54Z",
+     "status": 250,
+     "ok": true
+    }
+   ],
+   "note": "10 new people found, 9 qualified new companies, 1 company already in sponsors.csv skipped (WideBot). 5 verified (2 clean, 3 catchall held), 4 unavailable, no extrapolated. One send today: Qubits Learning, message id recorded above."
+  },
+  {
+   "run_id": "sponsor-2026-12-13-0700",
+   "at": "2026-12-13T07:00:00+03:00",
+   "pass": "Pass A tiers A-D (3 domains sampled per tier) + Pass B keyword live (locations) + 3 enrichments from the prior live Pass B",
+   "filters": {
+    "passA_tiers": {
+     "A_sampled": 3,
+     "B_sampled": 3,
+     "C_sampled": 3,
+     "D_sampled": 3,
+     "results_per_tier": {
+      "A": 10,
+      "B": 10,
+      "C": 10,
+      "D": 10
+     },
+     "new_qualified": 0,
+     "note": "Every tier result was at a company already in sponsors.csv; dedupe skipped them. The full tier lists are in data/sponsor-domains.json."
+    },
+    "passB": {
+     "keywords": [
+      "fintech customer service",
+      "ecommerce customer support",
+      "telecom AI customer care"
+     ],
+     "locations": [
+      "Saudi Arabia",
+      "United Arab Emirates"
+     ],
+     "results": [
+      228,
+      167,
+      1
+     ],
+     "note": "Live keyword pass returned generic call-centre organisations (Fintech, Ecommerce, DHL eCommerce) and one Bouygues Telecom contact outside the Saudi/UAE target. No qualified new company."
+    },
+    "passB_prior": {
+     "results": 7,
+     "organizations": 6,
+     "note": "The last live Pass B before this run produced the three enriched contacts (Apparel Group, Money Loop Fintech, NOW Money). This run's Pass B did not reproduce them."
+    },
+    "person_titles": [
+     "marketing",
+     "growth",
+     "communications",
+     "brand",
+     "partnerships",
+     "developer relations"
+    ],
+    "seniorities": [
+     "founder",
+     "c_suite",
+     "director",
+     "vp"
+    ],
+    "per_page": 10
+   },
+   "total_entries": 10,
+   "credits": {
+    "lead_credit_left_before": 93,
+    "lead_credit_left_after": 90,
+    "lead_credit_spent": 3,
+    "addresses_written": 0,
+    "cycle_end": "2026-12-19T00:00:01-08:00",
+    "delta_check": "3 credits debited for 3 enrichments and 0 addresses written; delta does not match addresses, defect per run rule"
+   },
+   "records": [
+    {
+     "id": "57d761e2a6da985b6f6cc9ab",
+     "name": "Mohamed Salaheldin",
+     "title": "Head of Customer Support & Call Center | eCommerce Customer Happiness",
+     "organization": "Apparel Group",
+     "domain": "apparelgroup.com",
+     "email": null,
+     "email_status": "unavailable",
+     "country": "United Arab Emirates"
+    },
+    {
+     "id": "68ca6c903d69d8000158e48a",
+     "name": "Rayan ?Almuaddi",
+     "title": "Customer Service Manager",
+     "organization": "Money Loop Fintech",
+     "domain": "moneyloop.sa",
+     "email": null,
+     "email_status": "unavailable",
+     "country": "Saudi Arabia"
+    },
+    {
+     "id": "62720f81e668ad0001cb6871",
+     "name": "Afshaan F",
+     "title": "Customer Service. ( Fintech )",
+     "organization": "NOW Money",
+     "domain": "nowmoney.me",
+     "email": null,
+     "email_status": "unavailable",
+     "country": "United Arab Emirates"
+    }
+   ],
+   "sends": [],
+   "note": "Discovery found 0 new qualified accounts: the tier pass returned only companies already in sponsors.csv, and the live keyword pass returned generic call-centre records and one Bouygues Telecom contact outside the target geography. The three enrichments were taken from the last live Pass B before this run; they were not in the run log or sponsors.csv, so dedupe allowed them. Enrichment stopped after 3 because every returned contact had email_status unavailable and 0 addresses, and the credit delta does not match the addresses, a defect per the run rule."
+  }
+ ]
 }

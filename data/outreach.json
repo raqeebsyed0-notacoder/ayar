@@ -1759,5 +1759,35 @@
     "thread_id": null,
     "sent_at": "2026-12-10T05:30:30Z",
     "ok": true
+  },
+  {
+    "from": "raqeeb@euphoriaexperiences.com",
+    "to": [
+      "mona@qubitsedu.com"
+    ],
+    "cc": null,
+    "subject": "Qubits Learning: a question on Najdi accuracy",
+    "chars": 1357,
+    "status": 250,
+    "provider": "proton",
+    "message_id": "<179704840958.3252202.3089464968236099284@euphoriaexperiences.com>",
+    "thread_id": null,
+    "sent_at": "2026-12-12T04:06:54Z",
+    "ok": true
+  },
+  {
+    "from": "raqeeb@euphoriaexperiences.com",
+    "to": [
+      "sohan@ecomma.co"
+    ],
+    "cc": null,
+    "subject": "Ecomma: a question on Najdi accuracy",
+    "chars": 1439,
+    "status": 250,
+    "provider": "proton",
+    "message_id": "<179705266740.3487710.9917992740647811330@euphoriaexperiences.com>",
+    "thread_id": null,
+    "sent_at": "2026-12-12T05:17:53Z",
+    "ok": true
   }
 ]

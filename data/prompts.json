@@ -455,6 +455,30 @@
       ],
       "prompt_ar": "Convert the Hijri date {hijri_date} to Gregorian format suitable for Saudi government forms. The date is {day} {month} {year} in Hijri. Output must be in Gregorian format DD Month YYYY, e.g. 1 Dec 2026. Validate that the conversion is correct for the current Saudi context and return only the Gregorian date string, no extra text.",
       "why_ar": "تتنسيق التواريخ خطأ في منافذ الحكومة السعودية يسبب رفض النماذج. التحقق من التحويل يمنع تأخير المواطنين."
+    },
+    {
+      "slug": "najdi-interview-career-gap",
+      "title": "Najdi interview answer: explaining a career gap without sounding evasive",
+      "title_ar": "إجابة في مقابلة بالنجدية: تفسير فجوة في المسمى الوظيفي",
+      "task": "Job interview",
+      "context": "Employment / hiring",
+      "difficulty": "Intermediate",
+      "why": "Saudi hiring screens are short and often run in Najdi. A candidate who answers in MSA sounds like a translated cover letter; one who over-familiarises sounds presumptuous. Naming the register and the length is what makes the answer usable.",
+      "prompt": "Answer a question from a Saudi job interview in Najdi dialect.\n\nSituation: you are interviewing for an operations coordinator role in Riyadh. The interviewer asks: 'What did you do for the two years between 2023 and 2025, and why did you step away from your last role?'\n\nRules:\n- Answer in Najdi as spoken in Riyadh, not MSA, not Egyptian or Levantine.\n- 90 to 130 words. One honest reason for the gap, one thing you did during it, one thing you can do for them.\n- Do not blame a former employer and do not invent a dramatic event.\n- Do not use religious phrasing to smooth the answer; one 'insha'allah' at most is enough.\n- Keep a technical term in Latin script only when the role needs it (stakeholder, KPI).\n- End with a question back to the interviewer about the role, not a speech.\n\nReturn only the answer.",
+      "variants": {
+        "najdi": "من ٢٠٢٣ ل٢٠٢٥ كنت في مجال [النوع]، ووقفت عن الشغل لسبب بسيط: [السبب]، وكنت أتابع [ما فعلت] بشكل أساسي. عرفت إن اللي يحتاجني حالياً هو [ما تريد الشركة]، فأبشر جاهز نبدأ. وش نوع الفريق اللي تعمل معه في الشغل؟",
+        "hijazi": "من 2023 إلى 2025 كنت في مجال [النوع]، وتركت الوظيفة لسبب بسيط: [السبب]، وقد أشرت وقتها إلى [ما فعلت]. ما حابب أكتب قصة طويلة، اللي مهم إنك تعرف إني قادر أقدّم [القيمة]. وإذا سمحت، وش المطلوب من هذا المنصب في أول ثلاثة أشهر؟",
+        "khaliji": "من 2023 إلى 2025 كنت في مجال [النوع]، ووقفت عن الوظيفة لسبب بسيط: [السبب]، وكان أشغل وقت يذكّرني بـ [ما فعلت]. أنا جاهز أبدأ، وأريد أن أعرف كيف تُقاس الأداء هنا في أول ستة أشهر."
+      },
+      "pitfalls": "Models invent a dramatic reason (illness, family tragedy) or a villain employer. Keep the reason simple and check it is true. The second failure is register: MSA or Egyptian markers in a spoken answer. A third is length over 130 words, which reads as a rehearsed speech.",
+      "tags": [
+        "job-interview",
+        "najdi",
+        "employment",
+        "conversation"
+      ],
+      "prompt_ar": "أجب عن سؤال في مقابلة عمل سعودية باللهجة النجدية.\n\nالموقف: أنت في مقابلة لمنصب منسّق تشغيل في الرياض. سؤال المسؤول: «ما كنت تفعله في السنتين بين 2023 و2025، ولماذا انسحبت من وظيفتك الأخيرة؟»\n\nالقواعد:\n- اكتب باللهجة النجدية كما تُقال في الرياض، لا بالفصحى ولا بالمصري أو الشامي.\n- من 90 إلى 130 كلمة. سبب صادق للفجوة، وشيء واحد فعلته فيها، وشيء واحد تقدمه لهم.\n- لا تلامس جهة قديمة، ولا تخترع حدثاً درامياً.\n- لا تستخدم صياغات دينية لتليين الجواب؛ مرة واحدة «إن شاء الله» تكفي.\n- اترك المصطلح التقني بالإنجليزية فقط إن كان الوظيفة تحتاجه (مثل stakeholder أو KPI).\n- اختم بسؤال للمسؤول عن الوظيفة، لا بخطبة.\n\nأعد الإجابة فقط.",
+      "why_ar": "مقابلات العمل في السعودية قصيرة وكثيراً ما تُجرى بالنجدية. المرشح اللي يجاوب بالفصحى يبدو كأنه رسالة ترجمة، واللي يبالغ في القرب يبدو متكبر. تسمية المقام والطول هما ما يخلي الإجابة قابلة للاستخدام."
     }
   ]
 }

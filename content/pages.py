@@ -554,8 +554,14 @@ cultural knowledge or only fluency: ask it to explain a Najdi proverb and to say
     },
 }
 
-ISSUE = """The number: Falcon-H1 Arabic achieves 75.4% on the MSA benchmark (measured ١ ديسمبر ٢٠٢٦), the precision-validated score the site cites for the 34B model on Fusha tasks.
-Why it matters: 75.4% is the threshold above which every other claim about Arabic LLM quality should be judged. Below it, a model is essentially guessing on formal Arabic — the language of government, finance, and education in the Gulf. The Arabic that costs money when it goes wrong is different. It is the Arabic a customer speaks into a Jeddah call centre, where models score 40–55% on dialect fidelity.
+ISSUE_001 = """The number: Falcon-H1 Arabic achieves 75.4% on the MSA benchmark (measured ١ ديسمبر ٢٠٢٦), the precision-validated score the site cites for the 34B model on Fusha tasks.
+Why it matters: 75.4% is the threshold above which every other claim about Arabic LLM quality should be judged. Below it, a model is essentially guessing on formal Arabic: the language of government, finance, and education in the Gulf. The Arabic that costs money when it goes wrong is different. It is the Arabic a customer speaks into a Jeddah call centre, where models score 40–55% on dialect fidelity.
 
-Concrete action: Before purchasing or integrating any Arabic LLM into a Saudi workflow, check its AraDiCE dialect score. If the score isn't published, treat the model as unproven for real-world use — the MSA headline alone does not survive the first customer interaction."""
+Concrete action: Before purchasing or integrating any Arabic LLM into a Saudi workflow, check its AraDiCE dialect score. If the score isn't published, treat the model as unproven for real-world use. The MSA headline alone does not survive the first customer interaction."""
+
+ISSUE = """The number: Falcon-H1 Arabic scores 75.4% on the MSA benchmark (measured 1 Dec 2026) and 51.0% on Gulf dialect, a gap of 24 points. Both are in the site ledger with their source and their date, because the first number is the one every vendor puts on a slide.
+
+Why it matters: 75.4% is the threshold above which a claim about Arabic LLM quality should be judged. Below it, a model is effectively guessing on formal Arabic, the language of government, finance and education in the Gulf. But the Arabic that costs money is not the Arabic in that benchmark. It is what a customer speaks into a Jeddah call centre, and the same model sits at 51.0% there. That is not a small margin. It is the difference between a product that survives a call and one that does not.
+
+Concrete action: before integrating any Arabic LLM into a Saudi workflow, ask the vendor for its dialect score and the independent party that measured it. If it is unpublished, run the check yourself: ten Najdi sentences, ten questions, and score the answers against a native speaker's reference. An MSA headline does not survive the first customer interaction."""
 

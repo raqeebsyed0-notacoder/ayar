@@ -143,8 +143,8 @@
   },
   "checks": {
     "latest": {
-      "revision": null,
-      "id": "2e1bea52-e331-4ea7-9fa3-e49318561b0d"
+      "revision": "27b43f16-3b4f-41e0-8332-42fa79e9b1bc",
+      "id": "5ca01aa1-c67c-482b-8897-46a293af1198"
     },
     "revisions": {
       "163f6b41-d1d7-4687-b3f1-b7b369a11344": [
@@ -330,6 +330,43 @@
           "status": "cleaned",
           "cleanedAfterRender": "d1f01453-9575-4407-8dcf-a0c5941520fe"
         }
+      ],
+      "27b43f16-3b4f-41e0-8332-42fa79e9b1bc": [
+        {
+          "id": "5ca01aa1-c67c-482b-8897-46a293af1198",
+          "scope": "project",
+          "report": "/home/euphoria/ayar/ops/brand/reel/.hyperframes/artifacts/checks/5ca01aa1-c67c-482b-8897-46a293af1198.json",
+          "metadata": {
+            "ok": true,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": true,
+              "contrast": true,
+              "craft": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1797138133774,
+          "contentHash": "0ee5b5537590810bd99bf20abcd321e1f7148a2c8755ec172cc86da8fd30bf43",
+          "revision": "27b43f16-3b4f-41e0-8332-42fa79e9b1bc",
+          "inputFingerprint": "64dac24bd5d03211440998e4d44f6ea53a914949ee0a1e277fa1a94dd587f077",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
       ]
     },
     "unversioned": [
@@ -407,10 +444,93 @@
   },
   "snapshots": {
     "latest": {
-      "revision": null,
-      "id": "2e1bea52-e331-4ea7-9fa3-e49318561b0d-4"
+      "revision": "27b43f16-3b4f-41e0-8332-42fa79e9b1bc",
+      "id": "bded096f-c813-4c13-a8a3-6db3da823ab6-3"
     },
-    "revisions": {},
+    "revisions": {
+      "27b43f16-3b4f-41e0-8332-42fa79e9b1bc": [
+        {
+          "scope": "full",
+          "id": "bded096f-c813-4c13-a8a3-6db3da823ab6-0",
+          "image": "/home/euphoria/ayar/ops/brand/reel/.hyperframes/artifacts/snapshots/f525f007-0f6d-463d-a7c3-866c5e5f82d5/frame-00-at-0s.png",
+          "time": 0,
+          "metadata": {
+            "width": 1080,
+            "height": 1920,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1797138158688,
+          "contentHash": "724a620d9dd919a15d3c3095fed7dfe5a9accbcb5fdde2ca60d8b112c697d4f0",
+          "revision": "27b43f16-3b4f-41e0-8332-42fa79e9b1bc",
+          "inputFingerprint": "64dac24bd5d03211440998e4d44f6ea53a914949ee0a1e277fa1a94dd587f077",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "bded096f-c813-4c13-a8a3-6db3da823ab6-1",
+          "image": "/home/euphoria/ayar/ops/brand/reel/.hyperframes/artifacts/snapshots/f525f007-0f6d-463d-a7c3-866c5e5f82d5/frame-01-at-3s.png",
+          "time": 3,
+          "metadata": {
+            "width": 1080,
+            "height": 1920,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1797138158688,
+          "contentHash": "028512cb0ad41cfdb17f31e78d541dafa5a8f6611973717afbd4c3570bf36b23",
+          "revision": "27b43f16-3b4f-41e0-8332-42fa79e9b1bc",
+          "inputFingerprint": "64dac24bd5d03211440998e4d44f6ea53a914949ee0a1e277fa1a94dd587f077",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "bded096f-c813-4c13-a8a3-6db3da823ab6-2",
+          "image": "/home/euphoria/ayar/ops/brand/reel/.hyperframes/artifacts/snapshots/f525f007-0f6d-463d-a7c3-866c5e5f82d5/frame-02-at-5s.png",
+          "time": 5,
+          "metadata": {
+            "width": 1080,
+            "height": 1920,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1797138158688,
+          "contentHash": "24edc6309c6351b60c01e1251e46af0d16c63f3476331fc3afcd64ab0311648f",
+          "revision": "27b43f16-3b4f-41e0-8332-42fa79e9b1bc",
+          "inputFingerprint": "64dac24bd5d03211440998e4d44f6ea53a914949ee0a1e277fa1a94dd587f077",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "bded096f-c813-4c13-a8a3-6db3da823ab6-3",
+          "image": "/home/euphoria/ayar/ops/brand/reel/.hyperframes/artifacts/snapshots/f525f007-0f6d-463d-a7c3-866c5e5f82d5/frame-03-at-17.75s.png",
+          "time": 17.75,
+          "metadata": {
+            "width": 1080,
+            "height": 1920,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1797138158688,
+          "contentHash": "36e98fee104c3731bc8101294c1ae637e413d95118b1534a2b1973ea13f443f4",
+          "revision": "27b43f16-3b4f-41e0-8332-42fa79e9b1bc",
+          "inputFingerprint": "64dac24bd5d03211440998e4d44f6ea53a914949ee0a1e277fa1a94dd587f077",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ]
+    },
     "unversioned": [
       {
         "id": "2e1bea52-e331-4ea7-9fa3-e49318561b0d-0",
@@ -501,9 +621,9 @@
   },
   "renders": {
     "latest": {
-      "id": "d1f01453-9575-4407-8dcf-a0c5941520fe",
-      "completedAt": 1796533345423,
-      "output": "/home/euphoria/ayar/ops/brand/reel/out/ayar-reel-2026-12-06.mp4",
+      "id": "ab604a76-662d-433f-8e3e-37dcc1fed137",
+      "completedAt": 1797138287894,
+      "output": "/tmp/ayar-check/test-1010.mp4",
       "status": "completed",
       "revision": "27b43f16-3b4f-41e0-8332-42fa79e9b1bc"
     },
