@@ -563,5 +563,13 @@ ISSUE = """The number: Falcon-H1 Arabic scores 75.4% on the MSA benchmark (measu
 
 Why it matters: 75.4% is the threshold above which a claim about Arabic LLM quality should be judged. Below it, a model is effectively guessing on formal Arabic, the language of government, finance and education in the Gulf. But the Arabic that costs money is not the Arabic in that benchmark. It is what a customer speaks into a Jeddah call centre, and the same model sits at 51.0% there. That is not a small margin. It is the difference between a product that survives a call and one that does not.
 
-Concrete action: before integrating any Arabic LLM into a Saudi workflow, ask the vendor for its dialect score and the independent party that measured it. If it is unpublished, run the check yourself: ten Najdi sentences, ten questions, and score the answers against a native speaker's reference. An MSA headline does not survive the first customer interaction."""
+Concrete action: before integrating any Arabic LLM into a Saudi workflow, ask the vendor for its dialect score and the independent party that measured it. If it is unpublished, run the check yourself: ten Najdi sentences, ten questions, and score the answers against a native speaker's reference. An MSA headline does not survive the first customer interaction.
+
+This week's task: take one message a customer actually sent you in dialect, in whatever channel it arrived, WhatsApp, email or a call note. Then:
+
+1. Answer it once in MSA, using only the facts the message carries.
+2. Answer it again in the dialect it was written in, with the same facts and the same decision.
+3. Send both answers to raqeeb@euphoriaexperiences.com with the subject ISSUE-005.
+
+The trap: writing the MSA version first and letting it set the tone. The dialect version has to carry the same facts and the same decision in the register the customer actually used."""
 
